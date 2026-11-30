@@ -46,15 +46,24 @@ export default function Business() {
         compact
         primaryCta={{ label: "Talk to Sales", href: "/contact?topic=business" }}
       />
+      <p data-testid="business-coming-soon-hero-note" className="bg-white px-4 pt-4 text-center text-[13px] text-[#6B7280]">
+        Business accounts are coming soon. Post your jobs free today.
+      </p>
 
       <Section bg="#fff">
         <SectionHeading eyebrow="WHY BUSINESSES CHOOSE US" title="Everything you need to move at scale" />
+        <p data-testid="business-coming-soon-note" className="mx-auto mb-8 max-w-[720px] text-center text-[15px] leading-relaxed text-[#6B7280]">
+          Business account features are coming soon. You can post jobs free today with Bid Jobs, Fixed Price Jobs, ASAP Transport and ASAP Recovery, and{" "}
+          <Link to="/contact?topic=business" data-testid="business-register-interest-link" className="font-semibold text-[#D62828] underline">register your interest</Link>{" "}
+          for early access.
+        </p>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {BENEFITS.map((b) => (
             <div key={b.title} className="min-w-[260px] space-y-2 rounded-[20px] border border-[#E5E7EB] bg-white p-6">
               <div className="mb-1 flex h-12 w-12 items-center justify-center rounded-[14px] bg-[#FEE2E2]">
                 <b.icon className="h-[22px] w-[22px] text-[#D62828]" />
               </div>
+              <span data-testid="business-coming-soon-pill" className="inline-block rounded-full bg-[#FEE2E2] px-3 py-1 text-[12px] font-semibold text-[#D62828]">Coming soon</span>
               <h3 className="text-[20px] font-bold text-[#111111]">{b.title}</h3>
               <p className="text-[14px] leading-relaxed text-[#6B7280]">{b.body}</p>
             </div>

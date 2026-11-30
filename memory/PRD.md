@@ -754,3 +754,6 @@ Each future phase must start from the locked baseline.
 - LocalPlaces.jsx / LocalLanding.jsx: buttons "Get an instant quote" → "Get a quote"; step card → "Get a price or post free" + new body.
 - HowItWorks.jsx: "Get instant quotes" → "Get quotes". About.jsx: "Quotes from drivers." and "quotes from document-checked drivers".
 - Remaining (locked/out of scope): seo.js intros/H1s, "vetted" in Services/About/HowItWorks meta + HowItWorks step body, customer Dashboard, Welcome, Settings share text, Home, footer tagline.
+
+## 2026-11-30 — /business "Coming soon" labels (additions only, not deployed)
+- Business.jsx: 6 "Coming soon" pills on benefit cards, note under section heading with "register your interest" → /contact?topic=business, small line under hero. +9 lines, nothing removed.
