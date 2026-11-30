@@ -169,6 +169,7 @@ function ItemGuide({ service }) {
         <div className="mt-3 flex flex-wrap gap-4 text-[14px] font-semibold">
           <Link to="/how-it-works/bid-jobs" className="text-[#D62828] hover:underline">How Bid Jobs work</Link>
           <Link to="/how-it-works/fixed-price-jobs" className="text-[#D62828] hover:underline">How Fixed Price Jobs work</Link>
+          {g.guideLink ? <Link to={g.guideLink[1]} className="text-[#D62828] hover:underline" data-testid="item-guide-link">{g.guideLink[0]}</Link> : null}
         </div>
       </div>
     </Section>

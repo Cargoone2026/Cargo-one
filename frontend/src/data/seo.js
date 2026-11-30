@@ -367,6 +367,8 @@ export const MARKETING_ROUTES = [
   { path: "/terms", title: "Terms & Conditions", h1: "Terms & Conditions", description: "Cargo One Terms & Conditions." },
   { path: "/privacy", title: "Privacy Policy", h1: "Privacy Policy", description: "Cargo One Privacy Policy." },
   { path: "/cookies", title: "Cookie Policy", h1: "Cookie Policy", description: "Cargo One Cookie Policy." },
+  { path: "/what-is-cargoone", img: "heroAbout", title: "What is CargoOne? UK Transport & Recovery Marketplace | CargoOne", h1: "What is CargoOne?", description: "CargoOne is a UK marketplace for courier, man and van, removals, vehicle transport and recovery. Post your job free and choose your driver." },
+  { path: "/compare-transport-marketplaces", img: "heroServices", title: "Compare UK Transport Marketplaces: Shiply, uShip, AnyVan & More | CargoOne", h1: "Comparing UK transport marketplaces", description: "How CargoOne, Shiply, uShip, AnyVan, Clicktrans, Delivery Quote Compare and Compare the Man and Van work, side by side." },
 ];
 
 export function serviceSeo(service) {
@@ -1334,6 +1336,28 @@ export const EXTRA_SERVICE_PAGES = [
       { q: "Can you collect from a shop or seller?", a: "Yes. Add the address, any order or collection reference and when it's ready." },
     ],
   },
+  {
+    slug: "auction-car-transport", name: "Auction Car Transport", image: "vehicles", h1: "Auction car transport",
+    title: "Auction Car Transport UK: Collect from Copart, BCA & Manheim | CargoOne",
+    description: "Bought a car at auction? Post your job free and get offers from document-checked car transporters and recovery drivers across the UK.",
+    intro: "For dealers and private buyers collecting cars from UK auctions, including Copart, BCA, Manheim, Aston Barclay and online auctions. Post your job free with the auction site, lot details and whether the car runs, then receive offers from document-checked car transporters and recovery drivers, or set a fixed price. Book 24/7.",
+    moves: ["Cars bought at Copart, BCA, Manheim or Aston Barclay", "Cars won at online auctions", "Non-runners and damaged cars", "Cars sold without keys", "Several cars from one auction for dealers", "Auction cars going to a garage, bodyshop or home"],
+    vehicles: ["Car Transporter", "Recovery Truck", "Car Trailer"],
+    related: ["car-transport", "non-runner-car-transport", "vehicle-recovery"],
+    guide: {
+      prepare: ["Add the auction site and the full yard address", "Add the lot or stock number and any release or collection details", "Say whether the car runs, and whether it has keys", "Add photos from the auction listing"],
+      details: ["The make, model and condition of the car", "Whether it starts, drives, steers and brakes", "The yard's collection times and any deadline", "Where the car needs to go and who will receive it"],
+      booking: "Post a Bid Job to receive offers, or set your price with a Fixed Price Job. The driver collects from the auction and delivers. Non-runners and cars without keys can be listed, and the driver brings a winch or recovery truck. You pay CargoOne's booking fee by card to confirm the booking. The driver's price is paid directly to the driver on delivery.",
+      guideLink: ["Guide: how to collect a car from Copart or a car auction", "/guides/how-to-collect-a-car-from-copart-or-a-car-auction"],
+    },
+    faqs: [
+      { q: "Can a driver collect from Copart, BCA or Manheim for me?", a: "Yes, as long as the auction allows a third party to collect. Add the lot details and any release information the yard needs." },
+      { q: "Can I list a non-runner or a car without keys?", a: "Yes. Say so in your job, and the driver brings a winch or a recovery truck." },
+      { q: "How do I pay?", a: "You pay CargoOne's booking fee by card to confirm the booking. The driver's price is paid directly to the driver on delivery." },
+      { q: "Can dealers move several cars at once?", a: "Yes. Add each car with its lot details, and car transporters can check how many they can carry." },
+      { q: "Which areas do you cover?", a: "England, Scotland, Wales and Northern Ireland. Book 24/7." },
+    ],
+  },
 ];
 
 export const EXTRA_SERVICE_BY_SLUG = Object.fromEntries(EXTRA_SERVICE_PAGES.map((s) => [s.slug, s]));
@@ -1349,6 +1373,7 @@ export function extraServiceSeo(service) {
   return {
     ...seo,
     title: service.title || fit(60, seo.title, `${service.name} | Cargo One`),
+    ...(service.h1 ? { h1: service.h1 } : {}),
     description: service.description || fit(155, seo.description, `${first}. Instant quote and live tracking.`, `${first}.`),
   };
 }
@@ -2913,6 +2938,27 @@ const GUIDES_BASE = [
     ],
     links: [BT.bid, BT.fixed, BT.asap, BT.recovery, SV("man-and-van")],
   },
+  {
+    slug: "recovery-truck-vs-car-transporter", image: "vehicles",
+    title: "Recovery Truck vs Car Transporter: Which Do You Need? | CargoOne",
+    h1: "Recovery truck vs car transporter: which do you need?",
+    description: "Recovery truck or car transporter? How they differ, when to use each, and how to book ASAP Recovery, a Bid Job or a Fixed Price Job with CargoOne.",
+    intro: "Recovery trucks and car transporters both move vehicles, but they suit different jobs. Picking the right one helps your job reach drivers with the right equipment. This guide explains the difference and how to book each on CargoOne.",
+    sections: [
+      { h: "What a recovery truck does", p: ["A recovery truck usually carries a single vehicle. It has a winch, so it can load a car that won't start, drive or steer. Recovery trucks are the usual choice for breakdowns, accidents, non-runners and urgent jobs where a car is stuck at the roadside or in a car park."] },
+      { h: "What a car transporter does", p: ["A car transporter is built for planned moves. Many can carry several cars at once, which suits dealers, auction collections and long-distance runs. Cars usually need to drive on, although some transporters also carry a winch."] },
+      { h: "Side by side", p: ["A quick way to decide:"], list: ["Recovery truck: one vehicle, winch, breakdowns, accidents, non-runners, urgent jobs", "Car transporter: planned moves, often several cars, dealers and auctions, long distance", "Not sure? Describe the car's condition and add photos, and drivers can tell you if their vehicle suits the job"] },
+      { h: "Broken down now? Use ASAP Recovery", p: ["If your car has broken down or needs moving urgently, use ASAP Recovery. Your job goes to recovery drivers nearby who are online now. Book 24/7. If you or anyone is in danger, call 999 first."] },
+      { h: "Planned move? Post a Bid Job or Fixed Price Job", p: ["For a planned move, post your job free as a Bid Job and receive offers, or set your price as a Fixed Price Job. Add the car's make, model and condition, the collection and delivery addresses, and your dates.", "You pay CargoOne's booking fee by card to confirm the booking. The driver's price is paid directly to the driver on delivery."] },
+      { h: "What to tell drivers", p: ["Whichever vehicle you need, clear details help:"], list: ["Whether the car starts, drives, steers and brakes", "Whether you have the keys", "Where the car is parked and how easy it is to reach", "Any low ground clearance or damage to the wheels", "Where the car needs to go and who will receive it"] },
+    ],
+    faqs: [
+      { q: "Can a recovery truck move a car that drives?", a: "Yes. Recovery trucks can move running cars too, which can suit a single car going a short distance." },
+      { q: "Can a car transporter take a non-runner?", a: "Some can, if they have a winch. Say the car is a non-runner when you post the job so drivers can check." },
+      { q: "Which areas do you cover?", a: "England, Scotland, Wales and Northern Ireland." },
+    ],
+    links: [SV("vehicle-recovery"), SV("car-transport"), SV("non-runner-car-transport"), BT.recovery],
+  },
 ];
 
 // Further sections and FAQs for each guide.
@@ -3021,6 +3067,7 @@ const GUIDE_MORE = {
   "buying-a-car-far-away-how-to-get-it-delivered": { sections: [{ h: "What to put in your job", p: ["The more the driver knows, the easier the collection. When you describe the job, include:"], list: ["The make, model and registration of the car", "Whether it drives, and any known faults", "The seller's address, name and phone number", "Your delivery address and who will receive the car", "Your preferred dates, and whether they're flexible", "Photos of the car from the listing or the seller"] }], faqs: [] },
   "student-and-small-flat-moves-guide": { sections: [{ h: "Things that often get forgotten", p: ["Small moves are quick, which makes it easy to leave things behind. Before the van leaves, check the places people often forget:"], list: ["The fridge, freezer and kitchen cupboards", "Under the bed and on top of wardrobes", "The bathroom cabinet and shower", "Chargers and cables behind furniture", "Post, parcels and bike locks in shared areas"] }], faqs: [] },
   "how-to-post-a-job-on-cargoone": { sections: [{ h: "Tips for a clear job", p: ["Clear jobs get better matches. A few simple habits help drivers understand exactly what you need:"], list: ["Give a short title that says what is moving, such as \"Two-seater sofa to a first-floor flat\"", "Add sizes for anything large and say how many items there are", "Mention anything fragile, heavy or awkward", "Describe parking at both ends, including permits or loading bays", "Say whether you can help carry or need full help", "Add a contact name and phone number if someone else will be there"] }], faqs: [] },
+  "recovery-truck-vs-car-transporter": { sections: [], faqs: [] },
 };
 
 // Closing sections: a worked example or common mistakes, plus a short summary.
@@ -3098,6 +3145,7 @@ const GUIDE_FINAL = {
   "buying-a-car-far-away-how-to-get-it-delivered": [{ h: "When the car arrives", p: ["Check the car over before the driver leaves, including the bodywork, wheels and mileage, and compare it with the photos from collection. Make sure you have the keys and any documents that travelled with it. If anything looks wrong, raise it with the driver straight away and contact us through the app."] }, { q: "Can a car be delivered to a different address from mine?", a: "Yes. Add the delivery address and a contact who will receive it." }],
   "student-and-small-flat-moves-guide": [{ h: "Moving day checklist", p: ["On the day, have everything packed, labelled and near the door before the van arrives. Take meter readings and photos of each room for your deposit. Hand back keys as your tenancy agreement asks. Keep your phone charged so the driver can reach you, and follow them live on the map on the way to your new place."] }, { q: "Can I move a bike as well?", a: "Yes. Add it to your list of items so the driver knows to make room for it." }],
   "how-to-post-a-job-on-cargoone": [{ h: "Where to get help", p: ["If you're stuck at any step, or have a question about a job, we're happy to help. Message us on WhatsApp on 07983 299049 or email support@cargoone.co.uk. Include your job details or the email address on your account, so we can find it quickly."] }, { q: "Can I post a job from my phone?", a: "Yes. The website works on phones, tablets and computers." }],
+  "recovery-truck-vs-car-transporter": [{ h: "In summary", p: ["Use a recovery truck for breakdowns, accidents, non-runners and urgent jobs. Use a car transporter for planned moves, several cars, dealers, auctions and long distances. Post your job free and choose your driver."] }, { q: "Can I book at night?", a: "Yes. Book 24/7, with drivers available around the clock." }],
 };
 
 const GUIDE_LAST_FAQS = {

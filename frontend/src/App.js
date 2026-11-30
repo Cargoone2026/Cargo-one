@@ -52,6 +52,8 @@ import CustomerProfile from "@/pages/portal/customer/Profile";
 import CustomerPostJob from "@/pages/portal/customer/PostJob";
 import CustomerAsapRequest from "@/pages/portal/customer/AsapRequest";
 import GetQuote from "@/pages/GetQuote";
+import WhatIsCargoOne from "@/pages/marketing/WhatIsCargoOne";
+import CompareMarketplaces from "@/pages/marketing/CompareMarketplaces";
 import VerifyEmail from "@/pages/VerifyEmail";
 import CustomerDispatch from "@/pages/portal/customer/Dispatch";
 import CustomerJobDetail from "@/pages/portal/customer/JobDetail";
@@ -161,6 +163,8 @@ export default function App() {
             <Route path="/contact" element={<Marketing Page={Contact} />} />
             <Route path="/trust-safety" element={<Marketing Page={TrustSafety} />} />
             <Route path="/about" element={<Marketing Page={About} />} />
+            <Route path="/what-is-cargoone" element={<Marketing Page={WhatIsCargoOne} />} />
+            <Route path="/compare-transport-marketplaces" element={<Marketing Page={CompareMarketplaces} />} />
             <Route path="/terms" element={<Marketing Page={() => <Legal slug="terms" />} />} />
             <Route path="/privacy" element={<Marketing Page={() => <Legal slug="privacy" />} />} />
             <Route path="/cookies" element={<Marketing Page={() => <Legal slug="cookies" />} />} />

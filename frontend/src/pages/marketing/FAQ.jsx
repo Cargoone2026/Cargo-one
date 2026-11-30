@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import React, { useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { Hero } from "@/components/marketing/Hero";
@@ -93,6 +94,10 @@ export default function FAQ() {
             </div>
           </div>
         ))}
+        <p className="text-[15px] text-[#374151]" data-testid="faq-more-links">
+          New here? Read <Link to="/what-is-cargoone" className="font-semibold text-[#D62828] hover:underline">What is CargoOne</Link> or see how we{" "}
+          <Link to="/compare-transport-marketplaces" className="font-semibold text-[#D62828] hover:underline">compare with other transport marketplaces</Link>.
+        </p>
       </Section>
     </>
   );

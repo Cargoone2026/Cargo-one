@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { Heart, Leaf, Rocket, ShieldCheck } from "lucide-react";
 import { Hero } from "@/components/marketing/Hero";
 import { IMG } from "@/components/marketing/images";
@@ -87,6 +88,9 @@ export default function About() {
           ))}
         </div>
       </Section>
+      <p className="px-6 pb-10 text-center text-[15px] text-[#374151]" data-testid="about-what-is-link">
+        New to CargoOne? Read <Link to="/what-is-cargoone" className="font-semibold text-[#D62828] hover:underline">What is CargoOne</Link>.
+      </p>
     </>
   );
 }
