@@ -11,7 +11,7 @@ const VALUES = [
   { icon: Heart, title: "Fairness first", body: "0% commission on driver bids. Transparent booking fees. Never a hidden charge." },
   { icon: ShieldCheck, title: "Trust by design", body: "Verification, live tracking and photo POD make every booking safer than a phone-book courier." },
   { icon: Leaf, title: "Efficient by default", body: "Matching customers with local drivers reduces empty miles and carbon emissions." },
-  { icon: Rocket, title: "Speed matters", body: "Instant quotes. Same-day options. Support that answers in minutes, not days." },
+  { icon: Rocket, title: "Speed matters", body: "Quotes from drivers. Same-day options. Support that answers in minutes, not days." },
 ];
 
 const TIMELINE = [
@@ -47,7 +47,7 @@ export default function About() {
               Make sending anything, anywhere, effortless.
             </h2>
             <p className="text-[16px] leading-relaxed text-[#6B7280] md:text-[18px]">
-              We believe delivery should be as simple as tapping a button, as trustworthy as a hand-off, and as fair as a market where both sides win. Cargo One is a two-sided marketplace where customers get instant quotes and vetted drivers, and drivers keep 100% of what they quote.
+              We believe delivery should be as simple as tapping a button, as trustworthy as a hand-off, and as fair as a market where both sides win. Cargo One is a two-sided marketplace where customers get quotes from document-checked drivers, and drivers keep 100% of what they quote.
             </p>
             <p className="text-[16px] leading-relaxed text-[#6B7280] md:text-[18px]">
               We're headquartered in London with team members in Manchester, Birmingham and Bristol. We're building the logistics platform the UK deserves — modern, transparent and safe.

@@ -23,7 +23,7 @@ import { BOOKING_TYPES } from "@/data/seo";
 
 const STEPS = [
   { icon: ClipboardEdit, title: "Post your delivery", body: "Choose your category, add pickup & drop-off, dates, dimensions and any photos. Set a fixed price or accept bids." },
-  { icon: Coins, title: "Get instant quotes", body: "Our engine calculates distance, vehicle type and price in seconds. Compare bids side-by-side." },
+  { icon: Coins, title: "Get quotes", body: "Our engine calculates distance, vehicle type and price in seconds. Compare bids side-by-side." },
   { icon: User, title: "Pick your driver", body: "Every driver is fully vetted — licence, insurance, ID and address checked. See ratings and reviews." },
   { icon: CreditCard, title: "Pay a small booking fee", body: "Only the booking fee is charged now via Stripe. The driver's bid is paid directly on delivery." },
   { icon: Navigation, title: "Track live in-app", body: "Watch your driver in real time. Chat in the app. See ETA and status updates end-to-end." },

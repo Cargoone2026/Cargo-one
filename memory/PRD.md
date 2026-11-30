@@ -749,3 +749,8 @@ Each future phase must start from the locked baseline.
 - 2026-11: New pages /what-is-cargoone, /compare-transport-marketplaces (InfoPage.jsx helpers), service auction-car-transport (guideLink support in ExtraServiceLanding, h1 override in extraServiceSeo), guide recovery-truck-vs-car-transporter; links from /about and /faq. Sitemap 874.
 
 - 2026-11: Wording: "Get a quote"/"Get your ASAP price now" on listed marketing pages; step card text; footer copyright + Contact address to Suite RA01, 195-197 Wood Street, London E17 3NU (no Ltd).
+
+## 2026-11-30 — Remaining "instant" wording fixes (text only, not deployed)
+- LocalPlaces.jsx / LocalLanding.jsx: buttons "Get an instant quote" → "Get a quote"; step card → "Get a price or post free" + new body.
+- HowItWorks.jsx: "Get instant quotes" → "Get quotes". About.jsx: "Quotes from drivers." and "quotes from document-checked drivers".
+- Remaining (locked/out of scope): seo.js intros/H1s, "vetted" in Services/About/HowItWorks meta + HowItWorks step body, customer Dashboard, Welcome, Settings share text, Home, footer tagline.

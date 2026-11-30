@@ -15,7 +15,7 @@ import {
 // Same layout as LocalLanding.jsx (Wave 1), driven by the Phase 3 LOCAL_PLACES data.
 const QUOTE_HREF = "/get-quote";
 const STEPS = [
-  { title: "Get an instant price", body: "Enter pickup, drop-off and what you're moving to see your price straight away." },
+  { title: "Get a price or post free", body: "Enter pickup, drop-off and what you're moving. Book ASAP and see your price straight away, or post your job free and receive offers." },
   { title: "A verified driver accepts", body: "Drivers are checked before they can take jobs, and you can see who's coming." },
   { title: "Track it live", body: "Follow your driver on the map and get photo proof of delivery." },
 ];
@@ -25,7 +25,7 @@ export const pathParts = (pathname) => pathname.replace(/\/+$/, "").split("/").f
 export function QuoteButton({ testId }) {
   return (
     <Link to={QUOTE_HREF} data-testid={testId} className="inline-flex items-center gap-2 rounded-full bg-[#D62828] px-6 py-3 text-[15px] font-bold text-white transition-colors hover:bg-[#B01F1F]">
-      Get an instant quote <ArrowRight className="h-4 w-4" />
+      Get a quote <ArrowRight className="h-4 w-4" />
     </Link>
   );
 }
@@ -144,7 +144,7 @@ export function PlaceHub() {
   return (
     <div data-testid={`city-hub-${c.slug}-page`}>
       <SEO title={seo.title} description={seo.description} path={seo.path} image={IMG.heroSeoBoxes} jsonLd={cityHubJsonLd(c, faqs)} />
-      <Hero bgImage={IMG.heroSeoBoxes} eyebrow={c.region.replace(/^the /, "").toUpperCase()} title={seo.h1} subtitle={seo.intro} compact primaryCta={{ label: "Get an instant quote", href: QUOTE_HREF }} />
+      <Hero bgImage={IMG.heroSeoBoxes} eyebrow={c.region.replace(/^the /, "").toUpperCase()} title={seo.h1} subtitle={seo.intro} compact primaryCta={{ label: "Get a quote", href: QUOTE_HREF }} />
       <Crumbs items={[["Home", "/"], ["Couriers", "/couriers"], [c.name]]} />
       <PlaceHubServices c={c} />
       <section className="mx-auto max-w-[1200px] px-4 md:px-10"><Asap247 city={c} /></section>
@@ -203,7 +203,7 @@ export function PlaceService() {
   return (
     <div data-testid={`service-city-${service.slug}-${c.slug}-page`}>
       <SEO title={seo.title} description={seo.description} path={seo.path} image={image} jsonLd={serviceCityJsonLd(service, c, local.faqs)} />
-      <Hero bgImage={image} eyebrow={`${c.name.toUpperCase()} · ${service.name.toUpperCase()}`} title={seo.h1} subtitle={local.lead} compact primaryCta={{ label: "Get an instant quote", href: QUOTE_HREF }} />
+      <Hero bgImage={image} eyebrow={`${c.name.toUpperCase()} · ${service.name.toUpperCase()}`} title={seo.h1} subtitle={local.lead} compact primaryCta={{ label: "Get a quote", href: QUOTE_HREF }} />
       <Crumbs items={[["Home", "/"], ["Services", "/services"], [service.name, `/services/${service.slug}`], [c.name]]} />
       <StepsAndMoves service={service} />
       <PlaceServiceLocal service={service} c={c} local={local} />
