@@ -13,7 +13,7 @@ import { LOCAL_CITIES, SERVICE_BY_SLUG, serviceJsonLd, serviceSeo } from "@/data
 const QUOTE_HREF = "/get-quote";
 
 const STEPS = [
-  { icon: Zap, title: "Get an instant price", body: "Enter pickup, drop-off and what you're moving. You see the price before you book." },
+  { icon: Zap, title: "Get a price or post free", body: "Enter pickup, drop-off and what you're moving. Book ASAP and see your price straight away, or post your job free and receive offers." },
   { icon: BadgeCheck, title: "A verified driver takes the job", body: "Drivers are checked before they can accept jobs, and you see who's coming." },
   { icon: MapPin, title: "Track it live", body: "Follow your driver on the map and get photo proof when it's delivered." },
 ];
@@ -25,7 +25,7 @@ function QuoteButton({ testId }) {
       data-testid={testId}
       className="inline-flex items-center gap-2 rounded-full bg-[#D62828] px-6 py-3 text-[15px] font-bold text-white transition-colors hover:bg-[#B01F1F]"
     >
-      Get an instant quote <ArrowRight className="h-4 w-4" />
+      Get a quote <ArrowRight className="h-4 w-4" />
     </Link>
   );
 }
@@ -96,7 +96,7 @@ function ServiceLandingBody({ service }) {
         title={seo.h1}
         subtitle={service.intro}
         compact
-        primaryCta={{ label: "Get an instant quote", href: QUOTE_HREF }}
+        primaryCta={{ label: "Get a quote", href: QUOTE_HREF }}
       />
       <Breadcrumb name={service.name} />
       {RECOVERY_SERVICES.includes(service.slug) ? <RecoveryWhatsApp /> : null}

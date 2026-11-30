@@ -97,7 +97,7 @@ export default function Contact() {
                   { icon: Phone, title: "Office", body: "07983 299049", tag: "Mon–Fri, 8am–8pm", href: "tel:+447983299049", testId: "contact-channel-phone-office" },
                   { icon: Phone, title: "Mobile / Direct line", body: "07983 299049", tag: "Click to call — 24/7", href: "tel:+447983299049", testId: "contact-channel-phone-mobile" },
                   { icon: MessageCircle, title: "WhatsApp", body: "Chat with our team on WhatsApp", tag: "07983 299049 — usually replies within minutes", href: "https://wa.me/447983299049", target: "_blank", testId: "contact-channel-whatsapp" },
-                  { icon: MapPin, title: "Head office", body: "Cargo One Ltd, 1 Fleet Street, London EC4A 1AA", tag: "By appointment", href: "https://www.google.com/maps?q=1+Fleet+Street+London+EC4A+1AA", target: "_blank", testId: "contact-channel-office" },
+                  { icon: MapPin, title: "Business address", body: "CargoOne, Suite RA01, 195–197 Wood Street, London E17 3NU", tag: "By post", href: "https://www.google.com/maps?q=195-197+Wood+Street+London+E17+3NU", target: "_blank", testId: "contact-channel-office" },
                   { icon: Headphones, title: "Emergency line", body: "For safety incidents in progress", tag: "07983 299049", href: "tel:+447983299049", testId: "contact-channel-emergency" },
                 ].map((c) => {
                   const isWhatsApp = c.title === "WhatsApp";
@@ -229,7 +229,7 @@ export default function Contact() {
         <SectionHeading eyebrow="OFFICES" title="Where we're based" />
         <div className="flex flex-wrap justify-center gap-4">
           {[
-            { city: "London", body: "1 Fleet Street, London EC4A 1AA" },
+            { city: "London", body: "Suite RA01, 195–197 Wood Street, London E17 3NU" },
             { city: "Manchester", body: "Peter House, Oxford St, Manchester M1 5AN" },
             { city: "Birmingham", body: "6 Brindley Place, Birmingham B1 2JB" },
           ].map((o) => (

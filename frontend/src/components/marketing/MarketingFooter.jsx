@@ -202,8 +202,7 @@ export function MarketingFooter() {
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
           <p className="text-[12px] text-white/45">
-            © {new Date().getFullYear()} Cargo One Ltd. Registered in England
-            &amp; Wales.
+            © {new Date().getFullYear()} CargoOne. Suite RA01, 195–197 Wood Street, London E17 3NU.
           </p>
           <div className="flex items-center gap-2 text-[12px]">
             <Link to="/terms" className="text-white/65 hover:text-white">

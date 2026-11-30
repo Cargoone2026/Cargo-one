@@ -12,7 +12,7 @@ import { RecentJobs } from "@/components/marketing/RecentJobs";
 
 // Same layout as ServiceLanding.jsx, driven by EXTRA_SERVICE_PAGES (SEO Phase 3 · Batch 2).
 const STEPS = [
-  { icon: Zap, title: "Get an instant price", body: "Enter pickup, drop-off and what you're moving. You see the price before you book." },
+  { icon: Zap, title: "Get a price or post free", body: "Enter pickup, drop-off and what you're moving. Book ASAP and see your price straight away, or post your job free and receive offers." },
   { icon: BadgeCheck, title: "A verified driver takes the job", body: "Drivers are checked before they can accept jobs, and you see who's coming." },
   { icon: MapPin, title: "Track it live", body: "Follow your driver on the map and get photo proof when it's delivered." },
 ];
@@ -28,7 +28,7 @@ export default function ExtraServiceLanding() {
   return (
     <div data-testid={`service-page-${service.slug}`}>
       <SEO title={seo.title} description={seo.description} path={seo.path} image={image} jsonLd={serviceJsonLd(service)} />
-      <Hero bgImage={image} eyebrow="CARGO ONE SERVICES" title={seo.h1} subtitle={service.intro} compact primaryCta={{ label: "Get an instant quote", href: "/get-quote" }} />
+      <Hero bgImage={image} eyebrow="CARGO ONE SERVICES" title={seo.h1} subtitle={service.intro} compact primaryCta={{ label: "Get a quote", href: "/get-quote" }} />
       <Breadcrumb name={service.name} />
       {service.slug === "non-runner-car-transport" ? <RecoveryWhatsApp /> : null}
       {service.recovery247 ? <Recovery247 /> : null}

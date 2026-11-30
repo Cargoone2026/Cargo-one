@@ -24,7 +24,7 @@ export function BoroughHub() {
   return (
     <div data-testid={`borough-hub-${b.slug}-page`}>
       <SEO title={seo.title} description={seo.description} path={seo.path} image={IMG.heroSeoBoxes} jsonLd={boroughJsonLd(b, faqs)} />
-      <Hero bgImage={IMG.heroSeoBoxes} eyebrow={`LONDON · ${b.name.toUpperCase()}`} title={seo.h1} subtitle={seo.intro} compact primaryCta={{ label: "Get an instant quote", href: QUOTE_HREF }} />
+      <Hero bgImage={IMG.heroSeoBoxes} eyebrow={`LONDON · ${b.name.toUpperCase()}`} title={seo.h1} subtitle={seo.intro} compact primaryCta={{ label: "Get a quote", href: QUOTE_HREF }} />
       <Crumbs items={[...CRUMBS, ["London areas", LONDON_AREAS_PATH], [b.name]]} />
       <BoroughServices b={b} />
       <section className="mx-auto max-w-[1200px] px-4 md:px-10"><Asap247 city={b} /></section>
@@ -89,7 +89,7 @@ export function LondonAreas() {
   return (
     <div data-testid="london-areas-page">
       <SEO title={seo.title} description={seo.description} path={seo.path} image={IMG.heroSeoBoxes} jsonLd={londonAreasJsonLd()} />
-      <Hero bgImage={IMG.heroSeoBoxes} eyebrow="LONDON" title={seo.h1} subtitle={seo.intro} compact primaryCta={{ label: "Get an instant quote", href: QUOTE_HREF }} />
+      <Hero bgImage={IMG.heroSeoBoxes} eyebrow="LONDON" title={seo.h1} subtitle={seo.intro} compact primaryCta={{ label: "Get a quote", href: QUOTE_HREF }} />
       <Crumbs items={[...CRUMBS, ["London areas"]]} />
       <Section>
         <SectionHeading eyebrow="BOROUGHS" title="Choose your area" />

@@ -17,7 +17,7 @@ export default function AsapPage() {
   return (
     <div data-testid={`${slug}-page`}>
       <SEO title={p.title} description={p.description} path={p.path} image={p.image} jsonLd={asapJsonLd(p)} />
-      <Hero bgImage={p.image} eyebrow={p.eyebrow} title={p.h1} subtitle={p.intro} compact primaryCta={{ label: "Get an instant quote", href: p.path.startsWith("/asap/recovery") ? "/get-quote/asap?mode=recovery" : "/get-quote/asap" }} />
+      <Hero bgImage={p.image} eyebrow={p.eyebrow} title={p.h1} subtitle={p.intro} compact primaryCta={{ label: "Get your ASAP price now", href: p.path.startsWith("/asap/recovery") ? "/get-quote/asap?mode=recovery" : "/get-quote/asap" }} />
       <Crumbs items={p.crumbs} />
       {p.city ? <RecoveryWhatsApp /> : null}
       <article className="mx-auto max-w-[860px] px-4 py-12 md:px-0" data-testid="asap-article">
@@ -87,7 +87,7 @@ function AsapLinks({ p }) {
         {extra ? <LinkList title={p.otherCities ? "ASAP Recovery in other cities" : "ASAP Recovery by city"} testId="asap-cities" items={extra} /> : null}
         <div className="rounded-[20px] bg-[#111111] p-6 text-white" data-testid="asap-cta">
           <h2 className="text-[20px] font-bold">Need it now?</h2>
-          <p className="mt-1 text-[14px] text-white/70">Book 24/7, see an instant price and track your driver live.</p>
+          <p className="mt-1 text-[14px] text-white/70">Book 24/7, see your price straight away and track your driver live.</p>
           <div className="mt-4"><QuoteButton testId="asap-quote-btn-bottom" /></div>
           {p.appLinks ? <div className="mt-5" data-testid="asap-app-links"><AppStoreButtons /></div> : null}
         </div>

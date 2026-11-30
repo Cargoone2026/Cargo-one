@@ -57,7 +57,7 @@ export default function Services() {
         title="One platform. Every load size."
         subtitle="From urgent same-day parcels to full house removals and heavy freight — all with vetted UK drivers, live tracking and photo proof of delivery."
         compact
-        primaryCta={{ label: "Get an Instant Quote", href: "/get-quote" }}
+        primaryCta={{ label: "Get a quote", href: "/get-quote" }}
       />
 
       <Section bg="#fff">

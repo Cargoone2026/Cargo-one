@@ -747,3 +747,5 @@ Each future phase must start from the locked baseline.
 - 2026-11: IndexNow moved to backend runtime (services/indexnow.py, scheduled 30s after startup): needs INDEXNOW_ENABLED=true + non agent-env host (PRODUCTION_MODE gate removed: prod is false); sitemap hash in indexnow_state, max once/24h. Removed indexnow step from frontend postbuild.
 
 - 2026-11: New pages /what-is-cargoone, /compare-transport-marketplaces (InfoPage.jsx helpers), service auction-car-transport (guideLink support in ExtraServiceLanding, h1 override in extraServiceSeo), guide recovery-truck-vs-car-transporter; links from /about and /faq. Sitemap 874.
+
+- 2026-11: Wording: "Get a quote"/"Get your ASAP price now" on listed marketing pages; step card text; footer copyright + Contact address to Suite RA01, 195-197 Wood Street, London E17 3NU (no Ltd).
