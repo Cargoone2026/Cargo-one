@@ -9355,6 +9355,35 @@ async def seed_startup():
     except Exception as e:  # noqa: BLE001
         logger.warning("Dispatch index creation skipped: %s", e)
 
+    # Admin list performance indexes (non-unique, idempotent, background).
+    async def _ensure_admin_indexes():
+        specs = [
+            ("users", [("id", 1)]),
+            ("users", [("role", 1), ("deleted_at", 1), ("created_at", -1)]),
+            ("users", [("email", 1)]),
+            ("users", [("status", 1)]),
+            ("jobs", [("id", 1)]),
+            ("jobs", [("deleted_at", 1), ("created_at", -1)]),
+            ("jobs", [("customer_id", 1)]),
+            ("jobs", [("status", 1)]),
+            ("bids", [("job_id", 1), ("status", 1)]),
+            ("bids", [("driver_id", 1), ("status", 1)]),
+            ("bookings", [("id", 1)]),
+            ("bookings", [("job_id", 1), ("created_at", -1)]),
+            ("bookings", [("customer_id", 1)]),
+            ("bookings", [("driver_id", 1)]),
+            ("bookings", [("payment_status", 1)]),
+            ("documents", [("user_id", 1), ("active", 1), ("doc_type", 1)]),
+            ("driver_vehicles", [("driver_id", 1)]),
+        ]
+        for coll, keys in specs:
+            try:
+                await db[coll].create_index(keys, background=True)
+            except Exception as e:  # noqa: BLE001
+                logger.warning("admin index %s %s skipped: %s", coll, keys, e)
+
+    asyncio.create_task(_ensure_admin_indexes())
+
     # Session F — seed booking-fee bands the first time. Idempotent — once
     # any row exists, admins own the collection and edits stick.
     try:

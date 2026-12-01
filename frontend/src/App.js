@@ -1,9 +1,9 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "@/context/AuthContext";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { MarketingLayout } from "@/layouts/MarketingLayout";
-import { CustomerLayout } from "@/layouts/CustomerLayout";
+const CustomerLayout = lazy(() => import("@/layouts/CustomerLayout").then((m) => ({ default: m.CustomerLayout })));
 
 // Marketing
 import Home from "@/pages/marketing/Home";
@@ -33,9 +33,9 @@ import About from "@/pages/marketing/About";
 import Legal from "@/pages/marketing/Legal";
 
 // Public app pages (no chrome)
-import Settings from "@/pages/Settings";
-import PasskeysSettings from "@/pages/PasskeysSettings";
-import DriverProfilePublic from "@/pages/DriverProfilePublic";
+const Settings = lazy(() => import("@/pages/Settings"));
+const PasskeysSettings = lazy(() => import("@/pages/PasskeysSettings"));
+const DriverProfilePublic = lazy(() => import("@/pages/DriverProfilePublic"));
 
 // Auth (no marketing chrome)
 import Welcome from "@/pages/auth/Welcome";
@@ -45,55 +45,63 @@ import ForgotPassword from "@/pages/auth/ForgotPassword";
 import ResetPassword from "@/pages/auth/ResetPassword";
 
 // Customer portal — Stage 2A-i (foundation) + Stage 2A-ii (active workflows)
-import CustomerDashboard from "@/pages/portal/customer/Dashboard";
-import CustomerBookings from "@/pages/portal/customer/Bookings";
-import CustomerMessages from "@/pages/portal/customer/Messages";
-import CustomerProfile from "@/pages/portal/customer/Profile";
-import CustomerPostJob from "@/pages/portal/customer/PostJob";
-import CustomerAsapRequest from "@/pages/portal/customer/AsapRequest";
-import GetQuote from "@/pages/GetQuote";
+const CustomerDashboard = lazy(() => import("@/pages/portal/customer/Dashboard"));
+const CustomerBookings = lazy(() => import("@/pages/portal/customer/Bookings"));
+const CustomerMessages = lazy(() => import("@/pages/portal/customer/Messages"));
+const CustomerProfile = lazy(() => import("@/pages/portal/customer/Profile"));
+const CustomerPostJob = lazy(() => import("@/pages/portal/customer/PostJob"));
+const CustomerAsapRequest = lazy(() => import("@/pages/portal/customer/AsapRequest"));
+const GetQuote = lazy(() => import("@/pages/GetQuote"));
 import WhatIsCargoOne from "@/pages/marketing/WhatIsCargoOne";
 import CompareMarketplaces from "@/pages/marketing/CompareMarketplaces";
 import VerifyEmail from "@/pages/VerifyEmail";
-import CustomerDispatch from "@/pages/portal/customer/Dispatch";
-import CustomerJobDetail from "@/pages/portal/customer/JobDetail";
-import CustomerBookingDetail from "@/pages/portal/customer/BookingDetail";
-import CustomerBookingConfirmed from "@/pages/portal/customer/BookingConfirmed";
+const CustomerDispatch = lazy(() => import("@/pages/portal/customer/Dispatch"));
+const CustomerJobDetail = lazy(() => import("@/pages/portal/customer/JobDetail"));
+const CustomerBookingDetail = lazy(() => import("@/pages/portal/customer/BookingDetail"));
+const CustomerBookingConfirmed = lazy(() => import("@/pages/portal/customer/BookingConfirmed"));
 
 // Driver portal — Stage 2B
-import DriverDashboard from "@/pages/portal/driver/Dashboard";
-import DriverJobs from "@/pages/portal/driver/Jobs";
-import DriverJobDetail from "@/pages/portal/driver/JobDetail";
-import DriverMyJobs from "@/pages/portal/driver/MyJobs";
-import DriverBookingDetail from "@/pages/portal/driver/BookingDetail";
-import DriverEarnings from "@/pages/portal/driver/Earnings";
-import DriverFleet from "@/pages/portal/driver/Fleet";
-import DriverDocuments from "@/pages/portal/driver/Documents";
-import DriverProfile from "@/pages/portal/driver/Profile";
-import DriverLive from "@/pages/portal/driver/Live";
-import DriverNotifications from "@/pages/portal/driver/Notifications";
-import { DriverLayout } from "@/layouts/DriverLayout";
+const DriverDashboard = lazy(() => import("@/pages/portal/driver/Dashboard"));
+const DriverJobs = lazy(() => import("@/pages/portal/driver/Jobs"));
+const DriverJobDetail = lazy(() => import("@/pages/portal/driver/JobDetail"));
+const DriverMyJobs = lazy(() => import("@/pages/portal/driver/MyJobs"));
+const DriverBookingDetail = lazy(() => import("@/pages/portal/driver/BookingDetail"));
+const DriverEarnings = lazy(() => import("@/pages/portal/driver/Earnings"));
+const DriverFleet = lazy(() => import("@/pages/portal/driver/Fleet"));
+const DriverDocuments = lazy(() => import("@/pages/portal/driver/Documents"));
+const DriverProfile = lazy(() => import("@/pages/portal/driver/Profile"));
+const DriverLive = lazy(() => import("@/pages/portal/driver/Live"));
+const DriverNotifications = lazy(() => import("@/pages/portal/driver/Notifications"));
+const DriverLayout = lazy(() => import("@/layouts/DriverLayout").then((m) => ({ default: m.DriverLayout })));
 
 // Admin portal — Stage 2C
-import AdminDashboard from "@/pages/portal/admin/Dashboard";
-import AdminAnalytics from "@/pages/portal/admin/Analytics";
-import AdminUsers from "@/pages/portal/admin/Users";
-import AdminDrivers from "@/pages/portal/admin/Drivers";
-import AdminDriverDetail from "@/pages/portal/admin/DriverDetail";
-import AdminJobs from "@/pages/portal/admin/Jobs";
-import AdminBookings from "@/pages/portal/admin/Bookings";
-import AdminCatalog from "@/pages/portal/admin/Catalog";
-import AdminDepositBands from "@/pages/portal/admin/DepositBands";
-import AdminBookingFeeBands from "@/pages/portal/admin/BookingFeeBands";
-import AdminDispatchMonitor from "@/pages/portal/admin/DispatchMonitor";
-import AdminQueues from "@/pages/portal/admin/Queues";
-import AdminDriverCancellations from "@/pages/portal/admin/DriverCancellations";
-import AdminFlaggedCustomers from "@/pages/portal/admin/FlaggedCustomers";
-import AdminProfile from "@/pages/portal/admin/Profile";
-import { AdminLayout } from "@/layouts/AdminLayout";
+const AdminDashboard = lazy(() => import("@/pages/portal/admin/Dashboard"));
+const AdminAnalytics = lazy(() => import("@/pages/portal/admin/Analytics"));
+const AdminUsers = lazy(() => import("@/pages/portal/admin/Users"));
+const AdminDrivers = lazy(() => import("@/pages/portal/admin/Drivers"));
+const AdminDriverDetail = lazy(() => import("@/pages/portal/admin/DriverDetail"));
+const AdminJobs = lazy(() => import("@/pages/portal/admin/Jobs"));
+const AdminBookings = lazy(() => import("@/pages/portal/admin/Bookings"));
+const AdminCatalog = lazy(() => import("@/pages/portal/admin/Catalog"));
+const AdminDepositBands = lazy(() => import("@/pages/portal/admin/DepositBands"));
+const AdminBookingFeeBands = lazy(() => import("@/pages/portal/admin/BookingFeeBands"));
+const AdminDispatchMonitor = lazy(() => import("@/pages/portal/admin/DispatchMonitor"));
+const AdminQueues = lazy(() => import("@/pages/portal/admin/Queues"));
+const AdminDriverCancellations = lazy(() => import("@/pages/portal/admin/DriverCancellations"));
+const AdminFlaggedCustomers = lazy(() => import("@/pages/portal/admin/FlaggedCustomers"));
+const AdminProfile = lazy(() => import("@/pages/portal/admin/Profile"));
+const AdminLayout = lazy(() => import("@/layouts/AdminLayout").then((m) => ({ default: m.AdminLayout })));
 
 // Driver / Admin portal stubs (Stages 2B / 2C)
-import { PortalStub } from "@/pages/portal/PortalStub";
+const PortalStub = lazy(() => import("@/pages/portal/PortalStub").then((m) => ({ default: m.PortalStub })));
+
+function PortalLoading() {
+  return (
+    <div className="flex min-h-screen items-center justify-center" data-testid="portal-loading">
+      <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#FEE2E2] border-t-[#D62828]" />
+    </div>
+  );
+}
 
 function Marketing({ Page }) {
   return (
@@ -134,6 +142,7 @@ export default function App() {
         <ScrollToTop />
         <AnalyticsTracker />
         <AuthProvider>
+          <Suspense fallback={<PortalLoading />}>
           <Routes>
             {/* Marketing */}
             <Route path="/" element={<Marketing Page={Home} />} />
@@ -266,6 +275,7 @@ export default function App() {
             {/* Fallback */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
+          </Suspense>
         </AuthProvider>
       </BrowserRouter>
     </div>

@@ -763,3 +763,9 @@ Each future phase must start from the locked baseline.
 
 ## 2026-12-01 — Email signature images (new files only, not deployed)
 - frontend/public/email/: cargoone-logo.png (192x192), app-store-badge.png (359x120), google-play-badge.png (403x120). Not in sitemap.
+
+## 2026-12-01 — Portal speed (not deployed)
+- App.js: 44 portal/logged-in imports (customer/driver/admin pages + layouts, Settings, PasskeysSettings, DriverProfilePublic, GetQuote, PortalStub) → React.lazy + Suspense spinner. Marketing/auth eager as before.
+- Main JS 2.62MB/686KB gz → 0.92MB/256KB gz; mapbox-gl now in its own lazy chunk. Prerender output identical (873 pages) except main bundle hash.
+- server.py startup: background non-unique admin indexes (users, jobs, bids, bookings, documents, driver_vehicles).
+- Remaining: seo.js (384KB src) still in main because App.js routes/marketing need it; admin list APIs return 1–2MB JSON (jobs/overview, drivers/overview) — payload trimming would change API output.
