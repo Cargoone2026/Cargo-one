@@ -760,3 +760,6 @@ Each future phase must start from the locked baseline.
 
 ## 2026-12-01 — Google Play badges turned on (not deployed)
 - AppStoreButtons.jsx: PLAY_LIVE = true (1 line). Customer badge → co.uk.cargoone.customer, driver badge → co.uk.cargoone.driver.
+
+## 2026-12-01 — Email signature images (new files only, not deployed)
+- frontend/public/email/: cargoone-logo.png (192x192), app-store-badge.png (359x120), google-play-badge.png (403x120). Not in sitemap.
