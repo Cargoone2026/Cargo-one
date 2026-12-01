@@ -769,3 +769,8 @@ Each future phase must start from the locked baseline.
 - Main JS 2.62MB/686KB gz → 0.92MB/256KB gz; mapbox-gl now in its own lazy chunk. Prerender output identical (873 pages) except main bundle hash.
 - server.py startup: background non-unique admin indexes (users, jobs, bids, bookings, documents, driver_vehicles).
 - Remaining: seo.js (384KB src) still in main because App.js routes/marketing need it; admin list APIs return 1–2MB JSON (jobs/overview, drivers/overview) — payload trimming would change API output.
+
+## 2026-12-01 — Admin documents speed (not deployed)
+- GET /admin/drivers/{id} and /admin/documents/{user_id}: documents without base64, + has_file. NEW GET /admin/documents/{doc_id}/file (admin only, 404).
+- GET /admin/users and /admin/users/{id}: profile_photo excluded. GET /admin/jobs list: photos excluded, photos_count added (no list page displays photos; single job endpoint unchanged).
+- DriverDetail.jsx: Preview fetches file on click, spinner, in-memory cache. Approve/Reject/hold unchanged.

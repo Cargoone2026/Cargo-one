@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
 import {
   ChevronLeft,
@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   X as XIcon,
   ExternalLink,
+  Loader2,
 } from "lucide-react";
 import { AdminVehicleTags } from "@/components/ui-portal/AdminVehicleTags";
 import { api } from "@/lib/api";
@@ -42,6 +43,24 @@ export default function AdminDriverDetail() {
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState(null);
   const [preview, setPreview] = useState(null);
+  const fileCache = useRef({});
+  const [fileLoading, setFileLoading] = useState(null);
+  const openDoc = async (doc) => {
+    if (doc.base64) return setPreview(doc.base64);
+    if (fileCache.current[doc.id]) return setPreview(fileCache.current[doc.id]);
+    setFileLoading(doc.id);
+    try {
+      const r = await api(`/admin/documents/${doc.id}/file`);
+      if (r?.base64) {
+        fileCache.current[doc.id] = r.base64;
+        setPreview(r.base64);
+      }
+    } catch (e) {
+      window.alert(e?.message || "Could not load document");
+    } finally {
+      setFileLoading(null);
+    }
+  };
   const [modal, setModal] = useState(null); // { kind: "changes" | "suspend" }
   const [reason, setReason] = useState("");
   const [reasonDocs, setReasonDocs] = useState([]);
@@ -406,15 +425,16 @@ export default function AdminDriverDetail() {
                     {s.label}
                   </span>
                 </div>
-                {doc.base64 && (
+                {(doc.has_file || doc.base64) && (
                   <div className="mt-3 flex flex-wrap gap-2">
                     <button
                       type="button"
-                      onClick={() => setPreview(doc.base64)}
+                      onClick={() => openDoc(doc)}
+                      disabled={fileLoading === doc.id}
                       data-testid={`preview-doc-${doc.doc_type}`}
                       className="inline-flex items-center gap-1 rounded-full bg-[#F4F4F4] px-3 py-1.5 text-[12px] font-semibold text-[#111111] hover:bg-[#E5E7EB]"
                     >
-                      <FileText className="h-3.5 w-3.5" />
+                      {fileLoading === doc.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <FileText className="h-3.5 w-3.5" />}
                       Preview
                     </button>
                     {doc.status !== "approved" && (

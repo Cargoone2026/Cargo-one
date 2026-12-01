@@ -1758,12 +1758,29 @@ class DocReview(BaseModel):
     reason: Optional[str] = None
 
 
+async def _admin_docs_without_file(user_id: str) -> list:
+    docs = await db.documents.find(
+        {"user_id": user_id, "active": True}, {"_id": 0, "base64": 0},
+    ).sort("uploaded_at", -1).to_list(50)
+    with_file = set(await db.documents.distinct(
+        "id", {"user_id": user_id, "active": True, "base64": {"$nin": [None, ""]}},
+    ))
+    for d in docs:
+        d["has_file"] = d.get("id") in with_file
+    return docs
+
+
 @api.get("/admin/documents/{user_id}")
 async def admin_user_documents(user_id: str, _: dict = Depends(require_role("admin"))):
-    docs = await db.documents.find(
-        {"user_id": user_id, "active": True}, {"_id": 0},
-    ).sort("uploaded_at", -1).to_list(50)
-    return docs
+    return await _admin_docs_without_file(user_id)
+
+
+@api.get("/admin/documents/{doc_id}/file")
+async def admin_document_file(doc_id: str, _: dict = Depends(require_role("admin"))):
+    doc = await db.documents.find_one({"id": doc_id}, {"_id": 0, "id": 1, "doc_type": 1, "base64": 1})
+    if not doc:
+        raise HTTPException(status_code=404, detail="Document not found")
+    return {"id": doc["id"], "doc_type": doc.get("doc_type"), "base64": doc.get("base64")}
 
 
 @api.post("/admin/documents/{doc_id}/review")
@@ -5346,7 +5363,7 @@ async def admin_list_users(role: Optional[str] = None, include_deleted: bool = F
     q = {"role": role} if role else {}
     if not include_deleted:
         q["deleted_at"] = None
-    users = await db.users.find(q, {"_id": 0, "password_hash": 0}) \
+    users = await db.users.find(q, {"_id": 0, "password_hash": 0, "profile_photo": 0}) \
                             .sort("created_at", -1).to_list(500)
     for u in users:
         u["is_test_account"] = bool(u.get("is_test")) or bool(re.search(TEST_EMAIL_REGEX, u.get("email") or "", re.I))
@@ -5469,7 +5486,7 @@ async def admin_user_detail(user_id: str,
     driver and admin roles. Includes recent jobs (as customer), recent
     bookings (customer + driver), and full profile.
     """
-    target = await db.users.find_one({"id": user_id}, {"_id": 0, "password_hash": 0})
+    target = await db.users.find_one({"id": user_id}, {"_id": 0, "password_hash": 0, "profile_photo": 0})
     if not target:
         raise HTTPException(status_code=404, detail="User not found")
     role = target.get("role")
@@ -5820,9 +5837,7 @@ async def admin_driver_detail(driver_id: str, _: dict = Depends(require_role("ad
     if d.get("role") != "driver":
         raise HTTPException(status_code=400, detail="Not a driver")
 
-    docs = await db.documents.find(
-        {"user_id": driver_id, "active": True}, {"_id": 0},
-    ).sort("uploaded_at", -1).to_list(50)
+    docs = await _admin_docs_without_file(driver_id)
     fleet = await db.driver_vehicles.find(
         {"driver_id": driver_id}, {"_id": 0},
     ).sort("created_at", 1).to_list(50)
@@ -5961,7 +5976,14 @@ async def admin_jobs_overview(include_deleted: bool = False, _: dict = Depends(r
 
 @api.get("/admin/jobs")
 async def admin_list_jobs(include_deleted: bool = False, user: dict = Depends(require_role("admin"))):
-    jobs = await db.jobs.find({} if include_deleted else {"deleted_at": None}, {"_id": 0}).sort("created_at", -1).to_list(500)
+    jobs = await db.jobs.find({} if include_deleted else {"deleted_at": None}, {"_id": 0, "photos": 0}).sort("created_at", -1).to_list(500)
+    counts = {r["_id"]: r["n"] async for r in db.jobs.aggregate([
+        {"$match": {"id": {"$in": [j.get("id") for j in jobs]}}},
+        {"$project": {"id": 1, "n": {"$size": {"$ifNull": ["$photos", []]}}}},
+        {"$group": {"_id": "$id", "n": {"$first": "$n"}}},
+    ])}
+    for j in jobs:
+        j["photos_count"] = counts.get(j.get("id"), 0)
     open_issue_jobs = set(await db.bookings.distinct(
         "job_id", {"support_issue": {"$exists": True, "$ne": None}, "support_issue.resolved_at": None},
     ))
