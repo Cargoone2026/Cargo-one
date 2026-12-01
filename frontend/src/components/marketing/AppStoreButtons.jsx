@@ -3,7 +3,7 @@ import React from "react";
 // Future Google Play listings — flip PLAY_LIVE to true once the apps are public on Google Play.
 const PLAY_CUSTOMER = "https://play.google.com/store/apps/details?id=co.uk.cargoone.customer";
 const PLAY_DRIVER = "https://play.google.com/store/apps/details?id=co.uk.cargoone.driver";
-const PLAY_LIVE = false;
+const PLAY_LIVE = true;
 
 const APP_STORE = {
   customer: "https://apps.apple.com/app/cargoone-courier-delivery/id6822449616",

@@ -757,3 +757,6 @@ Each future phase must start from the locked baseline.
 
 ## 2026-11-30 — /business "Coming soon" labels (additions only, not deployed)
 - Business.jsx: 6 "Coming soon" pills on benefit cards, note under section heading with "register your interest" → /contact?topic=business, small line under hero. +9 lines, nothing removed.
+
+## 2026-12-01 — Google Play badges turned on (not deployed)
+- AppStoreButtons.jsx: PLAY_LIVE = true (1 line). Customer badge → co.uk.cargoone.customer, driver badge → co.uk.cargoone.driver.
