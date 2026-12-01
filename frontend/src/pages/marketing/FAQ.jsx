@@ -70,8 +70,8 @@ export default function FAQ() {
   return (
     <>
       <SEO
-        title="FAQ – Booking Couriers, Man & Van and Recovery | Cargo One"
-        description="Frequently asked questions about Cargo One — pricing, driver verification, secure payments, live tracking, and proof of delivery."
+        title="FAQ – Booking Couriers, Man & Van and Recovery | CargoOne"
+        description="Answers about CargoOne: posting jobs free, Bid Jobs, Fixed Price Jobs, ASAP Transport, ASAP Recovery, payments and document-checked drivers."
         path="/faq"
         image={IMG.heroFaq}
       />

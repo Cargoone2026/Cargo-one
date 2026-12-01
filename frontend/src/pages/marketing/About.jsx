@@ -26,8 +26,8 @@ export default function About() {
   return (
     <>
       <SEO
-        title="About Cargo One – UK Courier, Removals & Recovery Marketplace"
-        description="Meet Cargo One — the fair, transparent UK logistics marketplace matching customers with vetted drivers. Our mission, values and story."
+        title="About CargoOne – UK Courier, Removals & Recovery Marketplace"
+        description="About CargoOne, the UK marketplace for courier, man and van, removals, vehicle transport and recovery. Post jobs free and choose document-checked drivers."
         path="/about"
         image={IMG.heroAbout}
       />

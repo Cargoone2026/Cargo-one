@@ -29,8 +29,8 @@ export default function TrustSafety() {
   return (
     <>
       <SEO
-        title="Trust & Safety | Cargo One"
-        description="How Cargo One keeps deliveries safe — driver verification, Stripe secure payments, live GPS tracking, photo proof of delivery, and GDPR-compliant data handling."
+        title="Trust & Safety | CargoOne"
+        description="How CargoOne keeps jobs safe: document-checked drivers, secure card payments by Stripe, live tracking, photo proof of delivery and careful data handling."
         path="/trust-safety"
         image={IMG.heroTrust}
       />

@@ -50,8 +50,8 @@ export default function Contact() {
   return (
     <>
       <SEO
-        title="Contact Us | Cargo One"
-        description="Get in touch with Cargo One — customer support, driver support, business enquiries and press. 24/7 assistance for urgent safety concerns."
+        title="Contact Us | CargoOne"
+        description="Contact CargoOne by email at admin@cargoone.co.uk or by WhatsApp message on 07983 299049. Customer support, driver support and business enquiries."
         path="/contact"
         image={IMG.heroContact}
       />

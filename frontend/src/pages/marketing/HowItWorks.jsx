@@ -35,8 +35,8 @@ export default function HowItWorks() {
   return (
     <>
       <SEO
-        title="How It Works | Cargo One"
-        description="Six simple steps to book a delivery on Cargo One. Post a job, compare quotes from vetted UK drivers, pay a small booking fee via Stripe, and track live to your doorstep."
+        title="How It Works | CargoOne"
+        description="How CargoOne works: post your job free, get quotes from document-checked drivers, pay the booking fee by card and track your driver live. Book 24/7."
         path="/how-it-works"
         image={IMG.heroHow}
       />

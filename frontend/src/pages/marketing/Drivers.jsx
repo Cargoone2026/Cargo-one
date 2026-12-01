@@ -34,8 +34,8 @@ export default function Drivers() {
   return (
     <>
       <SEO
-        title="Become a Driver | Cargo One"
-        description="Join Cargo One as a driver and earn on your own terms. No commission on driver bids, verified customers, and instant on-delivery payments across the UK."
+        title="Become a Driver | CargoOne"
+        description="Drive with CargoOne. Choose your jobs, set your own price on Bid Jobs and go online for ASAP Transport and ASAP Recovery. No commission on your price."
         path="/drivers"
         image={IMG.heroDrivers}
       />

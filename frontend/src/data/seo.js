@@ -348,26 +348,65 @@ export const SITE_URL = "https://cargoone.co.uk";
 export const ORGANIZATION_JSONLD = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "Cargo One",
+  name: "CargoOne",
+  alternateName: ["Cargo One UK", "cargoone.co.uk"],
   url: SITE_URL,
-  logo: `${SITE_URL}/favicon-512.png`,
+  logo: `${SITE_URL}/email/cargoone-logo.png`,
+  image: `${SITE_URL}/favicon-512.png`,
+  description: "CargoOne is a UK marketplace for courier, man and van, removals, vehicle transport and recovery. Customers post jobs free and choose from document-checked drivers, using Bid Jobs, Fixed Price Jobs, ASAP Transport or ASAP Recovery. Book 24/7.",
+  slogan: "Your transport. Your choice. Your price.",
+  email: "admin@cargoone.co.uk",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Suite RA01, 195–197 Wood Street",
+    addressLocality: "London",
+    postalCode: "E17 3NU",
+    addressCountry: "GB",
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer support",
+    email: "admin@cargoone.co.uk",
+    areaServed: "GB",
+    availableLanguage: "English",
+  },
   areaServed: { "@type": "Country", name: "United Kingdom" },
+  sameAs: [
+    "https://apps.apple.com/app/cargoone-courier-delivery/id6822449616",
+    "https://apps.apple.com/gb/app/cargoone-driver-courier-jobs/id6822450098",
+    "https://play.google.com/store/apps/details?id=co.uk.cargoone.customer",
+    "https://play.google.com/store/apps/details?id=co.uk.cargoone.driver",
+    "https://www.facebook.com/1374410459097149",
+  ],
+};
+
+export const WEBSITE_JSONLD = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "CargoOne",
+  alternateName: "Cargo One UK",
+  url: SITE_URL,
+};
+
+export const SAME_AS_CARGO_ONE_FAQ = {
+  q: "Is CargoOne the same as cargo.one or Cargo One Ltd?",
+  a: "No. CargoOne (cargoone.co.uk) is a UK transport and recovery marketplace. We are not connected with cargo.one, the air cargo booking platform, or with any company registered as Cargo One Ltd or Cargo One Limited.",
 };
 
 // Existing marketing pages (mirrors each page's <SEO> props) — used by the build-time prerender.
 export const MARKETING_ROUTES = [
-  { path: "/how-it-works", img: "heroHow", title: "How It Works | Cargo One", h1: "How it works", description: "Six simple steps to book a delivery on Cargo One. Post a job, compare quotes from vetted UK drivers, pay a small booking fee via Stripe, and track live to your doorstep." },
-  { path: "/services", img: "heroServices", title: "Delivery Services | Cargo One", h1: "Delivery services", description: "Everything Cargo One moves — parcels, pallets, house moves, vehicles, motorcycles, freight, and commercial logistics. Book a vetted UK driver in minutes." },
-  { path: "/business", img: "heroBusiness", title: "Business Accounts | Cargo One", h1: "Cargo One for Business", description: "Cargo One for Business — UK logistics on tap. Volume discounts, monthly invoicing, priority driver matching, API access and enterprise SLAs." },
-  { path: "/drivers", img: "heroDrivers", title: "Become a Driver | Cargo One", h1: "Drive with Cargo One", description: "Join Cargo One as a driver and earn on your own terms. No commission on driver bids, verified customers, and instant on-delivery payments across the UK." },
-  { path: "/faq", img: "heroFaq", title: "FAQ – Booking Couriers, Man & Van and Recovery | Cargo One", h1: "Frequently asked questions", description: "Frequently asked questions about Cargo One — pricing, driver verification, secure payments, live tracking, and proof of delivery." },
-  { path: "/contact", img: "heroContact", title: "Contact Us | Cargo One", h1: "Contact us", description: "Get in touch with Cargo One — customer support, driver support, business enquiries and press. 24/7 assistance for urgent safety concerns." },
-  { path: "/trust-safety", img: "heroTrust", title: "Trust & Safety | Cargo One", h1: "Trust & Safety", description: "How Cargo One keeps deliveries safe — driver verification, Stripe secure payments, live GPS tracking, photo proof of delivery, and GDPR-compliant data handling." },
-  { path: "/about", img: "heroAbout", title: "About Cargo One – UK Courier, Removals & Recovery Marketplace", h1: "About Cargo One", description: "Meet Cargo One — the fair, transparent UK logistics marketplace matching customers with vetted drivers. Our mission, values and story." },
-  { path: "/terms", title: "Terms & Conditions", h1: "Terms & Conditions", description: "Cargo One Terms & Conditions." },
-  { path: "/privacy", title: "Privacy Policy", h1: "Privacy Policy", description: "Cargo One Privacy Policy." },
-  { path: "/cookies", title: "Cookie Policy", h1: "Cookie Policy", description: "Cargo One Cookie Policy." },
-  { path: "/what-is-cargoone", img: "heroAbout", title: "What is CargoOne? UK Transport & Recovery Marketplace | CargoOne", h1: "What is CargoOne?", description: "CargoOne is a UK marketplace for courier, man and van, removals, vehicle transport and recovery. Post your job free and choose your driver." },
+  { path: "/how-it-works", img: "heroHow", title: "How It Works | CargoOne", h1: "How it works", description: "How CargoOne works: post your job free, get quotes from document-checked drivers, pay the booking fee by card and track your driver live. Book 24/7." },
+  { path: "/services", img: "heroServices", title: "Delivery Services | CargoOne", h1: "Delivery services", description: "Courier, man and van, removals, pallets, vehicle transport and recovery with CargoOne. Post your job free and choose a document-checked driver. Book 24/7." },
+  { path: "/business", img: "heroBusiness", title: "Business Accounts | CargoOne", h1: "Cargo One for Business", description: "CargoOne business accounts are coming soon. Post your jobs free today with Bid Jobs, Fixed Price Jobs, ASAP Transport or ASAP Recovery." },
+  { path: "/drivers", img: "heroDrivers", title: "Become a Driver | CargoOne", h1: "Drive with Cargo One", description: "Drive with CargoOne. Choose your jobs, set your own price on Bid Jobs and go online for ASAP Transport and ASAP Recovery. No commission on your price." },
+  { path: "/faq", img: "heroFaq", title: "FAQ – Booking Couriers, Man & Van and Recovery | CargoOne", h1: "Frequently asked questions", description: "Answers about CargoOne: posting jobs free, Bid Jobs, Fixed Price Jobs, ASAP Transport, ASAP Recovery, payments and document-checked drivers." },
+  { path: "/contact", img: "heroContact", title: "Contact Us | CargoOne", h1: "Contact us", description: "Contact CargoOne by email at admin@cargoone.co.uk or by WhatsApp message on 07983 299049. Customer support, driver support and business enquiries." },
+  { path: "/trust-safety", img: "heroTrust", title: "Trust & Safety | CargoOne", h1: "Trust & Safety", description: "How CargoOne keeps jobs safe: document-checked drivers, secure card payments by Stripe, live tracking, photo proof of delivery and careful data handling." },
+  { path: "/about", img: "heroAbout", title: "About CargoOne – UK Courier, Removals & Recovery Marketplace", h1: "About Cargo One", description: "About CargoOne, the UK marketplace for courier, man and van, removals, vehicle transport and recovery. Post jobs free and choose document-checked drivers." },
+  { path: "/terms", title: "Terms & Conditions", h1: "Terms & Conditions", description: "CargoOne Terms & Conditions." },
+  { path: "/privacy", title: "Privacy Policy", h1: "Privacy Policy", description: "CargoOne Privacy Policy." },
+  { path: "/cookies", title: "Cookie Policy", h1: "Cookie Policy", description: "CargoOne Cookie Policy." },
+  { path: "/what-is-cargoone", img: "heroAbout", title: "What is CargoOne? UK Transport & Recovery Marketplace | CargoOne", h1: "What is CargoOne?", description: "CargoOne is a UK marketplace for courier, man and van, removals, vehicle transport and recovery. Post your job free and choose your driver.", faqs: [SAME_AS_CARGO_ONE_FAQ], cta: ["Post your job free", "/auth/register?role=customer"] },
   { path: "/compare-transport-marketplaces", img: "heroServices", title: "Compare UK Transport Marketplaces: Shiply, uShip, AnyVan & More | CargoOne", h1: "Comparing UK transport marketplaces", description: "How CargoOne, Shiply, uShip, AnyVan, Clicktrans, Delivery Quote Compare and Compare the Man and Van work, side by side." },
 ];
 

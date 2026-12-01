@@ -46,8 +46,8 @@ export default function Services() {
   return (
     <>
       <SEO
-        title="Delivery Services | Cargo One"
-        description="Everything Cargo One moves — parcels, pallets, house moves, vehicles, motorcycles, freight, and commercial logistics. Book a vetted UK driver in minutes."
+        title="Delivery Services | CargoOne"
+        description="Courier, man and van, removals, pallets, vehicle transport and recovery with CargoOne. Post your job free and choose a document-checked driver. Book 24/7."
         path="/services"
         image={IMG.heroServices}
       />

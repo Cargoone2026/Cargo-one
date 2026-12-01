@@ -33,8 +33,8 @@ export default function Business() {
   return (
     <>
       <SEO
-        title="Business Accounts | Cargo One"
-        description="Cargo One for Business — UK logistics on tap. Volume discounts, monthly invoicing, priority driver matching, API access and enterprise SLAs."
+        title="Business Accounts | CargoOne"
+        description="CargoOne business accounts are coming soon. Post your jobs free today with Bid Jobs, Fixed Price Jobs, ASAP Transport or ASAP Recovery."
         path="/business"
         image={IMG.heroBusiness}
       />

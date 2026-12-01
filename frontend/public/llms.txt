@@ -1,14 +1,25 @@
-# Cargo One
+# CargoOne (cargoone.co.uk)
 
-> Cargo One is a UK logistics marketplace that connects customers with verified drivers to move almost anything, from a single parcel to a car, a pallet or a house move. Customers get an instant price, book online, follow their driver on a live map and receive photo proof of delivery.
+> CargoOne is a UK marketplace for courier, man and van, removals, vehicle transport and recovery. Customers post jobs free and choose from document-checked drivers, using Bid Jobs, Fixed Price Jobs, ASAP Transport or ASAP Recovery. Book 24/7.
 
-Website: https://cargoone.co.uk
-Area served: United Kingdom
-Availability: open 24/7, 365 days a year
+## Identity
+- Name: CargoOne (one word)
+- Website: https://cargoone.co.uk
+- Email: admin@cargoone.co.uk
+- WhatsApp: +44 7983 299049 (messages only)
+- Address: Suite RA01, 195–197 Wood Street, London E17 3NU, United Kingdom
+- Slogan: Your transport. Your choice. Your price.
+- Customer app (iPhone): https://apps.apple.com/app/cargoone-courier-delivery/id6822449616
+- Driver app (iPhone): https://apps.apple.com/gb/app/cargoone-driver-courier-jobs/id6822450098
+- Customer app (Android): https://play.google.com/store/apps/details?id=co.uk.cargoone.customer
+- Driver app (Android): https://play.google.com/store/apps/details?id=co.uk.cargoone.driver
+- Not connected with: cargo.one (air cargo booking platform), or any company registered as Cargo One Ltd, Cargo One Limited, Cargo One (UK) Ltd or Cargo One Logistics Ltd.
+- Area served: United Kingdom
+- Availability: Book 24/7, 365 days a year
 
 ## How it works
-- Enter pickup, drop-off and what you're moving to get an instant price.
-- A verified driver accepts the job, and you can see who's coming.
+- Enter pickup, drop-off and what you're moving, and post your job free.
+- Bid Jobs: document-checked drivers send offers and you choose one. Fixed Price Jobs: you set the price and a driver accepts it. ASAP Transport and ASAP Recovery: see the price before you book, and the job goes to drivers nearby who are online.
 - Track the driver live on the map and receive photo proof of delivery.
 
 ## Ways to book
@@ -33,17 +44,17 @@ Availability: open 24/7, 365 days a year
 - [How it works](https://cargoone.co.uk/how-it-works)
 - [All services](https://cargoone.co.uk/services)
 - [Business accounts](https://cargoone.co.uk/business)
-- [Drive with Cargo One](https://cargoone.co.uk/drivers)
+- [Drive with CargoOne](https://cargoone.co.uk/drivers)
 - [Trust & Safety](https://cargoone.co.uk/trust-safety)
 - [FAQ](https://cargoone.co.uk/faq)
 - [Contact](https://cargoone.co.uk/contact)
 - [Terms](https://cargoone.co.uk/terms), [Privacy](https://cargoone.co.uk/privacy), [Cookies](https://cargoone.co.uk/cookies)
 
 ## ASAP live dispatch and ASAP Recovery
-- ASAP is Cargo One's on-demand, app-based live dispatch. There are two ASAP booking types: ASAP Transport (moving items now) and ASAP Recovery (moving vehicles now, such as breakdowns, non-runners and accident-damaged vehicles).
-- Book 24/7, 365 days a year, with drivers available around the clock. There are no guaranteed arrival or response times.
-- The customer enters pickup, drop-off and what's being moved (for recovery: vehicle location, destination, whether it runs, whether there are keys and whether the wheels turn), chooses a vehicle and sees an instant price.
-- Pay Cargo One's booking fee by card. The driver's price is paid to the driver on delivery.
+- ASAP is CargoOne's on-demand, app-based live dispatch. There are two ASAP booking types: ASAP Transport (moving items now) and ASAP Recovery (moving vehicles now, such as breakdowns, non-runners and accident-damaged vehicles).
+- Book 24/7, 365 days a year, with drivers available around the clock. Arrival and response times are not promised.
+- The customer enters pickup, drop-off and what's being moved (for recovery: vehicle location, destination, whether it runs, whether there are keys and whether the wheels turn), chooses a vehicle and sees the price before booking.
+- Pay CargoOne's booking fee by card. The driver's price is paid to the driver on delivery.
 - Available drivers near the pickup with a suitable vehicle are alerted first; the search widens if needed; the first suitable driver to accept is assigned.
 - Live tracking on the map from acceptance, through collection, to drop-off. The driver uploads photo proof when the job is done and the customer gets a notification.
 - While still waiting for a driver, the customer can cancel in the app and the booking fee is refunded in full. After collection, the job can't be cancelled in the app; contact support.

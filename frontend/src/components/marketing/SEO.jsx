@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { ORGANIZATION_JSONLD, SITE_URL } from "@/data/seo";
+import { ORGANIZATION_JSONLD, SITE_URL, WEBSITE_JSONLD } from "@/data/seo";
 
 /**
  * Minimal, dependency-free document-head updater. Sets <title>, description,
@@ -8,7 +8,7 @@ import { ORGANIZATION_JSONLD, SITE_URL } from "@/data/seo";
  */
 export function SEO({ title, description, image, path, jsonLd }) {
   const isPortal = /^\/(auth|settings|customer|driver|admin)(\/|$)/.test(path || "");
-  const ldJson = JSON.stringify([ORGANIZATION_JSONLD, ...(jsonLd ? [].concat(jsonLd) : [])]);
+  const ldJson = JSON.stringify([ORGANIZATION_JSONLD, ...(path === "/" ? [WEBSITE_JSONLD] : []), ...(jsonLd ? [].concat(jsonLd) : [])]);
 
   const imageUrl = image && image.startsWith("/") ? `${SITE_URL}${image}` : image;
 
@@ -36,7 +36,7 @@ export function SEO({ title, description, image, path, jsonLd }) {
       { name: "description", content: description },
       { name: "theme-color", content: "#D62828" },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Cargo One" },
+      { property: "og:site_name", content: "CargoOne" },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:url", content: url },

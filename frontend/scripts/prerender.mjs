@@ -33,7 +33,7 @@ function headTags({ url, title, description, jsonLd, image }) {
     `<meta ${p} name="description" content="${esc(description)}" />`,
     `<link ${p} rel="canonical" href="${esc(url)}" />`,
     `<meta ${p} property="og:type" content="website" />`,
-    `<meta ${p} property="og:site_name" content="Cargo One" />`,
+    `<meta ${p} property="og:site_name" content="CargoOne" />`,
     `<meta ${p} property="og:title" content="${esc(title)}" />`,
     `<meta ${p} property="og:description" content="${esc(description)}" />`,
     `<meta ${p} property="og:url" content="${esc(url)}" />`,

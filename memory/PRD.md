@@ -774,3 +774,8 @@ Each future phase must start from the locked baseline.
 - GET /admin/drivers/{id} and /admin/documents/{user_id}: documents without base64, + has_file. NEW GET /admin/documents/{doc_id}/file (admin only, 404).
 - GET /admin/users and /admin/users/{id}: profile_photo excluded. GET /admin/jobs list: photos excluded, photos_count added (no list page displays photos; single job endpoint unchanged).
 - DriverDetail.jsx: Preview fetches file on click, spinner, in-memory cache. Approve/Reject/hold unchanged.
+
+## 2026-12-01 — Brand identity metadata (not deployed)
+- seo.js: ORGANIZATION_JSONLD full (CargoOne, address, email, contactPoint, sameAs), WEBSITE_JSONLD (runtime on "/" via SEO.jsx), SAME_AS_CARGO_ONE_FAQ on /what-is-cargoone (page + prerender body).
+- MARKETING_ROUTES titles/descriptions rewritten (+ identical <SEO> props in page JSX). og:site_name CargoOne. manifest, index.html head, llms.txt (Identity section).
+- Left (locked/out of scope): Home.jsx runtime title/description (old wording, overrides index.html after JS), MARKETING_ROUTES h1s, serviceSeo/bookingType titles "| Cargo One – Instant Quote", Service JSON-LD provider "Cargo One", FAQ/intro texts.

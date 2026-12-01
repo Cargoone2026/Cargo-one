@@ -8,7 +8,7 @@ export default function Legal({ slug }) {
   const doc = LEGAL_CONTENT[slug];
   return (
     <>
-      <SEO title={doc.title} description={`Cargo One ${doc.title}.`} path={`/${slug}`} />
+      <SEO title={doc.title} description={`CargoOne ${doc.title}.`} path={`/${slug}`} />
       <Section narrow testId={`legal-page-${slug}`}>
         <h1 className="text-4xl font-bold tracking-tight text-[#111111] sm:text-5xl" data-testid="legal-title">
           {doc.title}

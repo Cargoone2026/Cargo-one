@@ -1,7 +1,7 @@
 {
-  "short_name": "Cargo One",
-  "name": "Cargo One — UK Logistics Marketplace",
-  "description": "Ship anything, anywhere. Instant quotes from vetted UK drivers with live tracking and photo proof of delivery.",
+  "short_name": "CargoOne",
+  "name": "CargoOne – UK Transport & Recovery Marketplace",
+  "description": "UK marketplace for courier, man and van, removals, vehicle transport and recovery. Post jobs free and choose document-checked drivers. Book 24/7.",
   "icons": [
     {
       "src": "favicon.svg",

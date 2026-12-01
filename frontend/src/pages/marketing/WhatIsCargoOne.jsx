@@ -1,5 +1,6 @@
 import React from "react";
 import { IMG } from "@/components/marketing/images";
+import { SAME_AS_CARGO_ONE_FAQ } from "@/data/seo";
 import { InfoBlock, InfoCtas, InfoFaqs, InfoShell, NOT_CARGO_ONE, PAYMENT_LINE, faqLd } from "@/components/marketing/InfoPage";
 
 const TYPES = [
@@ -16,6 +17,7 @@ const FAQS = [
   { q: "Who are the drivers?", a: "Independent drivers and transport businesses. Every driver is document-checked before they're approved to take jobs." },
   { q: "Can I book at night or at weekends?", a: "Yes. Book 24/7, with drivers available around the clock." },
   { q: "Which areas do you cover?", a: "England, Scotland, Wales and Northern Ireland." },
+  SAME_AS_CARGO_ONE_FAQ,
 ];
 
 export default function WhatIsCargoOne() {
