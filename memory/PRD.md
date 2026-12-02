@@ -781,3 +781,4 @@ Each future phase must start from the locked baseline.
 - Left (locked/out of scope): Home.jsx runtime title/description (old wording, overrides index.html after JS), MARKETING_ROUTES h1s, serviceSeo/bookingType titles "| Cargo One – Instant Quote", Service JSON-LD provider "Cargo One", FAQ/intro texts.
 - 2026-12-02: Home.jsx SEO title/description props updated to CargoOne wording (founder-approved, invisible). index.html left as is.
 - 2026-12-02: 10 new DRIVER_TYPES (7-5-tonne-lorry, heavy-recovery, low-loader, hiab, haulage, refrigerated, removals, motorcycle-couriers, caravan-towing, container-haulage) with optional seoTitle/seoDescription (CargoOne). Sitemap 884.
+- 2026-12-02: Admin docs speed r3: covering doc indexes, review find_one projection, has_file=True, approve/suspend/request-changes user projections, [admin-timing] log >300ms.

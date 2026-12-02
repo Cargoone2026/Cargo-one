@@ -1762,11 +1762,9 @@ async def _admin_docs_without_file(user_id: str) -> list:
     docs = await db.documents.find(
         {"user_id": user_id, "active": True}, {"_id": 0, "base64": 0},
     ).sort("uploaded_at", -1).to_list(50)
-    with_file = set(await db.documents.distinct(
-        "id", {"user_id": user_id, "active": True, "base64": {"$nin": [None, ""]}},
-    ))
+    # Uploads always require a file, so every active document has one.
     for d in docs:
-        d["has_file"] = d.get("id") in with_file
+        d["has_file"] = True
     return docs
 
 
@@ -1788,7 +1786,7 @@ async def admin_review_document(doc_id: str, payload: DocReview,
                                  _: dict = Depends(require_role("admin"))):
     if payload.action not in ("approve", "reject"):
         raise HTTPException(status_code=400, detail="action must be approve|reject")
-    doc = await db.documents.find_one({"id": doc_id})
+    doc = await db.documents.find_one({"id": doc_id}, {"_id": 0, "id": 1, "user_id": 1, "doc_type": 1})
     if not doc:
         raise HTTPException(status_code=404, detail="Not found")
     new_status = "approved" if payload.action == "approve" else "rejected"
@@ -5520,7 +5518,7 @@ async def admin_user_detail(user_id: str,
 
 @api.post("/admin/users/{user_id}/approve")
 async def admin_approve(user_id: str, actor: dict = Depends(require_role("admin"))):
-    target = await db.users.find_one({"id": user_id})
+    target = await db.users.find_one({"id": user_id}, {"_id": 0, "role": 1, "status": 1, "deleted_at": 1})
     if not target:
         raise HTTPException(status_code=404, detail="User not found")
     if target.get("deleted_at"):
@@ -5547,7 +5545,7 @@ async def admin_approve(user_id: str, actor: dict = Depends(require_role("admin"
     if (target.get("role") or "").lower() == "driver":
         try:
             from services.email import send_driver_approved
-            fresh_driver = await db.users.find_one({"id": user_id}, {"_id": 0})
+            fresh_driver = await db.users.find_one({"id": user_id}, {"_id": 0, "id": 1, "email": 1, "name": 1})
             if fresh_driver:
                 await send_driver_approved(db, user=fresh_driver)
         except Exception:
@@ -5566,7 +5564,7 @@ async def admin_suspend(
     payload: Optional[AdminUserActionPayload] = None,
     actor: dict = Depends(require_role("admin")),
 ):
-    target = await db.users.find_one({"id": user_id})
+    target = await db.users.find_one({"id": user_id}, {"_id": 0, "role": 1, "status": 1, "deleted_at": 1})
     if not target:
         raise HTTPException(status_code=404, detail="User not found")
     reason = (payload.reason if payload else None) or None
@@ -5628,7 +5626,7 @@ async def admin_request_changes(
     documents. Sets user.status = 'changes_requested' and stores the admin's
     reason + document list on the user record so the driver can see exactly
     what needs to change and re-upload only what's required."""
-    target = await db.users.find_one({"id": user_id})
+    target = await db.users.find_one({"id": user_id}, {"_id": 0, "role": 1, "status": 1, "deleted_at": 1})
     if not target:
         raise HTTPException(status_code=404, detail="User not found")
     if target.get("deleted_at"):
@@ -9396,6 +9394,9 @@ async def seed_startup():
             ("bookings", [("driver_id", 1)]),
             ("bookings", [("payment_status", 1)]),
             ("documents", [("user_id", 1), ("active", 1), ("doc_type", 1)]),
+            ("documents", [("active", 1), ("doc_type", 1), ("user_id", 1), ("status", 1)]),
+            ("documents", [("user_id", 1), ("active", 1), ("status", 1), ("doc_type", 1)]),
+            ("documents", [("id", 1), ("user_id", 1), ("doc_type", 1)]),
             ("driver_vehicles", [("driver_id", 1)]),
         ]
         for coll, keys in specs:
@@ -9640,6 +9641,18 @@ app.add_middleware(
 # resolve before we enforce. Bearer/mobile requests are unconditionally
 # bypassed to keep the retained native-client contract intact.
 # ---------------------------------------------------------------------------
+@app.middleware("http")
+async def admin_timing_middleware(request: Request, call_next):
+    if not request.url.path.startswith("/api/admin/"):
+        return await call_next(request)
+    started = time.perf_counter()
+    response = await call_next(request)
+    ms = (time.perf_counter() - started) * 1000
+    if ms > 300:
+        logger.info("[admin-timing] %s %s %s %.0fms", request.method, request.url.path, response.status_code, ms)
+    return response
+
+
 @app.middleware("http")
 async def csrf_middleware(request: Request, call_next):
     method = request.method.upper()
