@@ -377,6 +377,8 @@ export const ORGANIZATION_JSONLD = {
     "https://play.google.com/store/apps/details?id=co.uk.cargoone.customer",
     "https://play.google.com/store/apps/details?id=co.uk.cargoone.driver",
     "https://www.facebook.com/1374410459097149",
+    "https://www.instagram.com/cargoone.uk/",
+    "https://www.tiktok.com/@cargoone.uk",
   ],
 };
 

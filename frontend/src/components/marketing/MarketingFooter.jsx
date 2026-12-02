@@ -1,7 +1,13 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { OPEN_SETTINGS_EVENT } from "@/lib/analytics";
-import { Facebook, Instagram, Linkedin, MessageCircle, Package, Phone, Twitter } from "lucide-react";
+import { Facebook, Instagram, MessageCircle, Package, Phone } from "lucide-react";
+
+const TikTok = ({ className }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+  </svg>
+);
 import { api } from "@/lib/api";
 
 const COLUMNS = [
@@ -73,10 +79,9 @@ export function MarketingFooter() {
   }
 
   const socials = [
-    { icon: Facebook, href: "https://facebook.com", label: "Facebook" },
-    { icon: Twitter, href: "https://twitter.com", label: "Twitter" },
-    { icon: Instagram, href: "https://instagram.com", label: "Instagram" },
-    { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
+    { icon: Facebook, href: "https://www.facebook.com/1374410459097149", label: "CargoOne on Facebook" },
+    { icon: Instagram, href: "https://www.instagram.com/cargoone.uk/", label: "CargoOne on Instagram" },
+    { icon: TikTok, href: "https://www.tiktok.com/@cargoone.uk", label: "CargoOne on TikTok" },
   ];
 
   return (
