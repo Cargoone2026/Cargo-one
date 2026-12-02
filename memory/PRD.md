@@ -779,3 +779,4 @@ Each future phase must start from the locked baseline.
 - seo.js: ORGANIZATION_JSONLD full (CargoOne, address, email, contactPoint, sameAs), WEBSITE_JSONLD (runtime on "/" via SEO.jsx), SAME_AS_CARGO_ONE_FAQ on /what-is-cargoone (page + prerender body).
 - MARKETING_ROUTES titles/descriptions rewritten (+ identical <SEO> props in page JSX). og:site_name CargoOne. manifest, index.html head, llms.txt (Identity section).
 - Left (locked/out of scope): Home.jsx runtime title/description (old wording, overrides index.html after JS), MARKETING_ROUTES h1s, serviceSeo/bookingType titles "| Cargo One – Instant Quote", Service JSON-LD provider "Cargo One", FAQ/intro texts.
+- 2026-12-02: Home.jsx SEO title/description props updated to CargoOne wording (founder-approved, invisible). index.html left as is.

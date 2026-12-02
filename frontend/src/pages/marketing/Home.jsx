@@ -67,8 +67,8 @@ export default function HomePage() {
   return (
     <>
       <SEO
-        title="Cargo One — Ship Anything. Anywhere. Instant Quotes."
-        description="The UK's trusted logistics marketplace. Get instant quotes from vetted drivers for parcels, pallets, house moves, freight and vehicles. Live tracking, secure payments, proof of delivery."
+        title="CargoOne – UK Courier, Man and Van, Removals & Recovery Marketplace"
+        description="Post your job free and choose from document-checked drivers. Courier, man and van, removals, vehicle transport and ASAP Recovery. Book 24/7."
         image={IMG.heroHome}
         path="/"
       />
