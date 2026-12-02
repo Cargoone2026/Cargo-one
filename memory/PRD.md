@@ -790,3 +790,4 @@ Each future phase must start from the locked baseline.
 - Admin: /admin/newsletter/issues (list+counts), /preview, save draft, /{id}/test (to admin@cargoone.co.uk), /{id}/send (requires test of unchanged draft, atomic draft→sending, 409 on repeat). Individual sends paced 0.6s, newsletter_sends log.
 - email.py: separate _nl_shell / _send_newsletter_email (CargoOne Team sender, reply_to admin@, List-Unsubscribe + One-Click headers). Existing templates untouched.
 - UI: components/ui-portal/NewsletterComposer.jsx in Queues Newsletter tab.
+- 2026-12-02: run-once startup migration newsletter_test_cleanup_2026_12 (deletes @example.com/org/net + abdulbasit2016diesel@gmail.com subscribers; marker in db.migrations). Newsletter tests skip when BASE_URL is cargoone.co.uk. NEVER run automated tests against https://cargoone.co.uk.

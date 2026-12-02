@@ -9601,6 +9601,26 @@ async def seed_startup():
 
     asyncio.create_task(_newsletter_migrate())
 
+    async def _newsletter_test_cleanup_once():
+        key = "newsletter_test_cleanup_2026_12"
+        try:
+            if await db.migrations.find_one({"key": key}, {"_id": 1}):
+                return
+            q = {"$or": [
+                {"email": {"$regex": r"@example\.(com|org|net)$", "$options": "i"}},
+                {"email": "abdulbasit2016diesel@gmail.com"},
+            ]}
+            res = await db.newsletter_subscribers.delete_many(q)
+            remaining = await db.newsletter_subscribers.count_documents({})
+            await db.migrations.insert_one({"key": key, "ran_at": now_iso(),
+                                            "deleted": res.deleted_count, "remaining": remaining})
+            logger.info("[migration] %s removed %s test newsletter subscribers, %s remain",
+                        key, res.deleted_count, remaining)
+        except Exception as e:  # noqa: BLE001
+            logger.warning("newsletter test cleanup skipped: %s", e)
+
+    asyncio.create_task(_newsletter_test_cleanup_once())
+
     # Session F — seed booking-fee bands the first time. Idempotent — once
     # any row exists, admins own the collection and edits stick.
     try:

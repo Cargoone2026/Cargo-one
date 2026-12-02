@@ -144,6 +144,7 @@ class TestContactForm:
 # ---------------------------------------------------------------------------
 
 
+@pytest.mark.skipif("cargoone.co.uk" in BASE_URL, reason="Never create newsletter subscribers in the LIVE database")
 class TestNewsletter:
     def test_valid_subscription(self):
         email = _rand_email("news")
