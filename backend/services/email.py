@@ -1756,3 +1756,191 @@ async def send_driver_problem_report(db, *, details: dict) -> list:
         results.append(await _send_and_log(db, to=to, subject=subject, html=html, text=text,
                                            template="driver_problem_report", booking_id=ref))
     return results
+
+
+# ---------------------------------------------------------------------------
+# Newsletter — welcome + issues (separate shell/sender so existing emails stay untouched)
+# ---------------------------------------------------------------------------
+import html as _html_mod
+import re as _re
+
+NEWSLETTER_ADMIN = "admin@cargoone.co.uk"
+_NL_CUSTOMER_IOS = "https://apps.apple.com/app/cargoone-courier-delivery/id6822449616"
+_NL_CUSTOMER_ANDROID = "https://play.google.com/store/apps/details?id=co.uk.cargoone.customer"
+
+
+def _nl_base() -> str:
+    return (os.environ.get("APP_BASE_URL") or "https://cargoone.co.uk").rstrip("/")
+
+
+def newsletter_unsubscribe_urls(token: str) -> tuple[str, str]:
+    """(page URL for the footer link, one-click API URL for List-Unsubscribe)."""
+    base = _nl_base()
+    return (f"{base}/newsletter/unsubscribe?token={token}",
+            f"{base}/api/newsletter/unsubscribe?token={token}")
+
+
+def _nl_sender() -> str:
+    addr = _sender()
+    m = _re.search(r"<([^>]+)>", addr)
+    return f"CargoOne Team <{m.group(1) if m else addr.strip()}>"
+
+
+def _nl_shell(*, title: str, preview: str, body_html: str, unsubscribe_url: str) -> str:
+    t = _html_mod.escape(title)
+    p = _html_mod.escape(preview or "")
+    u = _html_mod.escape(unsubscribe_url, quote=True)
+    return f"""<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t}</title></head>
+<body style="margin:0;padding:0;background:#f4f4f5;font-family:Arial,Helvetica,sans-serif;color:{_BRAND_PRIMARY}">
+  <span style="display:none;visibility:hidden;opacity:0;color:transparent;height:0;width:0;max-height:0;max-width:0;overflow:hidden;">{p}</span>
+  <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:#f4f4f5;padding:24px 12px;">
+    <tr><td align="center">
+      <table role="presentation" cellpadding="0" cellspacing="0" width="600" style="max-width:600px;background:#ffffff;border-radius:12px;overflow:hidden;">
+        <tr><td style="padding:24px 28px;border-bottom:1px solid #eeeeee;">
+          <table width="100%"><tr>
+            <td style="font-size:22px;font-weight:700;color:{_BRAND_PRIMARY};letter-spacing:-0.3px;">CargoOne</td>
+            <td align="right" style="font-size:11px;color:{_BRAND_MUTED};text-transform:uppercase;letter-spacing:1px;">Your transport. Your choice. Your price.</td>
+          </tr></table>
+        </td></tr>
+        <tr><td style="padding:28px;">{body_html}</td></tr>
+        <tr><td style="padding:20px 28px;background:#fafafa;border-top:1px solid #eeeeee;font-size:12px;color:{_BRAND_MUTED};line-height:1.6;">
+          CargoOne · Suite RA01, 195–197 Wood Street, London E17 3NU · <a href="mailto:{NEWSLETTER_ADMIN}" style="color:{_BRAND_MUTED};text-decoration:underline;">{NEWSLETTER_ADMIN}</a><br>
+          You're receiving this because you subscribed at cargoone.co.uk.<br>
+          <a href="{u}" style="color:{_BRAND_MUTED};text-decoration:underline;">Unsubscribe</a>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body></html>"""
+
+
+_P = f'style="margin:0 0 14px;font-size:14px;line-height:1.65;color:#111111;"'
+_A = f'style="color:{_BRAND_ACCENT};text-decoration:underline;"'
+_LINK_RE = _re.compile(r"\[([^\]\n]{1,200})\]\((https?://[^\s)]+)\)|(https?://[^\s<]+)")
+
+
+def _nl_inline(text: str) -> str:
+    out, pos = [], 0
+    for m in _LINK_RE.finditer(text):
+        out.append(_html_mod.escape(text[pos:m.start()]))
+        if m.group(2):
+            label, url = m.group(1), m.group(2)
+        else:
+            url = m.group(3).rstrip(".,;:!?")
+            label = url
+            trail = m.group(3)[len(url):]
+        out.append(f'<a href="{_html_mod.escape(url, quote=True)}" {_A}>{_html_mod.escape(label)}</a>')
+        if not m.group(2) and trail:
+            out.append(_html_mod.escape(trail))
+        pos = m.end()
+    out.append(_html_mod.escape(text[pos:]))
+    return "".join(out)
+
+
+def newsletter_body_to_html(body: str) -> str:
+    paras = [p.strip() for p in _re.split(r"\n\s*\n", (body or "").replace("\r\n", "\n")) if p.strip()]
+    return "".join(f"<p {_P}>{'<br>'.join(_nl_inline(l) for l in p.split(chr(10)))}</p>" for p in paras)
+
+
+def _nl_text_footer(unsub_page: str) -> str:
+    return ("\n\n--\nCargoOne · Suite RA01, 195–197 Wood Street, London E17 3NU · admin@cargoone.co.uk\n"
+            "You're receiving this because you subscribed at cargoone.co.uk.\n"
+            f"Unsubscribe: {unsub_page}")
+
+
+def render_newsletter_issue(*, subject: str, preview_text: str, body: str, token: str) -> tuple[str, str, str]:
+    page, _ = newsletter_unsubscribe_urls(token)
+    sign = f"<p {_P}>CargoOne Team</p>"
+    html = _nl_shell(title=subject, preview=preview_text or "", body_html=newsletter_body_to_html(body) + sign,
+                     unsubscribe_url=page)
+    text = (body or "").strip() + "\n\nCargoOne Team" + _nl_text_footer(page)
+    return subject, html, text
+
+
+def render_newsletter_welcome(*, token: str) -> tuple[str, str, str]:
+    subject = "Welcome to CargoOne"
+    page, _ = newsletter_unsubscribe_urls(token)
+    li = 'style="margin:0 0 6px;font-size:14px;line-height:1.6;color:#111111;"'
+    body_html = (
+        f"<p {_P}>Thanks for subscribing to CargoOne news.</p>"
+        f"<p {_P}>CargoOne is a UK marketplace for courier, man and van, removals, vehicle transport and recovery, with document-checked drivers. Book 24/7.</p>"
+        f"<p {_P}><strong>Four ways to book:</strong></p>"
+        f'<ul style="margin:0 0 14px;padding-left:20px;">'
+        f"<li {li}><strong>Bid Jobs</strong> – post your job and choose from drivers' offers.</li>"
+        f"<li {li}><strong>Fixed Price Jobs</strong> – set your price and a driver accepts it.</li>"
+        f"<li {li}><strong>ASAP Transport</strong> – see your price and book a nearby driver now.</li>"
+        f"<li {li}><strong>ASAP Recovery</strong> – 24/7 vehicle recovery from nearby drivers.</li></ul>"
+        f'<p {_P}>Post your first job free at <a href="https://cargoone.co.uk" {_A}>https://cargoone.co.uk</a></p>'
+        f'<p {_P}>Get the app: <a href="{_NL_CUSTOMER_IOS}" {_A}>App Store</a> · <a href="{_NL_CUSTOMER_ANDROID}" {_A}>Google Play</a></p>'
+        f"<p {_P}>We send one short email a month.</p>"
+        f"<p {_P}>CargoOne Team</p>"
+    )
+    html = _nl_shell(title=subject, preview="Thanks for subscribing to CargoOne news.", body_html=body_html,
+                     unsubscribe_url=page)
+    text = "\n".join([
+        "Thanks for subscribing to CargoOne news.", "",
+        "CargoOne is a UK marketplace for courier, man and van, removals, vehicle transport and recovery, with document-checked drivers. Book 24/7.", "",
+        "Four ways to book:",
+        "- Bid Jobs – post your job and choose from drivers' offers.",
+        "- Fixed Price Jobs – set your price and a driver accepts it.",
+        "- ASAP Transport – see your price and book a nearby driver now.",
+        "- ASAP Recovery – 24/7 vehicle recovery from nearby drivers.", "",
+        "Post your first job free at https://cargoone.co.uk", "",
+        f"App Store: {_NL_CUSTOMER_IOS}",
+        f"Google Play: {_NL_CUSTOMER_ANDROID}", "",
+        "We send one short email a month.", "",
+        "CargoOne Team",
+    ]) + _nl_text_footer(page)
+    return subject, html, text
+
+
+async def _send_newsletter_email(db, *, to: str, subject: str, html: str, text: str,
+                                 template: str, token: str) -> dict[str, Any]:
+    """Like _send_and_log but with List-Unsubscribe headers. Never raises."""
+    sender = _nl_sender()
+    _, one_click = newsletter_unsubscribe_urls(token)
+    entry: dict[str, Any] = {
+        "at": _now_iso(), "to": to, "template": template, "booking_id": None, "user_id": None,
+        "subject": subject, "provider": "resend", "sender": sender, "reply_to": NEWSLETTER_ADMIN,
+        "status": "pending", "provider_id": None, "error": None,
+    }
+    if not _configured():
+        entry["status"] = "skipped"
+        entry["error"] = "RESEND_API_KEY not configured — email not sent"
+    else:
+        try:
+            resend.api_key = os.environ["RESEND_API_KEY"]
+            params = {
+                "from": sender, "to": [to], "subject": subject, "html": html, "text": text,
+                "reply_to": NEWSLETTER_ADMIN,
+                "headers": {
+                    "List-Unsubscribe": f"<mailto:{NEWSLETTER_ADMIN}?subject=unsubscribe>, <{one_click}>",
+                    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+                },
+            }
+            resp = await asyncio.to_thread(resend.Emails.send, params)
+            entry["status"] = "sent"
+            entry["provider_id"] = resp.get("id") if isinstance(resp, dict) else None
+        except Exception as e:  # pragma: no cover
+            entry["status"] = "failed"
+            entry["error"] = str(e)[:500]
+            logger.warning("newsletter email FAILED: template=%s err=%s", template, e)
+    try:
+        await db.email_log.insert_one(entry)
+    except Exception:
+        pass
+    return {"status": entry["status"], "id": entry.get("provider_id"), "error": entry.get("error")}
+
+
+async def send_newsletter_welcome(db, *, to: str, token: str) -> dict[str, Any]:
+    subject, html, text = render_newsletter_welcome(token=token)
+    return await _send_newsletter_email(db, to=to, subject=subject, html=html, text=text,
+                                        template="newsletter_welcome", token=token)
+
+
+async def send_newsletter_issue_email(db, *, to: str, token: str, subject: str,
+                                      preview_text: str, body: str, template: str = "newsletter_issue") -> dict[str, Any]:
+    s, html, text = render_newsletter_issue(subject=subject, preview_text=preview_text, body=body, token=token)
+    return await _send_newsletter_email(db, to=to, subject=s, html=html, text=text, template=template, token=token)

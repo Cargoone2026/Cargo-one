@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Mail, Inbox, MailCheck, Reply, Phone, MessageCircle, X as XIcon, Send, CheckCircle2 } from "lucide-react";
 import { api } from "@/lib/api";
+import { NewsletterComposer } from "@/components/ui-portal/NewsletterComposer";
 
 /**
  * Operational Queues — Contact Messages + Newsletter Subscribers.
@@ -166,6 +167,8 @@ export default function AdminQueues() {
           )}
         </ul>
       ) : (
+        <>
+        <NewsletterComposer />
         <ul className="mx-4 mt-3 space-y-2 md:mx-8">
           {subs.length === 0 ? (
             <li className="flex flex-col items-center gap-2 py-16 text-center" data-testid="newsletter-empty">
@@ -194,17 +197,18 @@ export default function AdminQueues() {
                 </div>
                 <span
                   className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.5px] ${
-                    s.active !== false
+                    s.status !== "unsubscribed"
                       ? "bg-[#DCFCE7] text-[#16A34A]"
                       : "bg-[#F4F4F4] text-[#6B7280]"
                   }`}
                 >
-                  {s.active !== false ? "Active" : "Unsub"}
+                  {s.status !== "unsubscribed" ? "Subscribed" : "Unsubscribed"}
                 </span>
               </li>
             ))
           )}
         </ul>
+        </>
       )}
 
       {replyMsg ? (

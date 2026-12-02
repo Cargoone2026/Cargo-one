@@ -783,3 +783,10 @@ Each future phase must start from the locked baseline.
 - 2026-12-02: 10 new DRIVER_TYPES (7-5-tonne-lorry, heavy-recovery, low-loader, hiab, haulage, refrigerated, removals, motorcycle-couriers, caravan-towing, container-haulage) with optional seoTitle/seoDescription (CargoOne). Sitemap 884.
 - 2026-12-02: Admin docs speed r3: covering doc indexes, review find_one projection, has_file=True, approve/suspend/request-changes user projections, [admin-timing] log >300ms.
 - 2026-12-02: Footer socials → Facebook/Instagram/TikTok (CargoOne pages), inline TikTok SVG; sameAs + Instagram, TikTok.
+
+## 2026-12-02 — Newsletter (not deployed)
+- Subscribe: status/unsubscribe_token/consent_at, 5/hour/IP limit (newsletter_rate TTL), welcome email in background (new + re-subscribe). Startup migration adds status+token.
+- GET/POST /api/newsletter/unsubscribe?token= (CSRF exempt); page /newsletter/unsubscribe (noindex, not in sitemap).
+- Admin: /admin/newsletter/issues (list+counts), /preview, save draft, /{id}/test (to admin@cargoone.co.uk), /{id}/send (requires test of unchanged draft, atomic draft→sending, 409 on repeat). Individual sends paced 0.6s, newsletter_sends log.
+- email.py: separate _nl_shell / _send_newsletter_email (CargoOne Team sender, reply_to admin@, List-Unsubscribe + One-Click headers). Existing templates untouched.
+- UI: components/ui-portal/NewsletterComposer.jsx in Queues Newsletter tab.

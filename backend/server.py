@@ -84,6 +84,7 @@ CSRF_EXEMPT_PATHS = {
     "/api/auth/logout",
     "/api/contact",
     "/api/newsletter/subscribe",
+    "/api/newsletter/unsubscribe",
     # Stripe → us (server-to-server). Cryptographic Stripe-Signature (or
     # per-session token in query string) is the authoritative check for
     # this endpoint; browser CSRF is not applicable.
@@ -9265,19 +9266,79 @@ async def submit_contact(payload: ContactMessage):
     return {"ok": True}
 
 
+NEWSLETTER_SUBSCRIBE_LIMIT_PER_HOUR = 5
+
+
+async def _newsletter_rate_limited(request: Request) -> bool:
+    from services import signup_guard as sg
+    ip = sg.client_ip(request) or "unknown"
+    since = datetime.now(timezone.utc) - timedelta(hours=1)
+    n = await db.newsletter_rate.count_documents({"ip": ip, "at": {"$gte": since}})
+    if n >= NEWSLETTER_SUBSCRIBE_LIMIT_PER_HOUR:
+        return True
+    await db.newsletter_rate.insert_one({"ip": ip, "at": datetime.now(timezone.utc)})
+    return False
+
+
+def _bg_newsletter_welcome(email: str, token: str):
+    async def _run():
+        try:
+            from services.email import send_newsletter_welcome
+            await send_newsletter_welcome(db, to=email, token=token)
+        except Exception as e:  # noqa: BLE001
+            logger.warning("newsletter welcome failed: %s", e)
+    asyncio.create_task(_run())
+
+
 @api.post("/newsletter/subscribe")
-async def newsletter_subscribe(payload: NewsletterSignup):
-    existing = await db.newsletter_subscribers.find_one({"email": payload.email.lower()})
-    if existing:
+async def newsletter_subscribe(payload: NewsletterSignup, request: Request):
+    if await _newsletter_rate_limited(request):
+        raise HTTPException(status_code=429, detail="Too many attempts. Please try again later.")
+    email = payload.email.lower()
+    existing = await db.newsletter_subscribers.find_one({"email": email}, {"_id": 0})
+    if existing and existing.get("status") != "unsubscribed":
         return {"ok": True, "already_subscribed": True}
-    await db.newsletter_subscribers.insert_one({
-        "id": new_id(),
-        "email": payload.email.lower(),
-        "source": payload.source or "website",
-        "confirmed": False,
-        "created_at": now_iso(),
-    })
+    token = secrets.token_urlsafe(32)
+    if existing:
+        await db.newsletter_subscribers.update_one({"email": email}, {"$set": {
+            "status": "subscribed", "unsubscribe_token": token, "consent_at": now_iso(),
+            "resubscribed_at": now_iso(), "unsubscribed_at": None,
+        }})
+    else:
+        await db.newsletter_subscribers.insert_one({
+            "id": new_id(),
+            "email": email,
+            "source": payload.source or "website",
+            "confirmed": False,
+            "created_at": now_iso(),
+            "status": "subscribed",
+            "unsubscribe_token": token,
+            "consent_at": now_iso(),
+        })
+    _bg_newsletter_welcome(email, token)
     return {"ok": True}
+
+
+async def _newsletter_unsubscribe(token: Optional[str]) -> dict:
+    if not token or len(token) < 20:
+        return {"ok": False, "message": "This unsubscribe link isn't valid. If you still get emails, reply to one and we'll remove you."}
+    r = await db.newsletter_subscribers.find_one({"unsubscribe_token": token}, {"_id": 0, "status": 1})
+    if not r:
+        return {"ok": False, "message": "This unsubscribe link isn't valid. If you still get emails, reply to one and we'll remove you."}
+    if r.get("status") != "unsubscribed":
+        await db.newsletter_subscribers.update_one(
+            {"unsubscribe_token": token}, {"$set": {"status": "unsubscribed", "unsubscribed_at": now_iso()}})
+    return {"ok": True, "message": "You've been unsubscribed. You won't receive CargoOne newsletters any more."}
+
+
+@api.get("/newsletter/unsubscribe")
+async def newsletter_unsubscribe_get(token: Optional[str] = None):
+    return await _newsletter_unsubscribe(token)
+
+
+@api.post("/newsletter/unsubscribe")
+async def newsletter_unsubscribe_post(token: Optional[str] = None):
+    return await _newsletter_unsubscribe(token)
 
 
 @api.get("/admin/contact-messages")
@@ -9329,6 +9390,124 @@ async def admin_reply_contact_message(
 async def admin_newsletter_subs(_: dict = Depends(require_role("admin"))):
     subs = await db.newsletter_subscribers.find({}, {"_id": 0}).sort("created_at", -1).to_list(1000)
     return subs
+
+
+# --- Newsletter issues (admin) -------------------------------------------------
+class NewsletterDraft(BaseModel):
+    id: Optional[str] = None
+    subject: str
+    preview_text: Optional[str] = ""
+    body: str
+
+
+def _nl_clean(p: NewsletterDraft) -> dict:
+    subject = (p.subject or "").strip()
+    body = (p.body or "").strip()
+    if len(subject) < 3 or len(subject) > 150:
+        raise HTTPException(status_code=400, detail="Subject must be 3–150 characters.")
+    if len(body) < 10 or len(body) > 20000:
+        raise HTTPException(status_code=400, detail="Body must be 10–20,000 characters.")
+    return {"subject": subject, "preview_text": (p.preview_text or "").strip()[:200], "body": body}
+
+
+@api.get("/admin/newsletter/issues")
+async def admin_newsletter_issues(_: dict = Depends(require_role("admin"))):
+    issues = await db.newsletter_issues.find({}, {"_id": 0}).sort("created_at", -1).to_list(200)
+    counts = {"subscribed": await db.newsletter_subscribers.count_documents({"status": "subscribed"}),
+              "unsubscribed": await db.newsletter_subscribers.count_documents({"status": "unsubscribed"})}
+    return {"issues": issues, "counts": counts}
+
+
+@api.post("/admin/newsletter/preview")
+async def admin_newsletter_preview(payload: NewsletterDraft, _: dict = Depends(require_role("admin"))):
+    from services.email import render_newsletter_issue
+    _, html, _t = render_newsletter_issue(subject=payload.subject or "", preview_text=payload.preview_text or "",
+                                          body=payload.body or "", token="preview")
+    return {"html": html}
+
+
+@api.post("/admin/newsletter/issues")
+async def admin_newsletter_save(payload: NewsletterDraft, admin: dict = Depends(require_role("admin"))):
+    data = _nl_clean(payload)
+    if payload.id:
+        cur = await db.newsletter_issues.find_one({"id": payload.id}, {"_id": 0})
+        if not cur:
+            raise HTTPException(status_code=404, detail="Draft not found")
+        if cur.get("status") != "draft":
+            raise HTTPException(status_code=409, detail="This issue has already been sent.")
+        changed = any(cur.get(k) != v for k, v in data.items())
+        upd = {**data, "updated_at": now_iso()}
+        if changed:
+            upd["test_sent_at"] = None
+        await db.newsletter_issues.update_one({"id": payload.id}, {"$set": upd})
+        return await db.newsletter_issues.find_one({"id": payload.id}, {"_id": 0})
+    doc = {"id": new_id(), **data, "status": "draft", "created_at": now_iso(), "updated_at": now_iso(),
+           "created_by": admin.get("id"), "test_sent_at": None, "sent_at": None, "sent_count": 0}
+    await db.newsletter_issues.insert_one(doc)
+    doc.pop("_id", None)
+    return doc
+
+
+@api.post("/admin/newsletter/issues/{issue_id}/test")
+async def admin_newsletter_test(issue_id: str, _: dict = Depends(require_role("admin"))):
+    from services.email import send_newsletter_issue_email, NEWSLETTER_ADMIN
+    issue = await db.newsletter_issues.find_one({"id": issue_id}, {"_id": 0})
+    if not issue:
+        raise HTTPException(status_code=404, detail="Draft not found")
+    r = await send_newsletter_issue_email(db, to=NEWSLETTER_ADMIN, token="test-" + secrets.token_urlsafe(24),
+                                          subject="[TEST] " + issue["subject"], preview_text=issue.get("preview_text") or "",
+                                          body=issue["body"], template="newsletter_test")
+    if r.get("status") != "sent":
+        return {"ok": False, "status": r.get("status"), "detail": "Test email was not sent (email service not available)."}
+    await db.newsletter_issues.update_one({"id": issue_id}, {"$set": {"test_sent_at": now_iso()}})
+    return {"ok": True, "status": "sent"}
+
+
+async def _newsletter_send_all(issue: dict):
+    from services.email import send_newsletter_issue_email
+    sent = failed = 0
+    try:
+        cursor = db.newsletter_subscribers.find({"status": "subscribed"}, {"_id": 0, "email": 1, "unsubscribe_token": 1})
+        async for sub in cursor:
+            fresh = await db.newsletter_subscribers.find_one({"email": sub["email"]}, {"_id": 0, "status": 1})
+            if not fresh or fresh.get("status") != "subscribed":
+                continue
+            if await db.newsletter_sends.find_one({"issue_id": issue["id"], "email": sub["email"]}, {"_id": 1}):
+                continue
+            r = await send_newsletter_issue_email(db, to=sub["email"], token=sub["unsubscribe_token"],
+                                                  subject=issue["subject"], preview_text=issue.get("preview_text") or "",
+                                                  body=issue["body"])
+            await db.newsletter_sends.insert_one({"issue_id": issue["id"], "email": sub["email"],
+                                                  "status": r.get("status"), "at": now_iso()})
+            if r.get("status") == "sent":
+                sent += 1
+            else:
+                failed += 1
+            await asyncio.sleep(0.6)
+    except Exception as e:  # noqa: BLE001
+        logger.warning("newsletter send loop error: %s", e)
+    await db.newsletter_issues.update_one({"id": issue["id"]}, {"$set": {
+        "status": "sent", "sent_at": now_iso(), "sent_count": sent, "failed_count": failed}})
+    logger.info("[newsletter] issue %s sent=%s failed=%s", issue["id"], sent, failed)
+
+
+@api.post("/admin/newsletter/issues/{issue_id}/send")
+async def admin_newsletter_send(issue_id: str, admin: dict = Depends(require_role("admin"))):
+    issue = await db.newsletter_issues.find_one_and_update(
+        {"id": issue_id, "status": "draft", "test_sent_at": {"$ne": None}},
+        {"$set": {"status": "sending", "send_started_at": now_iso(), "sent_by": admin.get("id")}},
+        projection={"_id": 0}, return_document=True,
+    )
+    if not issue:
+        cur = await db.newsletter_issues.find_one({"id": issue_id}, {"_id": 0, "status": 1, "test_sent_at": 1})
+        if not cur:
+            raise HTTPException(status_code=404, detail="Draft not found")
+        if cur.get("status") != "draft":
+            raise HTTPException(status_code=409, detail="This issue has already been sent.")
+        raise HTTPException(status_code=400, detail="Send a test email for this draft first.")
+    n = await db.newsletter_subscribers.count_documents({"status": "subscribed"})
+    asyncio.create_task(_newsletter_send_all(issue))
+    return {"ok": True, "queued": n}
 
 
 # ---------------------------------------------------------------------------
@@ -9406,6 +9585,21 @@ async def seed_startup():
                 logger.warning("admin index %s %s skipped: %s", coll, keys, e)
 
     asyncio.create_task(_ensure_admin_indexes())
+
+    async def _newsletter_migrate():
+        try:
+            async for sub in db.newsletter_subscribers.find({"status": {"$exists": False}}, {"_id": 1}):
+                await db.newsletter_subscribers.update_one(
+                    {"_id": sub["_id"], "status": {"$exists": False}},
+                    {"$set": {"status": "subscribed", "unsubscribe_token": secrets.token_urlsafe(32)}})
+            await db.newsletter_subscribers.create_index("unsubscribe_token", sparse=True)
+            await db.newsletter_subscribers.create_index("email")
+            await db.newsletter_sends.create_index([("issue_id", 1), ("email", 1)])
+            await db.newsletter_rate.create_index("at", expireAfterSeconds=3600)
+        except Exception as e:  # noqa: BLE001
+            logger.warning("newsletter migration skipped: %s", e)
+
+    asyncio.create_task(_newsletter_migrate())
 
     # Session F — seed booking-fee bands the first time. Idempotent — once
     # any row exists, admins own the collection and edits stick.
