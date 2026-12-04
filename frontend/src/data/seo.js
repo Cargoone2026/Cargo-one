@@ -596,6 +596,7 @@ export const DRIVER_TYPES = [
     name: "HGV Drivers",
     h1: "HGV driver jobs",
     image: "freight",
+    heroImage: "/images/driver-hgv-hero.webp",
     intro: "Use your rigid, curtain-sider, crane or artic for pallets, machinery and bulk loads. Bid on scheduled jobs, accept fixed-price work, or go online for ASAP jobs.",
     vehicles: ["7.5 Tonne Lorry", "18 Tonne Lorry", "Curtain Side Vehicle", "Articulated HGV", "Hiab Crane Vehicle", "Refrigerated Vehicle"],
     suits: ["Owner-operators with a rigid or artic", "Hiab and crane operators", "Hauliers filling return loads", "Refrigerated vehicle operators"],
