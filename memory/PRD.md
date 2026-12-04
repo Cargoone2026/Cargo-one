@@ -791,3 +791,4 @@ Each future phase must start from the locked baseline.
 - email.py: separate _nl_shell / _send_newsletter_email (CargoOne Team sender, reply_to admin@, List-Unsubscribe + One-Click headers). Existing templates untouched.
 - UI: components/ui-portal/NewsletterComposer.jsx in Queues Newsletter tab.
 - 2026-12-02: run-once startup migration newsletter_test_cleanup_2026_12 (deletes @example.com/org/net + abdulbasit2016diesel@gmail.com subscribers; marker in db.migrations). Newsletter tests skip when BASE_URL is cargoone.co.uk. NEVER run automated tests against https://cargoone.co.uk.
+- 2026-12-04: Guides batch 2 (5 guides: large-item-courier-guide, washing-machine-and-appliance-delivery, how-to-transport-a-van, pallet-delivery-for-small-businesses, piano-transport-guide). Sitemap 889.

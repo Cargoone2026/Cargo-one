@@ -3190,6 +3190,111 @@ const GUIDES_BASE = [
     ],
     links: [SV("vehicle-recovery"), SV("car-transport"), SV("non-runner-car-transport"), BT.recovery],
   },
+  {
+    slug: "large-item-courier-guide", image: "single_items",
+    title: "Large Item Courier UK: Send Big and Bulky Items | CargoOne",
+    h1: "Large item courier: how to send big and bulky items in the UK",
+    description: "How to send large and bulky items in the UK when they're too big for a parcel service: measuring, packing, vehicles, help carrying and booking a driver.",
+    intro: "Some things are simply too big for a parcel service. Sofas, wardrobes, gym equipment, bikes in their boxes, garden furniture and large flat-pack orders all need a van and a driver who can collect and deliver them as one job. This guide explains how a large item courier works, what to measure and prepare, and how to book a driver on CargoOne.",
+    sections: [
+      { h: "What counts as a large item", p: ["Parcel networks usually set limits on weight and size, and anything beyond them is turned away or charged as an exception. A large item courier collects the item from one address and takes it straight to another in a van, without sorting depots or conveyor belts.", "Typical large items include:"], list: ["Sofas, beds, wardrobes and dining tables", "Fridges, washing machines and other appliances", "Treadmills, rowing machines and weight benches", "Garden furniture, sheds in kit form and hot tub covers", "Large boxes, artwork and items bought online or at auction"] },
+      { h: "Measure and weigh before you book", p: ["The most useful thing you can do is give accurate sizes. Measure the height, width and depth of each item, including any packaging, and estimate the weight. Drivers use this to decide which van fits and whether one or two people are needed.", "Mention anything awkward, such as fixed legs, glass panels or an item that cannot be tipped on its side. A few extra lines in your job save problems on the day."] },
+      { h: "Packing and protecting large items", p: ["Large items are rarely boxed, so protection matters. Wrap soft furniture in plastic covers, use blankets or bubble wrap on corners and glass, and tape drawers and doors shut. Remove loose parts such as shelves, cushions and feet and pack them separately.", "If the item is fragile or high value, say so in the job so drivers can bring extra blankets and straps."] },
+      { h: "Access, stairs and help carrying", p: ["Access affects a large item job as much as distance. Tell drivers the floor number, whether there's a lift, how far the van can park from the door and about any narrow stairs or tight turns.", "Some items can be moved by one driver. Heavier or bulkier pieces need two people. If you can help carry, say so. If you need full help at both ends, make that clear so drivers can plan for it."] },
+      { h: "How to book a large item courier on CargoOne", p: ["Post your job free with the pickup, drop-off, item sizes and access details. Choose how you want to book:"], list: ["Bid Jobs: document-checked drivers send you offers and you pick the one you like", "Fixed Price Jobs: set your own price and a driver accepts it", "ASAP Transport: for items that need moving today, sent to nearby drivers who are online"] },
+    ],
+    faqs: [
+      { q: "Can a courier collect a large item from a private seller?", a: "Yes. Add the seller's address as the pickup and their name and phone number in the job, and let them know a driver is coming." },
+      { q: "Do I need to be there when the item is collected?", a: "Someone needs to be there to hand the item over and sign off at both ends. It doesn't have to be you, as long as the job has their contact details." },
+      { q: "What if the item is bigger than I said?", a: "The driver may not be able to take it if it doesn't fit the van. Measure carefully and update your job before a driver accepts if anything changes." },
+      { q: "Can I send several large items in one job?", a: "Yes, as long as they fit in one vehicle. List every item with its size so drivers can check the space." },
+    ],
+    links: [SV("large-item-courier"), SV("single-item-delivery"), SV("furniture-delivery"), BT.bid, BT.fixed, BT.asap],
+  },
+  {
+    slug: "washing-machine-and-appliance-delivery", image: "single_items",
+    title: "Washing Machine and Appliance Delivery Guide | CargoOne",
+    h1: "Washing machine and appliance delivery: a practical guide",
+    description: "How to get a washing machine, fridge freezer or other appliance delivered or moved in the UK: preparing it, access, help carrying and booking a driver.",
+    intro: "Washing machines, fridge freezers, tumble dryers and cookers are heavy, awkward and easy to damage if they're moved the wrong way. Whether you've bought one second-hand, are moving home or need one taken to a new address, this guide explains how to prepare an appliance for transport and how to book a driver on CargoOne.",
+    sections: [
+      { h: "Prepare the appliance before collection", p: ["Disconnect and drain the appliance before the driver arrives. Drivers move appliances; they don't plumb them in or disconnect gas or water.", "Before collection:"], list: ["Washing machines: drain the water and fit the transit bolts if you have them", "Fridges and freezers: empty, defrost and dry them the day before", "Cookers: have gas cookers disconnected by a qualified engineer", "Tape doors shut and coil cables and hoses so nothing trails"] },
+      { h: "Transport fridges and freezers upright", p: ["Fridges and freezers are best kept upright during the journey. Tell drivers so they can secure the appliance standing up. Many manufacturers advise waiting a few hours before switching a fridge back on after it has been moved, so check the instructions for your model."] },
+      { h: "Weight, access and help carrying", p: ["Appliances are heavy for their size, so most need two people or a sack truck. Tell drivers the floor number, whether there's a lift, steps at the entrance and how far the van can park from the door.", "If the appliance is going into a kitchen or utility room, say where it needs to go. If you need it left at the door, say that instead."] },
+      { h: "Second-hand appliances and marketplace buys", p: ["If you've bought an appliance from a private seller, ask them to disconnect and drain it before the collection day. Add their name, address and phone number to the job, and check the appliance's size so the driver brings the right vehicle."] },
+      { h: "How to book appliance delivery on CargoOne", p: ["Post your job free with the appliance type, size, pickup, drop-off and access details. Choose Bid Jobs to receive offers from document-checked drivers, Fixed Price Jobs to set your own price, or ASAP Transport if it needs moving today."] },
+    ],
+    faqs: [
+      { q: "Will the driver install my washing machine?", a: "No. Drivers collect and deliver. Plumbing in, connecting gas or wiring should be done by a qualified person." },
+      { q: "Can my old appliance be taken away at the same time?", a: "You can add it as a second item or stop in your job. Say where it needs to go, such as a recycling centre, so drivers can plan." },
+      { q: "Can a fridge be laid on its side?", a: "It's best kept upright. Mention this in your job so the driver can secure it standing up." },
+      { q: "Can I move several appliances in one job?", a: "Yes, as long as they fit in one vehicle. List each one with its size." },
+    ],
+    links: [SV("appliance-delivery"), SV("single-item-delivery"), SV("large-item-courier"), SV("man-and-van"), BT.bid, BT.fixed],
+  },
+  {
+    slug: "how-to-transport-a-van", image: "vans",
+    title: "How to Transport a Van in the UK | CargoOne",
+    h1: "How to transport a van in the UK",
+    description: "Ways to transport a van in the UK when it can't or shouldn't be driven: van size and weight, non-runners, access, paperwork and booking a transporter.",
+    intro: "Vans are moved for all kinds of reasons: a new purchase from a dealer far away, a non-runner going to a garage, a conversion project, or a fleet vehicle that needs relocating. Because vans are bigger and heavier than cars, the transport needs a bit more planning. This guide explains what to tell drivers and how to book van transport on CargoOne.",
+    sections: [
+      { h: "Ways a van can be moved", p: ["Most vans travel on a recovery truck or a vehicle transporter. Smaller vans can go on the same transporters as cars, while larger panel vans, Lutons and campervans need a truck rated for their size and weight.", "If the van is a non-runner, the driver needs a winch or a way to load it safely, so say so clearly in the job."] },
+      { h: "Tell drivers the size and weight", p: ["The van's length, height and weight decide which truck can carry it. Give the make, model and wheelbase, and say if it has a roof rack, high roof, tail lift or conversion. A loaded van weighs much more than an empty one, so empty it before collection if you can."] },
+      { h: "Non-runners and damaged vans", p: ["Describe the van's condition honestly: does it start, steer and brake, are the wheels and tyres usable, and is the handbrake working? A van that won't roll needs different equipment from one that just won't start. Accurate details mean the right truck is sent first time."] },
+      { h: "Access, keys and paperwork", p: ["Tell drivers about access at both ends, such as low bridges, narrow lanes, gravel drives or height-restricted car parks. Arrange for the keys and any release paperwork to be ready, especially when collecting from a dealer, auction or garage. Add the contact name and number for each end in your job."] },
+      { h: "How to book van transport on CargoOne", p: ["Post your job free with the van details, condition, pickup and drop-off. Choose Bid Jobs to get offers from document-checked drivers, or set your own price with a Fixed Price Job. If the van has broken down and needs moving now, use ASAP Recovery."] },
+    ],
+    faqs: [
+      { q: "Can a campervan or motorhome be transported?", a: "Yes, but give its exact length, height and weight, as larger campervans need a heavier truck." },
+      { q: "Can a van be moved if it doesn't start?", a: "Yes. Say it's a non-runner and whether it rolls and steers, so a driver with the right equipment can take the job." },
+      { q: "Do I need to empty the van first?", a: "It's best to. Tools and stock add weight and can move during the journey." },
+      { q: "Can I move more than one van?", a: "Post one job per van, or explain in a single job if they're going between the same addresses." },
+    ],
+    links: [SV("van-transport"), SV("car-transport"), SV("vehicle-recovery"), BT.bid, BT.fixed, BT.recovery],
+  },
+  {
+    slug: "pallet-delivery-for-small-businesses", image: "pallets",
+    title: "Pallet Delivery for Small Businesses: A UK Guide | CargoOne",
+    h1: "Pallet delivery for small businesses: a UK guide",
+    description: "How small businesses can arrange pallet delivery in the UK, including same-day pallets: sizes and weights, wrapping, loading, access and booking a driver.",
+    intro: "Small businesses often need to move a pallet or two without signing up to a freight network. Stock to a customer, materials to a site, a delivery to a trade show or an urgent same-day pallet across the city: all of these can be booked as a single job. This guide explains how to prepare a pallet and book a driver on CargoOne.",
+    sections: [
+      { h: "Know your pallet size and weight", p: ["Give the pallet's footprint, height and total weight, including the goods. A standard UK pallet is 1200 x 1000 mm, and a Euro pallet is 1200 x 800 mm. The height and weight decide which vehicle can carry it and whether a tail lift is needed."] },
+      { h: "Wrap and label the pallet", p: ["Stack goods evenly with heavy items at the bottom, then shrink-wrap the whole load to the pallet. Label it with the delivery address and a contact name. Say if the goods are fragile or must stay upright."] },
+      { h: "Loading and unloading", p: ["Most pallets need a forklift, pallet truck or a van with a tail lift. Tell drivers what's available at each end:"], list: ["A forklift or pallet truck on site", "A loading bay, dock or level ground", "Whether a tail lift is needed", "Opening times and booking-in rules at the delivery address"] },
+      { h: "Same-day and urgent pallets", p: ["If a pallet has to move today, ASAP Transport sends your job to nearby drivers who are online. For planned deliveries, posting a day or two ahead gives drivers time to fit your job around their routes, which can help with the price."] },
+      { h: "How to book pallet delivery on CargoOne", p: ["Post your job free with the pallet size, weight, pickup, drop-off and loading details. Use Bid Jobs to receive offers from document-checked drivers, or a Fixed Price Job if you already know your budget."] },
+    ],
+    faqs: [
+      { q: "Can I send a single pallet?", a: "Yes. One pallet is a normal job. Add its size and weight so the right vehicle is sent." },
+      { q: "What if there's no forklift at the delivery address?", a: "Say so in the job. The driver will need a van with a tail lift and a pallet truck." },
+      { q: "Can I book pallet deliveries regularly?", a: "Yes. Post a job each time, or use a Fixed Price Job with the same details for repeat routes." },
+      { q: "Can a pallet go to a residential address?", a: "Yes, as long as there's safe access. Mention steps, narrow drives or parking limits." },
+    ],
+    links: [SV("pallet-delivery"), SV("business-and-retail-deliveries"), SV("same-day-courier"), BT.fixed, BT.bid, BT.asap],
+  },
+  {
+    slug: "piano-transport-guide", image: "fragile_high_value",
+    title: "Piano Transport: How to Move a Piano Safely | CargoOne",
+    h1: "Piano transport: how to move a piano safely",
+    description: "How to transport or deliver a piano in the UK: upright and grand pianos, access, stairs, protecting the instrument and booking an experienced driver.",
+    intro: "Pianos are heavy, top-heavy and delicate inside, so moving one is a job for people with the right equipment and experience. Whether it's an upright piano bought second-hand, a digital piano going to a new home or a grand piano heading to a venue, this guide explains what to plan and how to book piano transport on CargoOne.",
+    sections: [
+      { h: "Upright, grand or digital", p: ["Say exactly what type of piano you're moving. Upright pianos are tall and very heavy for their size. Grand pianos usually need their legs and lyre removed and travel on their side on a special board. Digital pianos and keyboards are lighter but still easy to damage.", "Give the make and model if you know it, plus the height, width and depth."] },
+      { h: "Access is the most important detail", p: ["Most of the work in a piano move happens at the doors and stairs. Tell drivers about:"], list: ["Steps at the entrance and the number of floors", "Whether there's a lift and its size", "Narrow hallways, tight turns and low doorways", "How far the van can park from the door"] },
+      { h: "Equipment and people", p: ["Moving a piano usually needs at least two people, a piano trolley or skid board, straps and blankets. Stairs may need more help. Say if you need the piano placed in a specific room, so drivers can plan the route through the building."] },
+      { h: "Protecting the piano", p: ["Close and lock the lid if you can, and remove anything on top of the piano. Drivers wrap it in blankets for the journey. After a move, a piano often needs tuning once it has settled into its new room, so plan for that."] },
+      { h: "How to book piano transport on CargoOne", p: ["Post your job free with the piano type, size, pickup, drop-off and full access details. Choose Bid Jobs to receive offers from document-checked drivers with suitable equipment, or set your own price with a Fixed Price Job."] },
+    ],
+    faqs: [
+      { q: "Can a piano be moved up stairs?", a: "Often, yes, with enough people and the right equipment. Describe the stairs in detail so drivers can plan." },
+      { q: "Does a piano need tuning after a move?", a: "Usually, yes. Most pianos need tuning once they have settled in their new room." },
+      { q: "Can a piano be collected from a seller or auction?", a: "Yes. Add the pickup address, contact details and any collection reference in your job." },
+      { q: "Is a digital piano easier to move?", a: "It's lighter, but still fragile. Keep the original box if you have it, or ask the driver to bring extra blankets." },
+    ],
+    links: [SV("piano-transport"), SV("fragile-and-high-value-delivery"), SV("house-removals"), BT.bid, BT.fixed],
+  },
 ];
 
 // Further sections and FAQs for each guide.
@@ -3299,6 +3404,11 @@ const GUIDE_MORE = {
   "student-and-small-flat-moves-guide": { sections: [{ h: "Things that often get forgotten", p: ["Small moves are quick, which makes it easy to leave things behind. Before the van leaves, check the places people often forget:"], list: ["The fridge, freezer and kitchen cupboards", "Under the bed and on top of wardrobes", "The bathroom cabinet and shower", "Chargers and cables behind furniture", "Post, parcels and bike locks in shared areas"] }], faqs: [] },
   "how-to-post-a-job-on-cargoone": { sections: [{ h: "Tips for a clear job", p: ["Clear jobs get better matches. A few simple habits help drivers understand exactly what you need:"], list: ["Give a short title that says what is moving, such as \"Two-seater sofa to a first-floor flat\"", "Add sizes for anything large and say how many items there are", "Mention anything fragile, heavy or awkward", "Describe parking at both ends, including permits or loading bays", "Say whether you can help carry or need full help", "Add a contact name and phone number if someone else will be there"] }], faqs: [] },
   "recovery-truck-vs-car-transporter": { sections: [], faqs: [] },
+  "large-item-courier-guide": { sections: [], faqs: [] },
+  "washing-machine-and-appliance-delivery": { sections: [], faqs: [] },
+  "how-to-transport-a-van": { sections: [], faqs: [] },
+  "pallet-delivery-for-small-businesses": { sections: [], faqs: [] },
+  "piano-transport-guide": { sections: [], faqs: [] },
 };
 
 // Closing sections: a worked example or common mistakes, plus a short summary.
@@ -3377,6 +3487,11 @@ const GUIDE_FINAL = {
   "student-and-small-flat-moves-guide": [{ h: "Moving day checklist", p: ["On the day, have everything packed, labelled and near the door before the van arrives. Take meter readings and photos of each room for your deposit. Hand back keys as your tenancy agreement asks. Keep your phone charged so the driver can reach you, and follow them live on the map on the way to your new place."] }, { q: "Can I move a bike as well?", a: "Yes. Add it to your list of items so the driver knows to make room for it." }],
   "how-to-post-a-job-on-cargoone": [{ h: "Where to get help", p: ["If you're stuck at any step, or have a question about a job, we're happy to help. Message us on WhatsApp on 07983 299049 or email support@cargoone.co.uk. Include your job details or the email address on your account, so we can find it quickly."] }, { q: "Can I post a job from my phone?", a: "Yes. The website works on phones, tablets and computers." }],
   "recovery-truck-vs-car-transporter": [{ h: "In summary", p: ["Use a recovery truck for breakdowns, accidents, non-runners and urgent jobs. Use a car transporter for planned moves, several cars, dealers, auctions and long distances. Post your job free and choose your driver."] }, { q: "Can I book at night?", a: "Yes. Book 24/7, with drivers available around the clock." }],
+  "large-item-courier-guide": [{ h: "Large items bought online or at auction", p: ["If you've bought something large from an online marketplace or an auction house, check the collection rules first: opening times, deadlines and whether staff will help load. Add any collection reference to your job so the driver can show it on arrival."] }, { q: "Is a large item courier the same as a man and van?", a: "They overlap. A large item courier focuses on one or a few big items from A to B. A man and van can also help with small moves and several stops." }],
+  "washing-machine-and-appliance-delivery": [{ h: "Moving appliances when you move home", p: ["If appliances are part of a house move, list them with the rest of your items so the right size of van is sent. Disconnect and drain them the day before so nothing holds up loading on moving day."] }, { q: "Can appliances go with other furniture in one job?", a: "Yes. Add every item to the same job so one driver can collect and deliver them together." }],
+  "how-to-transport-a-van": [{ h: "Buying a van far away", p: ["If you're buying a van from a dealer or private seller in another part of the UK, transport saves a long round trip. Check that the seller will release the van to a driver, agree a collection time, and make sure the van is taxed and the paperwork is sorted before it arrives."] }, { q: "Can van transport cover Northern Ireland?", a: "Yes. Jobs between Great Britain and Northern Ireland can be posted, and the driver will plan the crossing." }],
+  "pallet-delivery-for-small-businesses": [{ h: "Multiple pallets and drops", p: ["If you're sending several pallets, list each one with its size and weight. If they're going to different addresses, add each drop as a stop in the order you'd like them delivered, so drivers can plan the route."] }, { q: "Can I add delivery instructions for the customer?", a: "Yes. Add booking-in references, opening times and a contact name in the job so the driver has everything on arrival." }],
+  "piano-transport-guide": [{ h: "Moving a piano as part of a house move", p: ["If the piano is moving with the rest of your home, mention it at the start of your removals job. It's often loaded first or last, and it affects the size of the team and the equipment the driver brings."] }, { q: "Can a piano go to a school, church or venue?", a: "Yes. Add the venue's access details, opening times and a contact name so the driver can arrange delivery." }],
 };
 
 const GUIDE_LAST_FAQS = {
