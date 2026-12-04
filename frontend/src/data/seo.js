@@ -72,6 +72,7 @@ export const SERVICE_PAGES = [
     slug: "car-transport",
     name: "Car Transport",
     image: "vehicles",
+    heroImage: "/images/car-transporter-hero.webp",
     intro:
       "Move a car without driving it: after buying one online, for a dealer transfer, or to get a non-runner home. Book 24/7, 365 days a year, as an ASAP job, an open bid or a fixed-price booking.",
     recovery247: true,
@@ -563,6 +564,7 @@ export const DRIVER_TYPES = [
     name: "Car Transporters",
     h1: "Car transporter jobs",
     image: "vehicles",
+    heroImage: "/images/car-transporter-hero.webp",
     intro: "Move cars for private buyers, dealers and owners of non-runners. Take scheduled Bid Jobs and Fixed Price Jobs, or go online for ASAP vehicle work.",
     vehicles: ["Car Transporter", "Enclosed Trailer Van", "Light Recovery Van", "Pickup Recovery", "Heavy Recovery / Lowloader"],
     suits: ["Single and multi-car transporter operators", "Enclosed trailer owners moving classic or prestige cars", "Recovery operators with transporter capacity", "Drivers doing trade plate and dealer work"],
@@ -1165,7 +1167,7 @@ export const EXTRA_SERVICE_PAGES = [
     ],
   },
   {
-    slug: "classic-car-transport", name: "Classic Car Transport", image: "vehicles",
+    slug: "classic-car-transport", name: "Classic Car Transport", image: "vehicles", heroImage: "/images/classic-car-transport-hero.webp",
     intro: "Move a classic, vintage or prestige car to a show, a restorer, a new owner or storage, on an open transporter or an enclosed trailer.",
     moves: ["Classic and vintage cars", "Prestige and sports cars", "Cars going to shows and auctions", "Restoration projects", "Cars going into or out of storage", "Low-clearance vehicles"],
     vehicles: ["Enclosed Trailer Van", "Car Transporter", "Flatbed Truck"],
@@ -1221,7 +1223,7 @@ export const EXTRA_SERVICE_PAGES = [
     ],
   },
   {
-    slug: "horsebox-and-trailer-transport", name: "Horsebox and Trailer Transport", image: "vehicles",
+    slug: "horsebox-and-trailer-transport", name: "Horsebox and Trailer Transport", image: "vehicles", heroImage: "/images/horsebox-hero.webp",
     intro: "Have a horse trailer, horsebox or general-purpose trailer towed or carried between home, a yard, a dealer or a workshop.",
     moves: ["Horse trailers", "Small horseboxes", "Car and plant trailers", "Box and livestock trailers", "Trailers bought privately", "Non-running horseboxes"],
     vehicles: ["Other (tow vehicle with trailer)", "Flatbed Truck", "3.5T Recovery Truck", "7.5T Recovery Truck", "Heavy Recovery / Lowloader"],
@@ -1579,7 +1581,7 @@ export const EXTRA_SERVICE_PAGES = [
     ],
   },
   {
-    slug: "auction-car-transport", name: "Auction Car Transport", image: "vehicles", h1: "Auction car transport",
+    slug: "auction-car-transport", name: "Auction Car Transport", image: "vehicles", heroImage: "/images/car-transporter-hero.webp", h1: "Auction car transport",
     title: "Auction Car Transport UK: Collect from Copart, BCA & Manheim | CargoOne",
     description: "Bought a car at auction? Post your job free and get offers from document-checked car transporters and recovery drivers across the UK.",
     intro: "For dealers and private buyers collecting cars from UK auctions, including Copart, BCA, Manheim, Aston Barclay and online auctions. Post your job free with the auction site, lot details and whether the car runs, then receive offers from document-checked car transporters and recovery drivers, or set a fixed price. Book 24/7.",
@@ -2789,7 +2791,7 @@ const GUIDES_BASE = [
     links: [SV("furniture-delivery"), SV("single-item-delivery"), SV("man-and-van"), BT.bid, BT.fixed, BT.asap],
   },
   {
-    slug: "how-much-does-car-transport-cost", image: "vehicles",
+    slug: "how-much-does-car-transport-cost", image: "/images/car-transporter-hero.webp",
     title: "How Much Does Car Transport Cost? | CargoOne",
     h1: "How much does car transport cost?",
     description: "What affects the cost of moving a car on a transporter: distance, vehicle size, whether it runs, open or enclosed transport, access and timing.",
@@ -3055,7 +3057,7 @@ const GUIDES_BASE = [
     links: [SV("wardrobe-and-flat-pack-delivery"), SV("furniture-delivery"), SV("sofa-delivery"), SV("marketplace-collection"), SV("large-item-courier"), ["Post a job", "/get-quote"], BT.bid, BT.fixed],
   },
   {
-    slug: "how-to-collect-a-car-from-copart-or-a-car-auction", image: "vehicles",
+    slug: "how-to-collect-a-car-from-copart-or-a-car-auction", image: "/images/car-transporter-hero.webp",
     title: "How to Collect a Car from Copart or a Car Auction | CargoOne",
     h1: "How to collect a car from Copart or a car auction",
     description: "What to have ready before collecting a car from Copart or another auction yard: lot number, release details, deadlines, runners vs non-runners, keys and booking a driver.",
@@ -3118,7 +3120,7 @@ const GUIDES_BASE = [
     links: [SV("same-day-courier"), SV("man-and-van"), SV("parcel-delivery"), BT.asap, BT.bid],
   },
   {
-    slug: "buying-a-car-far-away-how-to-get-it-delivered", image: "vehicles",
+    slug: "buying-a-car-far-away-how-to-get-it-delivered", image: "/images/car-transporter-hero.webp",
     title: "Bought a Car Far Away? How to Get It Delivered | CargoOne",
     h1: "Bought a car far away? How to get it delivered",
     description: "How to get a car delivered after buying it from a private seller or dealer far away: arranging collection, documents and keys, condition photos and choosing a vehicle.",
@@ -3181,7 +3183,7 @@ const GUIDES_BASE = [
     links: [BT.bid, BT.fixed, BT.asap, BT.recovery, SV("man-and-van")],
   },
   {
-    slug: "recovery-truck-vs-car-transporter", image: "vehicles",
+    slug: "recovery-truck-vs-car-transporter", image: "/images/recovery-truck-hero.webp",
     title: "Recovery Truck vs Car Transporter: Which Do You Need? | CargoOne",
     h1: "Recovery truck vs car transporter: which do you need?",
     description: "Recovery truck or car transporter? How they differ, when to use each, and how to book ASAP Recovery, a Bid Job or a Fixed Price Job with CargoOne.",

@@ -22,7 +22,7 @@ const SERVICES = [
   { icon: Layers, title: "Pallets", body: "UK, Euro or oversized pallets. Tail-lift loading, chilled or ambient. 1 to 26 pallets.", tag: "1–26 pallets", image: CATEGORY_IMAGES.pallets },
   { icon: Layers, title: "Freight", body: "Full and part-load freight across the UK — 7.5T, 18T and 44T HGV options.", tag: "Up to 26T", image: CATEGORY_IMAGES.freight },
   { icon: Bike, title: "Motorcycles & Scooters", body: "Insured trailer transport for bikes, mopeds and scooters. Chocks and straps included.", tag: "Any bike", image: CATEGORY_IMAGES.motorcycles },
-  { icon: Car, title: "Cars & Vehicles", body: "Recovery, dealer transfers, private sales — covered transporters, flatbeds and driven collections.", tag: "UK & Europe", image: CATEGORY_IMAGES.vehicles },
+  { icon: Car, title: "Cars & Vehicles", body: "Recovery, dealer transfers, private sales — covered transporters, flatbeds and driven collections.", tag: "UK & Europe", image: "/images/car-transporter-hero.webp" },
   { icon: Truck, title: "Vans", body: "Van transport up to 3.5T — dealer-to-dealer, breakdown recovery, private sale collection.", tag: "Up to 3.5T", image: CATEGORY_IMAGES.vans },
   { icon: Wrench, title: "Machinery & Plant", body: "Construction and industrial machinery on flatbeds and hiab-crane vehicles.", tag: "Heavy plant", image: CATEGORY_IMAGES.machinery },
   { icon: Leaf, title: "Agricultural Equipment", body: "Tractors, implements and farm machinery — insured, permitted and abnormal-load ready.", tag: "Farm & rural", image: CATEGORY_IMAGES.agricultural },
