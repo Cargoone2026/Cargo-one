@@ -794,3 +794,4 @@ Each future phase must start from the locked baseline.
 - 2026-12-04: Guides batch 2 (5 guides: large-item-courier-guide, washing-machine-and-appliance-delivery, how-to-transport-a-van, pallet-delivery-for-small-businesses, piano-transport-guide). Sitemap 889.
 - 2026-12-04: Hero images for 10 new driver pages + 5 batch-2 guides (/public/images/driver-*-hero.webp, guide-*-hero.webp; heavy-recovery & van guide reuse existing webps). 9 are AI-generated photoreal (no logos), 4 Unsplash.
 - 2026-12-04: guide-large-item-hero.webp replaced (AI photoreal, plain white van, sofa, no livery).
+- 2026-12-04: guide-large-item-hero.webp v3 (brand-new white van).
