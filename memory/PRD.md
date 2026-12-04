@@ -795,3 +795,5 @@ Each future phase must start from the locked baseline.
 - 2026-12-04: Hero images for 10 new driver pages + 5 batch-2 guides (/public/images/driver-*-hero.webp, guide-*-hero.webp; heavy-recovery & van guide reuse existing webps). 9 are AI-generated photoreal (no logos), 4 Unsplash.
 - 2026-12-04: guide-large-item-hero.webp replaced (AI photoreal, plain white van, sofa, no livery).
 - 2026-12-04: guide-large-item-hero.webp v3 (brand-new white van).
+- 2026-12-04: caravan-towing + container-haulage heroes replaced (new SUV + new caravan; UK port with gantry cranes).
+- IMAGE RULE (founder): for any vehicle imagery ALWAYS use brand-new, current-model vehicles only (no old, rusty or worn vehicles). No logos/text/readable plates.
