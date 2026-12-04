@@ -799,3 +799,7 @@ Each future phase must start from the locked baseline.
 - IMAGE RULE (founder): for any vehicle imagery ALWAYS use brand-new, current-model vehicles only (no old, rusty or worn vehicles). No logos/text/readable plates.
 - 2026-12-04: Brand wording tidy: Cargo One→CargoOne (seo.js + marketing + auth/Settings/DriverProfilePublic/DestinationCard), Instant Quote→Book 24/7 titles, instant/verified→a price/a quote/document-checked, driver approval wording (Drivers.jsx + driver registration email 2 sentences).
 - 2026-12-04: /drivers/hgv hero → /images/driver-hgv-hero.webp (new white HGV, AI).
+
+## 2026-12-04 Vehicle page images (Option B)
+- New heroes: car-transporter-hero.webp (car-transport + city pages, car-transporters driver, auction-car-transport, 3 car guides, Services Cars & Vehicles card), classic-car-transport-hero.webp, horsebox-hero.webp; recovery-truck-vs-car-transporter guide uses recovery-truck-hero.webp. Homepage/CATEGORY_IMAGES.vehicles untouched. Removed 17 stray root screenshots. Not deployed.
+- Image rule: modern/new vehicles only; keep report screenshots out of repo.
