@@ -23,8 +23,8 @@ const REQUIREMENTS = [
 ];
 
 const STEPS = [
-  { n: "01", title: "Sign up in the app", body: "Download the driver app, create your account and choose Cargo One driver." },
-  { n: "02", title: "Upload your documents", body: "Licence, insurance, vehicle V5, ID and address — all reviewed within 24 hours." },
+  { n: "01", title: "Sign up in the app", body: "Download the driver app, create your account and choose CargoOne driver." },
+  { n: "02", title: "Upload your documents", body: "Licence, insurance, vehicle V5, ID and address checked before you can take jobs." },
   { n: "03", title: "Start accepting jobs", body: "Set your radius, browse nearby jobs, submit bids or accept fixed-price runs." },
   { n: "04", title: "Get paid on delivery", body: "Customers pay you your bid amount directly on delivery — no platform commission." },
 ];
@@ -41,7 +41,7 @@ export default function Drivers() {
       />
       <Hero
         bgImage={IMG.heroDrivers}
-        eyebrow="BECOME A CARGO ONE DRIVER"
+        eyebrow="BECOME A CARGOONE DRIVER"
         title="Drive when you want. Earn what you're worth."
         subtitle="Join the UK's fastest-growing logistics marketplace. Set your own prices, keep 100% of your quoted amount, and get paid directly on delivery."
         compact
@@ -51,11 +51,11 @@ export default function Drivers() {
       <Section bg="#fff" id="why-drive">
         <SectionHeading eyebrow="WHY DRIVE WITH US" title="A fairer deal for drivers" />
         <div className="flex flex-wrap gap-4">
-          <FeatureCard icon={Banknote} title="0% commission on your bid" body="You quote, you keep every pound. Customers pay a separate booking fee to Cargo One." />
+          <FeatureCard icon={Banknote} title="0% commission on your bid" body="You quote, you keep every pound. Customers pay a separate booking fee to CargoOne." />
           <FeatureCard icon={CreditCard} title="Paid on delivery" body="Get paid directly by the customer the moment the job is complete — no weekly wait." />
           <FeatureCard icon={Map} title="Jobs near you" body="Filter jobs by distance, category and vehicle type. Get notifications for high-value bookings in your area." />
           <FeatureCard icon={ShieldCheck} title="Verified customers" body="Real-name verified customers who've locked in a booking fee — no time-wasters." />
-          <FeatureCard icon={Star} title="Build your reputation" body="Verified Driver badge, ratings and reviews — attract more jobs and higher bids." />
+          <FeatureCard icon={Star} title="Build your reputation" body="Ratings and reviews from customers help you win more jobs." />
           <FeatureCard icon={Headphones} title="24/7 driver support" body="Real humans, day or night. Emergency line for on-road issues and payment disputes." />
         </div>
       </Section>
@@ -97,7 +97,7 @@ export default function Drivers() {
             </Link>
           </div>
           <div className="min-h-[320px] flex-1 overflow-hidden rounded-[20px]">
-            <img src={IMG.cardApp} alt="Cargo One driver app" className="h-full min-h-[320px] w-full object-cover" />
+            <img src={IMG.cardApp} alt="CargoOne driver app" className="h-full min-h-[320px] w-full object-cover" />
           </div>
         </div>
       </Section>
@@ -106,7 +106,7 @@ export default function Drivers() {
         <div className="flex flex-col items-center gap-3 text-center">
           <h2 className="text-[28px] font-bold text-white md:text-[32px]">Ready to hit the road?</h2>
           <p className="text-[16px] text-white/75 md:text-[18px]">
-            Sign up in minutes. Get approved within 24 hours.
+            Sign up in minutes. We approve drivers area by area as jobs come in.
           </p>
           <Link
             to="/auth/register?role=driver"

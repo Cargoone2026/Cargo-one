@@ -10,25 +10,25 @@ const GROUPS = [
   {
     heading: "Getting Started",
     items: [
-      { q: "Is posting a job free?", a: "Yes. Posting jobs on Cargo One is completely free — you only pay when you accept a driver's quote. There's no membership fee for customers." },
-      { q: "How quickly will I get quotes?", a: "For most standard categories, the first driver quotes arrive within minutes. Fixed-price jobs can be accepted instantly." },
+      { q: "Is posting a job free?", a: "Yes. Posting jobs on CargoOne is completely free — you only pay when you accept a driver's quote. There's no membership fee for customers." },
+      { q: "How quickly will I get quotes?", a: "For most standard categories, the first driver quotes arrive within minutes. Fixed Price Jobs can be accepted straight away." },
       { q: "Do I need to create an account?", a: "Yes — accounts help us verify identities, secure payments, and enable in-app messaging with your driver. Sign-up takes 30 seconds." },
     ],
   },
   {
     heading: "Payments & Fees",
     items: [
-      { q: "What's the Cargo One Booking Fee?", a: "When you accept a driver's quote, you pay a small booking fee to Cargo One via Stripe. This fee is based on job value bands, starting from £10. This is the ONLY money Cargo One charges you." },
-      { q: "How does the driver get paid?", a: "The driver's quoted amount is paid directly to them on delivery — cash or bank transfer. Cargo One does not take any commission from the driver's quote." },
+      { q: "What's the CargoOne Booking Fee?", a: "When you accept a driver's quote, you pay a small booking fee to CargoOne via Stripe. This fee is based on job value bands, starting from £10. This is the ONLY money CargoOne charges you." },
+      { q: "How does the driver get paid?", a: "The driver's quoted amount is paid directly to them on delivery — cash or bank transfer. CargoOne does not take any commission from the driver's quote." },
       { q: "What payment methods do you accept?", a: "For the booking fee, we accept all major cards (Visa, Mastercard, Amex) plus Apple Pay and Google Pay via Stripe. Driver payments on delivery are agreed between you and the driver." },
-      { q: "Is my payment secure?", a: "Yes. All card payments are processed by Stripe (PCI-DSS Level 1). Cargo One never sees, stores or handles your card details." },
+      { q: "Is my payment secure?", a: "Yes. All card payments are processed by Stripe (PCI-DSS Level 1). CargoOne never sees, stores or handles your card details." },
     ],
   },
   {
     heading: "Drivers & Verification",
     items: [
-      { q: "Are drivers checked?", a: "Yes. Every Cargo One driver must upload their licence, insurance, vehicle V5, photo ID and proof of address. Documents are manually reviewed before their first job." },
-      { q: "What does the 'Verified Driver' badge mean?", a: "Verified Drivers have completed all identity checks, hold valid documents, are actively rated, and have completed at least one job." },
+      { q: "Are drivers checked?", a: "Yes. Every CargoOne driver must upload their licence, insurance, vehicle V5, photo ID and proof of address. Documents are manually reviewed before their first job." },
+      { q: "What does 'document-checked' mean?", a: "Document-checked drivers have had their licence, insurance, vehicle registration, photo ID and proof of address reviewed by our team before they can take jobs." },
       { q: "What if a driver cancels?", a: "If your driver cancels after you pay the booking fee, you'll receive a full refund automatically and we'll relist your job with priority matching." },
     ],
   },
@@ -79,7 +79,7 @@ export default function FAQ() {
         bgImage={IMG.heroFaq}
         eyebrow="FAQ"
         title="Answers to common questions"
-        subtitle="Everything you need to know about Cargo One — for customers and drivers alike."
+        subtitle="Everything you need to know about CargoOne — for customers and drivers alike."
         compact
       />
 

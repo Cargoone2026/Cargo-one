@@ -63,7 +63,7 @@ export default function Login() {
 
   return (
     <>
-      <SEO title="Log in | Cargo One" description="Sign in to your Cargo One account." path="/auth/login" />
+      <SEO title="Log in | CargoOne" description="Sign in to your CargoOne account." path="/auth/login" />
       <div className="min-h-screen bg-white" data-testid="login-screen">
         <div className="mx-auto flex min-h-screen w-full max-w-[460px] flex-col justify-center px-6 py-6">
           <button

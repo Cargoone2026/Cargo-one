@@ -15,8 +15,8 @@ const VALUES = [
 ];
 
 const TIMELINE = [
-  { year: "2023", title: "Cargo One founded in London" },
-  { year: "2024", title: "1,000+ verified drivers on the platform" },
+  { year: "2023", title: "CargoOne founded in London" },
+  { year: "2024", title: "1,000+ document-checked drivers on the platform" },
   { year: "2025", title: "Business Accounts + API launch" },
   { year: "2026", title: "Nationwide same-day coverage & app launch" },
 ];
@@ -35,7 +35,7 @@ export default function About() {
         bgImage={IMG.heroAbout}
         eyebrow="OUR STORY"
         title="Logistics done fair."
-        subtitle="Cargo One was built by drivers and shippers frustrated by opaque platforms and hidden fees. We're rebuilding delivery around trust, speed and honest pricing."
+        subtitle="CargoOne was built by drivers and shippers frustrated by opaque platforms and hidden fees. We're rebuilding delivery around trust, speed and honest pricing."
         compact
       />
 
@@ -47,14 +47,14 @@ export default function About() {
               Make sending anything, anywhere, effortless.
             </h2>
             <p className="text-[16px] leading-relaxed text-[#6B7280] md:text-[18px]">
-              We believe delivery should be as simple as tapping a button, as trustworthy as a hand-off, and as fair as a market where both sides win. Cargo One is a two-sided marketplace where customers get quotes from document-checked drivers, and drivers keep 100% of what they quote.
+              We believe delivery should be as simple as tapping a button, as trustworthy as a hand-off, and as fair as a market where both sides win. CargoOne is a two-sided marketplace where customers get quotes from document-checked drivers, and drivers keep 100% of what they quote.
             </p>
             <p className="text-[16px] leading-relaxed text-[#6B7280] md:text-[18px]">
               We're headquartered in London with team members in Manchester, Birmingham and Bristol. We're building the logistics platform the UK deserves — modern, transparent and safe.
             </p>
           </div>
           <div className="min-h-[300px] flex-1 overflow-hidden rounded-[20px]">
-            <img src={IMG.cardTeam} alt="Cargo One team" className="h-full min-h-[300px] w-full object-cover" />
+            <img src={IMG.cardTeam} alt="CargoOne team" className="h-full min-h-[300px] w-full object-cover" />
           </div>
         </div>
       </Section>

@@ -78,7 +78,7 @@ export default function DriverProfilePublic() {
               Sign in to view driver profiles
             </p>
             <p className="mt-1 text-[13px] text-[#6B7280]">
-              Driver reputation pages are visible to signed-in Cargo One users.
+              Driver reputation pages are visible to signed-in CargoOne users.
             </p>
             <button
               type="button"

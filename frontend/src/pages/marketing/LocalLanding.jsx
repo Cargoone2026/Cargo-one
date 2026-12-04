@@ -15,7 +15,7 @@ import {
 const QUOTE_HREF = "/get-quote";
 const STEPS = [
   { title: "Get a price or post free", body: "Enter pickup, drop-off and what you're moving. Book ASAP and see your price straight away, or post your job free and receive offers." },
-  { title: "A verified driver accepts", body: "Drivers are checked before they can take jobs, and you can see who's coming." },
+  { title: "A document-checked driver accepts", body: "Drivers are checked before they can take jobs, and you can see who's coming." },
   { title: "Track it live", body: "Follow your driver on the map and get photo proof of delivery." },
 ];
 
@@ -177,7 +177,7 @@ export function CityHub() {
           <LinkList title="Nearby big cities" testId="city-hub-nearby" items={routes.map((r) => [`Couriers in ${r.to.name} (via ${r.roads})`, `/couriers/${r.to.slug}`])} />
           <div className="rounded-[20px] bg-[#111111] p-6 text-white">
             <h2 className="text-[20px] font-bold">Ready to book in {c.name}?</h2>
-            <p className="mt-1 text-[14px] text-white/70">See your price in a few seconds, then book a verified driver.</p>
+            <p className="mt-1 text-[14px] text-white/70">See your price in a few seconds, then book a document-checked driver.</p>
             <div className="mt-4"><QuoteButton testId="city-hub-quote-btn-bottom" /></div>
           </div>
         </div>
@@ -264,7 +264,7 @@ function ServiceCityBody({ service, c }) {
           <LinkList title={`Other services in ${c.name}`} testId="service-city-others" items={others.map((s) => [s.name, `/services/${s.slug}/${c.slug}`])} />
           <div className="rounded-[20px] bg-[#111111] p-6 text-white">
             <h2 className="text-[20px] font-bold">Ready to book?</h2>
-            <p className="mt-1 text-[14px] text-white/70">See your price in a few seconds, then book a verified driver.</p>
+            <p className="mt-1 text-[14px] text-white/70">See your price in a few seconds, then book a document-checked driver.</p>
             <div className="mt-4"><QuoteButton testId="service-city-quote-btn-bottom" /></div>
           </div>
         </div>

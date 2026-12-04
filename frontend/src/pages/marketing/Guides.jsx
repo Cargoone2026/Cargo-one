@@ -86,7 +86,7 @@ function GuideLinks({ g }) {
         <LinkList title="More guides" testId="guide-more" items={[["All guides", "/guides"], ...GUIDES.filter((o) => o.slug !== g.slug).slice(0, 4).map((o) => [o.h1, `/guides/${o.slug}`])]} />
         <div className="rounded-[20px] bg-[#111111] p-6 text-white">
           <h2 className="flex items-center gap-2 text-[20px] font-bold"><BookOpen className="h-5 w-5 text-[#D62828]" /> Ready to book?</h2>
-          <p className="mt-1 text-[14px] text-white/70">See your price in a few seconds, then book a verified driver.</p>
+          <p className="mt-1 text-[14px] text-white/70">See your price in a few seconds, then book a document-checked driver.</p>
           <div className="mt-4"><QuoteButton testId="guide-quote-btn-bottom" /></div>
           <Link to="/services" className="mt-4 inline-flex items-center gap-1 text-[14px] font-semibold text-white underline">All services <ArrowRight className="h-4 w-4" /></Link>
         </div>

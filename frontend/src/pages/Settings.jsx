@@ -30,23 +30,23 @@ export const LEGAL_CONTENT = {
     title: "Terms & Conditions",
     body: `Last updated: 23 October 2026
 
-These Terms & Conditions apply to everyone who uses Cargo One (cargoone.co.uk and the Cargo One customer and driver apps). By creating an account or making a booking you agree to them. If you have a question, contact support@cargoone.co.uk.
+These Terms & Conditions apply to everyone who uses CargoOne (cargoone.co.uk and the CargoOne customer and driver apps). By creating an account or making a booking you agree to them. If you have a question, contact support@cargoone.co.uk.
 
 1. WHO WE ARE AND WHAT WE DO
-Cargo One is an online marketplace. We connect customers who need items moved ("customers") with independent transport providers ("drivers"). The transport itself is carried out by the driver. Cargo One is not a carrier or a removals company, and the contract for the transport job is between the customer and the driver. We provide the platform, the booking and payment tools, messaging, tracking and support.
+CargoOne is an online marketplace. We connect customers who need items moved ("customers") with independent transport providers ("drivers"). The transport itself is carried out by the driver. CargoOne is not a carrier or a removals company, and the contract for the transport job is between the customer and the driver. We provide the platform, the booking and payment tools, messaging, tracking and support.
 
 2. ACCOUNTS
 - You must be 18 or over and give accurate details (name, email and phone number).
 - Keep your login details safe. You are responsible for activity on your account.
-- Drivers must also upload valid documents (for example driving licence, insurance, vehicle registration (V5C), proof of address and a profile photo) and be approved by Cargo One before taking jobs. We may ask for updated documents at any time.
+- Drivers must also upload valid documents (for example driving licence, insurance, vehicle registration (V5C), proof of address and a profile photo) and be approved by CargoOne before taking jobs. We may ask for updated documents at any time.
 
 3. HOW BOOKINGS WORK
 - Customers post a job with a fixed price, invite bids, or request an ASAP driver. Drivers can accept a fixed price, place a bid, or accept an ASAP request.
-- The price for a job is made up of the driver's charge (paid to the driver) and Cargo One's booking fee.
+- The price for a job is made up of the driver's charge (paid to the driver) and CargoOne's booking fee.
 - A booking is confirmed when the customer pays the booking fee (deposit) through Stripe. Contact details and the full addresses are shared with the driver after the booking is confirmed.
 
 4. PAYMENTS
-- The booking fee is a percentage of the driver's charge (tiered by job value) and is shown before you pay. It is taken by card through Stripe when the booking is confirmed. Cargo One never stores your card number.
+- The booking fee is a percentage of the driver's charge (tiered by job value) and is shown before you pay. It is taken by card through Stripe when the booking is confirmed. CargoOne never stores your card number.
 - The driver's charge is paid by the customer directly to the driver on delivery, unless the booking screen says otherwise.
 - Prices include everything shown on the booking summary. Extra work agreed between customer and driver on the day is a matter between them.
 
@@ -75,7 +75,7 @@ Cargo One is an online marketplace. We connect customers who need items moved ("
 Reviews and messages must be honest and respectful. We may remove content that is abusive, misleading or breaks the law.
 
 10. LIABILITY
-- Cargo One provides the platform with reasonable care and skill, but we do not guarantee that a driver will be available for every job or that the platform will always be uninterrupted.
+- CargoOne provides the platform with reasonable care and skill, but we do not guarantee that a driver will be available for every job or that the platform will always be uninterrupted.
 - Because the transport is carried out by the driver, loss of or damage to goods in transit is a matter for the driver and their insurance. We will help customers and drivers resolve disputes where we can.
 - Nothing in these terms limits liability for death or personal injury caused by negligence, for fraud, or for anything that cannot be limited under UK law, and nothing affects your statutory rights as a consumer.
 
@@ -90,16 +90,16 @@ We may update these terms. If we make important changes we will tell you in the 
 These terms are governed by the law of England and Wales, and the courts of England and Wales have jurisdiction.
 
 14. CONTACT
-Cargo One — cargoone.co.uk — support@cargoone.co.uk`,
+CargoOne — cargoone.co.uk — support@cargoone.co.uk`,
   },
   privacy: {
     title: "Privacy Policy",
     body: `Last updated: 12 November 2026
 
-This policy explains, in plain English, what personal data Cargo One collects, why, who we share it with, and your rights. It applies to customers, drivers and admin users of cargoone.co.uk and the Cargo One customer and driver apps.
+This policy explains, in plain English, what personal data CargoOne collects, why, who we share it with, and your rights. It applies to customers, drivers and admin users of cargoone.co.uk and the CargoOne customer and driver apps.
 
 1. WHO WE ARE
-Cargo One (cargoone.co.uk) is the data controller for the personal data described here. Contact us about anything in this policy at support@cargoone.co.uk.
+CargoOne (cargoone.co.uk) is the data controller for the personal data described here. Contact us about anything in this policy at support@cargoone.co.uk.
 
 2. WHAT WE COLLECT
 - Account details: name, email address, phone number, password (stored only as a secure hash), profile photo if you add one, and passkey/Face ID sign-in records (we never receive your fingerprint or face data).
@@ -150,7 +150,7 @@ We use essential cookies and browser storage to keep you signed in and secure. W
 Under UK GDPR you have the right to access your data, correct it, have it erased, restrict or object to how we use it, and receive a copy in a portable format. To use any of these rights, email support@cargoone.co.uk. We will reply within one month. If you are unhappy with how we handle your data you can complain to the Information Commissioner's Office (ico.org.uk).
 
 9. CHILDREN
-Cargo One is not intended for anyone under 18, and we do not knowingly collect data from children.
+CargoOne is not intended for anyone under 18, and we do not knowingly collect data from children.
 
 10. INTERNATIONAL TRANSFERS
 Some of our providers (for example Stripe, Google, Mapbox and our hosting providers) may process data outside the UK. Where that happens we rely on appropriate safeguards such as the UK International Data Transfer Agreement, the UK Addendum to the EU Standard Contractual Clauses, or UK adequacy regulations.
@@ -159,14 +159,14 @@ Some of our providers (for example Stripe, Google, Mapbox and our hosting provid
 We may update this policy. If we make important changes we will tell you in the app or by email. The "Last updated" date shows the current version.
 
 12. CONTACT
-Cargo One — cargoone.co.uk — support@cargoone.co.uk`,
+CargoOne — cargoone.co.uk — support@cargoone.co.uk`,
   },
   cookies: {
     title: "Cookie Policy",
     body: `Last updated: 12 November 2026
 
 ESSENTIAL
-Cargo One uses essential cookies and browser storage to keep you signed in, protect your account (security and anti-forgery tokens) and remember your cookie choice. The site cannot work without these, so they do not need your consent.
+CargoOne uses essential cookies and browser storage to keep you signed in, protect your account (security and anti-forgery tokens) and remember your cookie choice. The site cannot work without these, so they do not need your consent.
 
 ANALYTICS (ONLY WITH YOUR CONSENT)
 If you choose "Accept analytics" in our cookie banner, the website uses Google Analytics to understand how the site is used.
@@ -184,15 +184,15 @@ QUESTIONS
 Contact support@cargoone.co.uk. See also our Privacy Policy at cargoone.co.uk/privacy.`,
   },
   about: {
-    title: "About Cargo One",
-    body: `Cargo One — Ship Anything. Anywhere. Instant Quotes.
+    title: "About CargoOne",
+    body: `CargoOne — Ship Anything. Anywhere. Instant Quotes.
 
-Cargo One is a premium logistics marketplace connecting customers with verified transport providers across the UK. We handle furniture, pallets, cars, motorcycles, house moves, parcels, freight, documents, boats and machinery.
+CargoOne is a premium logistics marketplace connecting customers with verified transport providers across the UK. We handle furniture, pallets, cars, motorcycles, house moves, parcels, freight, documents, boats and machinery.
 
 Our model:
 - Free to post a job
 - Drivers bid or accept a fixed price
-- Cargo One collects a transparent Booking Fee
+- CargoOne collects a transparent Booking Fee
 - The rest is paid directly to your driver on delivery`,
   },
 };
@@ -322,10 +322,10 @@ export default function Settings() {
       </Section>
       <Section title="Support">
         <InternalRow Icon={Mail} label="Contact Support" to="/settings/support" testID="settings-support" />
-        <ExternalRow Icon={Star} label="Rate Cargo One" href="mailto:support@cargoone.com?subject=Feedback" testID="settings-rate" />
+        <ExternalRow Icon={Star} label="Rate CargoOne" href="mailto:support@cargoone.com?subject=Feedback" testID="settings-rate" />
       </Section>
       <Section title="Account">
-        <InternalRow Icon={Info} label="About Cargo One" to="/settings/about" testID="settings-about" />
+        <InternalRow Icon={Info} label="About CargoOne" to="/settings/about" testID="settings-about" />
         {user && (
           <InternalRow
             Icon={KeyRound}

@@ -38,8 +38,8 @@ export default function ForgotPassword() {
   return (
     <>
       <SEO
-        title="Forgot password | Cargo One"
-        description="Reset your Cargo One password securely by email."
+        title="Forgot password | CargoOne"
+        description="Reset your CargoOne password securely by email."
         path="/auth/forgot-password"
       />
       <div className="min-h-screen bg-white" data-testid="forgot-password-screen">

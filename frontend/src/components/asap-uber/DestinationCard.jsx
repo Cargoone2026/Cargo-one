@@ -138,7 +138,7 @@ export function DestinationCard({
           data-testid={`${testId}-completed-banner`}
         >
           <CheckCircle2 className="h-5 w-5" />
-          <p className="text-[13px] font-semibold">Delivered — thanks for shipping with Cargo One.</p>
+          <p className="text-[13px] font-semibold">Delivered — thanks for shipping with CargoOne.</p>
         </div>
       )}
     </div>

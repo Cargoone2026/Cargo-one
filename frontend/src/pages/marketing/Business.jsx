@@ -40,7 +40,7 @@ export default function Business() {
       />
       <Hero
         bgImage={IMG.heroBusiness}
-        eyebrow="CARGO ONE FOR BUSINESS"
+        eyebrow="CARGOONE FOR BUSINESS"
         title="Scale your logistics without hiring a fleet."
         subtitle="Retailers, movers, manufacturers and marketplaces — unlock a nationwide driver network with SLA-backed capacity, monthly invoicing and full-stack API access."
         compact
@@ -79,7 +79,7 @@ export default function Business() {
               SOC2-aligned. GDPR-compliant. Insured.
             </h2>
             <p className="text-[16px] leading-relaxed text-white/75 md:text-[18px]">
-              Cargo One meets the requirements of finance, healthcare and enterprise procurement. We're registered with the ICO, PCI-DSS compliant via Stripe, and all drivers carry minimum £10M public liability insurance.
+              CargoOne meets the requirements of finance, healthcare and enterprise procurement. We're registered with the ICO, PCI-DSS compliant via Stripe, and all drivers carry minimum £10M public liability insurance.
             </p>
             <Link
               to="/contact?topic=business"
@@ -89,7 +89,7 @@ export default function Business() {
             </Link>
           </div>
           <div className="min-h-[260px] flex-1 overflow-hidden rounded-[20px]">
-            <img src={IMG.cardTeam} alt="Cargo One team" className="h-full min-h-[260px] w-full object-cover" />
+            <img src={IMG.cardTeam} alt="CargoOne team" className="h-full min-h-[260px] w-full object-cover" />
           </div>
         </div>
       </Section>

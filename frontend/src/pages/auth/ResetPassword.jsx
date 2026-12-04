@@ -69,8 +69,8 @@ export default function ResetPassword() {
   return (
     <>
       <SEO
-        title="Reset password | Cargo One"
-        description="Set a new password for your Cargo One account."
+        title="Reset password | CargoOne"
+        description="Set a new password for your CargoOne account."
         path="/auth/reset"
       />
       <div className="min-h-screen bg-white" data-testid="reset-password-screen">

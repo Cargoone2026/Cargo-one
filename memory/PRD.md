@@ -797,3 +797,4 @@ Each future phase must start from the locked baseline.
 - 2026-12-04: guide-large-item-hero.webp v3 (brand-new white van).
 - 2026-12-04: caravan-towing + container-haulage heroes replaced (new SUV + new caravan; UK port with gantry cranes).
 - IMAGE RULE (founder): for any vehicle imagery ALWAYS use brand-new, current-model vehicles only (no old, rusty or worn vehicles). No logos/text/readable plates.
+- 2026-12-04: Brand wording tidy: Cargo One→CargoOne (seo.js + marketing + auth/Settings/DriverProfilePublic/DestinationCard), Instant Quote→Book 24/7 titles, instant/verified→a price/a quote/document-checked, driver approval wording (Drivers.jsx + driver registration email 2 sentences).

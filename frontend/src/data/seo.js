@@ -29,7 +29,7 @@ export const SERVICE_PAGES = [
     faqs: [
       { q: "Can the driver take furniture upstairs?", a: "Yes, if you say so in the job. Add the floor, whether there's a lift, and any tight stairways so drivers can plan the right help." },
       { q: "Will my furniture be protected?", a: "Mark fragile or valuable pieces in the job and say if you need blankets or wrapping. Drivers see this before they accept, so they can come prepared." },
-      { q: "Can you collect from a shop or warehouse?", a: "Yes. Add the store's address and any collection reference. Many customers use Cargo One to bring home items they've bought in store." },
+      { q: "Can you collect from a shop or warehouse?", a: "Yes. Add the store's address and any collection reference. Many customers use CargoOne to bring home items they've bought in store." },
       { q: "Do you assemble or dismantle furniture?", a: "Assembly isn't included as standard. If an item needs to be taken apart to fit through a door, it's best to do this before the driver arrives." },
       { q: "How do I know when it's delivered?", a: "You can follow the driver live on the map, and they upload photo proof of delivery when the job is done." },
     ],
@@ -137,7 +137,7 @@ export const SERVICE_PAGES = [
       { q: "How should the pallet be prepared?", a: "Shrink-wrap the goods securely, keep them within the pallet's edges, and add the weight and height when you post the job." },
       { q: "Can you deliver pallets the same day?", a: "Yes, depending on vehicle availability near the pickup. Choose ASAP for urgent loads." },
       { q: "Is my pallet delivered directly?", a: "Yes. Your pallet goes straight from collection to delivery with one driver, rather than through a pallet network hub." },
-      { q: "Can businesses book regular pallet runs?", a: "Yes. You can post jobs as often as you need. See our business page for more on using Cargo One for your company." },
+      { q: "Can businesses book regular pallet runs?", a: "Yes. You can post jobs as often as you need. See our business page for more on using CargoOne for your company." },
     ],
   },
   {
@@ -214,7 +214,7 @@ export const SERVICE_BY_SLUG = Object.fromEntries(SERVICE_PAGES.map((s) => [s.sl
 
 const PAY_FAQ = {
   q: "How do I pay?",
-  a: "You pay Cargo One's booking fee by card through Stripe to confirm the booking. It's a percentage of the driver's price, tiered by job value, and you see it before you pay. The driver's price itself is paid directly to the driver on delivery.",
+  a: "You pay CargoOne's booking fee by card through Stripe to confirm the booking. It's a percentage of the driver's price, tiered by job value, and you see it before you pay. The driver's price itself is paid directly to the driver on delivery.",
 };
 
 const cancelFaq = (what) => ({
@@ -229,12 +229,12 @@ export const BOOKING_TYPES = [
     name: "Bid Jobs",
     image: "heroSeoBoxes",
     intro:
-      "Post a scheduled job and let verified drivers send you their offers. Compare each driver's price, rating and reviews, then accept the one that suits you.",
+      "Post a scheduled job and let document-checked drivers send you their offers. Compare each driver's price, rating and reviews, then accept the one that suits you.",
     steps: [
       { title: "Post your job", body: "Add pickup, drop-off, a date and what you're moving. You can set a maximum budget if you want to." },
-      { title: "Drivers send offers", body: "Verified drivers who can do the job send you a price, often with a short message." },
+      { title: "Drivers send offers", body: "Document-checked drivers who can do the job send you a price, often with a short message." },
       { title: "Compare and accept", body: "See each driver's price, rating and number of reviews side by side, then accept the offer you want." },
-      { title: "Pay the booking fee", body: "Pay Cargo One's booking fee by card to confirm. The driver's price is paid to the driver on delivery." },
+      { title: "Pay the booking fee", body: "Pay CargoOne's booking fee by card to confirm. The driver's price is paid to the driver on delivery." },
       { title: "Track and get proof", body: "Follow your driver live on the day, chat in the app and get photo proof of delivery." },
     ],
     bestFor: [
@@ -260,8 +260,8 @@ export const BOOKING_TYPES = [
       "Set your price up front and post the job. Drivers see exactly what the job pays, and a suitable driver accepts it. No bidding and no back and forth.",
     steps: [
       { title: "Post your job with a price", body: "Add the job details and set a fixed price. We show a suggested price as a guide." },
-      { title: "A suitable driver accepts", body: "Drivers see your price up front. A verified driver whose vehicle suits the job accepts it." },
-      { title: "Pay the booking fee", body: "Pay Cargo One's booking fee by card to confirm. The driver's price is paid to the driver on delivery." },
+      { title: "A suitable driver accepts", body: "Drivers see your price up front. A document-checked driver whose vehicle suits the job accepts it." },
+      { title: "Pay the booking fee", body: "Pay CargoOne's booking fee by card to confirm. The driver's price is paid to the driver on delivery." },
       { title: "Track and get proof", body: "Follow your driver live on the day and get photo proof when it's delivered." },
     ],
     bestFor: [
@@ -281,14 +281,14 @@ export const BOOKING_TYPES = [
   },
   {
     slug: "asap-transport",
-    description: "Need it moved now? Get an instant price for ASAP Transport, book 24/7 and track a nearby driver live, with drivers available around the clock.",
+    description: "Need it moved now? Get a price for ASAP Transport, book 24/7 and track a nearby driver live, with drivers available around the clock.",
     name: "ASAP Transport",
     image: "same_day",
     intro:
-      "Need something moved now? Get an instant price, pay the booking fee, and your job is sent straight to available drivers nearby. Book 24/7, with drivers available around the clock.",
+      "Need something moved now? Get a price, pay the booking fee, and your job is sent straight to available drivers nearby. Book 24/7, with drivers available around the clock.",
     steps: [
-      { title: "Get an instant price", body: "Enter pickup, drop-off and what you're moving, then choose a vehicle. The price is shown straight away." },
-      { title: "Pay the booking fee", body: "Pay Cargo One's booking fee by card. The driver's price is paid to the driver on delivery." },
+      { title: "Get a price", body: "Enter pickup, drop-off and what you're moving, then choose a vehicle. The price is shown straight away." },
+      { title: "Pay the booking fee", body: "Pay CargoOne's booking fee by card. The driver's price is paid to the driver on delivery." },
       { title: "Nearby drivers are alerted", body: "Available drivers near the pickup are alerted first, and the search widens if needed. The first suitable driver to accept is assigned." },
       { title: "Track it live", body: "See your driver on the map from the moment they accept, through collection to drop-off." },
       { title: "Get proof of delivery", body: "The driver uploads photo proof when the job is done and you get a notification." },
@@ -310,7 +310,7 @@ export const BOOKING_TYPES = [
   },
   {
     slug: "asap-recovery",
-    description: "24/7 ASAP Recovery for breakdowns and non-runners. Get an instant price, book 24/7 and track your recovery driver live.",
+    description: "24/7 ASAP Recovery for breakdowns and non-runners. Get a price, book 24/7 and track your recovery driver live.",
     name: "ASAP Recovery",
     image: "vehicles",
     intro:
@@ -319,8 +319,8 @@ export const BOOKING_TYPES = [
     heroImage: "/images/recovery-truck-hero.webp",
     steps: [
       { title: "Tell us about the vehicle", body: "Add where the vehicle is, where it's going, and whether it runs, has keys or has wheels that won't turn." },
-      { title: "Get an instant price", body: "Choose a suitable recovery vehicle and see the price straight away." },
-      { title: "Pay the booking fee", body: "Pay Cargo One's booking fee by card. The driver's price is paid to the driver on delivery." },
+      { title: "Get a price", body: "Choose a suitable recovery vehicle and see the price straight away." },
+      { title: "Pay the booking fee", body: "Pay CargoOne's booking fee by card. The driver's price is paid to the driver on delivery." },
       { title: "Recovery drivers are alerted", body: "Recovery drivers near you are alerted first, and the search widens if needed. The first suitable driver to accept is assigned." },
       { title: "Track the recovery live", body: "Follow the recovery truck on the map, and get photos when the vehicle is dropped off." },
     ],
@@ -399,12 +399,12 @@ export const SAME_AS_CARGO_ONE_FAQ = {
 export const MARKETING_ROUTES = [
   { path: "/how-it-works", img: "heroHow", title: "How It Works | CargoOne", h1: "How it works", description: "How CargoOne works: post your job free, get quotes from document-checked drivers, pay the booking fee by card and track your driver live. Book 24/7." },
   { path: "/services", img: "heroServices", title: "Delivery Services | CargoOne", h1: "Delivery services", description: "Courier, man and van, removals, pallets, vehicle transport and recovery with CargoOne. Post your job free and choose a document-checked driver. Book 24/7." },
-  { path: "/business", img: "heroBusiness", title: "Business Accounts | CargoOne", h1: "Cargo One for Business", description: "CargoOne business accounts are coming soon. Post your jobs free today with Bid Jobs, Fixed Price Jobs, ASAP Transport or ASAP Recovery." },
-  { path: "/drivers", img: "heroDrivers", title: "Become a Driver | CargoOne", h1: "Drive with Cargo One", description: "Drive with CargoOne. Choose your jobs, set your own price on Bid Jobs and go online for ASAP Transport and ASAP Recovery. No commission on your price." },
+  { path: "/business", img: "heroBusiness", title: "Business Accounts | CargoOne", h1: "CargoOne for Business", description: "CargoOne business accounts are coming soon. Post your jobs free today with Bid Jobs, Fixed Price Jobs, ASAP Transport or ASAP Recovery." },
+  { path: "/drivers", img: "heroDrivers", title: "Become a Driver | CargoOne", h1: "Drive with CargoOne", description: "Drive with CargoOne. Choose your jobs, set your own price on Bid Jobs and go online for ASAP Transport and ASAP Recovery. No commission on your price." },
   { path: "/faq", img: "heroFaq", title: "FAQ – Booking Couriers, Man & Van and Recovery | CargoOne", h1: "Frequently asked questions", description: "Answers about CargoOne: posting jobs free, Bid Jobs, Fixed Price Jobs, ASAP Transport, ASAP Recovery, payments and document-checked drivers." },
   { path: "/contact", img: "heroContact", title: "Contact Us | CargoOne", h1: "Contact us", description: "Contact CargoOne by email at admin@cargoone.co.uk or by WhatsApp message on 07983 299049. Customer support, driver support and business enquiries." },
   { path: "/trust-safety", img: "heroTrust", title: "Trust & Safety | CargoOne", h1: "Trust & Safety", description: "How CargoOne keeps jobs safe: document-checked drivers, secure card payments by Stripe, live tracking, photo proof of delivery and careful data handling." },
-  { path: "/about", img: "heroAbout", title: "About CargoOne – UK Courier, Removals & Recovery Marketplace", h1: "About Cargo One", description: "About CargoOne, the UK marketplace for courier, man and van, removals, vehicle transport and recovery. Post jobs free and choose document-checked drivers." },
+  { path: "/about", img: "heroAbout", title: "About CargoOne – UK Courier, Removals & Recovery Marketplace", h1: "About CargoOne", description: "About CargoOne, the UK marketplace for courier, man and van, removals, vehicle transport and recovery. Post jobs free and choose document-checked drivers." },
   { path: "/terms", title: "Terms & Conditions", h1: "Terms & Conditions", description: "CargoOne Terms & Conditions." },
   { path: "/privacy", title: "Privacy Policy", h1: "Privacy Policy", description: "CargoOne Privacy Policy." },
   { path: "/cookies", title: "Cookie Policy", h1: "Cookie Policy", description: "CargoOne Cookie Policy." },
@@ -415,9 +415,9 @@ export const MARKETING_ROUTES = [
 export function serviceSeo(service) {
   return {
     path: `/services/${service.slug}`,
-    title: `${service.name} – Instant Quote | Cargo One`,
-    h1: `${service.name} – instant quote`,
-    description: `${service.intro.split(". ")[0].replace(/\.$/, "")}. Get an instant quote and book a verified UK driver with live tracking.`,
+    title: `${service.name} – Book 24/7 | CargoOne`,
+    h1: `${service.name} – book 24/7`,
+    description: `${service.intro.split(". ")[0].replace(/\.$/, "")}. Get a quote and book a document-checked UK driver with live tracking.`,
   };
 }
 
@@ -431,7 +431,7 @@ export function serviceJsonLd(service) {
       serviceType: service.name,
       description: service.intro,
       url,
-      provider: { "@type": "Organization", name: "Cargo One", url: SITE_URL },
+      provider: { "@type": "Organization", name: "CargoOne", url: SITE_URL },
       areaServed: { "@type": "Country", name: "United Kingdom" },
     },
     {
@@ -454,8 +454,8 @@ export function serviceJsonLd(service) {
 export function bookingTypeSeo(type) {
   return {
     path: `/how-it-works/${type.slug}`,
-    title: `${type.name} – How Booking Works | Cargo One`,
-    h1: `${type.name} on Cargo One`,
+    title: `${type.name} – How Booking Works | CargoOne`,
+    h1: `${type.name} on CargoOne`,
     description: type.description || `${type.intro.split(". ")[0].replace(/\.$/, "")}. See how it works, who it suits, and how payment works.`,
   };
 }
@@ -510,7 +510,7 @@ export const DRIVER_DOCUMENTS = [
 
 export const DRIVER_PAY_STEPS = [
   "You set your price on Bid Jobs, or see the price before you accept Fixed Price Jobs and ASAP offers.",
-  "The customer pays Cargo One's booking fee by card to confirm the booking.",
+  "The customer pays CargoOne's booking fee by card to confirm the booking.",
   "The customer pays your price directly to you on delivery, unless the booking screen says otherwise.",
   DRIVER_PAY_LINE,
 ];
@@ -522,7 +522,7 @@ const DRIVER_PAY_FAQ = {
 
 const DRIVER_DOCS_FAQ = {
   q: "What do I need to sign up?",
-  a: "Register as a driver and upload your driving licence, insurance, V5C vehicle registration, vehicle photos, a profile photo and proof of address. Cargo One reviews each document and your account is activated once they're all approved.",
+  a: "Register as a driver and upload your driving licence, insurance, V5C vehicle registration, vehicle photos, a profile photo and proof of address. CargoOne reviews each document and your account is activated once they're all approved.",
 };
 
 export const DRIVER_TYPES = [
@@ -547,11 +547,11 @@ export const DRIVER_TYPES = [
     name: "Self-Employed Drivers",
     h1: "Self-employed courier work",
     image: "heroDrivers",
-    intro: "Work for yourself with Cargo One. Choose your hours, set your own prices on Bid Jobs, and go online for ASAP work when it suits you.",
+    intro: "Work for yourself with CargoOne. Choose your hours, set your own prices on Bid Jobs, and go online for ASAP work when it suits you.",
     vehicles: ["Motorcycle Courier", "Small Van", "Long Wheelbase Van", "Luton Van", "Recovery Truck", "7.5 Tonne Lorry"],
     suits: ["Independent couriers", "Drivers building their own transport business", "Part-time drivers fitting work around other commitments", "Drivers who prefer to set their own prices"],
     faqs: [
-      { q: "Am I employed by Cargo One?", a: "No. Drivers on Cargo One are independent and responsible for their own vehicle, licence, insurance, tax and legal compliance, as set out in our Terms." },
+      { q: "Am I employed by CargoOne?", a: "No. Drivers on CargoOne are independent and responsible for their own vehicle, licence, insurance, tax and legal compliance, as set out in our Terms." },
       { q: "Can I choose my own hours?", a: "Yes. Go online in Live Mode when you want ASAP offers and go offline when you're done. Scheduled jobs are ones you choose to bid on or accept." },
       { q: "Who sets the price?", a: "On Bid Jobs you send your own price. On Fixed Price Jobs and ASAP offers you see the price before you accept." },
       DRIVER_DOCS_FAQ,
@@ -600,8 +600,8 @@ export const DRIVER_TYPES = [
     vehicles: ["7.5 Tonne Lorry", "18 Tonne Lorry", "Curtain Side Vehicle", "Articulated HGV", "Hiab Crane Vehicle", "Refrigerated Vehicle"],
     suits: ["Owner-operators with a rigid or artic", "Hiab and crane operators", "Hauliers filling return loads", "Refrigerated vehicle operators"],
     faqs: [
-      { q: "What licence do I need?", a: "The licence category for the vehicle you drive. Upload your driving licence when you sign up and Cargo One reviews it with your other documents." },
-      { q: "Can I use Cargo One for return loads?", a: "Yes. Scheduled Bid Jobs and Fixed Price Jobs show the route before you bid or accept, so you can pick work that fits your journey." },
+      { q: "What licence do I need?", a: "The licence category for the vehicle you drive. Upload your driving licence when you sign up and CargoOne reviews it with your other documents." },
+      { q: "Can I use CargoOne for return loads?", a: "Yes. Scheduled Bid Jobs and Fixed Price Jobs show the route before you bid or accept, so you can pick work that fits your journey." },
       { q: "Do customers give load details?", a: "Customers add what they're moving, with weights, sizes and access notes where they can. Check these before you bid." },
       DRIVER_DOCS_FAQ,
       DRIVER_PAY_FAQ,
@@ -853,7 +853,7 @@ export const DRIVER_CITIES = [
     { q: "Can I take jobs over the Severn bridges?", a: "Yes. Runs between Cardiff and Bristol along the M4 are common routes. You choose which jobs to take." }),
   city("belfast", "Belfast", "Northern Ireland", [], ["Belfast Harbour", "the Titanic Quarter", "Duncrue", "Boucher Road"], ["M1", "M2", "A2", "the Westlink"],
     "Belfast work covers the harbour, city and routes out along the M1 and M2 to Lisburn, Newtownabbey and beyond.",
-    { q: "Can I drive for Cargo One in Northern Ireland?", a: "Yes. Sign up with your documents in the usual way. Once they're approved you can go online and take jobs around Belfast and across Northern Ireland." }),
+    { q: "Can I drive for CargoOne in Northern Ireland?", a: "Yes. Sign up with your documents in the usual way. Once they're approved you can go online and take jobs around Belfast and across Northern Ireland." }),
   city("coventry", "Coventry", "the West Midlands", ["Birmingham", "Leicester", "Nottingham"], ["Coventry city centre", "Ansty Park", "Ryton", "Whitley"], ["A45", "A46", "M6", "M69"],
     "Coventry sits between the M6, M69 and A45, close to Birmingham and Leicester.",
     { q: "Is Coventry a good base for Midlands work?", a: "Coventry is close to the M6, M69 and A45, so Midlands jobs are within reach. You choose which jobs to bid on or accept." }),
@@ -881,7 +881,7 @@ export const DRIVER_CITY_BY_NAME = Object.fromEntries(DRIVER_CITIES.map((c) => [
 export function cityFaqs(c) {
   const nearby = c.nearby.length ? `, and runs to places like ${c.nearby.slice(0, 3).join(", ")}` : "";
   return [
-    { q: `Can I drive for Cargo One in ${c.name}?`, a: `Yes. Once your documents are approved you can go online in Live Mode in ${c.name} and across ${c.region}, and bid on or accept scheduled jobs.` },
+    { q: `Can I drive for CargoOne in ${c.name}?`, a: `Yes. Once your documents are approved you can go online in Live Mode in ${c.name} and across ${c.region}, and bid on or accept scheduled jobs.` },
     { q: `What kind of jobs can I take around ${c.name}?`, a: `Customers can post jobs anywhere in and around ${c.name}, including ${c.areas.slice(0, 3).join(", ")}. Work includes ASAP Transport, ASAP Recovery, Bid Jobs and Fixed Price Jobs${nearby}.` },
     c.localFaq,
     DRIVER_DOCS_FAQ,
@@ -892,19 +892,19 @@ export function cityFaqs(c) {
 export function driverTypeSeo(d) {
   return {
     path: `/drivers/${d.slug}`,
-    title: d.seoTitle || `${d.h1} | Drive with Cargo One`,
+    title: d.seoTitle || `${d.h1} | Drive with CargoOne`,
     h1: d.h1,
-    description: d.seoDescription || `${d.intro.split(". ")[0].replace(/\.$/, "")}. Sign up to drive with Cargo One.`,
+    description: d.seoDescription || `${d.intro.split(". ")[0].replace(/\.$/, "")}. Sign up to drive with CargoOne.`,
   };
 }
 
 export function driverCitySeo(c) {
   return {
     path: `/drivers/jobs/${c.slug}`,
-    title: `Courier & Driver Jobs in ${c.name} | Cargo One`,
+    title: `Courier & Driver Jobs in ${c.name} | CargoOne`,
     h1: `Courier jobs in ${c.name}`,
     intro: `Find courier, delivery and recovery work in ${c.name} and across ${c.region}. ${c.note}`,
-    description: `Drive with Cargo One in ${c.name} and ${c.region}: ASAP Transport and ASAP Recovery 24/7 in Live Mode, plus Bid Jobs and Fixed Price Jobs.`,
+    description: `Drive with CargoOne in ${c.name} and ${c.region}: ASAP Transport and ASAP Recovery 24/7 in Live Mode, plus Bid Jobs and Fixed Price Jobs.`,
   };
 }
 
@@ -1099,9 +1099,9 @@ export function serviceCitySeo(service, c) {
   const { areas } = localService(service, c);
   return {
     path: `/services/${service.slug}/${c.slug}`,
-    title: `${service.name} in ${c.name} – Instant Quote | Cargo One`,
-    h1: `${service.name} in ${c.name} – instant quote`,
-    description: `${service.name} in ${c.name}, including ${list(areas.slice(0, 2))}. Get an instant quote, book a verified driver and track it live.`,
+    title: `${service.name} in ${c.name} – Book 24/7 | CargoOne`,
+    h1: `${service.name} in ${c.name} – book 24/7`,
+    description: `${service.name} in ${c.name}, including ${list(areas.slice(0, 2))}. Get a quote, book a document-checked driver and track it live.`,
   };
 }
 
@@ -1126,10 +1126,10 @@ export function cityHubFaqs(c) {
 export function cityHubSeo(c) {
   return {
     path: `/couriers/${c.slug}`,
-    title: `Couriers & Man and Van in ${c.name} – Instant Quote | Cargo One`,
+    title: `Couriers & Man and Van in ${c.name} – Book 24/7 | CargoOne`,
     h1: `Couriers and man and van in ${c.name}`,
-    intro: `${c.character} Get an instant quote for any job in ${c.name} and ${c.region}, book 24/7, and track your verified driver live.`,
-    description: `Couriers, man and van, removals, recovery and more in ${c.name} and ${c.region}. Instant quote, book 24/7 and track your driver live.`,
+    intro: `${c.character} Get a quote for any job in ${c.name} and ${c.region}, book 24/7, and track your document-checked driver live.`,
+    description: `Couriers, man and van, removals, recovery and more in ${c.name} and ${c.region}. Get a quote, book 24/7 and track your driver live.`,
   };
 }
 
@@ -1139,9 +1139,9 @@ export function cityHubJsonLd(c, faqs) {
 
 export const COURIERS_INDEX_SEO = {
   path: "/couriers",
-  title: "Couriers & Man and Van by City | Cargo One",
+  title: "Couriers & Man and Van by City | CargoOne",
   h1: "Couriers and man and van by city",
-  description: "Find couriers, man and van, removals and vehicle recovery in major UK cities. Instant quote, book 24/7 and track your driver live.",
+  description: "Find couriers, man and van, removals and vehicle recovery in major UK cities. Get a quote, book 24/7 and track your driver live.",
 };
 
 // ---------- SEO Phase 3 · Batch 2: extra national service pages (/services/{slug}) ----------
@@ -1258,7 +1258,7 @@ export const EXTRA_SERVICE_PAGES = [
       { q: "How do I list everything?", a: "Add the main items, the number of boxes and the floors at each end. Photos help drivers judge the vehicle and help needed." },
       { q: "Is there a lift or loading bay?", a: "Say so in the job, along with any building rules or booking times for lifts and loading bays." },
       { q: "Do you pack IT equipment?", a: "Packing isn't included as standard. Back up data, pack and label equipment before the driver arrives." },
-      { q: "Can I use a business account?", a: "See our business page for more on using Cargo One for your company." },
+      { q: "Can I use a business account?", a: "See our business page for more on using CargoOne for your company." },
     ],
   },
   {
@@ -1411,7 +1411,7 @@ export const EXTRA_SERVICE_PAGES = [
       { q: "Can I book regular runs?", a: "Yes. You can post jobs as often as you need." },
       { q: "Can my customers track the delivery?", a: "You can follow the driver live and get photo proof of delivery to share." },
       { q: "Can I book a delivery for today?", a: "Yes. Choose ASAP and your job goes to nearby drivers who are online." },
-      { q: "Do you offer business accounts?", a: "See our business page for more on using Cargo One for your company." },
+      { q: "Do you offer business accounts?", a: "See our business page for more on using CargoOne for your company." },
       { q: "Can you collect from a warehouse?", a: "Yes. Add the warehouse address, loading times and any reference." },
     ],
   },
@@ -1447,7 +1447,7 @@ export const EXTRA_SERVICE_PAGES = [
     },
     faqs: [
       { q: "What should I include in the job?", a: "Mention access, stairs and weight in the job so suitable drivers can quote. Add measurements and photos of the route if you can." },
-      { q: "Are your drivers specialist piano movers?", a: "Cargo One drivers are verified courier and van drivers, not specialist piano movers. Describe the piano and access fully so drivers can decide whether the job suits them." },
+      { q: "Are your drivers specialist piano movers?", a: "CargoOne drivers are document-checked courier and van drivers, not specialist piano movers. Describe the piano and access fully so drivers can decide whether the job suits them." },
       { q: "Can you move a grand piano?", a: "Describe it in the job, with its size, weight and access. Drivers can then decide whether they have a suitable vehicle and team." },
       { q: "Will the piano need tuning after the move?", a: "Pianos are often retuned after a move. That isn't part of the delivery, so arrange it separately." },
     ],
@@ -1517,7 +1517,7 @@ export const EXTRA_SERVICE_PAGES = [
     },
     faqs: [
       { q: "What should I include in the job?", a: "Mention access, stairs and weight in the job so suitable drivers can quote. Photos of the route to the garden help too." },
-      { q: "Are your drivers specialist hot tub movers?", a: "Cargo One drivers are verified courier and transport drivers, not specialist hot tub movers. Describe the tub and access fully so drivers can decide whether the job suits them." },
+      { q: "Are your drivers specialist hot tub movers?", a: "CargoOne drivers are document-checked courier and transport drivers, not specialist hot tub movers. Describe the tub and access fully so drivers can decide whether the job suits them." },
       { q: "Will the driver connect the hot tub?", a: "No. Electrical connection should be done by a qualified person once the tub is in place." },
       { q: "Can you lift a hot tub over a fence?", a: "Say so in the job and describe the space. Some drivers may have a vehicle with a crane, such as a Hiab, and can quote if it suits them." },
     ],
@@ -1613,9 +1613,9 @@ export function extraServiceSeo(service) {
   const first = service.intro.split(". ")[0].replace(/\.$/, "");
   return {
     ...seo,
-    title: service.title || fit(60, seo.title, `${service.name} | Cargo One`),
+    title: service.title || fit(60, seo.title, `${service.name} | CargoOne`),
     ...(service.h1 ? { h1: service.h1 } : {}),
-    description: service.description || fit(155, seo.description, `${first}. Instant quote and live tracking.`, `${first}.`),
+    description: service.description || fit(155, seo.description, `${first}. Get a quote and track it live.`, `${first}.`),
   };
 }
 // Batch 2 services that also get service×place pages (Wave 1 cities + Phase 3 places).
@@ -2535,15 +2535,15 @@ export function placeServiceSeo(service, c) {
   const { areas } = placeService(service, c);
   return {
     path: `/services/${service.slug}/${c.slug}`,
-    title: fit(60, `${service.name} in ${c.name} – Instant Quote | Cargo One`, `${service.name} in ${c.name} | Cargo One`, `${service.name} in ${c.name}`),
-    h1: `${service.name} in ${c.name} – instant quote`,
-    description: fit(155, `${service.name} in ${c.name}, including ${list(areas.slice(0, 2))}. Get an instant quote, book a verified driver and track it live.`, `${service.name} in ${c.name}, including ${areas[0]}. Get an instant quote, book a verified driver and track it live.`, `${service.name} in ${c.name}. Get an instant quote, book a verified driver and track it live.`),
+    title: fit(60, `${service.name} in ${c.name} – Book 24/7 | CargoOne`, `${service.name} in ${c.name} | CargoOne`, `${service.name} in ${c.name}`),
+    h1: `${service.name} in ${c.name} – book 24/7`,
+    description: fit(155, `${service.name} in ${c.name}, including ${list(areas.slice(0, 2))}. Get a quote, book a document-checked driver and track it live.`, `${service.name} in ${c.name}, including ${areas[0]}. Get a quote, book a document-checked driver and track it live.`, `${service.name} in ${c.name}. Get a quote, book a document-checked driver and track it live.`),
   };
 }
 
 export function placeHubSeo(c) {
   const seo = cityHubSeo(c);
-  return { ...seo, title: fit(60, seo.title, `Couriers & Man and Van in ${c.name} | Cargo One`, `Couriers in ${c.name} | Cargo One`), description: fit(155, seo.description, `Couriers, man and van, removals and recovery in ${c.name}. Instant quote, book 24/7 and track your driver live.`) };
+  return { ...seo, title: fit(60, seo.title, `Couriers & Man and Van in ${c.name} | CargoOne`, `Couriers in ${c.name} | CargoOne`), description: fit(155, seo.description, `Couriers, man and van, removals and recovery in ${c.name}. Get a quote, book 24/7 and track your driver live.`) };
 }
 
 export function placeHubFaqs(c) {
@@ -2711,10 +2711,10 @@ export const LONDON_BOROUGH_SERVICES = ["man-and-van", "house-removals", "vehicl
 export function boroughSeo(b) {
   return {
     path: `/couriers/london/${b.slug}`,
-    title: fit(60, `Couriers & Man and Van in ${b.name}, London – Instant Quote | Cargo One`, `Couriers & Man and Van in ${b.name}, London | Cargo One`, `Couriers in ${b.name}, London | Cargo One`),
+    title: fit(60, `Couriers & Man and Van in ${b.name}, London – Book 24/7 | CargoOne`, `Couriers & Man and Van in ${b.name}, London | CargoOne`, `Couriers in ${b.name}, London | CargoOne`),
     h1: `Couriers and man and van in ${b.name}`,
-    intro: `${b.character} Get an instant quote for any job in ${b.name}, book 24/7, and track your verified driver live.`,
-    description: `Couriers, man and van, removals and recovery in ${b.name}, including ${list(b.districts.slice(0, 2))}. Instant quote, book 24/7 and track your driver live.`,
+    intro: `${b.character} Get a quote for any job in ${b.name}, book 24/7, and track your document-checked driver live.`,
+    description: `Couriers, man and van, removals and recovery in ${b.name}, including ${list(b.districts.slice(0, 2))}. Get a quote, book 24/7 and track your driver live.`,
   };
 }
 
@@ -2736,10 +2736,10 @@ export function boroughJsonLd(b, faqs) {
 
 export const LONDON_AREAS_SEO = {
   path: LONDON_AREAS_PATH,
-  title: "London Couriers & Man and Van by Borough | Cargo One",
+  title: "London Couriers & Man and Van by Borough | CargoOne",
   h1: "Couriers and man and van across London",
-  intro: "Find local pages for London boroughs, from Croydon and Bromley to Barnet, Enfield and Hillingdon. Get an instant quote, book 24/7 and track your driver live.",
-  description: "Couriers, man and van, removals and recovery in London boroughs including Croydon, Barnet, Ealing and Newham. Instant quote and live tracking.",
+  intro: "Find local pages for London boroughs, from Croydon and Bromley to Barnet, Enfield and Hillingdon. Get a quote, book 24/7 and track your driver live.",
+  description: "Couriers, man and van, removals and recovery in London boroughs including Croydon, Barnet, Ealing and Newham. Get a quote and track it live.",
 };
 
 export const LONDON_AREAS_FAQS = [
@@ -2766,7 +2766,7 @@ const COST_FACTORS_FAQ = { q: "Why don't you publish a price list?", a: "Every j
 const GUIDES_BASE = [
   {
     slug: "how-much-does-furniture-delivery-cost", image: "furniture",
-    title: "How Much Does Furniture Delivery Cost? | Cargo One",
+    title: "How Much Does Furniture Delivery Cost? | CargoOne",
     h1: "How much does furniture delivery cost?",
     description: "The factors that affect the cost of furniture delivery, from size and distance to stairs, timing and vehicle, and how to get a price for your job.",
     intro: "There's no single price for furniture delivery, because no two jobs are the same. A bedside table across town and a corner sofa up three flights of stairs are very different jobs. This guide explains the factors that shape the cost, so you know what drivers are pricing and how to describe your job to get an accurate quote.",
@@ -2778,7 +2778,7 @@ const GUIDES_BASE = [
       { h: "Vehicle type", p: ["Small items fit in a small van, while large or multiple items need a long wheelbase or Luton van. Very heavy pieces may need a van with a tail lift. The vehicle needed is one of the main things that sets the price, which is why accurate sizes matter."] },
       { h: "Timing and urgency", p: ["If you need something moved today, ASAP Transport sends your job to nearby drivers who are online. If you can wait, scheduling ahead gives drivers time to fit your job around others. Weekends, bank holidays and the end of the month can be busier, so flexible dates can help."] },
       { h: "Assembly, packing and extras", p: ["Dismantling, reassembly and packing are not included as standard. If an item needs taking apart to get it out of the room, do this before the driver arrives or mention it in the job. Wrapping items in blankets or bubble wrap protects them and reduces the chance of damage."] },
-      { h: "How to get a price for your job", p: ["Enter your pickup, drop-off and items to see an instant price. You can also post the job as a Bid Job and drivers send you their own quotes, or set your own price with a Fixed Price Job and let drivers accept it. Whichever you choose, you can follow your driver live and get photo proof of delivery."] },
+      { h: "How to get a price for your job", p: ["Enter your pickup, drop-off and items to see a price. You can also post the job as a Bid Job and drivers send you their own quotes, or set your own price with a Fixed Price Job and let drivers accept it. Whichever you choose, you can follow your driver live and get photo proof of delivery."] },
     ],
     faqs: [
       COST_FACTORS_FAQ,
@@ -2789,7 +2789,7 @@ const GUIDES_BASE = [
   },
   {
     slug: "how-much-does-car-transport-cost", image: "vehicles",
-    title: "How Much Does Car Transport Cost? | Cargo One",
+    title: "How Much Does Car Transport Cost? | CargoOne",
     h1: "How much does car transport cost?",
     description: "What affects the cost of moving a car on a transporter: distance, vehicle size, whether it runs, open or enclosed transport, access and timing.",
     intro: "Car transport prices vary widely because every vehicle and journey is different. A small hatchback that drives onto a trailer is a simpler job than a low sports car that needs an enclosed trailer, or a non-runner that has to be winched. This guide explains what drivers consider when they price a car move.",
@@ -2801,7 +2801,7 @@ const GUIDES_BASE = [
       { h: "Access at collection and delivery", p: ["Transporters and recovery trucks need space to load. Narrow lanes, low bridges, tight car parks and underground garages can make collection harder. Tell drivers about:"], list: ["Height limits in car parks", "Whether the car is in a garage, driveway or on the street", "Whether the road is wide enough for a large vehicle", "Gate codes, keys and contact details at each end"] },
       { h: "Timing and urgency", p: ["Urgent jobs, such as moving a car that's broken down, can be booked 24/7 as ASAP Recovery. Planned moves, such as collecting a car you've bought, can be scheduled for a date that suits you. Flexible dates give drivers more chance to fit your car in."] },
       { h: "Collecting from dealers and auctions", p: ["If the car is at a dealer or auction, add the collection address, opening hours and any release paperwork the site needs. Delays at the gate can add time to the job, so having everything ready helps."] },
-      { h: "How to get a price", p: ["Enter the collection and delivery addresses and the vehicle details to see an instant price. You can also post your car as a Bid Job, where approved drivers with suitable vehicles send quotes, or set your own price as a Fixed Price Job. Once a driver accepts, you can follow the car on the map and get photo proof at delivery."] },
+      { h: "How to get a price", p: ["Enter the collection and delivery addresses and the vehicle details to see a price. You can also post your car as a Bid Job, where approved drivers with suitable vehicles send quotes, or set your own price as a Fixed Price Job. Once a driver accepts, you can follow the car on the map and get photo proof at delivery."] },
     ],
     faqs: [
       COST_FACTORS_FAQ,
@@ -2812,7 +2812,7 @@ const GUIDES_BASE = [
   },
   {
     slug: "how-much-do-house-removals-cost", image: "house_moves",
-    title: "How Much Do House Removals Cost? | Cargo One",
+    title: "How Much Do House Removals Cost? | CargoOne",
     h1: "How much do house removals cost?",
     description: "The factors behind house removal costs: how much you're moving, distance, access, number of movers, vehicle size and moving date.",
     intro: "The cost of a house move depends on what you're moving, how far it's going and how easy it is to load and unload. Two homes with the same number of bedrooms can need very different moves. This guide sets out the factors that matter, so you can describe your move clearly and get an accurate price.",
@@ -2824,7 +2824,7 @@ const GUIDES_BASE = [
       { h: "Vehicle size", p: ["The vehicle is matched to the volume of your belongings. Choosing one that's too small can mean extra trips. Choosing the right size from the start keeps the move simple. Lorries and vans with tail lifts can help with very heavy items."] },
       { h: "Moving date and time", p: ["Fridays, weekends, the end of the month and school holidays are often busy. If you can move midweek or have flexible dates, drivers have more chance to fit you in. You can book ahead as soon as you know your date."] },
       { h: "Packing and extra services", p: ["Packing, dismantling furniture and reassembly are not included as standard. Having everything packed, labelled and ready before the driver arrives saves time. Clearly mark fragile boxes and keep essentials, like documents, chargers and medicines, with you."] },
-      { h: "How to get a price for your move", p: ["Enter your addresses and list your items to see an instant price. For larger moves, you can post the job as a Bid Job and approved drivers with suitable vehicles can send quotes. Or set your own price with a Fixed Price Job. On the day, you can follow your driver live."] },
+      { h: "How to get a price for your move", p: ["Enter your addresses and list your items to see a price. For larger moves, you can post the job as a Bid Job and approved drivers with suitable vehicles can send quotes. Or set your own price with a Fixed Price Job. On the day, you can follow your driver live."] },
     ],
     faqs: [
       COST_FACTORS_FAQ,
@@ -2835,7 +2835,7 @@ const GUIDES_BASE = [
   },
   {
     slug: "house-move-checklist", image: "heroSeoBoxes",
-    title: "House Move Checklist: What to Do and When | Cargo One",
+    title: "House Move Checklist: What to Do and When | CargoOne",
     h1: "House move checklist",
     description: "A practical house move checklist: what to sort before moving day, how to pack, what to do on the day, and what to check once you're in.",
     intro: "Moving home is easier when you break it into steps. This checklist covers the main jobs to do in the weeks before your move, on moving day and once you've arrived. Use it alongside your own plans, and tick things off as you go.",
@@ -2846,7 +2846,7 @@ const GUIDES_BASE = [
       { h: "The day before", p: ["Finish packing and make sure every box is sealed and labelled. Clear a path through the house so items can be carried out easily. If you need to reserve a parking space, check it's in place. Charge your phone so you can follow your driver live on the day."] },
       { h: "On moving day", p: ["Be ready for the driver to arrive and show them what's going and what's staying. Point out fragile items and heavy boxes. Before the van leaves, walk through every room, cupboard, loft and garden shed to check nothing is left behind."], list: ["Take meter readings at the old property", "Lock windows and doors and hand back keys", "Follow your driver on the map and meet them at the new address", "Direct boxes to the right rooms as they come in"] },
       { h: "Once you've moved in", p: ["Take meter readings at the new property and check the heating, hot water and smoke alarms work. Unpack the essentials box first and make up beds early so you can rest. Check items for damage as you unpack and raise anything straight away."] },
-      { h: "Booking the right move", p: ["For a small flat or a few items, a man and van is often enough. For a whole house, choose a larger van or lorry and say how many people you need. You can get an instant price, post a Bid Job to receive quotes from approved drivers, or set your own price with a Fixed Price Job."] },
+      { h: "Booking the right move", p: ["For a small flat or a few items, a man and van is often enough. For a whole house, choose a larger van or lorry and say how many people you need. You can get a price, post a Bid Job to receive quotes from approved drivers, or set your own price with a Fixed Price Job."] },
     ],
     faqs: [
       { q: "When should I start packing?", a: "Start two to three weeks before with rooms you use least, then pack the rest in the final week. Leave daily essentials until the last day." },
@@ -2857,7 +2857,7 @@ const GUIDES_BASE = [
   },
   {
     slug: "how-to-collect-a-marketplace-or-ebay-purchase", image: "auction_marketplace",
-    title: "How to Collect a Marketplace or eBay Purchase | Cargo One",
+    title: "How to Collect a Marketplace or eBay Purchase | CargoOne",
     h1: "How to collect a marketplace or eBay purchase",
     description: "How to arrange collection of an item bought on eBay, Facebook Marketplace or Gumtree: agreeing with the seller, measuring, staying safe and booking.",
     intro: "Buying second-hand online is a great way to find furniture, appliances and more, but many listings are collection only. If you don't have a suitable vehicle, you can book a driver to collect it for you. This guide explains how to arrange a smooth collection and avoid common problems.",
@@ -2879,15 +2879,15 @@ const GUIDES_BASE = [
   },
   {
     slug: "how-to-choose-a-courier-or-man-and-van", image: "heroServices",
-    title: "How to Choose a Courier or Man and Van | Cargo One",
+    title: "How to Choose a Courier or Man and Van | CargoOne",
     h1: "How to choose a courier or man and van",
     description: "What to look for when choosing a courier or man and van: the right vehicle, clear pricing, driver checks, tracking, proof of delivery and reviews.",
     intro: "Whether you're moving a sofa, sending documents or clearing a flat, choosing the right driver makes the job easier. This guide covers what to look for, what to ask and how to describe your job so you get the right vehicle and a clear price.",
     sections: [
       { h: "Courier or man and van?", p: ["A courier service is usually best for parcels, documents and smaller items that just need moving from A to B. A man and van suits bulky items, furniture and small moves where you need help carrying. For whole house moves, look at removals with a larger vehicle and more people."] },
       { h: "Match the vehicle to the job", p: ["The right vehicle avoids extra trips and wasted cost. Small vans suit a few boxes or a single item. Long wheelbase and Luton vans suit furniture and flat moves. Vans with tail lifts help with heavy items, and lorries suit large house moves or pallets. Give accurate sizes so the vehicle fits first time."] },
-      { h: "Look for clear pricing", p: ["You should know the price before you book. Be clear about what's included, such as help carrying, waiting time and extra stops. On Cargo One, you see a price for your job when you enter the details, or you can compare quotes from approved drivers with a Bid Job."] },
-      { h: "Check the driver is verified", p: ["Drivers should be checked before they can take jobs. On Cargo One, drivers upload their documents and are reviewed before their account is activated, and you can see who's coming once a driver accepts."] },
+      { h: "Look for clear pricing", p: ["You should know the price before you book. Be clear about what's included, such as help carrying, waiting time and extra stops. On CargoOne, you see a price for your job when you enter the details, or you can compare quotes from approved drivers with a Bid Job."] },
+      { h: "Check the driver is document-checked", p: ["Drivers should be checked before they can take jobs. On CargoOne, drivers upload their documents and are reviewed before their account is activated, and you can see who's coming once a driver accepts."] },
       { h: "Tracking and proof of delivery", p: ["Live tracking means you know when your driver is on the way, and photo proof of delivery shows the item arrived safely. Both are useful when you're sending something to someone else or can't be there yourself."] },
       { h: "Questions to ask before you book", p: ["A few questions can avoid problems on the day:"], list: ["Will the driver help carry, or do I need to help?", "Is the vehicle big enough for everything?", "What happens if there are stairs or no parking?", "Can the driver bring blankets and straps for fragile items?"] },
       { h: "Describe your job well", p: ["The better your description, the smoother the job. Add sizes, weights, floor levels, parking details and photos. Mention anything fragile or valuable, and check whether you need your own insurance for very valuable items."] },
@@ -2902,7 +2902,7 @@ const GUIDES_BASE = [
   },
   {
     slug: "what-to-do-if-your-car-breaks-down", image: "/images/recovery-truck-hero.webp",
-    title: "What to Do If Your Car Breaks Down | Cargo One",
+    title: "What to Do If Your Car Breaks Down | CargoOne",
     h1: "What to do if your car breaks down",
     description: "Safety first: get to a safe place, switch on hazard lights and call 999 if you're in danger. Then how to arrange recovery with ASAP Recovery.",
     intro: "A breakdown can be stressful, but your safety comes first. Before you think about recovery, make sure you and your passengers are safe. If anyone is in danger, call 999 straight away. Once everyone is safe, you can arrange for your vehicle to be recovered. This guide explains what to do, step by step.",
@@ -2925,7 +2925,7 @@ const GUIDES_BASE = [
   },
   {
     slug: "how-to-transport-a-non-running-car", image: "/images/recovery-truck-hero.webp",
-    title: "How to Transport a Non-Running Car | Cargo One",
+    title: "How to Transport a Non-Running Car | CargoOne",
     h1: "How to transport a non-running car",
     description: "How to move a car that won't start or drive: describing the fault, access for loading, winches and recovery vehicles, paperwork and booking.",
     intro: "A car that won't start or can't be driven still needs to get to a garage, a new owner or a scrapyard. Moving a non-runner takes a little more planning than a car that drives onto a trailer, but with the right details the job is straightforward. This guide explains what to prepare.",
@@ -2947,7 +2947,7 @@ const GUIDES_BASE = [
   },
   {
     slug: "moving-a-static-or-touring-caravan", image: "caravans",
-    title: "Moving a Static or Touring Caravan | Cargo One",
+    title: "Moving a Static or Touring Caravan | CargoOne",
     h1: "Moving a static or touring caravan",
     description: "How to prepare for moving a touring or static caravan: sizes and weights, roadworthiness, site access, park rules, wide loads and booking.",
     intro: "Caravans come in very different sizes, from small touring caravans to large static holiday homes. Each needs a different kind of move. This guide explains what to check and prepare, so drivers with suitable vehicles can plan the job properly.",
@@ -2969,7 +2969,7 @@ const GUIDES_BASE = [
   },
   {
     slug: "shipping-container-transport-guide", image: "shipping_containers",
-    title: "Shipping Container Transport Guide | Cargo One",
+    title: "Shipping Container Transport Guide | CargoOne",
     h1: "Shipping container transport guide",
     description: "How to plan a shipping or storage container move: sizes, weight, site access, ground conditions, crane unloading and booking a suitable vehicle.",
     intro: "Shipping and storage containers are popular for farms, building sites, businesses and homes. Moving one takes the right vehicle and a site that's ready for it. This guide explains what to check before you book, so the delivery goes smoothly.",
@@ -2991,10 +2991,10 @@ const GUIDES_BASE = [
   },
   {
     slug: "bid-jobs-vs-fixed-price-jobs", image: "heroHow",
-    title: "Bid Jobs vs Fixed Price Jobs: Which to Choose | Cargo One",
+    title: "Bid Jobs vs Fixed Price Jobs: Which to Choose | CargoOne",
     h1: "Bid Jobs vs Fixed Price Jobs: which should you choose?",
-    description: "The difference between Bid Jobs and Fixed Price Jobs on Cargo One, when each works best, and when to use ASAP Transport or ASAP Recovery instead.",
-    intro: "Cargo One gives you four ways to book: ASAP Transport, ASAP Recovery, Bid Jobs and Fixed Price Jobs. For planned jobs, the main choice is between Bid Jobs and Fixed Price Jobs. This guide explains how each one works and which suits different situations.",
+    description: "The difference between Bid Jobs and Fixed Price Jobs on CargoOne, when each works best, and when to use ASAP Transport or ASAP Recovery instead.",
+    intro: "CargoOne gives you four ways to book: ASAP Transport, ASAP Recovery, Bid Jobs and Fixed Price Jobs. For planned jobs, the main choice is between Bid Jobs and Fixed Price Jobs. This guide explains how each one works and which suits different situations.",
     sections: [
       { h: "How Bid Jobs work", p: ["With a Bid Job, you post the details of what you need moving and approved drivers send their own quotes. You can compare the quotes and choose the driver you prefer. Bid Jobs suit jobs where you'd like to see a range of offers, or where the job is unusual and drivers may price it differently."] },
       { h: "How Fixed Price Jobs work", p: ["With a Fixed Price Job, you set the price you want to pay and drivers can accept it. There's no back-and-forth, and you know your price from the start. Fixed Price Jobs suit people who know what they want to pay and want a simple booking."] },
@@ -3013,7 +3013,7 @@ const GUIDES_BASE = [
   },
   {
     slug: "preparing-items-for-a-courier", image: "parcels",
-    title: "Preparing Items for a Courier | Cargo One",
+    title: "Preparing Items for a Courier | CargoOne",
     h1: "Preparing items for a courier",
     description: "How to pack, measure and prepare items for a courier or man and van: packing materials, labelling, measuring, weight and access notes.",
     intro: "A little preparation makes any delivery quicker and safer. Whether you're sending a single parcel, a piece of furniture or a van load of boxes, this guide covers how to pack, measure and describe your items, and what to tell the driver about access.",
@@ -3055,7 +3055,7 @@ const GUIDES_BASE = [
   },
   {
     slug: "how-to-collect-a-car-from-copart-or-a-car-auction", image: "vehicles",
-    title: "How to Collect a Car from Copart or a Car Auction | Cargo One",
+    title: "How to Collect a Car from Copart or a Car Auction | CargoOne",
     h1: "How to collect a car from Copart or a car auction",
     description: "What to have ready before collecting a car from Copart or another auction yard: lot number, release details, deadlines, runners vs non-runners, keys and booking a driver.",
     intro: "Winning a car at Copart or another online auction is the easy part. Getting it home can be harder, especially if the yard is miles away or the car doesn't run. This guide explains what to have ready, what to check in the auction's own terms and how to book a driver with the right vehicle.",
@@ -3076,7 +3076,7 @@ const GUIDES_BASE = [
   },
   {
     slug: "how-to-move-a-sofa-or-one-large-item", image: "furniture",
-    title: "How to Move a Sofa or One Large Item | Cargo One",
+    title: "How to Move a Sofa or One Large Item | CargoOne",
     h1: "How to move a sofa or one large item",
     description: "A practical guide to moving a sofa or a single large item: measuring, doorways, one or two people, protection, stairs and parking, van size and booking options.",
     intro: "Moving just one big item, such as a sofa, wardrobe or fridge freezer, doesn't need a full removals booking. It does need a bit of planning so the item fits through the door, into the van and into its new room. This guide covers the steps that make a single-item move go smoothly.",
@@ -3097,7 +3097,7 @@ const GUIDES_BASE = [
   },
   {
     slug: "same-day-courier-and-man-and-van-how-it-works", image: "parcels",
-    title: "Same-Day Courier and Man and Van: How It Works | Cargo One",
+    title: "Same-Day Courier and Man and Van: How It Works | CargoOne",
     h1: "Same-day courier and man and van: how it works",
     description: "How same-day courier and man and van bookings work: when to use ASAP Transport, what drivers need to know, being ready at pickup and following your driver live.",
     intro: "Sometimes a delivery can't wait until tomorrow. A forgotten document, a part for a broken machine or a piece of furniture you need moved today all call for a same-day booking. This guide explains how same-day jobs work on CargoOne and how to give them the best chance of going smoothly.",
@@ -3118,7 +3118,7 @@ const GUIDES_BASE = [
   },
   {
     slug: "buying-a-car-far-away-how-to-get-it-delivered", image: "vehicles",
-    title: "Bought a Car Far Away? How to Get It Delivered | Cargo One",
+    title: "Bought a Car Far Away? How to Get It Delivered | CargoOne",
     h1: "Bought a car far away? How to get it delivered",
     description: "How to get a car delivered after buying it from a private seller or dealer far away: arranging collection, documents and keys, condition photos and choosing a vehicle.",
     intro: "The right car isn't always down the road. If you've bought one from a private seller or dealer in another part of the country, you may not want to travel there and drive it back. This guide explains how to arrange delivery, what to agree with the seller and how to choose the right transport.",
@@ -3139,7 +3139,7 @@ const GUIDES_BASE = [
   },
   {
     slug: "student-and-small-flat-moves-guide", image: "house_moves",
-    title: "Student and Small Flat Moves: A Simple Guide | Cargo One",
+    title: "Student and Small Flat Moves: A Simple Guide | CargoOne",
     h1: "Student and small flat moves: a simple guide",
     description: "A simple guide to student and small flat moves: van sizes, packing, end-of-tenancy timing, sharing a move with flatmates, parking and helping to carry.",
     intro: "Moving out of halls or a small flat doesn't need a big removals lorry. With a bit of planning, a man and van can move everything in one trip. This guide covers how to choose a van, pack, time the move and share it with flatmates.",
@@ -3160,7 +3160,7 @@ const GUIDES_BASE = [
   },
   {
     slug: "how-to-post-a-job-on-cargoone", image: "heroHow",
-    title: "How to Post a Job on CargoOne, Step by Step | Cargo One",
+    title: "How to Post a Job on CargoOne, Step by Step | CargoOne",
     h1: "How to post a job on CargoOne, step by step",
     description: "Step-by-step guide to posting a job on CargoOne: choosing a service, adding addresses, items and photos, picking a booking type, verifying your email and what happens next.",
     intro: "Posting a job on CargoOne takes a few minutes. You describe what needs moving, create a free account and confirm your email, and drivers can then see your job. This guide walks through each step so you know what to expect.",
@@ -3440,7 +3440,7 @@ const GUIDE_SUMMARY = {
     { h: "In summary", p: ["Agree collection details with the seller, measure the item and your home, describe the job clearly and choose ASAP Transport, a Bid Job or a Fixed Price Job. You can follow the driver live and get photo proof when it arrives."] },
   ],
   "how-to-choose-a-courier-or-man-and-van": [
-    { h: "In summary", p: ["Choose a courier for smaller items and a man and van for bulky items or small moves. Match the vehicle to the job, look for clear pricing, verified drivers, live tracking and photo proof of delivery, and describe your job in detail. Then pick ASAP Transport for urgent jobs, or a Bid Job or Fixed Price Job for planned ones. Taking a few minutes to describe the job properly is the simplest way to make sure the right driver and vehicle turn up."] },
+    { h: "In summary", p: ["Choose a courier for smaller items and a man and van for bulky items or small moves. Match the vehicle to the job, look for clear pricing, document-checked drivers, live tracking and photo proof of delivery, and describe your job in detail. Then pick ASAP Transport for urgent jobs, or a Bid Job or Fixed Price Job for planned ones. Taking a few minutes to describe the job properly is the simplest way to make sure the right driver and vehicle turn up."] },
   ],
   "what-to-do-if-your-car-breaks-down": [
     { h: "Be prepared before you travel", p: ["A little preparation can help if you do break down. Keep your phone charged, and carry a warm layer, water and a torch in the car. A reflective jacket is useful on any journey. Check tyres, oil, coolant and lights regularly, and plan longer trips so you know where services and junctions are."] },
@@ -3506,7 +3506,7 @@ const GUIDE_FINAL = {
 
 const GUIDE_LAST_FAQS = {
   "bid-jobs-vs-fixed-price-jobs": [{ q: "Which booking type is quickest to arrange?", a: "For jobs that need doing now, ASAP Transport is quickest because it goes straight to nearby drivers who are online. For planned jobs, a clear Fixed Price Job is simple for drivers to accept." }],
-  "how-to-choose-a-courier-or-man-and-van": [{ q: "Should I choose the cheapest quote?", a: "Price matters, but so does the right vehicle, clear details of what's included and a verified driver. Read each quote carefully before you choose." }, { q: "Can a man and van help with a small office move?", a: "Yes, for smaller office moves. For larger moves with lots of furniture and IT equipment, see office removals." }],
+  "how-to-choose-a-courier-or-man-and-van": [{ q: "Should I choose the cheapest quote?", a: "Price matters, but so does the right vehicle, clear details of what's included and a document-checked driver. Read each quote carefully before you choose." }, { q: "Can a man and van help with a small office move?", a: "Yes, for smaller office moves. For larger moves with lots of furniture and IT equipment, see office removals." }],
   "how-to-collect-a-marketplace-or-ebay-purchase": [{ q: "Can the driver bring the item into my home?", a: "Say where the item needs to go, including floors and stairs, and whether you need help carrying. Drivers see this before they accept." }, { q: "What if the item is fragile?", a: "Mark the job as fragile, describe the item and ask the seller to wrap it if possible." }],
   "how-to-transport-a-non-running-car": [{ q: "Can a car with flat tyres be moved?", a: "Usually yes, but say so in the job. Drivers may need skates or extra equipment to load it." }, { q: "Can you take a non-runner to a scrapyard?", a: "Yes. Add the scrapyard's address and opening hours, and use an authorised treatment facility." }, { q: "Do I need to be there at collection?", a: "Someone should hand over the keys and confirm the car. Add their contact details if it isn't you." }],
   "moving-a-static-or-touring-caravan": [{ q: "Can you tow a caravan to a workshop for a service?", a: "Yes. Add the workshop's address and opening times, and any booking reference they've given you." }, { q: "What if the caravan hasn't moved for years?", a: "Check the tyres, brakes and hitch, and describe their condition. A driver may need to carry it rather than tow it." }, { q: "Can the move be booked for a weekend?", a: "Pick the date that suits you and the park. Some parks have rules about weekend moves, so check first." }],
@@ -3524,10 +3524,10 @@ export const GUIDE_BY_SLUG = Object.fromEntries(GUIDES.map((g) => [g.slug, g]));
 
 export const GUIDES_INDEX_SEO = {
   path: "/guides",
-  title: "Moving and Delivery Guides | Cargo One",
+  title: "Moving and Delivery Guides | CargoOne",
   h1: "Moving and delivery guides",
   intro: "Practical guides to help you plan moves, deliveries and vehicle recovery, from what affects the cost to how to prepare on the day.",
-  description: "Practical guides on moving home, furniture delivery, car transport, breakdowns and preparing items for a courier, plus how Cargo One booking types work.",
+  description: "Practical guides on moving home, furniture delivery, car transport, breakdowns and preparing items for a courier, plus how CargoOne booking types work.",
 };
 
 export const GUIDES_INDEX_FAQS = [
@@ -3548,8 +3548,8 @@ export function guideJsonLd(g, image) {
       headline: g.h1,
       description: g.description,
       image: image.startsWith("http") ? image : `${SITE_URL}${image}`,
-      author: { "@type": "Organization", name: "Cargo One", url: SITE_URL },
-      publisher: { "@type": "Organization", name: "Cargo One", url: SITE_URL },
+      author: { "@type": "Organization", name: "CargoOne", url: SITE_URL },
+      publisher: { "@type": "Organization", name: "CargoOne", url: SITE_URL },
       mainEntityOfPage: `${SITE_URL}/guides/${g.slug}`,
     },
     faqJsonLd(g.faqs),
@@ -3571,7 +3571,7 @@ export function placeNearbyTowns(c) {
 
 // ---------- SEO: ASAP live dispatch hub (/asap, /asap/live-tracking, /asap/recovery, /asap/recovery/{city}) ----------
 // Facts only from the existing ASAP pages and the app. No prices, times, counts, ratings or brand comparisons.
-const ASAP_PAY = "Pay Cargo One's booking fee by card. The driver's price is paid to the driver on delivery.";
+const ASAP_PAY = "Pay CargoOne's booking fee by card. The driver's price is paid to the driver on delivery.";
 const ASAP_CANCEL = "While your job is still waiting for a driver, you can cancel it in the app and your booking fee is refunded in full. Once the vehicle or items have been collected, the job can't be cancelled in the app, so contact support.";
 const ASAP_MOTORWAY = "If the vehicle is on a live motorway, it should first be moved by the official services. Once it is somewhere safe, such as a recovery yard, you can book ASAP Recovery from there.";
 const ASAP_SAFETY = ["Get yourself and any passengers to a safe place, away from moving traffic", "Switch on your hazard lights", "If anyone is in danger, call 999", "On a live motorway, the official services move the vehicle first; book recovery once it is in a safe place"];
@@ -3582,16 +3582,16 @@ const ASAP_RECOVERY_CRUMB = ["ASAP Recovery", "/asap/recovery"];
 
 const ASAP_HUB = {
   path: "/asap", kind: "Service", eyebrow: "ASAP · LIVE DISPATCH", image: ASAP_IMG.van,
-  title: "On-Demand Courier & Recovery, Booked Live 24/7 | Cargo One",
+  title: "On-Demand Courier & Recovery, Booked Live 24/7 | CargoOne",
   h1: "On-demand courier and recovery, booked live 24/7",
-  description: "How Cargo One's ASAP live dispatch works: book a courier or vehicle recovery 24/7, see an instant price and track a nearby driver live on the map.",
-  intro: "ASAP is Cargo One's on-demand, app-based way to book. Instead of posting a job and waiting for offers, you get an instant price, pay the booking fee and your job is sent straight to available drivers near the pickup. You can book 24/7, 365 days a year, with drivers available around the clock.",
+  description: "How CargoOne's ASAP live dispatch works: book a courier or vehicle recovery 24/7, see a price and track a nearby driver live on the map.",
+  intro: "ASAP is CargoOne's on-demand, app-based way to book. Instead of posting a job and waiting for offers, you get a price, pay the booking fee and your job is sent straight to available drivers near the pickup. You can book 24/7, 365 days a year, with drivers available around the clock.",
   crumbs: [["Home", "/"], ["ASAP"]],
   sections: [
-    { h: "What ASAP means on Cargo One", p: ["ASAP stands for \"as soon as possible\". It is live dispatch: the job is offered to drivers who are online and available at that moment, rather than booked for a later date. There are two ASAP booking types.", "ASAP Transport is for moving things now, from a single parcel or a marketplace collection to a van load. ASAP Recovery is for vehicles that need moving now, such as breakdowns, non-runners and accident-damaged vehicles. Both work in the same live way, and neither comes with a guaranteed arrival or response time, because it depends on which drivers are available near you when you book."] },
+    { h: "What ASAP means on CargoOne", p: ["ASAP stands for \"as soon as possible\". It is live dispatch: the job is offered to drivers who are online and available at that moment, rather than booked for a later date. There are two ASAP booking types.", "ASAP Transport is for moving things now, from a single parcel or a marketplace collection to a van load. ASAP Recovery is for vehicles that need moving now, such as breakdowns, non-runners and accident-damaged vehicles. Both work in the same live way, and neither comes with a guaranteed arrival or response time, because it depends on which drivers are available near you when you book."] },
     { h: "How live dispatch works, step by step", p: ["Every ASAP booking follows the same flow, whether you're moving a sofa or recovering a car."], list: [
       "Enter the details: pickup, drop-off and what's being moved. For recovery, add where the vehicle is, where it's going, whether it runs, whether you have the keys and whether the wheels turn.",
-      "Choose a vehicle and see an instant price straight away.",
+      "Choose a vehicle and see a price straight away.",
       `Pay the booking fee: ${ASAP_PAY}`,
       "Nearby drivers are alerted: available drivers near the pickup with a suitable vehicle are alerted first, and the search widens if needed.",
       "A driver is assigned: the first suitable driver to accept is assigned to your job.",
@@ -3599,7 +3599,7 @@ const ASAP_HUB = {
       "Get photo proof: the driver uploads photo proof when the job is done and you get a notification.",
     ] },
     { h: "What you see in the app", p: ["The app keeps you informed at each stage, so you're not left wondering whether anyone is coming."], list: [
-      "An instant price as soon as you've entered the job and chosen a vehicle",
+      "A price as soon as you've entered the job and chosen a vehicle",
       "A clear waiting state while nearby drivers are being alerted",
       "The moment a driver accepts, and who is coming",
       "A live map showing the driver from acceptance, through collection, to drop-off",
@@ -3614,15 +3614,15 @@ const ASAP_HUB = {
     head: ["", "ASAP Transport / ASAP Recovery", "Bid Jobs", "Fixed Price Jobs"],
     rows: [
       ["When", "Now, 24/7", "A date you choose", "A date you choose"],
-      ["Price", "Instant price shown when you book", "Drivers send you their offers", "You set the price, with a suggested price as a guide"],
+      ["Price", "Price shown when you book", "Drivers send you their offers", "You set the price, with a suggested price as a guide"],
       ["How a driver is found", "Nearby available drivers are alerted; the first suitable driver to accept is assigned", "You compare offers and accept the one you want", "The first suitable driver to accept takes the job"],
       ["Best for", "Urgent jobs, breakdowns and non-runners", "Planned moves where you want to compare offers", "Routine jobs where you know the going rate"],
       ["Payment", ASAP_PAY, ASAP_PAY, ASAP_PAY],
     ],
   },
   faqs: [
-    { q: "Can I get a man and van right now?", a: "Yes. Book ASAP Transport, enter your pickup, drop-off and what you're moving, and choose a van that suits the load. You see an instant price, and once you've paid the booking fee the job goes straight to available drivers nearby. Arrival times aren't guaranteed, as they depend on which drivers are available at that moment." },
-    { q: "Is there an app to book a courier on demand in the UK?", a: "Yes. The Cargo One app lets you book ASAP Transport and ASAP Recovery 24/7 across the UK. You get an instant price, your job is sent to nearby drivers, and you can track the driver live on the map." },
+    { q: "Can I get a man and van right now?", a: "Yes. Book ASAP Transport, enter your pickup, drop-off and what you're moving, and choose a van that suits the load. You see a price, and once you've paid the booking fee the job goes straight to available drivers nearby. Arrival times aren't guaranteed, as they depend on which drivers are available at that moment." },
+    { q: "Is there an app to book a courier on demand in the UK?", a: "Yes. The CargoOne app lets you book ASAP Transport and ASAP Recovery 24/7 across the UK. You get a price, your job is sent to nearby drivers, and you can track the driver live on the map." },
     { q: "How do I track my courier live?", a: "Once a driver accepts your ASAP job, you can follow them on the map in the app, from acceptance, through collection, to drop-off. When the job is done, the driver uploads photo proof and you get a notification." },
     { q: "Can I book vehicle recovery at night?", a: "Yes. ASAP Recovery can be booked 24/7, 365 days a year, including nights, weekends and bank holidays. The job is offered to recovery drivers who are online when you book." },
     { q: "How is a driver chosen for an ASAP job?", a: "Available drivers near the pickup with a suitable vehicle are alerted first. If needed, the search widens to drivers further away. The first suitable driver to accept is assigned to your job." },
@@ -3644,10 +3644,10 @@ const ASAP_HUB = {
 
 const ASAP_TRACKING = {
   path: "/asap/live-tracking", kind: "Article", eyebrow: "ASAP · LIVE TRACKING", image: ASAP_IMG.boxes,
-  title: "Live Courier & Recovery Tracking Explained | Cargo One",
+  title: "Live Courier & Recovery Tracking Explained | CargoOne",
   h1: "How live courier and recovery tracking works",
   description: "What you see when you track an ASAP Transport or ASAP Recovery job live: driver accepted, on the way, collected, delivered and photo proof.",
-  intro: "When you book ASAP Transport or ASAP Recovery, you don't have to wonder where your driver is. From the moment a driver accepts your job, you can follow them on the map in the Cargo One app, through collection and on to drop-off, with photo proof when the job is done.",
+  intro: "When you book ASAP Transport or ASAP Recovery, you don't have to wonder where your driver is. From the moment a driver accepts your job, you can follow them on the map in the CargoOne app, through collection and on to drop-off, with photo proof when the job is done.",
   crumbs: [["Home", "/"], ASAP_CRUMB, ["Live tracking"]],
   sections: [
     { h: "Before a driver accepts", p: ["After you've paid the booking fee, your job is sent to available drivers near the pickup with a suitable vehicle. The search widens if needed. While you're waiting for a driver, the app shows that drivers are being alerted.", "If your plans change while you're still waiting for a driver, you can cancel in the app and your booking fee is refunded in full."] },
@@ -3661,7 +3661,7 @@ const ASAP_TRACKING = {
     { q: "When does live tracking start?", a: "Live tracking starts when a driver accepts your ASAP job. You can then follow them on the map from acceptance, through collection, to drop-off." },
     { q: "Can I track a recovery truck live?", a: "Yes. ASAP Recovery jobs are tracked in the same way as ASAP Transport, so you can follow the recovery driver on the map from acceptance to drop-off." },
     { q: "Will I know when my delivery is complete?", a: "Yes. When the job is done, the driver uploads photo proof and you get a notification." },
-    { q: "Do I need the app to track my driver?", a: "Live tracking is shown on the map in the Cargo One app once a driver accepts your job." },
+    { q: "Do I need the app to track my driver?", a: "Live tracking is shown on the map in the CargoOne app once a driver accepts your job." },
     { q: "What if no driver has accepted yet?", a: "While your job is still waiting for a driver, you can cancel it in the app and your booking fee is refunded in full." },
   ],
   links: [
@@ -3674,10 +3674,10 @@ const ASAP_TRACKING = {
 
 const ASAP_RECOVERY = {
   path: "/asap/recovery", kind: "Service", serviceType: "Vehicle recovery", eyebrow: "ASAP RECOVERY · 24/7", image: ASAP_IMG.recovery,
-  title: "24/7 ASAP Vehicle Recovery: How It Works | Cargo One",
+  title: "24/7 ASAP Vehicle Recovery: How It Works | CargoOne",
   h1: "24/7 ASAP vehicle recovery: how it works",
   description: "An in-depth look at ASAP Recovery: what to do first after a breakdown, what details to give, the recovery vehicles used and how live tracking works.",
-  intro: "A breakdown rarely happens at a convenient time. ASAP Recovery lets you book vehicle recovery live, 24/7, 365 days a year, from the Cargo One app or website. This page goes through the whole process in detail: staying safe, what to tell the driver, which recovery vehicles are used and what happens once your job is sent out.",
+  intro: "A breakdown rarely happens at a convenient time. ASAP Recovery lets you book vehicle recovery live, 24/7, 365 days a year, from the CargoOne app or website. This page goes through the whole process in detail: staying safe, what to tell the driver, which recovery vehicles are used and what happens once your job is sent out.",
   crumbs: [["Home", "/"], ASAP_CRUMB, ["ASAP Recovery"]],
   sections: [
     { h: "When to use ASAP Recovery", p: ["ASAP Recovery is for any vehicle that needs moving now and can't, or shouldn't, be driven. That includes:"], list: ["Breakdowns at home, at work, in a car park or by the roadside", "Non-runners that need taking to a garage, a home or a yard", "Accident-damaged vehicles that can't be driven safely", "Cars, vans, motorbikes and heavier vehicles"] },
@@ -3685,7 +3685,7 @@ const ASAP_RECOVERY = {
     { h: "The motorway rule", p: [ASAP_MOTORWAY, "This applies to any live motorway, at any time of day. Booking from a safe place keeps you, the recovery driver and other road users out of danger."] },
     { h: "What to tell the driver", p: ["The more accurate your details, the easier it is for a suitable driver to accept and to recover the vehicle first time. When you book, you add:"], list: ["The exact location of the vehicle, such as the street, car park level or a nearby landmark", "Where the vehicle is going", "Whether the vehicle runs", "Whether you have the keys", "Whether the wheels turn, or if any are locked or damaged", "How to access the vehicle, especially if you can't stay with it"] },
     { h: "Recovery vehicles drivers use", p: ["You choose a suitable recovery vehicle when you book. In general terms, recovery drivers use:"], list: ["Tow trucks, which lift one end of the vehicle and tow it on its other wheels", "Flatbeds, including tilt-and-slide beds, which carry the whole vehicle on a bed that tilts down to load it", "Low-loaders, with a low deck for low, long or heavy vehicles"] },
-    { h: "What happens after you book", p: [`You see an instant price once you've chosen a recovery vehicle. ${ASAP_PAY}`, "Recovery drivers near the vehicle with a suitable vehicle are alerted first, and the search widens if needed. The first suitable driver to accept is assigned, and there is no guaranteed arrival or response time."] },
+    { h: "What happens after you book", p: [`You see a price once you've chosen a recovery vehicle. ${ASAP_PAY}`, "Recovery drivers near the vehicle with a suitable vehicle are alerted first, and the search widens if needed. The first suitable driver to accept is assigned, and there is no guaranteed arrival or response time."] },
     { h: "Live tracking and photo proof", p: ["Once a driver accepts, you can follow the recovery on the map from acceptance, through collection, to drop-off. When the vehicle is dropped off, the driver uploads photo proof and you get a notification."] },
     { h: "Cancelling", p: [ASAP_CANCEL] },
   ],
@@ -3792,7 +3792,7 @@ const ASAP_RECOVERY_CITY_DATA = [
       ["The Mersey tunnels", "The road links under the river to the Wirral. If you have a problem here, follow the instructions you're given and book recovery once the vehicle is somewhere safe."],
     ],
     faqs: [
-      { q: "Can I book recovery to take my car from Liverpool to a garage on the Wirral?", a: "Yes. Add the pickup and the garage as the drop-off, and you'll see an instant price for the recovery vehicle you choose." },
+      { q: "Can I book recovery to take my car from Liverpool to a garage on the Wirral?", a: "Yes. Add the pickup and the garage as the drop-off, and you'll see a price for the recovery vehicle you choose." },
       { q: "I broke down on the M62 near Liverpool. What do I do?", a: "The M62 is a live motorway, so the official services move the vehicle first. Once it is somewhere safe, you can book ASAP Recovery from there." },
       { q: "Can I book ASAP Recovery in Liverpool on a bank holiday?", a: "Yes. ASAP Recovery can be booked 24/7, 365 days a year." },
     ],
@@ -3868,7 +3868,7 @@ const ASAP_RECOVERY_CITY_DATA = [
     ],
     faqs: [
       { q: "Can I book recovery after breaking down on the A500?", a: "Yes, once you're safe. Get away from moving traffic, switch on your hazard lights and call 999 if anyone is in danger, then book ASAP Recovery." },
-      { q: "Can a recovery driver take my car from Stoke to a garage in Newcastle-under-Lyme?", a: "Yes. Add the garage as the drop-off and you'll see an instant price for the recovery vehicle you choose." },
+      { q: "Can a recovery driver take my car from Stoke to a garage in Newcastle-under-Lyme?", a: "Yes. Add the garage as the drop-off and you'll see a price for the recovery vehicle you choose." },
       { q: "Can I book ASAP Recovery in Stoke-on-Trent at night?", a: "Yes. ASAP Recovery can be booked 24/7, 365 days a year." },
     ],
   },
@@ -3893,14 +3893,14 @@ function asapCityPage(d) {
   const c = LOCAL_CITY_BY_SLUG[d.slug] || LOCAL_PLACE_BY_SLUG[d.slug];
   return {
     path: `/asap/recovery/${d.slug}`, kind: "Service", serviceType: "Vehicle recovery", city: c.name, eyebrow: `ASAP RECOVERY · ${c.name.toUpperCase()}`, image: ASAP_IMG.recovery,
-    title: `ASAP Recovery ${c.name}: Book & Track Live | Cargo One`,
+    title: `ASAP Recovery ${c.name}: Book & Track Live | CargoOne`,
     h1: `ASAP Recovery in ${c.name}, booked and tracked live`,
-    description: `Broken down in ${c.name}? Book ASAP Recovery live 24/7, see an instant price and track your recovery driver on the map until drop-off.`,
+    description: `Broken down in ${c.name}? Book ASAP Recovery live 24/7, see a price and track your recovery driver on the map until drop-off.`,
     intro: d.intro,
     crumbs: [["Home", "/"], ASAP_CRUMB, ASAP_RECOVERY_CRUMB, [c.name]],
     sections: [
       { h: `Main roads around ${c.name}`, p: [`These are some of the main roads around ${c.name}. The safety steps are the same wherever you are: get to a safe place, switch on your hazard lights and call 999 if anyone is in danger.`], list: d.roads.map(([r, t]) => `${r}: ${t}`) },
-      { h: `Booking ASAP Recovery in ${c.name} now`, p: [`Add where the vehicle is in ${c.name}, where it's going, whether it runs, whether you have the keys and whether the wheels turn, then choose a recovery vehicle to see an instant price. ${ASAP_PAY}`, "Recovery drivers near the vehicle are alerted first, and the search widens if needed. The first suitable driver to accept is assigned. There's no guaranteed arrival time, as it depends on which drivers are online at that moment."] },
+      { h: `Booking ASAP Recovery in ${c.name} now`, p: [`Add where the vehicle is in ${c.name}, where it's going, whether it runs, whether you have the keys and whether the wheels turn, then choose a recovery vehicle to see a price. ${ASAP_PAY}`, "Recovery drivers near the vehicle are alerted first, and the search widens if needed. The first suitable driver to accept is assigned. There's no guaranteed arrival time, as it depends on which drivers are online at that moment."] },
       { h: "Tracking your recovery live", p: ["Once a driver accepts, you can follow the recovery on the map from acceptance, through collection, to drop-off. When the vehicle is dropped off, the driver uploads photo proof and you get a notification. While you're still waiting for a driver, you can cancel in the app and your booking fee is refunded in full."] },
       { h: `Areas we cover in ${c.name}`, p: [`ASAP Recovery can be booked from anywhere in ${c.name}, including residential streets and industrial areas such as:`], list: [...c.residential, ...c.industrial] },
     ],
@@ -3928,15 +3928,15 @@ export function asapLists(p) {
     ["Related pages", p.links],
     ...(p.otherCities ? [["ASAP Recovery in other cities", asapOtherCities(p)]] : []),
     ...(p.path === "/asap/recovery" ? [["ASAP Recovery by city", ASAP_RECOVERY_CITIES.map((o) => [`ASAP Recovery in ${o.city}`, o.path])]] : []),
-    ...(p.appLinks ? [["Get the Cargo One app", ASAP_APP_LINKS]] : []),
+    ...(p.appLinks ? [["Get the CargoOne app", ASAP_APP_LINKS]] : []),
   ];
 }
 
 export function asapJsonLd(p) {
   const url = `${SITE_URL}${p.path}`;
   const main = p.kind === "Article"
-    ? { "@context": "https://schema.org", "@type": "Article", headline: p.h1, description: p.description, image: `${SITE_URL}${p.image}`, author: { "@type": "Organization", name: "Cargo One", url: SITE_URL }, publisher: { "@type": "Organization", name: "Cargo One", url: SITE_URL }, mainEntityOfPage: url }
-    : { "@context": "https://schema.org", "@type": "Service", name: p.h1, serviceType: p.serviceType || "On-demand courier and vehicle recovery", description: p.description, url, provider: { "@type": "Organization", name: "Cargo One", url: SITE_URL }, areaServed: p.city ? { "@type": "City", name: p.city } : { "@type": "Country", name: "United Kingdom" } };
+    ? { "@context": "https://schema.org", "@type": "Article", headline: p.h1, description: p.description, image: `${SITE_URL}${p.image}`, author: { "@type": "Organization", name: "CargoOne", url: SITE_URL }, publisher: { "@type": "Organization", name: "CargoOne", url: SITE_URL }, mainEntityOfPage: url }
+    : { "@context": "https://schema.org", "@type": "Service", name: p.h1, serviceType: p.serviceType || "On-demand courier and vehicle recovery", description: p.description, url, provider: { "@type": "Organization", name: "CargoOne", url: SITE_URL }, areaServed: p.city ? { "@type": "City", name: p.city } : { "@type": "Country", name: "United Kingdom" } };
   const crumbs = p.crumbs.map(([name, path]) => [name, path || p.path]);
   return [main, faqJsonLd(p.faqs), breadcrumbJsonLd(crumbs)];
 }
@@ -3968,8 +3968,8 @@ export const FIND_JOBS_SEO = {
   path: FIND_JOBS_PATH,
   title: "Courier, Van & Recovery Jobs UK - Find Work Free | CargoOne",
   h1: "Find courier, man and van & recovery jobs",
-  description: "Find courier, man and van and recovery work across the UK. Customers post jobs, verified drivers quote. Bid Jobs and Fixed Price Jobs are free for drivers.",
-  intro: "Customers post jobs, and verified drivers quote. Bid Jobs and Fixed Price Jobs are always free for drivers, and bidding happens in the CargoOne Driver app.",
+  description: "Find courier, man and van and recovery work across the UK. Customers post jobs, document-checked drivers quote. Bid Jobs and Fixed Price Jobs are free for drivers.",
+  intro: "Customers post jobs, and document-checked drivers quote. Bid Jobs and Fixed Price Jobs are always free for drivers, and bidding happens in the CargoOne Driver app.",
 };
 export const FIND_JOBS_FAQS = [
   { q: "Is it free?", a: "Yes. Bid Jobs and Fixed Price Jobs are always free for drivers. It's free to sign up and send your price." },

@@ -106,8 +106,8 @@ export default function Register() {
   return (
     <>
       <SEO
-        title="Create account | Cargo One"
-        description="Join the Cargo One marketplace — sign up as a customer to send items, or as a driver to earn."
+        title="Create account | CargoOne"
+        description="Join the CargoOne marketplace — sign up as a customer to send items, or as a driver to earn."
         path="/auth/register"
       />
       <div className="min-h-screen bg-white" data-testid="register-screen">
@@ -123,7 +123,7 @@ export default function Register() {
           </button>
 
           <h1 className="text-[32px] font-bold tracking-[-0.5px] text-[#111111]">Create account</h1>
-          <p className="mb-6 mt-1 text-[16px] text-[#6B7280]">Join the Cargo One marketplace.</p>
+          <p className="mb-6 mt-1 text-[16px] text-[#6B7280]">Join the CargoOne marketplace.</p>
 
           {/* Role tabs */}
           <div className="mb-4 flex gap-1 rounded-full bg-[#F4F4F4] p-1">

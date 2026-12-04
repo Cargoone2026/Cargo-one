@@ -60,7 +60,7 @@ function Steps({ steps }) {
 function Vehicles({ list }) {
   return (
     <Section bg="#F4F4F4">
-      <SectionHeading eyebrow="RECOVERY VEHICLES" title="Recovery vehicles on Cargo One" />
+      <SectionHeading eyebrow="RECOVERY VEHICLES" title="Recovery vehicles on CargoOne" />
       <ul className="flex flex-wrap gap-2" data-testid="booking-type-vehicles">
         {list.map((v) => (
           <li key={v} className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E7EB] bg-white px-3 py-1.5 text-[13px] font-semibold text-[#111111]">
@@ -146,7 +146,7 @@ function BookingTypeBody({ type }) {
           <LinkList title="Related services" testId="booking-type-services" items={services.map((s) => [s.name, `/services/${s.slug}`])} />
           <div className="rounded-[20px] bg-[#111111] p-6 text-white">
             <h2 className="text-[20px] font-bold">Ready to book?</h2>
-            <p className="mt-1 text-[14px] text-white/70">See your price in a few seconds, then book a verified driver.</p>
+            <p className="mt-1 text-[14px] text-white/70">See your price in a few seconds, then book a document-checked driver.</p>
             <div className="mt-4"><QuoteButton testId="booking-type-quote-btn-bottom" href={quoteHref(type.slug)} label={quoteLabel(type.slug)} /></div>
             <Link to="/drivers" data-testid="booking-type-drive-link" className="mt-4 inline-flex items-center gap-1 text-[14px] font-semibold text-white underline">
               Drive with CargoOne <ArrowRight className="h-4 w-4" />

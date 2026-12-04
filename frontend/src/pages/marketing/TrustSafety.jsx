@@ -38,7 +38,7 @@ export default function TrustSafety() {
         bgImage={IMG.heroTrust}
         eyebrow="TRUST & SAFETY"
         title="Peace of mind, built in."
-        subtitle="Six layers of protection surrounding every Cargo One booking — from driver checks to encrypted payments to real-time tracking."
+        subtitle="Six layers of protection surrounding every CargoOne booking — from driver checks to encrypted payments to real-time tracking."
         compact
       />
 

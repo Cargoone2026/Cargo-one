@@ -23,7 +23,7 @@ export function PlaceDriverJobs() {
   return (
     <div data-testid={`driver-city-${c.slug}-page`}>
       <SEO title={seo.title} description={seo.description} path={seo.path} image={IMG.heroDrivers} jsonLd={driverJsonLd(seo, faqs, [])} />
-      <Hero bgImage={IMG.heroDrivers} eyebrow="DRIVE WITH CARGO ONE" title={seo.h1} subtitle={seo.intro} compact primaryCta={{ label: "Sign up to drive", href: DRIVER_SIGNUP_HREF }} />
+      <Hero bgImage={IMG.heroDrivers} eyebrow="DRIVE WITH CARGOONE" title={seo.h1} subtitle={seo.intro} compact primaryCta={{ label: "Sign up to drive", href: DRIVER_SIGNUP_HREF }} />
       <nav aria-label="Breadcrumb" className="mx-auto max-w-[1200px] px-4 pt-4 md:px-10" data-testid="driver-breadcrumb">
         <ol className="flex flex-wrap items-center gap-1 text-[13px] text-[#6B7280]">
           <li><Link to="/" className="hover:text-[#111111]">Home</Link></li>
@@ -84,7 +84,7 @@ function RequirementsAndPay() {
             ))}
           </ul>
           <p className="mt-4 text-[14px] text-[#6B7280]">
-            Cargo One reviews each document. Your account is activated once they're all approved, and we may ask you to update a document at any time.
+            CargoOne reviews each document. Your account is activated once they're all approved, and we may ask you to update a document at any time.
           </p>
         </div>
         <div className="rounded-[20px] bg-white p-6" data-testid="driver-payment">

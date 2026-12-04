@@ -54,7 +54,7 @@ export function BoroughHub() {
             <LinkList title="More in London" testId="borough-london-links" items={[["Couriers in London", "/couriers/london"], ["All London areas", LONDON_AREAS_PATH]]} />
             <div className="mt-6 rounded-[20px] bg-[#111111] p-6 text-white">
               <h2 className="text-[20px] font-bold">Ready to book in {b.name}?</h2>
-              <p className="mt-1 text-[14px] text-white/70">See your price in a few seconds, then book a verified driver.</p>
+              <p className="mt-1 text-[14px] text-white/70">See your price in a few seconds, then book a document-checked driver.</p>
               <div className="mt-4"><QuoteButton testId="borough-quote-btn-bottom" /></div>
             </div>
           </div>

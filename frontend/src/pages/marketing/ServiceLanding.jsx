@@ -14,7 +14,7 @@ const QUOTE_HREF = "/get-quote";
 
 const STEPS = [
   { icon: Zap, title: "Get a price or post free", body: "Enter pickup, drop-off and what you're moving. Book ASAP and see your price straight away, or post your job free and receive offers." },
-  { icon: BadgeCheck, title: "A verified driver takes the job", body: "Drivers are checked before they can accept jobs, and you see who's coming." },
+  { icon: BadgeCheck, title: "A document-checked driver takes the job", body: "Drivers are checked before they can accept jobs, and you see who's coming." },
   { icon: MapPin, title: "Track it live", body: "Follow your driver on the map and get photo proof when it's delivered." },
 ];
 
@@ -200,7 +200,7 @@ function ServiceLandingBody({ service }) {
           </div>
           <div className="rounded-[20px] bg-[#111111] p-6 text-white">
             <h2 className="text-[20px] font-bold">Ready to book?</h2>
-            <p className="mt-1 text-[14px] text-white/70">See your price in a few seconds, then book a verified driver.</p>
+            <p className="mt-1 text-[14px] text-white/70">See your price in a few seconds, then book a document-checked driver.</p>
             <div className="mt-4"><QuoteButton testId="service-quote-btn-bottom" /></div>
             <Link to="/drivers" data-testid="service-drive-link" className="mt-4 inline-flex items-center gap-1 text-[14px] font-semibold text-white underline">
               Drive with CargoOne <ArrowRight className="h-4 w-4" />

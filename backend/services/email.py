@@ -372,7 +372,7 @@ def render_driver_welcome(*, name: str) -> tuple[str, str, str]:
             <li>Upload your driving licence, insurance, vehicle registration and vehicle photos.</li>
             <li>Add a clear profile photo so customers can recognise you.</li>
             <li>Provide proof of address for verification.</li>
-            <li>Our team reviews within 24 hours on business days.</li>
+            <li>We approve drivers area by area as jobs come in, and we'll email you when your account is active.</li>
           </ol>
         </td></tr>
       </table>
@@ -402,7 +402,7 @@ def render_driver_welcome(*, name: str) -> tuple[str, str, str]:
             "   vehicle photos.\n"
             "2. Add a clear profile photo.\n"
             "3. Provide proof of address.\n"
-            "4. We review within 24 hours on business days.\n\n"
+            "4. We approve drivers area by area as jobs come in, and we'll email you when your account is active.\n\n"
             "Open your Driver Portal: https://cargoone.co.uk/driver\n\n"
             "Driver support: drivers@cargoone.co.uk\n"
             "General support: support@cargoone.co.uk\n\n"

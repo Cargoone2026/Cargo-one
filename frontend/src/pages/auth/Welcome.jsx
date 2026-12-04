@@ -8,7 +8,7 @@ export default function Welcome() {
   return (
     <>
       <SEO
-        title="Welcome to Cargo One"
+        title="Welcome to CargoOne"
         description="Ship anything. Anywhere. Instant quotes. Trusted drivers. Live tracking."
         path="/auth/welcome"
         image={IMG.heroWelcome}

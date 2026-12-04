@@ -44,7 +44,7 @@ export default function HowItWorks() {
         bgImage={IMG.heroHow}
         eyebrow="HOW IT WORKS"
         title="Six steps. Zero surprises."
-        subtitle="From posting to proof-of-delivery, here's exactly how a Cargo One booking works."
+        subtitle="From posting to proof-of-delivery, here's exactly how a CargoOne booking works."
         compact
         primaryCta={{ label: "Post a Job — Free", href: "/get-quote" }}
       />
@@ -75,14 +75,14 @@ export default function HowItWorks() {
         <SectionHeading
           eyebrow="PRICING"
           title="Transparent, upfront pricing"
-          subtitle="You pay a small Cargo One booking fee via Stripe. The driver's exact bid is paid directly to them on delivery — no hidden commissions."
+          subtitle="You pay a small CargoOne booking fee via Stripe. The driver's exact bid is paid directly to them on delivery — no hidden commissions."
         />
         <div className={`flex gap-4 ${isMobile ? "flex-col" : "flex-row"}`}>
           <div className="min-w-[260px] flex-1 space-y-1 rounded-[20px] border border-[#E5E7EB] bg-white p-6">
             <div className="self-start rounded-full bg-[#D62828] px-3 py-1 text-[12px] font-bold tracking-[1px] text-white" style={{ width: "fit-content" }}>
               YOU PAY NOW
             </div>
-            <p className="mt-2 text-[16px] font-medium text-[#6B7280]">Cargo One Booking Fee</p>
+            <p className="mt-2 text-[16px] font-medium text-[#6B7280]">CargoOne Booking Fee</p>
             <p className="text-[36px] font-bold tracking-[-1px] text-[#111111]">From £10</p>
             <p className="mt-2 text-[14px] leading-relaxed text-[#6B7280]">
               Charged securely via Stripe. Calculated based on job value bands.
@@ -105,7 +105,7 @@ export default function HowItWorks() {
         <SectionHeading eyebrow="BUILT IN SAFEGUARDS" title="Every booking is protected" />
         <div className="flex flex-wrap gap-4">
           <FeatureCard icon={Lock} title="Encrypted payments" body="Stripe handles all card processing. We never see or store your card details." />
-          <FeatureCard icon={ShieldCheck} title="Verified identities" body="Every driver's licence, insurance, ID and address is confirmed by our team." />
+          <FeatureCard icon={ShieldCheck} title="Document-checked drivers" body="Every driver's licence, insurance, ID and address is confirmed by our team." />
           <FeatureCard icon={Camera} title="Photo POD" body="Every delivery ends with time-stamped photos and an optional signature." />
           <FeatureCard icon={MessageSquare} title="Private in-app chat" body="Talk to your driver without ever exchanging phone numbers." />
         </div>
