@@ -807,3 +807,6 @@ Each future phase must start from the locked baseline.
 ## 2026-12-05 GA job_posted for ASAP
 - AsapRequest.jsx fires trackConversion job_posted (asap / asap_recovery) after POST /jobs; whitelist extended in analytics.js; Settings cookie text updated. Tested (iteration_r84). Not deployed.
 - Preview backend STRIPE_API_KEY is a pk_test_ publishable key -> deposit 500 in preview.
+
+## 2026-12-05 Hidden media folder
+- frontend/public/media/cargoone-bid-or-fixed-price.mp4 (original, 24.8 MB, 1080x1920, 61.6s) + README.txt. Not linked, not in sitemap. Not deployed.
