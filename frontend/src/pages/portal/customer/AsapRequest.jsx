@@ -5,6 +5,7 @@ import {
   Locate, Loader2, Check, Sparkles,
 } from "lucide-react";
 import { api } from "@/lib/api";
+import { trackConversion } from "@/lib/analytics";
 import { Button } from "@/components/ui-portal/Button";
 import { Input } from "@/components/ui-portal/Input";
 import { AddressAutocomplete } from "@/components/ui-portal/AddressAutocomplete";
@@ -498,6 +499,7 @@ export default function CustomerAsapRequest({ guest = false, initialMode } = {})
           photos: photos && photos.length ? photos : undefined,
         },
       });
+      trackConversion("job_posted", { booking_type: mode === "breakdown_recovery" ? "asap_recovery" : "asap" });
       // Create booking immediately (ASAP flow) — server allows pre-claim booking.
       const booking = await api("/bookings", {
         method: "POST",

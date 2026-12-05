@@ -73,7 +73,7 @@ function revokeAnalytics() {
 // Anonymous conversion events (sign_up / job_posted) — fixed paths, whitelisted params, consent only.
 const CONVERSIONS = {
   sign_up: { path: "/auth/register", params: { method: ["email"], role: ["customer", "driver"] } },
-  job_posted: { path: "/customer/post-job", params: { booking_type: ["bid", "fixed"] } },
+  job_posted: { path: "/customer/post-job", params: { booking_type: ["bid", "fixed", "asap", "asap_recovery"] } },
 };
 
 export function trackConversion(name, params = {}) {
