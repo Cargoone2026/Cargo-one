@@ -803,3 +803,7 @@ Each future phase must start from the locked baseline.
 ## 2026-12-04 Vehicle page images (Option B)
 - New heroes: car-transporter-hero.webp (car-transport + city pages, car-transporters driver, auction-car-transport, 3 car guides, Services Cars & Vehicles card), classic-car-transport-hero.webp, horsebox-hero.webp; recovery-truck-vs-car-transporter guide uses recovery-truck-hero.webp. Homepage/CATEGORY_IMAGES.vehicles untouched. Removed 17 stray root screenshots. Not deployed.
 - Image rule: modern/new vehicles only; keep report screenshots out of repo.
+
+## 2026-12-05 GA job_posted for ASAP
+- AsapRequest.jsx fires trackConversion job_posted (asap / asap_recovery) after POST /jobs; whitelist extended in analytics.js; Settings cookie text updated. Tested (iteration_r84). Not deployed.
+- Preview backend STRIPE_API_KEY is a pk_test_ publishable key -> deposit 500 in preview.
