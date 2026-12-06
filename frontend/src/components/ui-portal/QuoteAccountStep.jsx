@@ -4,7 +4,7 @@ import { ChevronLeft } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { isValidPhone } from "@/lib/validators";
 import { trackConversion } from "@/lib/analytics";
-import { EmailCodeStep, useBotFields } from "@/components/ui-portal/EmailVerification";
+import { EmailCodeStep, EmailTypoHint, emailsMatch, useBotFields } from "@/components/ui-portal/EmailVerification";
 
 export function NonCustomerNote({ user }) {
   const { logout } = useAuth();
@@ -33,11 +33,11 @@ function Field({ label, hint, testId, ...props }) {
 }
 
 export function QuoteAccountStep({ summary, onCustomer, onBack, codeCta }) {
-  const { register, login, logout, user } = useAuth();
+  const { register, login, user } = useAuth();
   const bot = useBotFields();
   const [codeFor, setCodeFor] = useState(null);
   const [tab, setTab] = useState("register");
-  const [form, setForm] = useState({ name: "", email: "", phone: "", password: "" });
+  const [form, setForm] = useState({ name: "", email: "", confirmEmail: "", phone: "", password: "" });
   const [error, setError] = useState(null);
   const [info, setInfo] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -53,6 +53,7 @@ export function QuoteAccountStep({ summary, onCustomer, onBack, codeCta }) {
     setError(null);
     if (tab === "register") {
       if (!form.name.trim() || !form.email.trim() || !form.password) return setError("Name, email and password are required.");
+      if (!emailsMatch(form.email, form.confirmEmail)) return setError("The two email addresses don't match.");
       if (form.phone && !isValidPhone(form.phone)) return setError("Please enter a valid phone number (e.g. 07700 900 123 or +44 7700 900123).");
       if (form.password.length < 8) return setError("Password must be at least 8 characters.");
     } else if (!form.email.trim() || !form.password) {
@@ -108,7 +109,6 @@ export function QuoteAccountStep({ summary, onCustomer, onBack, codeCta }) {
           autoSend={codeFor.autoSend}
           cta={codeCta}
           onVerified={onCustomer}
-          onBack={async () => { await logout(); setCodeFor(null); setTab("register"); }}
         />
       ) : user && user.role !== "customer" ? (
         <NonCustomerNote user={user} />
@@ -127,6 +127,12 @@ export function QuoteAccountStep({ summary, onCustomer, onBack, codeCta }) {
               <Field label="Full name" value={form.name} onChange={upd("name")} placeholder="Jane Doe" autoComplete="name" testId="quote-account-name" />
             ) : null}
             <Field label="Email" type="email" value={form.email} onChange={upd("email")} placeholder="you@example.com" autoComplete="email" testId="quote-account-email" />
+            {tab === "register" ? (
+              <>
+                <EmailTypoHint email={form.email} onPick={(v) => setForm((f) => ({ ...f, email: v }))} testId="quote-account-email-hint" />
+                <Field label="Confirm email" type="email" value={form.confirmEmail} onChange={upd("confirmEmail")} placeholder="you@example.com" autoComplete="email" testId="quote-account-confirm-email" />
+              </>
+            ) : null}
             {tab === "register" ? (
               <Field label="Phone" type="tel" value={form.phone} onChange={upd("phone")} placeholder="07700 900 123" autoComplete="tel" hint="UK mobile or landline. Optional but recommended." testId="quote-account-phone" />
             ) : null}

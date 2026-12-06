@@ -48,7 +48,7 @@ from service_catalog import (
     recommend_vehicles,
 )
 from vehicle_capabilities import CAPABILITY_SEED
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, EmailStr, Field, TypeAdapter, ValidationError
 from starlette.middleware.cors import CORSMiddleware
 
 # ---------------------------------------------------------------------------
@@ -1210,6 +1210,40 @@ async def resend_code(request: Request, user: dict = Depends(get_current_user)):
         raise HTTPException(status_code=429, detail=err)
     await sg.issue_code(db, user, sg.client_ip(request), _app_base_url())
     return {"ok": True}
+
+
+class ChangeUnverifiedEmailIn(BaseModel):
+    email: str
+
+
+@api.post("/auth/me/change-unverified-email")
+async def change_unverified_email(payload: ChangeUnverifiedEmailIn, request: Request, user: dict = Depends(get_current_user)):
+    from services import signup_guard as sg
+    if user.get("email_verified", True) is not False:
+        raise HTTPException(status_code=400, detail="Your email is already verified.")
+    try:
+        email = TypeAdapter(EmailStr).validate_python(payload.email.strip()).lower()
+    except ValidationError:
+        raise HTTPException(status_code=400, detail="Please enter a valid email address.")
+    if email == user.get("email"):
+        canon = user.get("email_canonical") or sg.canonical_email(email)
+    else:
+        canon = sg.canonical_email(email)
+        taken = await db.users.find_one(
+            {"$and": [{"id": {"$ne": user["id"]}}, {"$or": [{"email": email}, sg.canonical_query(canon)]}]},
+            {"_id": 0, "id": 1},
+        )
+        if taken:
+            raise HTTPException(status_code=409, detail="An account with this email already exists. Try logging in.")
+        if sg.is_disposable(email):
+            raise HTTPException(status_code=400, detail="Please use a permanent email address.")
+    err = await sg.resend_limited(db, user["id"])
+    if err:
+        raise HTTPException(status_code=429, detail=err)
+    await db.users.update_one({"id": user["id"]}, {"$set": {"email": email, "email_canonical": canon, "email_verified": False}})
+    updated = {**user, "email": email, "email_canonical": canon, "email_verified": False}
+    await sg.issue_code(db, updated, sg.client_ip(request), _app_base_url())
+    return user_to_public(updated)
 
 
 @api.post("/auth/login", response_model=TokenResponse)

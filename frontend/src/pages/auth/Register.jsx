@@ -5,7 +5,7 @@ import { useAuth } from "@/context/AuthContext";
 import { SEO } from "@/components/marketing/SEO";
 import { isValidPhone, isValidUKPostcode } from "@/lib/validators";
 import { trackConversion } from "@/lib/analytics";
-import { EmailCodeStep, useBotFields } from "@/components/ui-portal/EmailVerification";
+import { EmailCodeStep, EmailTypoHint, emailsMatch, useBotFields } from "@/components/ui-portal/EmailVerification";
 
 const COUNTRIES = [
   "United Kingdom",
@@ -36,6 +36,7 @@ export default function Register() {
   const [form, setForm] = useState({
     name: "",
     email: "",
+    confirmEmail: "",
     phone: "",
     password: "",
     address_line1: "",
@@ -57,6 +58,10 @@ export default function Register() {
     setError(null);
     if (!form.name.trim() || !form.email.trim() || !form.password) {
       setError("Name, email and password are required.");
+      return;
+    }
+    if (!emailsMatch(form.email, form.confirmEmail)) {
+      setError("The two email addresses don't match.");
       return;
     }
     if (role === "driver") {
@@ -177,6 +182,16 @@ export default function Register() {
               placeholder="you@example.com"
               autoComplete="email"
               testId="register-email-input"
+            />
+            <EmailTypoHint email={form.email} onPick={(v) => setForm((f) => ({ ...f, email: v }))} testId="register-email-hint" />
+            <TextField
+              label="Confirm email"
+              type="email"
+              value={form.confirmEmail}
+              onChange={upd("confirmEmail")}
+              placeholder="you@example.com"
+              autoComplete="email"
+              testId="register-confirm-email-input"
             />
             <TextField
               label={role === "driver" ? "Phone (required)" : "Phone"}

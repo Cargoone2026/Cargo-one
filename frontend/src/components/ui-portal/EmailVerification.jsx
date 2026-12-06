@@ -36,7 +36,84 @@ function useCountdown() {
   return [left, () => setLeft(60)];
 }
 
-export function EmailCodeStep({ email, onVerified, onBack, onSkip, autoSend = false, cta = "Verify & post job" }) {
+const DOMAIN_FIXES = {
+  "gmial.com": "gmail.com", "gamil.com": "gmail.com", "gmal.com": "gmail.com", "gmai.com": "gmail.com", "gmail.co": "gmail.com", "gmail.con": "gmail.com",
+  "hotmial.com": "hotmail.com", "hotmal.com": "hotmail.com", "hotmail.co": "hotmail.co.uk", "hotmail.con": "hotmail.com",
+  "outlok.com": "outlook.com", "outloo.com": "outlook.com", "outlook.co": "outlook.com",
+  "yaho.co.uk": "yahoo.co.uk", "yahoo.co": "yahoo.co.uk", "yaho.com": "yahoo.com", "yahoo.con": "yahoo.com",
+  "icloud.co": "icloud.com", "iclod.com": "icloud.com", "icloud.con": "icloud.com",
+};
+
+export function suggestEmail(email) {
+  const [local, domain] = (email || "").trim().split("@");
+  const fix = local && domain ? DOMAIN_FIXES[domain.toLowerCase()] : null;
+  return fix ? `${local}@${fix}` : null;
+}
+
+export const emailsMatch = (a, b) => (a || "").trim().toLowerCase() === (b || "").trim().toLowerCase();
+
+export function EmailTypoHint({ email, onPick, testId = "email-typo-hint" }) {
+  const s = suggestEmail(email);
+  if (!s) return null;
+  return (
+    <p className="mt-1 text-[12px] text-[#6B7280]" data-testid={testId}>
+      Did you mean{" "}
+      <button type="button" onClick={() => onPick(s)} className="font-semibold text-[#D62828] underline" data-testid={`${testId}-apply`}>
+        {s}
+      </button>
+      ?
+    </p>
+  );
+}
+
+function ChangeEmail({ email, onChanged }) {
+  const { refresh } = useAuth();
+  const [open, setOpen] = useState(false);
+  const [value, setValue] = useState(email);
+  const [busy, setBusy] = useState(false);
+  const submit = async () => {
+    setBusy(true);
+    const ok = await onChanged(async () => {
+      const u = await api("/auth/me/change-unverified-email", { method: "POST", body: { email: value.trim() } });
+      await refresh();
+      return u.email;
+    });
+    setBusy(false);
+    if (ok) setOpen(false);
+  };
+  if (!open) {
+    return (
+      <button type="button" onClick={() => { setValue(email); setOpen(true); }} data-testid="email-code-change" className="text-[#6B7280] underline">
+        Wrong email? Change it
+      </button>
+    );
+  }
+  return (
+    <div className="mt-2 w-full space-y-2" data-testid="email-code-change-form">
+      <input
+        type="email"
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        autoCapitalize="none"
+        autoComplete="email"
+        data-testid="email-code-change-input"
+        className="w-full rounded-[12px] border border-[#E5E7EB] bg-white px-4 py-3 text-[16px] text-[#111111] outline-none focus:border-[#111111]"
+      />
+      <EmailTypoHint email={value} onPick={setValue} testId="email-code-change-hint" />
+      <button
+        type="button"
+        disabled={busy || !value.trim()}
+        onClick={submit}
+        data-testid="email-code-change-submit"
+        className="w-full rounded-full border border-[#111111] py-3 text-[14px] font-bold text-[#111111] disabled:opacity-60"
+      >
+        {busy ? "Sending…" : "Send code to this email"}
+      </button>
+    </div>
+  );
+}
+
+export function EmailCodeStep({ email: initialEmail, onVerified, onSkip, autoSend = false, cta = "Verify & post job" }) {
   const { refresh } = useAuth();
   const [code, setCode] = useState("");
   const [error, setError] = useState(null);
@@ -44,6 +121,21 @@ export function EmailCodeStep({ email, onVerified, onBack, onSkip, autoSend = fa
   const [busy, setBusy] = useState(false);
   const [left, restart] = useCountdown();
   const sent = useRef(false);
+  const [email, setEmail] = useState(initialEmail);
+
+  const changeEmail = async (run) => {
+    setError(null);
+    try {
+      setEmail(await run());
+      setInfo("A new code is on its way.");
+      setCode("");
+      restart();
+      return true;
+    } catch (e) {
+      setError(e?.message || "Could not change your email.");
+      return false;
+    }
+  };
 
   const resend = async (auto = false) => {
     setError(null);
@@ -107,16 +199,13 @@ export function EmailCodeStep({ email, onVerified, onBack, onSkip, autoSend = fa
         >
           {busy ? "Checking…" : cta}
         </button>
+        <p className="text-[12px] text-[#6B7280]" data-testid="email-code-spam-note">No code? Check your spam or junk folder.</p>
       </form>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[13px]">
         <button type="button" disabled={left > 0} onClick={() => resend()} data-testid="email-code-resend" className="font-semibold text-[#D62828] disabled:text-[#9CA3AF]">
           {left > 0 ? `Resend code in ${left}s` : "Resend code"}
         </button>
-        {onBack ? (
-          <button type="button" onClick={onBack} data-testid="email-code-back" className="text-[#6B7280] underline">
-            Wrong email? Go back
-          </button>
-        ) : null}
+        <ChangeEmail email={email} onChanged={changeEmail} />
         {onSkip ? (
           <button type="button" onClick={onSkip} data-testid="email-code-skip" className="text-[#6B7280] underline">
             I'll do this later
