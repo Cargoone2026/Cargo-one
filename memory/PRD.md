@@ -814,3 +814,7 @@ Each future phase must start from the locked baseline.
 ## 2026-12-06 Services page fix
 - Services.jsx: 17 wording changes, Freight card -> driver-haulage-hero.webp, Vans card -> van-road-hero.webp. Horsebox service heroImage -> horsebox-hero-v2.webp (centred). Not deployed.
 - Still contains "vetted" in Services hero subtitle (not in brief).
+
+## 2026-12-06 Sign-up email typo protection
+- Confirm email + "Did you mean" hint on QuoteAccountStep and Register; EmailCodeStep "Wrong email? Change it" (no logout) + spam note; POST /api/auth/me/change-unverified-email (400/409/429 rules, same issue_code). Tested iteration_r85. Not deployed.
+- UX note: change within 60s of signup hits resend rate limit (per brief).
