@@ -1223,7 +1223,7 @@ export const EXTRA_SERVICE_PAGES = [
     ],
   },
   {
-    slug: "horsebox-and-trailer-transport", name: "Horsebox and Trailer Transport", image: "vehicles", heroImage: "/images/horsebox-hero.webp",
+    slug: "horsebox-and-trailer-transport", name: "Horsebox and Trailer Transport", image: "vehicles", heroImage: "/images/horsebox-hero-v2.webp",
     intro: "Have a horse trailer, horsebox or general-purpose trailer towed or carried between home, a yard, a dealer or a workshop.",
     moves: ["Horse trailers", "Small horseboxes", "Car and plant trailers", "Box and livestock trailers", "Trailers bought privately", "Non-running horseboxes"],
     vehicles: ["Other (tow vehicle with trailer)", "Flatbed Truck", "3.5T Recovery Truck", "7.5T Recovery Truck", "Heavy Recovery / Lowloader"],

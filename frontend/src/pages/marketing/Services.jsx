@@ -14,31 +14,31 @@ import { useResponsive } from "@/hooks/useResponsive";
 import { SERVICE_PAGES } from "@/data/seo";
 
 const SERVICES = [
-  { icon: Home, title: "House Removals", body: "Full or part-house moves, studio to 5-bed. 2-man crews, packing service and insured drivers.", tag: "Studio to 5-bed", image: CATEGORY_IMAGES.house_moves },
+  { icon: Home, title: "House Removals", body: "Full or part-house moves, studio to 5-bed. Choose the van size and how many helpers you need.", tag: "Studio to 5-bed", image: CATEGORY_IMAGES.house_moves },
   { icon: Bed, title: "Furniture Delivery", body: "Single sofas, wardrobes, beds and dining sets — kerbside or in-room placement.", tag: "Any item", image: CATEGORY_IMAGES.furniture },
   { icon: Box, title: "Single Items", body: "One-off items that are too big for a parcel courier but too small for a van hire.", tag: "Awkward items", image: CATEGORY_IMAGES.single_items },
-  { icon: Package, title: "Parcels & Packages", body: "Small parcels, next-day priorities, fragile items — same-day and scheduled options.", tag: "From £5", image: CATEGORY_IMAGES.parcels },
-  { icon: FileText, title: "Documents", body: "Same-hour secure document couriers on bikes with chain-of-custody logs.", tag: "Same-hour", image: CATEGORY_IMAGES.documents },
-  { icon: Layers, title: "Pallets", body: "UK, Euro or oversized pallets. Tail-lift loading, chilled or ambient. 1 to 26 pallets.", tag: "1–26 pallets", image: CATEGORY_IMAGES.pallets },
-  { icon: Layers, title: "Freight", body: "Full and part-load freight across the UK — 7.5T, 18T and 44T HGV options.", tag: "Up to 26T", image: CATEGORY_IMAGES.freight },
-  { icon: Bike, title: "Motorcycles & Scooters", body: "Insured trailer transport for bikes, mopeds and scooters. Chocks and straps included.", tag: "Any bike", image: CATEGORY_IMAGES.motorcycles },
-  { icon: Car, title: "Cars & Vehicles", body: "Recovery, dealer transfers, private sales — covered transporters, flatbeds and driven collections.", tag: "UK & Europe", image: "/images/car-transporter-hero.webp" },
-  { icon: Truck, title: "Vans", body: "Van transport up to 3.5T — dealer-to-dealer, breakdown recovery, private sale collection.", tag: "Up to 3.5T", image: CATEGORY_IMAGES.vans },
+  { icon: Package, title: "Parcels & Packages", body: "Small parcels, next-day priorities, fragile items — same-day and scheduled options.", tag: "Small items", image: CATEGORY_IMAGES.parcels },
+  { icon: FileText, title: "Documents", body: "Urgent document runs across town or across the UK.", tag: "Urgent", image: CATEGORY_IMAGES.documents },
+  { icon: Layers, title: "Pallets", body: "UK, Euro or oversized pallets, single or multiple.", tag: "Single or multiple", image: CATEGORY_IMAGES.pallets },
+  { icon: Layers, title: "Freight", body: "Full and part-load freight across the UK — 7.5T, 18T and 44T HGV options.", tag: "HGV options", image: "/images/driver-haulage-hero.webp" },
+  { icon: Bike, title: "Motorcycles & Scooters", body: "Trailer or van transport for bikes, mopeds and scooters.", tag: "Any bike", image: CATEGORY_IMAGES.motorcycles },
+  { icon: Car, title: "Cars & Vehicles", body: "Recovery, dealer transfers, private sales — covered transporters, flatbeds and driven collections.", tag: "UK-wide", image: "/images/car-transporter-hero.webp" },
+  { icon: Truck, title: "Vans", body: "Van transport up to 3.5T — dealer-to-dealer, breakdown recovery, private sale collection.", tag: "Up to 3.5T", image: "/images/van-road-hero.webp" },
   { icon: Wrench, title: "Machinery & Plant", body: "Construction and industrial machinery on flatbeds and hiab-crane vehicles.", tag: "Heavy plant", image: CATEGORY_IMAGES.machinery },
-  { icon: Leaf, title: "Agricultural Equipment", body: "Tractors, implements and farm machinery — insured, permitted and abnormal-load ready.", tag: "Farm & rural", image: CATEGORY_IMAGES.agricultural },
+  { icon: Leaf, title: "Agricultural Equipment", body: "Tractors, implements and farm machinery on low loaders and flatbeds.", tag: "Farm & rural", image: CATEGORY_IMAGES.agricultural },
   { icon: Hammer, title: "Building Materials", body: "Bricks, timber, plasterboard and aggregates — flatbed and curtain-side options.", tag: "Trade & DIY", image: CATEGORY_IMAGES.building_materials },
-  { icon: Sailboat, title: "Boats & Marine Transport", body: "Boats, jet-skis and marine trailers — with UK & European delivery options.", tag: "Marine", image: CATEGORY_IMAGES.boats },
+  { icon: Sailboat, title: "Boats & Marine Transport", body: "Boats, jet-skis and marine trailers moved across the UK.", tag: "Marine", image: CATEGORY_IMAGES.boats },
   { icon: Box, title: "Shipping Containers", body: "20ft and 40ft shipping containers — hiab-crane loading and unloading available.", tag: "20 / 40 ft", image: CATEGORY_IMAGES.shipping_containers },
   { icon: Truck, title: "Caravans", body: "Touring caravans — collection, delivery and storage relocation across the UK.", tag: "Touring caravans", image: CATEGORY_IMAGES.caravans },
-  { icon: Home, title: "Static Caravans", body: "Static caravan and park-home relocation with abnormal-load permits and escorts.", tag: "Park homes", image: CATEGORY_IMAGES.static_caravans },
+  { icon: Home, title: "Static Caravans", body: "Static caravan and park-home relocation by suitably equipped drivers.", tag: "Park homes", image: CATEGORY_IMAGES.static_caravans },
   { icon: Flower2, title: "Garden & Outdoor Items", body: "Hot tubs, sheds, playhouses, garden furniture and outdoor equipment.", tag: "Outdoor & garden", image: CATEGORY_IMAGES.garden_outdoor },
-  { icon: Briefcase, title: "Office & Commercial Moves", body: "Office relocations, retail store fit-outs and exhibition logistics with weekend crews.", tag: "Commercial", image: CATEGORY_IMAGES.office_moves },
-  { icon: Store, title: "Retail & Business Deliveries", body: "Retail replenishment, wholesale drops and B2B deliveries with priority SLAs.", tag: "B2B", image: CATEGORY_IMAGES.retail_business },
-  { icon: Megaphone, title: "Event Equipment", body: "AV kit, staging and exhibition equipment — weekend and out-of-hours crews.", tag: "Events", image: CATEGORY_IMAGES.event_equipment },
-  { icon: Tag, title: "Auction & Marketplace", body: "eBay, Facebook Marketplace and live auction house collections — verified pickup notes.", tag: "Auctions", image: CATEGORY_IMAGES.auction_marketplace },
-  { icon: Zap, title: "Same Day / Express", body: "Urgent same-hour and same-day dedicated runs — priority-matched drivers.", tag: "Same-day", image: CATEGORY_IMAGES.same_day },
+  { icon: Briefcase, title: "Office & Commercial Moves", body: "Office relocations, retail store fit-outs and exhibition moves, including evenings and weekends.", tag: "Commercial", image: CATEGORY_IMAGES.office_moves },
+  { icon: Store, title: "Retail & Business Deliveries", body: "Retail replenishment, wholesale drops and B2B deliveries, one-off or regular.", tag: "B2B", image: CATEGORY_IMAGES.retail_business },
+  { icon: Megaphone, title: "Event Equipment", body: "AV kit, staging and exhibition equipment, including evenings and weekends.", tag: "Events", image: CATEGORY_IMAGES.event_equipment },
+  { icon: Tag, title: "Auction & Marketplace", body: "eBay, Facebook Marketplace and auction house collections — add your lot details to the job.", tag: "Auctions", image: CATEGORY_IMAGES.auction_marketplace },
+  { icon: Zap, title: "Same Day / Express", body: "Urgent same-day dedicated runs with ASAP Transport.", tag: "Same-day", image: CATEGORY_IMAGES.same_day },
   { icon: Map, title: "Long Distance UK", body: "300+ mile UK routes, overnight and next-day scheduled deliveries.", tag: "Nationwide", image: CATEGORY_IMAGES.long_distance_uk },
-  { icon: Diamond, title: "Fragile & High Value", body: "Art, antiques, glass, medical and high-value goods — climate-controlled options available.", tag: "White-glove", image: CATEGORY_IMAGES.fragile_high_value },
+  { icon: Diamond, title: "Fragile & High Value", body: "Art, antiques, glass and high-value goods — describe the item so drivers can quote for careful handling.", tag: "Careful handling", image: CATEGORY_IMAGES.fragile_high_value },
 ];
 
 export default function Services() {
@@ -95,7 +95,7 @@ export default function Services() {
         <SectionHeading
           eyebrow="COVERAGE"
           title="UK-wide network. Same-day possible."
-          subtitle="CargoOne drivers cover every UK postcode with same-day, next-day and scheduled options. European deliveries coming soon."
+          subtitle="CargoOne drivers work across the UK with same-day, next-day and scheduled options."
         />
         <div className={`flex flex-wrap gap-4 ${isMobile ? "flex-col" : "flex-row"}`}>
           {[
