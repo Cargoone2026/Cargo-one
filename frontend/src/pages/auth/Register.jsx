@@ -183,7 +183,7 @@ export default function Register() {
               autoComplete="email"
               testId="register-email-input"
             />
-            <EmailTypoHint email={form.email} onPick={(v) => setForm((f) => ({ ...f, email: v }))} testId="register-email-hint" />
+            <EmailTypoHint email={form.email} onPick={(v) => setForm((f) => ({ ...f, email: v, confirmEmail: emailsMatch(f.confirmEmail, f.email) ? v : f.confirmEmail }))} testId="register-email-hint" />
             <TextField
               label="Confirm email"
               type="email"

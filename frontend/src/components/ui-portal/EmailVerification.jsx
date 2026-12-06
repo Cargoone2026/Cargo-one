@@ -114,7 +114,7 @@ function ChangeEmail({ email, onChanged }) {
 }
 
 export function EmailCodeStep({ email: initialEmail, onVerified, onSkip, autoSend = false, cta = "Verify & post job" }) {
-  const { refresh } = useAuth();
+  const { refresh, user } = useAuth();
   const [code, setCode] = useState("");
   const [error, setError] = useState(null);
   const [info, setInfo] = useState(null);
@@ -177,7 +177,7 @@ export function EmailCodeStep({ email: initialEmail, onVerified, onSkip, autoSen
     <div data-testid="email-code-step">
       <h2 className="text-[24px] font-bold leading-tight text-[#111111]">Check your email</h2>
       <p className="mb-4 mt-2 text-[14px] text-[#374151]">
-        We've sent a 6-digit code to <span className="font-semibold">{email}</span>. Enter it to {onSkip ? "post jobs" : "post your job"}.
+        We've sent a 6-digit code to <span className="font-semibold">{email}</span>. {user?.role === "driver" ? "Enter it to finish setting up your account." : `Enter it to ${onSkip ? "post jobs" : "post your job"}.`}
       </p>
       <form onSubmit={verify} className="space-y-3">
         <input

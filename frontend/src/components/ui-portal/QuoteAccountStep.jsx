@@ -129,7 +129,7 @@ export function QuoteAccountStep({ summary, onCustomer, onBack, codeCta }) {
             <Field label="Email" type="email" value={form.email} onChange={upd("email")} placeholder="you@example.com" autoComplete="email" testId="quote-account-email" />
             {tab === "register" ? (
               <>
-                <EmailTypoHint email={form.email} onPick={(v) => setForm((f) => ({ ...f, email: v }))} testId="quote-account-email-hint" />
+                <EmailTypoHint email={form.email} onPick={(v) => setForm((f) => ({ ...f, email: v, confirmEmail: emailsMatch(f.confirmEmail, f.email) ? v : f.confirmEmail }))} testId="quote-account-email-hint" />
                 <Field label="Confirm email" type="email" value={form.confirmEmail} onChange={upd("confirmEmail")} placeholder="you@example.com" autoComplete="email" testId="quote-account-confirm-email" />
               </>
             ) : null}
