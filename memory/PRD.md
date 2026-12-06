@@ -821,3 +821,6 @@ Each future phase must start from the locked baseline.
 
 ## 2026-12-06 Sign-up polish
 - Typo hint also fixes Confirm email when it matched the typo; driver code screen says "Enter it to finish setting up your account." Not deployed.
+
+## 2026-12-06 Floating WhatsApp
+- FloatingWhatsApp.jsx in MarketingLayout (after consent, hidden on phone when recovery-whatsapp-bar present, hidden on quote/auth/portal paths, GA whatsapp_float_click). Footer WhatsApp pill hidden on "/". Not deployed.
