@@ -55,7 +55,7 @@ export default function Services() {
         bgImage={IMG.heroServices}
         eyebrow="OUR SERVICES"
         title="One platform. Every load size."
-        subtitle="From urgent same-day parcels to full house removals and heavy freight — all with vetted UK drivers, live tracking and photo proof of delivery."
+        subtitle="From urgent same-day parcels to full house removals and heavy freight — all with document-checked UK drivers, live tracking and photo proof of delivery."
         compact
         primaryCta={{ label: "Get a quote", href: "/get-quote" }}
       />
