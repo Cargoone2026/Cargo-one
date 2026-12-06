@@ -818,3 +818,6 @@ Each future phase must start from the locked baseline.
 ## 2026-12-06 Sign-up email typo protection
 - Confirm email + "Did you mean" hint on QuoteAccountStep and Register; EmailCodeStep "Wrong email? Change it" (no logout) + spam note; POST /api/auth/me/change-unverified-email (400/409/429 rules, same issue_code). Tested iteration_r85. Not deployed.
 - UX note: change within 60s of signup hits resend rate limit (per brief).
+
+## 2026-12-06 Sign-up polish
+- Typo hint also fixes Confirm email when it matched the typo; driver code screen says "Enter it to finish setting up your account." Not deployed.
