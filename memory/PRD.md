@@ -810,3 +810,7 @@ Each future phase must start from the locked baseline.
 
 ## 2026-12-05 Hidden media folder
 - frontend/public/media/cargoone-bid-or-fixed-price.mp4 (original, 24.8 MB, 1080x1920, 61.6s) + README.txt. Not linked, not in sitemap. Not deployed.
+
+## 2026-12-06 Services page fix
+- Services.jsx: 17 wording changes, Freight card -> driver-haulage-hero.webp, Vans card -> van-road-hero.webp. Horsebox service heroImage -> horsebox-hero-v2.webp (centred). Not deployed.
+- Still contains "vetted" in Services hero subtitle (not in brief).
