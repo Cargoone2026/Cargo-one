@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { OPEN_SETTINGS_EVENT } from "@/lib/analytics";
 import { Facebook, Instagram, MessageCircle, Package, Phone } from "lucide-react";
 
@@ -52,7 +52,6 @@ const COLUMNS = [
 ];
 
 export function MarketingFooter() {
-  const { pathname } = useLocation();
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState(null);
@@ -114,7 +113,6 @@ export function MarketingFooter() {
                 <Phone className="h-3.5 w-3.5 text-[#D62828]" />
                 07983 299049
               </a>
-              {pathname !== "/" ? (
               <a
                 href="https://wa.me/447983299049"
                 target="_blank"
@@ -125,7 +123,6 @@ export function MarketingFooter() {
                 <MessageCircle className="h-3.5 w-3.5 text-[#25D366]" />
                 WhatsApp
               </a>
-              ) : null}
             </div>
 
             <div className="space-y-2">
