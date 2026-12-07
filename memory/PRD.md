@@ -827,3 +827,6 @@ Each future phase must start from the locked baseline.
 
 ## 2026-12-07 Search-data content batch
 - 6 new guides (sitemap 895). GUIDE_SEARCH appends sections/FAQs; SERVICE_SEARCH appends service FAQs + optional service.sections (rendered in ExtraServiceLanding). SERVICE_GUIDES -> "Related guides" on service pages; relatedGuides() drives guide "More guides". Not deployed.
+
+## 2026-12-07 Footer pill back + compare links
+- Footer WhatsApp pill shown on "/" again. "Compare UK transport marketplaces" link added to 2 guides, /what-is-cargoone, /how-it-works. Not deployed.
