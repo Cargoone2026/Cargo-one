@@ -3308,6 +3308,133 @@ const GUIDES_BASE = [
     ],
     links: [SV("piano-transport"), SV("fragile-and-high-value-delivery"), SV("house-removals"), BT.bid, BT.fixed],
   },
+  {
+    slug: "how-much-does-car-recovery-cost", image: "/images/recovery-truck-hero.webp",
+    title: "How Much Does Car Recovery or Towing Cost? | CargoOne",
+    h1: "How much does car recovery or towing cost?",
+    description: "What changes the cost of car recovery or towing in the UK: distance, time of day, where the car is, its size and condition, and how to get a price for your job.",
+    intro: "There's no single price for car recovery, because every breakdown is different. A small hatchback on a driveway with the keys is a simpler job than a heavy van with a flat tyre in an underground car park. This guide explains what recovery drivers think about when they price a job, so you can give the right details and get a price that fits.",
+    sections: [
+      { h: "What changes the price", p: ["A few things shape the price of every recovery job. Tell the driver about each one when you book:"], list: ["Distance from the car to where it needs to go", "Time of day and day of the week, as nights, weekends and bank holidays can be busier", "Where the car is: a driveway, the roadside, a car park, an underground garage or a motorway", "The size and weight of the vehicle, such as a small car, a large SUV or a van", "Its condition: whether the wheels turn, whether you have the keys, whether the steering lock is on, flat tyres or accident damage"] },
+      { h: "Recovery to a garage or to your home", p: ["Where the car is going matters as much as where it starts. A short trip to a local garage is a different job from a long run back to your home in another town. If it's going to a garage, call them first to check they can take it and when they're open. If it's going home, check there's space for the recovery truck to unload."] },
+      { h: "Per-mile pricing: why one rate doesn't fit every job", p: ["It's natural to think of recovery as a price per mile. Distance does matter, but it isn't the whole story. Loading a car that won't roll from a tight car park can take longer than the drive itself. A night-time call-out, a heavy vehicle or a car that needs a winch all add time and effort that a simple mileage rate doesn't cover.", "That's why a price for your exact job is more useful than a rate per mile."] },
+      { h: "ASAP Recovery or a planned recovery", p: ["If you've broken down and need help now, book ASAP Recovery 24/7. Your job goes straight to recovery drivers who are online near you, and you can follow your driver live.", "If the car can wait, such as a non-runner on a driveway or a car going for repair next week, you can plan it. Post it as a Bid Job and drivers send you their quotes, or set your own price with a Fixed Price Job and let a driver accept it."] },
+      { h: "What to tell the driver so the price is right first time", p: ["Clear details help drivers price your job properly and bring the right equipment. Add:"], list: ["The exact location, with a postcode or road name", "The make, model and size of the vehicle", "What's wrong, and whether it rolls, steers and brakes", "Whether you have the keys and the locking wheel nut key", "Where it needs to go, and who will be there to receive it", "Photos, if it's safe to take them"] },
+    ],
+    faqs: [
+      { q: "How much do recovery drivers charge per mile?", a: "Distance is only one part of the price. The time of day, where the car is, its size and its condition all change the job. Enter your job details to see a price for your exact job." },
+      { q: "How much does it cost to tow a car to a garage?", a: "It depends on the distance to the garage, where the car is now, the vehicle and whether it rolls and steers. Enter your job details to see a price for your exact job." },
+      { q: "Is a recovery truck more expensive at night?", a: "It can be. Nights, weekends and bank holidays can be busier, and that can affect the price. Enter your job details to see a price for your exact job." },
+      { q: "Can I get a price before I book?", a: "Yes. Enter your job details, including where the car is, where it's going and what's wrong, and you'll see a price before you book." },
+    ],
+    links: [SV("vehicle-recovery"), SV("non-runner-car-transport"), BT.recovery, BT.bid, BT.fixed],
+  },
+  {
+    slug: "breaking-down-on-a-motorway", image: "/images/recovery-truck-hero.webp",
+    title: "Breaking Down on a Motorway: What to Do | CargoOne",
+    h1: "Breaking down on a motorway: what to do",
+    description: "What to do if you break down on a motorway, with or without a hard shoulder, based on Highway Code advice, and how to book ASAP Recovery once you're safe.",
+    intro: "Breaking down on a motorway is frightening, but knowing what to do helps you stay safe. This guide follows the Highway Code and National Highways advice. Your safety, and the safety of anyone with you, always comes first. If anyone is in danger, call 999.",
+    sections: [
+      { h: "If there is a hard shoulder", p: ["If you can, leave the motorway at the next exit or services. If you can't, pull onto the hard shoulder and stop as far to the left as you can, with your wheels turned to the left.", "Then:"], list: ["Switch on your hazard lights", "Get out using the left-hand doors, away from the traffic, and take any passengers with you", "Leave animals in the vehicle, unless it isn't safe to", "Wait behind the safety barrier, well away from the traffic, if it's safe to do so", "Don't try even simple repairs"] },
+      { h: "If there is no hard shoulder", p: ["On motorways without a hard shoulder, try to get to an emergency area, the next exit or the services. Emergency areas are marked with blue signs showing an orange SOS phone.", "If you can't reach a place of safety and you stop in a live lane:"], list: ["Keep your seatbelt on", "Switch on your hazard lights", "Call 999 straight away", "Only get out if you're sure it's safe and there's a safe place to go, such as behind a barrier"] },
+      { h: "If you have a puncture on the motorway", p: ["Don't change a tyre on the hard shoulder or in an emergency area. Traffic is very close and moving fast. Get to a place of safety if you can, follow the steps above, and call for help."] },
+      { h: "Don't use a warning triangle on a motorway", p: ["A warning triangle can be useful on other roads, but the Highway Code says you should not place one on a motorway. Walking along the hard shoulder or into the road to put one down puts you at risk. Use your hazard lights instead, and keep away from the traffic."] },
+      { h: "Once you're safe: book ASAP Recovery", p: ["If the vehicle is on a live motorway, it should first be moved by the official services. Once you and the vehicle are somewhere safe, such as a services car park, a recovery yard or off the motorway, you can book ASAP Recovery 24/7.", "Share as much as you can:"], list: ["Your exact location, with the motorway, direction and junction", "The nearest marker post number, shown on the small blue signs along the edge of the road", "The vehicle's make and model", "What's wrong and whether it rolls and steers", "Where you'd like it taken"] },
+    ],
+    faqs: [
+      { q: "What should you do if your vehicle has a puncture on a motorway?", a: "Don't change the tyre on the hard shoulder. Leave at the next exit if you can. Otherwise stop on the hard shoulder or in an emergency area, switch on your hazard lights, get out using the left-hand doors and wait behind the barrier. Then call for help." },
+      { q: "What do you do if you break down on a motorway without a hard shoulder?", a: "Try to reach an emergency area, the next exit or the services. If you stop in a live lane, keep your seatbelt on, switch on your hazard lights and call 999 straight away." },
+      { q: "Should I stay in my car on the motorway?", a: "Usually it's safer to get out and stand behind a barrier, away from traffic. If you can't get out safely, stay in with your seatbelt on and hazard lights on, and call 999." },
+      { q: "Can a recovery driver collect from a motorway?", a: "If the vehicle is on a live motorway, it should first be moved by the official services. Once it is somewhere safe, such as a recovery yard, you can book ASAP Recovery from there." },
+    ],
+    links: [SV("vehicle-recovery"), BT.recovery, ["What to do if your car breaks down", "/guides/what-to-do-if-your-car-breaks-down"]],
+  },
+  {
+    slug: "car-transport-england-to-northern-ireland", image: "/images/car-transporter-hero.webp",
+    title: "Car Transport England to Northern Ireland | CargoOne",
+    h1: "Car transport from England, Scotland or Wales to Northern Ireland",
+    description: "How to move a car from England, Scotland or Wales to Northern Ireland: ferry routes, driving it yourself or booking a transporter, dates, details and paperwork.",
+    intro: "Moving a car between Great Britain and Northern Ireland means a sea crossing as well as a drive. Whether you've bought a car, you're moving home or you're sending a car to family, this guide explains how it works and what to include when you book. CargoOne covers Northern Ireland only, not the Republic of Ireland.",
+    sections: [
+      { h: "How cars get to Northern Ireland", p: ["Cars travel by road to a ferry port, cross by ferry and are then driven or carried on to the delivery address. The main car ferry routes to Northern Ireland are:"], list: ["Cairnryan in Scotland to Belfast", "Cairnryan in Scotland to Larne", "Liverpool (Birkenhead) to Belfast"] },
+      { h: "Driving it yourself or booking a transporter", p: ["Driving the car yourself means a long drive, a ferry booking and a way to get home again. It suits a car that runs well and a trip you have time for.", "Booking a transporter means a driver collects the car, plans the crossing and delivers it. It suits non-runners, cars you've bought without seeing, and anyone who can't take the time off. You can follow the car live and get photo proof at delivery."] },
+      { h: "Planning dates around ferry times", p: ["Ferries run to a timetable, so collection and delivery dates need some room. Give a collection window rather than a single hour if you can, and let the person at the delivery address know the car may arrive later in the day. Flexible dates also give drivers already making the crossing a better chance to take your car."] },
+      { h: "What to include in your job", p: ["Clear details help drivers plan the whole trip, including the crossing. Add:"], list: ["The full collection and delivery addresses", "The make, model and size of the car", "Whether it runs, steers and brakes", "Where the keys will be and who will hand them over", "A contact name and phone number at each end"] },
+      { h: "Paperwork", p: ["Check any requirements with the ferry operator before the move, and keep the car's documents ready for the driver if they're needed. If the car has been sold, make sure the seller and buyer have agreed how the logbook and keys will be handed over."] },
+      { h: "How to book", p: ["Post your job free with both addresses and the car's details. Choose a Bid Job to receive quotes from document-checked drivers with suitable vehicles, or set your own price with a Fixed Price Job and let a driver accept it. Once a driver accepts, you can follow the car on the map."] },
+    ],
+    faqs: [
+      { q: "How do I get a car from England to Northern Ireland?", a: "You can drive it to a ferry port such as Cairnryan or Liverpool and cross to Belfast or Larne, or book a driver to collect it, plan the crossing and deliver it. Post your job with both addresses and the car's details." },
+      { q: "Can a non-running car be taken to Northern Ireland?", a: "Yes. Say exactly what works and what doesn't, so drivers with a winch or a suitable transporter can quote." },
+      { q: "Can you collect from Northern Ireland and deliver to England?", a: "Yes. Jobs can go either way between Great Britain and Northern Ireland. Add both addresses when you post your job." },
+      { q: "Do you deliver to the Republic of Ireland?", a: "No. CargoOne covers Northern Ireland only." },
+    ],
+    links: [SV("car-transport"), ["Car transport in Belfast", "/services/car-transport/belfast"], SV("non-runner-car-transport"), BT.bid, BT.fixed],
+  },
+  {
+    slug: "car-transporter-hire-or-book-a-driver", image: "/images/car-transporter-hero.webp",
+    title: "Car Transporter Hire or Book a Driver? | CargoOne",
+    h1: "Car transporter hire or book a driver: which is better?",
+    description: "Should you hire a car transporter or trailer, or book a driver to move your car? What hiring involves, licence checks, time and when booking a driver suits.",
+    intro: "If you need to move a car, you can hire a car transporter or trailer and do it yourself, or book a driver who does the whole job. Both can work. This guide explains what hiring really involves and when booking a driver makes more sense, so you can choose the right option for your car.",
+    sections: [
+      { h: "What hiring involves", p: ["Hiring a car transporter or trailer means doing every step yourself:"], list: ["Collecting the vehicle or trailer from the hire company, and checking it over", "Driving to the car, loading it and strapping it down safely", "Driving to the delivery address and unloading", "Returning the vehicle or trailer on time, often on a different day"] },
+      { h: "Licence and insurance checks", p: ["Before you hire, check that your driving licence covers the vehicle or the trailer and car combination you plan to use. The rules depend on when you passed your test and on the weights involved, so check the DVLA guidance on towing and vehicle weights. Ask the hire company what their insurance covers, both for the trailer and for the car you're carrying."] },
+      { h: "Time and cost factors", p: ["Hire charges are only part of the picture. Think about fuel, the time it takes to collect and return the trailer, the drive there and back, and the time spent loading and strapping the car. A driver who does the whole job prices in their vehicle, their time and their experience, and you don't need to take a day off to do it."] },
+      { h: "When booking a driver makes more sense", p: ["Booking a driver is often the simpler choice when:"], list: ["It's a one-off move and you don't tow often", "The car doesn't run and needs a winch to load", "The journey is long, or the car is at the other end of the country", "You haven't loaded or strapped a car onto a trailer before", "You don't have a suitable vehicle to tow with"] },
+      { h: "How to book a car transporter driver on CargoOne", p: ["Post your job free with the collection and delivery addresses and the car's details, including whether it runs. Choose a Bid Job to receive quotes from document-checked drivers with car transporters or recovery trucks, or set your own price with a Fixed Price Job. Once a driver accepts, you can follow the car live and get photo proof at delivery."] },
+    ],
+    faqs: [
+      { q: "Do I need a special licence to tow a car transporter trailer?", a: "It depends on your licence and the weights of the towing vehicle, the trailer and the car. Check the DVLA guidance on towing before you hire." },
+      { q: "Is it cheaper to hire a car transporter or book a driver?", a: "It depends on the job. Hire charges, fuel, your time, the distance and whether you can load the car safely all play a part. Enter your job details to see a price for a driver to do the whole job, and compare it with the full cost of hiring." },
+      { q: "Can a driver move a car that doesn't run?", a: "Yes. Say what works and what doesn't, and drivers with a winch or recovery truck can quote." },
+      { q: "Can I book a single car transporter for one car?", a: "Yes. Post a job for one car and drivers with suitable vehicles can take it." },
+    ],
+    links: [SV("car-transport"), SV("non-runner-car-transport"), SV("auction-car-transport"), BT.bid, BT.fixed, ["Recovery truck vs car transporter", "/guides/recovery-truck-vs-car-transporter"]],
+  },
+  {
+    slug: "how-to-send-a-bike-in-the-uk", image: "parcels",
+    title: "How to Send a Bike in the UK | CargoOne",
+    h1: "How to send a bike in the UK",
+    description: "How to send a bike or e-bike in the UK, boxed or unboxed: preparing it, what changes the price and how to book a driver to collect and deliver it, tracked live.",
+    intro: "Sending a bike can feel awkward. It's an odd shape, it has parts that bend and it's easy to scratch. The good news is that a driver with a van can carry a bike without a box. This guide explains how to prepare a bike, what to say about an e-bike and how to book.",
+    sections: [
+      { h: "Boxed or unboxed", p: ["If you have a bike box, use it, as it protects the frame and parts. If you don't, that's fine. A man and van or courier can carry a bike unboxed, upright or on its side, with blankets and straps to keep it secure. Say in the job whether the bike is boxed or not, so the driver knows what to expect."] },
+      { h: "Preparing the bike", p: ["A few minutes of preparation helps the bike travel safely:"], list: ["Turn the handlebars so they sit in line with the frame", "Remove the pedals if you can", "Protect the rear derailleur with some padding or bubble wrap", "Remove lights, bottles, bags and other accessories", "Take photos of the bike before collection and add them to the job"] },
+      { h: "Sending an e-bike", p: ["E-bikes are heavier than standard bikes, so give the weight if you know it. Remove the battery if possible and say in the job whether it's travelling with the bike or separately. Pack the charger and keys with the bike or keep them with you."] },
+      { h: "What changes the price", p: ["The price depends on the distance, the size and weight of the bike, whether it's boxed, access at each end and how soon you need it moved. Sending several bikes at once, or a bike with other items, also changes the job. Enter your job details to see a price for your exact job."] },
+      { h: "How to book", p: ["Post your job with the pickup and drop-off, the bike type and size, and whether it's boxed. Choose a Bid Job to receive quotes from drivers, or set your own price with a Fixed Price Job. Once a driver accepts, you can track the bike live and get photo proof at delivery."] },
+    ],
+    faqs: [
+      { q: "How do I send a bicycle without a box?", a: "Book a driver with a van. Turn the handlebars, remove the pedals and accessories, protect the derailleur and say in the job that the bike is unboxed. The driver secures it with blankets and straps." },
+      { q: "How much does it cost to courier a bike?", a: "It depends on the distance, the bike's size and weight, whether it's boxed and access at each end. Enter your job details to see a price for your exact job." },
+      { q: "Can you collect a bike I bought online?", a: "Yes. Add the seller's address, a contact name and any collection reference, and let the seller know a driver is coming." },
+      { q: "Can you send an e-bike?", a: "Yes. Give the weight, remove the battery if possible and say in the job whether it's travelling with the bike." },
+    ],
+    links: [SV("bike-and-bicycle-delivery"), SV("marketplace-collection"), SV("motorbike-transport"), BT.bid, BT.fixed],
+  },
+  {
+    slug: "how-to-send-a-large-or-heavy-item", image: "/images/guide-large-item-hero.webp",
+    title: "How to Send Large or Heavy Items in the UK | CargoOne",
+    h1: "Too big for a parcel service? How to send large or heavy items",
+    description: "When an item is too big or heavy for a parcel service, here's what to do instead: sending it without a box, measuring it and booking a large item courier.",
+    intro: "Standard parcel services have limits on weight, length and size, and most want items boxed. A TV without its box, a mattress, a pool table or a set of weights often won't qualify. This guide explains how to tell when an item is too big for a parcel service and how to get it moved by a driver with a van instead.",
+    sections: [
+      { h: "Signs your item is too big or heavy for a parcel service", p: ["Parcel services set limits on what they'll take. Your item may not qualify if:"], list: ["It's heavier than one person can comfortably lift", "It's longer than the service's maximum length", "Its length and girth together are too big for the service's size limit", "It can't be boxed or packed in the way the service asks"] },
+      { h: "Sending without a box", p: ["A man and van or large item courier doesn't need your item boxed. Drivers protect items with blankets and secure them with straps, so a sofa, a TV or a treadmill can travel as it is. Wrap anything fragile if you can, and say in the job that the item isn't boxed."] },
+      { h: "Examples of large and heavy items", p: ["Here are some of the items people send this way. Each has its own service page, linked below:"], list: ["TVs: keep them upright and protect the screen. Book them as single item delivery.", "Mattresses: wrap them to keep them clean and dry. Book them as bed and mattress delivery.", "Sofas: measure doorways and stairs first. Book them as sofa delivery.", "Pool tables: these are heavy and often need taking apart first. Book them as a large item courier job.", "Gym equipment: give the weight and remove loose plates. Book it as gym equipment delivery.", "Appliances: disconnect and drain them first. Book them as appliance delivery."] },
+      { h: "Measuring and weighing", p: ["Accurate details give accurate quotes. Measure the length, width and height at the widest points, and give the weight or your best estimate. Check the item fits through doors, hallways and stairs at both ends. If drivers know the real size, they can send the right vehicle and the right number of people first time."] },
+      { h: "Booking a large item courier on CargoOne", p: ["Post your job free with the pickup and drop-off, the item, its size and weight, and access at both ends. Choose a Bid Job to receive quotes from document-checked drivers, or set your own price with a Fixed Price Job. If it needs moving today, use ASAP Transport. Once a driver accepts, you can follow them live and get photo proof at delivery."] },
+    ],
+    faqs: [
+      { q: "How do I send a heavy item in the UK?", a: "Book a driver with a van. Add the item's weight and size, and say if it needs two people to carry. Enter your job details to see a price for your exact job." },
+      { q: "How do I send a TV without the box?", a: "Book a driver with a van, keep the TV upright, wrap the screen in a blanket and protect the corners. Say in the job that it isn't boxed." },
+      { q: "How do I send a mattress?", a: "Wrap it in a mattress bag or plastic sheeting to keep it clean and dry, measure it and book a driver with a van that fits it flat or on its side." },
+      { q: "Can one driver lift it, or do I need two people?", a: "It depends on the size and weight. Give accurate details and say whether you can help carry. If it needs two people, ask for that in the job." },
+    ],
+    links: [SV("large-item-courier"), SV("single-item-delivery"), SV("sofa-delivery"), SV("bed-and-mattress-delivery"), SV("appliance-delivery"), SV("gym-equipment-delivery")],
+  },
 ];
 
 // Further sections and FAQs for each guide.
@@ -3518,12 +3645,163 @@ const GUIDE_LAST_FAQS = {
   "what-to-do-if-your-car-breaks-down": [{ q: "Is it safe to stay in my car?", a: "Usually it's safer to get out and stand behind a barrier, away from traffic. If you can't get out safely, stay in with your seatbelt on and hazard lights on, and call 999." }],
 };
 
+// Search-data batch: new guides need entries in GUIDE_MORE and GUIDE_FINAL.
+const NEW_GUIDE_MORE = {
+  "how-much-does-car-recovery-cost": { sections: [], faqs: [] },
+  "breaking-down-on-a-motorway": { sections: [], faqs: [] },
+  "car-transport-england-to-northern-ireland": { sections: [], faqs: [] },
+  "car-transporter-hire-or-book-a-driver": { sections: [], faqs: [] },
+  "how-to-send-a-bike-in-the-uk": { sections: [], faqs: [] },
+  "how-to-send-a-large-or-heavy-item": { sections: [], faqs: [] },
+};
+Object.assign(GUIDE_MORE, NEW_GUIDE_MORE);
+
+Object.assign(GUIDE_FINAL, {
+  "how-much-does-car-recovery-cost": [{ h: "In summary", p: ["The cost of car recovery depends on distance, timing, where the car is, its size and its condition. Book ASAP Recovery 24/7 if you need help now, or plan it as a Bid Job or Fixed Price Job if it can wait. Enter your job details to see a price for your exact job."] }, { q: "Can I book recovery for someone else?", a: "Yes. Add their location, the vehicle details and their phone number, so the driver can contact them." }],
+  "breaking-down-on-a-motorway": [{ h: "Be ready before a long drive", p: ["Before a motorway journey, check your tyres, fuel or charge, oil and lights. Keep your phone charged and carry a warm layer, water and a reflective jacket. Knowing which junction you've passed and watching the marker posts makes it easier to say where you are if you need help."] }, { q: "What if I break down on a smart motorway at night?", a: "Follow the same steps: get to an emergency area or exit if you can. If you stop in a live lane, keep your seatbelt on, switch on your hazard lights and call 999." }],
+  "car-transport-england-to-northern-ireland": [{ h: "In summary", p: ["Cars reach Northern Ireland by road and ferry. You can drive it yourself or book a driver to do the whole trip. Give flexible dates, full details of the car and a contact at each end, then choose a Bid Job or a Fixed Price Job."] }, { q: "Can I track the car on the way to Northern Ireland?", a: "Yes. Once the driver accepts and sets off, you can follow the car live and get photo proof at delivery." }],
+  "car-transporter-hire-or-book-a-driver": [{ h: "In summary", p: ["Hiring a transporter suits people who tow often and have the right licence and time. Booking a driver suits one-off moves, non-runners and long journeys. Post your job free and compare it with the full cost of hiring."] }, { q: "Can a driver collect from an auction or dealer?", a: "Yes. Add the lot number or order reference, opening hours and any release details to the job." }],
+  "how-to-send-a-bike-in-the-uk": [{ h: "Sending more than one bike", p: ["If you're sending several bikes, such as a family set or bikes for an event, put them in one job and list each bike with its size. One van can often carry several bikes, which is simpler than booking separate jobs."] }, { q: "Can a bike go with other items in the same job?", a: "Yes. Add every item to the job so the driver brings a van with enough space." }],
+  "how-to-send-a-large-or-heavy-item": [{ h: "In summary", p: ["If an item is too heavy, too long or can't be boxed for a parcel service, book a driver with a van instead. Measure and weigh it, describe access at both ends and choose a Bid Job, a Fixed Price Job or ASAP Transport."] }, { q: "Can a large item be collected from a shop?", a: "Yes. Add the shop's address, opening hours and your order reference, and check the order is ready before the driver sets off." }],
+});
+
+// Search-data batch: extra sections and FAQs for guides that already appear in search.
+const GUIDE_SEARCH = {
+  "how-much-does-furniture-delivery-cost": {
+    sections: [],
+    faqs: [
+      { q: "How much does corner sofa delivery usually cost?", a: "Corner sofas are large and often come in sections, so the price depends on the size, the number of pieces, the distance and access at both ends. Enter your job details to see a price for your exact job." },
+      { q: "What's a reasonable delivery charge for dining chairs?", a: "Chairs are light but take up space. The number of chairs, the distance and whether they're going with a table all change the job. Enter your job details to see a price for your exact job." },
+      { q: "How much extra does fast sofa delivery cost?", a: "Same-day jobs are booked with ASAP Transport and go to drivers who are online now. Timing, distance and access all affect the price. Enter your job details to see a price for your exact job." },
+      { q: "What's a fair delivery and installation charge for a large sofa?", a: "Delivery depends on the sofa's size and weight, the distance and access. If you need legs or sections fitted, say so in the job so drivers can include it. Enter your job details to see a price for your exact job." },
+      { q: "I live in a flat with shared stairs. What delivery costs should I check before buying a sofa?", a: "Check the floor, the stair width and turns, whether there's a lift and how far the van can park. Measure the sofa against the narrowest point. These details change the time and help needed. Enter your job details to see a price for your exact job." },
+      { q: "How much does delivery add on top of a sofa bed price?", a: "Sofa beds are heavier than most sofas, so weight, size, distance and access all matter. Enter your job details to see a price for your exact job." },
+    ],
+  },
+  "shipping-container-transport-guide": {
+    sections: [],
+    faqs: [
+      { q: "What vehicle moves a shipping container?", a: "Usually a lorry with a crane, such as a Hiab, or a tilt-bed or flatbed truck. Add the container size and how it will be unloaded so drivers with the right vehicle can quote." },
+      { q: "Do I need a crane to deliver a container?", a: "Not always. A tilt-bed vehicle can slide a container off, but needs more room. A crane can lift it into tighter spots. Add photos of the drop spot so drivers can check." },
+    ],
+  },
+  "moving-a-static-or-touring-caravan": {
+    sections: [{ h: "How much does it cost to move a static caravan?", p: ["Every static caravan move is different. The things that change the price are:"], list: ["The size and weight of the caravan", "The distance between the two sites", "Access at both sites, including gates, site roads and overhead cables", "Whether a crane is needed to lift it", "Who is disconnecting and reconnecting services, such as gas, water and electricity"] }],
+    faqs: [
+      { q: "Can you tow a static caravan?", a: "Static caravans aren't built to be towed on the road like a touring caravan. They're usually moved on a low loader or lifted with a crane. Describe the caravan and access so drivers with suitable vehicles can quote." },
+      { q: "How heavy is a static caravan?", a: "It varies a lot with the size and model. Check the manufacturer's details or ask the park, and add the weight to your job if you can." },
+      { q: "How do you move a static caravan?", a: "It's prepared on site, with services disconnected and skirting removed, then loaded onto a low loader, often with a crane or tractor. It's delivered and set down at the new site, ready to be reconnected." },
+      { q: "Is static caravan transport priced per mile?", a: "Distance is only one part. Size, weight, access, any crane and the work at each site all change the price. Enter your job details to see a price for your exact job." },
+    ],
+  },
+  "washing-machine-and-appliance-delivery": {
+    sections: [],
+    faqs: [
+      { q: "Can you deliver a washing machine?", a: "Yes. Drain it, fit the transit bolts if you have them and add the size and access details to your job." },
+      { q: "Do you transport white goods?", a: "Yes. Washing machines, tumble dryers, fridges, freezers, cookers and dishwashers can all be booked. List each one in your job." },
+      { q: "Can you deliver a fridge freezer?", a: "Yes. Defrost it, keep it upright where you can and add its height and access details to your job." },
+      { q: "Can the driver take my old appliance away?", a: "Say what you need in the job. Drivers who can help will say so in their quote." },
+    ],
+  },
+  "how-much-does-car-transport-cost": {
+    sections: [{ h: "Car transport cost by distance and per mile", p: ["Distance matters, as a longer trip means more driving time and fuel. But it isn't the only factor, so a simple rate per mile rarely fits. The vehicle, whether it runs or needs winching, open or enclosed transport, your dates and access at each end all change the job. Two moves of the same distance can be priced very differently.", "Enter your job details to see a price for your exact job."] }],
+    faqs: [
+      { q: "How much does it cost to transport a car 200 miles?", a: "It depends on the car, whether it runs, open or enclosed transport, your dates and access at each end, as well as the distance. Enter your job details to see a price for your exact job." },
+      { q: "How much is car transport per mile?", a: "Distance is only one part of the price. The vehicle, its condition, the type of transport, timing and access all count. Enter your job details to see a price for your exact job." },
+      { q: "Is there a car transport cost calculator?", a: "Yes. Enter your job details on CargoOne to see a price for your exact job." },
+    ],
+  },
+  "house-move-checklist": {
+    sections: [{ h: "Moving house to-do list: week by week", p: ["Here's a simple timeline to work through:"], list: ["8 weeks before: decide what to keep, sell or donate, and start clearing the loft, shed and garage", "4 weeks before: book your move, gather boxes and tape, and tell your energy, water, broadband and council tax providers", "2 weeks before: pack rooms you use least, arrange parking or permits, and update your address with your bank and GP", "1 week before: pack most rooms, label every box and confirm the details with your driver", "The day before: defrost the freezer, pack an essentials bag and charge your phone", "Moving day: take meter readings, do a final check of every room and follow your driver live", "The first week in your new home: unpack the essentials first, check your post is redirected and register with local services"] }],
+    faqs: [
+      { q: "What should I do first when moving house?", a: "Decide what you're taking and start clearing out. Then book your move date, so you have time to plan everything else around it." },
+      { q: "What should I do on moving-in day?", a: "Take meter readings, check the keys work, make sure the essentials bag arrives with you, and show the driver where large items should go." },
+    ],
+  },
+};
+Object.entries(GUIDE_SEARCH).forEach(([slug, add]) => {
+  GUIDE_MORE[slug].sections.push(...add.sections);
+  GUIDE_LAST_FAQS[slug] = [...(GUIDE_LAST_FAQS[slug] || []), ...add.faqs];
+});
+
 export const GUIDES = GUIDES_BASE.map((g) => {
   const [extraSection, ...extraFaqs] = GUIDE_FINAL[g.slug];
   return { ...g, sections: [...g.sections, ...GUIDE_MORE[g.slug].sections, extraSection, ...(GUIDE_SUMMARY[g.slug] || [])], faqs: [...g.faqs, ...GUIDE_MORE[g.slug].faqs, ...extraFaqs, ...(GUIDE_LAST_FAQS[g.slug] || [])] };
 });
 
 export const GUIDE_BY_SLUG = Object.fromEntries(GUIDES.map((g) => [g.slug, g]));
+
+// Search-data batch: extra sections and FAQs for service pages (appended only).
+const SERVICE_SEARCH = {
+  "large-item-courier": {
+    sections: [{ h: "Courier services for large items: what we move", p: ["Large item couriers on CargoOne move all kinds of big and bulky items. Each type has its own page:"], links: [SV("sofa-delivery"), SV("bed-and-mattress-delivery"), SV("furniture-delivery"), SV("appliance-delivery"), SV("gym-equipment-delivery"), SV("piano-transport"), SV("bike-and-bicycle-delivery"), SV("single-item-delivery")] }],
+    faqs: [
+      { q: "Can a courier collect a large item from a shop or seller?", a: "Yes. Add the shop or seller's address, a contact name and any order or collection reference to your job." },
+      { q: "Do I need to package a large item?", a: "Not always. Drivers protect items with blankets and straps. Wrap anything fragile if you can, and say in the job if the item isn't boxed." },
+    ],
+  },
+  "shipping-container-transport": {
+    sections: [{ h: "Shipping container delivery: what affects the cost", p: ["Every container move is different. The things that change the price are:"], list: ["The container size: 10ft, 20ft or 40ft", "The distance from collection to delivery", "Whether it needs a crane or can be unloaded from a tilt-bed", "The ground and access at the drop spot, including space to manoeuvre and anything overhead"] }],
+    faqs: [
+      { q: "How do you move a shipping container?", a: "On a lorry with a crane, such as a Hiab, or on a tilt-bed or flatbed truck. Add the size, weight and how it will be unloaded so drivers with the right vehicle can quote." },
+      { q: "How much does shipping container delivery cost in the UK?", a: "It depends on the container size, the distance, whether a crane is needed and the access at the drop spot. Enter your job details to see a price for your exact job." },
+      { q: "Can a container be moved to a different spot on my land?", a: "Often, yes, if there's firm ground and room for the vehicle. Add photos of both spots so drivers can check." },
+    ],
+  },
+  "static-caravan-transport": {
+    faqs: [{ q: "Can you tow a static caravan?", a: "Static caravans aren't built to be towed on the road like a touring caravan. They're usually moved on a low loader or lifted with a crane. Describe the caravan and access so drivers with suitable vehicles can quote." }],
+  },
+  "appliance-delivery": {
+    faqs: [
+      { q: "Can you deliver a washing machine?", a: "Yes. Drain it, fit the transit bolts if you have them and add the size and access details to your job." },
+      { q: "Do you transport white goods?", a: "Yes. Washing machines, tumble dryers, fridges, freezers, cookers and dishwashers can all be booked. List each one in your job." },
+      { q: "Can you deliver a fridge freezer?", a: "Yes. Defrost it, keep it upright where you can and add its height and access details to your job." },
+      { q: "Can the driver take my old appliance away?", a: "Say what you need in the job. Drivers who can help will say so in their quote." },
+    ],
+  },
+  "piano-transport": {
+    faqs: [
+      { q: "How is a piano transported?", a: "It's wrapped in blankets, moved on a piano trolley or dolly, loaded into a van, often with a tail lift, and strapped upright for the journey." },
+      { q: "Can you move a piano long distance?", a: "Yes. Add both addresses and full access details, and drivers with suitable vans can quote for the whole journey." },
+    ],
+  },
+};
+Object.entries(SERVICE_SEARCH).forEach(([slug, add]) => {
+  const s = ALL_SERVICE_BY_SLUG[slug];
+  s.faqs = [...s.faqs, ...add.faqs];
+  if (add.sections) s.sections = [...(s.sections || []), ...add.sections];
+});
+
+// Related guides shown on /services/:slug pages.
+export const SERVICE_GUIDES = {
+  "vehicle-recovery": ["what-to-do-if-your-car-breaks-down", "breaking-down-on-a-motorway", "how-much-does-car-recovery-cost"],
+  "car-transport": ["how-much-does-car-transport-cost", "car-transporter-hire-or-book-a-driver", "car-transport-england-to-northern-ireland"],
+  "non-runner-car-transport": ["how-to-transport-a-non-running-car", "how-much-does-car-recovery-cost"],
+  "auction-car-transport": ["how-to-collect-a-car-from-copart-or-a-car-auction", "buying-a-car-far-away-how-to-get-it-delivered"],
+  "large-item-courier": ["large-item-courier-guide", "how-to-send-a-large-or-heavy-item", "how-to-move-a-sofa-or-one-large-item"],
+  "sofa-delivery": ["how-much-does-furniture-delivery-cost", "how-to-move-a-sofa-or-one-large-item"],
+  "furniture-delivery": ["how-much-does-furniture-delivery-cost", "furniture-store-and-flat-pack-delivery"],
+  "house-removals": ["house-move-checklist", "how-much-do-house-removals-cost", "student-and-small-flat-moves-guide"],
+  "man-and-van": ["how-to-choose-a-courier-or-man-and-van", "same-day-courier-and-man-and-van-how-it-works"],
+  "appliance-delivery": ["washing-machine-and-appliance-delivery"],
+  "bike-and-bicycle-delivery": ["how-to-send-a-bike-in-the-uk"],
+  "shipping-container-transport": ["shipping-container-transport-guide"],
+  "static-caravan-transport": ["moving-a-static-or-touring-caravan"],
+  "caravan-transport": ["moving-a-static-or-touring-caravan"],
+  "piano-transport": ["piano-transport-guide"],
+  "pallet-delivery": ["pallet-delivery-for-small-businesses"],
+  "marketplace-collection": ["how-to-collect-a-marketplace-or-ebay-purchase"],
+  "van-transport": ["how-to-transport-a-van"],
+};
+
+export const serviceGuideLinks = (slug) => (SERVICE_GUIDES[slug] || []).map((g) => GUIDE_BY_SLUG[g]).filter(Boolean).map((g) => [g.h1, `/guides/${g.slug}`]);
+
+export function relatedGuides(g, n = 4) {
+  const svc = new Set(g.links.map(([, to]) => to).filter((to) => to.startsWith("/services/")));
+  const others = GUIDES.filter((o) => o.slug !== g.slug);
+  const shared = others.filter((o) => o.links.some(([, to]) => svc.has(to)));
+  return [...shared, ...others.filter((o) => !shared.includes(o))].slice(0, n);
+}
 
 export const GUIDES_INDEX_SEO = {
   path: "/guides",

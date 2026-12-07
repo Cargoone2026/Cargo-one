@@ -6,7 +6,7 @@ import { CATEGORY_IMAGES, IMG } from "@/components/marketing/images";
 import { Section, SectionHeading } from "@/components/marketing/Section";
 import { SEO } from "@/components/marketing/SEO";
 import { RecoveryWhatsApp, RecoveryWhatsAppBar } from "@/components/marketing/RecoveryWhatsApp";
-import { GUIDES, GUIDES_INDEX_FAQS, GUIDES_INDEX_SEO, GUIDE_BY_SLUG, guideJsonLd, guideSeo, guidesIndexJsonLd } from "@/data/seo";
+import { GUIDES, GUIDES_INDEX_FAQS, GUIDES_INDEX_SEO, GUIDE_BY_SLUG, guideJsonLd, guideSeo, guidesIndexJsonLd, relatedGuides } from "@/data/seo";
 import { Crumbs, Faqs, LinkList, QuoteButton, pathParts } from "@/pages/marketing/LocalPlaces";
 
 // Guides / resource centre (SEO Phase 3 · Batch 5).
@@ -83,7 +83,7 @@ function GuideLinks({ g }) {
     <Section bg="#F4F4F4">
       <div className="grid gap-8 md:grid-cols-3">
         <LinkList title="Related services and booking types" testId="guide-related" items={g.links} />
-        <LinkList title="More guides" testId="guide-more" items={[["All guides", "/guides"], ...GUIDES.filter((o) => o.slug !== g.slug).slice(0, 4).map((o) => [o.h1, `/guides/${o.slug}`])]} />
+        <LinkList title="More guides" testId="guide-more" items={[["All guides", "/guides"], ...relatedGuides(g).map((o) => [o.h1, `/guides/${o.slug}`])]} />
         <div className="rounded-[20px] bg-[#111111] p-6 text-white">
           <h2 className="flex items-center gap-2 text-[20px] font-bold"><BookOpen className="h-5 w-5 text-[#D62828]" /> Ready to book?</h2>
           <p className="mt-1 text-[14px] text-white/70">See your price in a few seconds, then book a document-checked driver.</p>

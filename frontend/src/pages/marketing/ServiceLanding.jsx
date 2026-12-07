@@ -8,7 +8,8 @@ import { SEO } from "@/components/marketing/SEO";
 import { RecoveryWhatsApp, RecoveryWhatsAppBar } from "@/components/marketing/RecoveryWhatsApp";
 
 const RECOVERY_SERVICES = ["vehicle-recovery"];
-import { LOCAL_CITIES, SERVICE_BY_SLUG, serviceJsonLd, serviceSeo } from "@/data/seo";
+import { LOCAL_CITIES, SERVICE_BY_SLUG, serviceGuideLinks, serviceJsonLd, serviceSeo } from "@/data/seo";
+import { LinkList } from "@/pages/marketing/LocalPlaces";
 
 const QUOTE_HREF = "/get-quote";
 
@@ -208,6 +209,10 @@ function ServiceLandingBody({ service }) {
           </div>
         </div>
       </Section>
+
+      {serviceGuideLinks(service.slug).length ? (
+        <Section bg="#F4F4F4"><LinkList title="Related guides" testId="service-related-guides" items={serviceGuideLinks(service.slug)} /></Section>
+      ) : null}
 
       <Section bg="#F4F4F4">
         <div data-testid="service-in-your-city">

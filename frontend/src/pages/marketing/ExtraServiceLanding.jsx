@@ -6,8 +6,8 @@ import { CATEGORY_IMAGES, IMG } from "@/components/marketing/images";
 import { Section, SectionHeading } from "@/components/marketing/Section";
 import { SEO } from "@/components/marketing/SEO";
 import { RecoveryWhatsApp, RecoveryWhatsAppBar } from "@/components/marketing/RecoveryWhatsApp";
-import { ALL_SERVICE_BY_SLUG, EXTRA_SERVICE_BY_SLUG, PLACE_SERVICE_PAIRS, extraServiceSeo, serviceJsonLd } from "@/data/seo";
-import { QuoteButton, pathParts } from "@/pages/marketing/LocalPlaces";
+import { ALL_SERVICE_BY_SLUG, EXTRA_SERVICE_BY_SLUG, PLACE_SERVICE_PAIRS, extraServiceSeo, serviceGuideLinks, serviceJsonLd } from "@/data/seo";
+import { LinkList, QuoteButton, pathParts } from "@/pages/marketing/LocalPlaces";
 import { RecentJobs } from "@/components/marketing/RecentJobs";
 
 // Same layout as ServiceLanding.jsx, driven by EXTRA_SERVICE_PAGES (SEO Phase 3 · Batch 2).
@@ -36,9 +36,11 @@ export default function ExtraServiceLanding() {
       <MovesVehicles service={service} />
       <Timing />
       {service.guide ? <ItemGuide service={service} /> : null}
+      {service.sections ? <ServiceSections sections={service.sections} /> : null}
       {service.recentJobs ? <RecentJobs category={service.jobCategory} /> : null}
       <ServiceFaqs service={service} />
       <RelatedAndBook service={service} />
+      <RelatedGuides slug={service.slug} />
       <InYourCity service={service} />
       {service.slug === "non-runner-car-transport" ? <RecoveryWhatsApp position="bottom" /> : null}
       {service.slug === "non-runner-car-transport" ? <RecoveryWhatsAppBar /> : null}
@@ -215,6 +217,29 @@ function RelatedAndBook({ service }) {
       </div>
     </Section>
   );
+}
+
+function ServiceSections({ sections }) {
+  return (
+    <Section>
+      <div className="mx-auto max-w-[800px] space-y-8" data-testid="service-sections">
+        {sections.map((x) => (
+          <div key={x.h}>
+            <h2 className="text-[22px] font-bold text-[#111111]">{x.h}</h2>
+            {x.p.map((t) => <p key={t} className="mt-3 text-[16px] leading-relaxed text-[#374151]">{t}</p>)}
+            {x.list ? <ul className="mt-3 space-y-2">{x.list.map((l) => <li key={l} className="flex items-start gap-2 text-[15px] text-[#374151]"><BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#D62828]" /> {l}</li>)}</ul> : null}
+            {x.links ? <ul className="mt-3 grid gap-2 sm:grid-cols-2">{x.links.map(([name, to]) => <li key={to}><Link to={to} className="inline-flex items-center gap-1 text-[15px] font-semibold text-[#D62828] hover:underline">{name} <ArrowRight className="h-4 w-4" /></Link></li>)}</ul> : null}
+          </div>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+function RelatedGuides({ slug }) {
+  const items = serviceGuideLinks(slug);
+  if (!items.length) return null;
+  return <Section bg="#F4F4F4"><LinkList title="Related guides" testId="service-related-guides" items={items} /></Section>;
 }
 
 function InYourCity({ service }) {
