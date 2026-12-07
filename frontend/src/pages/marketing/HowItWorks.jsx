@@ -111,6 +111,13 @@ export default function HowItWorks() {
         </div>
       </Section>
 
+      <Section bg="#fff">
+        <p className="text-[15px] text-[#374151]" data-testid="how-compare-link">
+          Wondering how CargoOne differs from other platforms?{" "}
+          <Link to="/compare-transport-marketplaces" className="font-semibold text-[#D62828] hover:underline">Compare UK transport marketplaces</Link>.
+        </p>
+      </Section>
+
       <Section bg="#D62828">
         <div className="flex flex-col items-center gap-3 text-center">
           <h2 className="text-[28px] font-bold text-white md:text-[32px]">Ready to try it?</h2>

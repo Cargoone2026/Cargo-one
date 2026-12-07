@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { IMG } from "@/components/marketing/images";
 import { SAME_AS_CARGO_ONE_FAQ } from "@/data/seo";
 import { InfoBlock, InfoCtas, InfoFaqs, InfoShell, NOT_CARGO_ONE, PAYMENT_LINE, faqLd } from "@/components/marketing/InfoPage";
@@ -52,6 +53,10 @@ export default function WhatIsCargoOne() {
       </InfoBlock>
       <InfoFaqs faqs={FAQS} />
       <InfoBlock testId="what-cta">
+        <p className="text-[15px] text-[#374151]" data-testid="what-compare-link">
+          Wondering how CargoOne differs from other platforms?{" "}
+          <Link to="/compare-transport-marketplaces" className="font-semibold text-[#D62828] hover:underline">Compare UK transport marketplaces</Link>.
+        </p>
         <InfoCtas />
       </InfoBlock>
     </InfoShell>

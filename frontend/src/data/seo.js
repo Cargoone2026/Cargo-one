@@ -2901,7 +2901,7 @@ const GUIDES_BASE = [
       { q: "Is a man and van cheaper than a removal company?", a: "It depends on the job. For smaller moves a man and van can be a good fit. Enter your details to see a price for your exact job." },
       { q: "Can I book for the same day?", a: "Yes. Choose ASAP Transport and your job goes to nearby drivers who are online." },
     ],
-    links: [SV("man-and-van"), SV("same-day-courier"), SV("house-removals"), SV("parcel-delivery"), BT.asap, BT.bid, BT.fixed],
+    links: [SV("man-and-van"), SV("same-day-courier"), SV("house-removals"), SV("parcel-delivery"), BT.asap, BT.bid, BT.fixed, ["Compare UK transport marketplaces", "/compare-transport-marketplaces"]],
   },
   {
     slug: "what-to-do-if-your-car-breaks-down", image: "/images/recovery-truck-hero.webp",
@@ -3012,7 +3012,7 @@ const GUIDES_BASE = [
       { q: "Which is better for a house move?", a: "Many people choose a Bid Job for house moves so they can compare quotes. If you know what you want to pay, a Fixed Price Job is simpler." },
       { q: "Is ASAP Transport the same as a Bid Job?", a: "No. ASAP Transport is for jobs that need doing now and goes to nearby drivers who are online. Bid Jobs are for planned jobs where drivers send quotes." },
     ],
-    links: [BT.bid, BT.fixed, BT.asap, BT.recovery, SV("man-and-van"), SV("house-removals")],
+    links: [BT.bid, BT.fixed, BT.asap, BT.recovery, SV("man-and-van"), SV("house-removals"), ["Compare UK transport marketplaces", "/compare-transport-marketplaces"]],
   },
   {
     slug: "preparing-items-for-a-courier", image: "parcels",
