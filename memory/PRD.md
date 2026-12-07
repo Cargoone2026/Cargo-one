@@ -824,3 +824,6 @@ Each future phase must start from the locked baseline.
 
 ## 2026-12-06 Floating WhatsApp
 - FloatingWhatsApp.jsx in MarketingLayout (after consent, hidden on phone when recovery-whatsapp-bar present, hidden on quote/auth/portal paths, GA whatsapp_float_click). Footer WhatsApp pill hidden on "/". Not deployed.
+
+## 2026-12-07 Search-data content batch
+- 6 new guides (sitemap 895). GUIDE_SEARCH appends sections/FAQs; SERVICE_SEARCH appends service FAQs + optional service.sections (rendered in ExtraServiceLanding). SERVICE_GUIDES -> "Related guides" on service pages; relatedGuides() drives guide "More guides". Not deployed.
