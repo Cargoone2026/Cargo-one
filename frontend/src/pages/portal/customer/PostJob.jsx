@@ -28,6 +28,8 @@ import { QuoteAccountStep } from "@/components/ui-portal/QuoteAccountStep";
 import {
   volumeFromDims,
   fmtDur,
+  cmToM,
+  mToCm,
   QuoteStat,
   Toggle,
   VehicleCard,
@@ -60,9 +62,12 @@ export default function CustomerPostJob({ guest = false }) {
   const [quote, setQuote] = useState(null);
 
   const [weightKg, setWeightKg] = useState("");
-  const [lengthM, setLengthM] = useState("");
-  const [widthM, setWidthM] = useState("");
-  const [heightM, setHeightM] = useState("");
+  const [lengthCm, setLengthCm] = useState("");
+  const [widthCm, setWidthCm] = useState("");
+  const [heightCm, setHeightCm] = useState("");
+  const lengthM = cmToM(lengthCm);
+  const widthM = cmToM(widthCm);
+  const heightM = cmToM(heightCm);
   const [itemCount, setItemCount] = useState("");
   const [needsForklift, setNeedsForklift] = useState(false);
   const [needsLoadingHelp, setNeedsLoadingHelp] = useState(false);
@@ -127,9 +132,9 @@ export default function CustomerPostJob({ guest = false }) {
         });
       }
       if (job.weight_kg != null) setWeightKg(String(job.weight_kg));
-      if (job.length_m != null) setLengthM(String(job.length_m));
-      if (job.width_m != null) setWidthM(String(job.width_m));
-      if (job.height_m != null) setHeightM(String(job.height_m));
+      if (job.length_m != null) setLengthCm(mToCm(job.length_m));
+      if (job.width_m != null) setWidthCm(mToCm(job.width_m));
+      if (job.height_m != null) setHeightCm(mToCm(job.height_m));
       if (job.item_count != null) setItemCount(String(job.item_count));
       if (job.needs_forklift) setNeedsForklift(true);
       if (job.needs_loading_help) setNeedsLoadingHelp(true);
@@ -580,12 +585,12 @@ export default function CustomerPostJob({ guest = false }) {
               />
             </div>
             <p className="mt-2 mb-1 text-[13px] font-semibold text-[#111111]">
-              Approximate dimensions (m)
+              Approximate dimensions (cm)
             </p>
             <div className="grid grid-cols-3 gap-3">
-              <Input label="Length" value={lengthM} onChange={(e) => setLengthM(e.target.value)} placeholder="1.2" inputMode="decimal" testID="postjob-length" />
-              <Input label="Width" value={widthM} onChange={(e) => setWidthM(e.target.value)} placeholder="0.8" inputMode="decimal" testID="postjob-width" />
-              <Input label="Height" value={heightM} onChange={(e) => setHeightM(e.target.value)} placeholder="0.9" inputMode="decimal" testID="postjob-height" />
+              <Input label="Length" value={lengthCm} onChange={(e) => setLengthCm(e.target.value)} placeholder="120" inputMode="decimal" testID="postjob-length" />
+              <Input label="Width" value={widthCm} onChange={(e) => setWidthCm(e.target.value)} placeholder="80" inputMode="decimal" testID="postjob-width" />
+              <Input label="Height" value={heightCm} onChange={(e) => setHeightCm(e.target.value)} placeholder="90" inputMode="decimal" testID="postjob-height" />
             </div>
             <div className="mt-3 space-y-2">
               <Toggle

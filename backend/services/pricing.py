@@ -112,6 +112,7 @@ DEFAULT_PRICING_CONFIG: dict = {
         "3_5t_truck":    {"label": "3.5t Truck",        "base_charge": 55.0, "per_mile": 2.10, "per_minute": 0.65, "minimum_charge": 95.0,  "capacity_kg": 1600,  "volume_m3": 20.0},
         "7_5t_truck":    {"label": "7.5t Truck",        "base_charge": 85.0, "per_mile": 2.60, "per_minute": 0.80, "minimum_charge": 140.0, "capacity_kg": 3500,  "volume_m3": 32.0},
         "18t_hgv":       {"label": "18t HGV",           "base_charge": 120.0,"per_mile": 3.20, "per_minute": 1.00, "minimum_charge": 220.0, "capacity_kg": 12000, "volume_m3": 55.0},
+        "low_loader":    {"label": "Low Loader / HGV",  "base_charge": 160.0,"per_mile": 4.20, "per_minute": 1.35, "minimum_charge": 275.0, "capacity_kg": 26000, "volume_m3": 0},
 
         # Recovery vehicles — separate rate card. NEVER used for transport.
         "motorcycle_recovery": {"label": "Motorcycle Recovery",  "base_charge": 55.0, "per_mile": 2.20, "per_minute": 0.60, "minimum_charge": 95.0,  "capacity_kg": 400,  "volume_m3": 0, "recovery": True},
@@ -298,6 +299,10 @@ def _deep_merge(base: dict, override: dict) -> dict:
 # ---------------------------------------------------------------------------
 
 
+HEAVY_SPECIALIST_CATEGORIES = ("boats", "boats_marine", "machinery", "machinery_plant", "agricultural",
+                               "shipping_containers", "static_caravans", "cars_vehicles", "vans", "caravans")
+
+
 def _pick_transport_vehicle(cfg: dict, *, weight_kg: Optional[float],
                              volume_m3: Optional[float],
                              transport_category: Optional[str]) -> str:
@@ -306,6 +311,9 @@ def _pick_transport_vehicle(cfg: dict, *, weight_kg: Optional[float],
     into `calculate_quote`."""
     w = float(weight_kg or 0)
     v = float(volume_m3 or 0)
+
+    if transport_category in HEAVY_SPECIALIST_CATEGORIES and w > 3500:
+        return "low_loader"
 
     # Pallets always → luton or 3.5t depending on weight.
     if transport_category in ("pallets", "freight", "freight_haulage"):
@@ -418,7 +426,7 @@ def _band_lookup(bands: list[dict], key: str, value: float) -> float:
 
 
 def _validate_inputs(cfg: dict, *, weight_kg, volume_m3, item_count,
-                     distance_miles):
+                     distance_miles, transport_category=None):
     if weight_kg is not None:
         if weight_kg < 0:
             raise PricingError("Weight cannot be negative.", code="invalid_weight")
@@ -431,7 +439,7 @@ def _validate_inputs(cfg: dict, *, weight_kg, volume_m3, item_count,
     if volume_m3 is not None:
         if volume_m3 < 0:
             raise PricingError("Dimensions cannot be negative.", code="invalid_dims")
-        if volume_m3 > cfg["max_volume_m3"]:
+        if volume_m3 > cfg["max_volume_m3"] and transport_category not in HEAVY_SPECIALIST_CATEGORIES:
             raise PricingError(
                 "Volume above 100 m³ needs a bespoke freight quote. Contact support.",
                 code="volume_too_large",
@@ -486,7 +494,8 @@ async def calculate_quote(
     # ---- 1. Validate inputs --------------------------------------------
     _validate_inputs(cfg,
                        weight_kg=weight_kg, volume_m3=volume_m3,
-                       item_count=item_count, distance_miles=distance_miles)
+                       item_count=item_count, distance_miles=distance_miles,
+                       transport_category=transport_category)
 
     # Guard-rail: distance floor
     d = max(float(distance_miles or 0), float(cfg["min_distance_miles"]))

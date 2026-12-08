@@ -61,6 +61,10 @@ import { PhotoUpload } from "../components/PhotoUpload";
 const STEP_COUNT = 5;
 const NOT_SURE_KEY = "__not_sure__";
 
+// Customers type sizes in cm; the API and pricing keep metres.
+const cmToM = (v: string) => (!v || !(Number(v) > 0) ? "" : String(Number(v) / 100));
+const mToCm = (v: number) => String(Math.round(Number(v) * 10000) / 100);
+
 function volumeFromDims(l: string, w: string, h: string): number | null {
   const ln = Number(l), wn = Number(w), hn = Number(h);
   if (ln > 0 && wn > 0 && hn > 0) return Number((ln * wn * hn).toFixed(2));
@@ -98,9 +102,12 @@ export function PostJobScreen() {
   const [routeRetryTick, setRouteRetryTick] = useState(0);
 
   const [weightKg, setWeightKg] = useState("");
-  const [lengthM, setLengthM] = useState("");
-  const [widthM, setWidthM] = useState("");
-  const [heightM, setHeightM] = useState("");
+  const [lengthCm, setLengthCm] = useState("");
+  const [widthCm, setWidthCm] = useState("");
+  const [heightCm, setHeightCm] = useState("");
+  const lengthM = cmToM(lengthCm);
+  const widthM = cmToM(widthCm);
+  const heightM = cmToM(heightCm);
   const [itemCount, setItemCount] = useState("");
   const [needsForklift, setNeedsForklift] = useState(false);
   const [needsLoadingHelp, setNeedsLoadingHelp] = useState(false);
@@ -149,9 +156,9 @@ export function PostJobScreen() {
       } as any);
     }
     if (rebook.weight_kg != null) setWeightKg(String(rebook.weight_kg));
-    if (rebook.dimensions_l_m != null) setLengthM(String(rebook.dimensions_l_m));
-    if (rebook.dimensions_w_m != null) setWidthM(String(rebook.dimensions_w_m));
-    if (rebook.dimensions_h_m != null) setHeightM(String(rebook.dimensions_h_m));
+    if (rebook.dimensions_l_m != null) setLengthCm(mToCm(rebook.dimensions_l_m));
+    if (rebook.dimensions_w_m != null) setWidthCm(mToCm(rebook.dimensions_w_m));
+    if (rebook.dimensions_h_m != null) setHeightCm(mToCm(rebook.dimensions_h_m));
     if (rebook.item_count != null) setItemCount(String(rebook.item_count));
     if (rebook.needs_forklift) setNeedsForklift(true);
     if (rebook.needs_loading_help) setNeedsLoadingHelp(true);
@@ -487,20 +494,20 @@ export function PostJobScreen() {
                 </View>
               </View>
               <Text style={[typography.strong, { marginTop: 12, marginBottom: 6, fontSize: 13 }]}>
-                Approximate dimensions (m)
+                Approximate dimensions (cm)
               </Text>
               <View style={{ flexDirection: "row", gap: 8 }}>
                 <View style={{ flex: 1 }}>
                   <Label>Length</Label>
-                  <Input value={lengthM} onChangeText={setLengthM} placeholder="1.2" keyboardType="decimal-pad" testID="postjob-length" />
+                  <Input value={lengthCm} onChangeText={setLengthCm} placeholder="120" keyboardType="decimal-pad" testID="postjob-length" />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Label>Width</Label>
-                  <Input value={widthM} onChangeText={setWidthM} placeholder="0.8" keyboardType="decimal-pad" testID="postjob-width" />
+                  <Input value={widthCm} onChangeText={setWidthCm} placeholder="80" keyboardType="decimal-pad" testID="postjob-width" />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Label>Height</Label>
-                  <Input value={heightM} onChangeText={setHeightM} placeholder="0.9" keyboardType="decimal-pad" testID="postjob-height" />
+                  <Input value={heightCm} onChangeText={setHeightCm} placeholder="90" keyboardType="decimal-pad" testID="postjob-height" />
                 </View>
               </View>
               <View style={{ marginTop: 12, gap: 8 }}>
@@ -672,7 +679,7 @@ function LoadTooLargeNote({ testID }: { testID: string }) {
       style={{ marginTop: 8, padding: 10, borderRadius: radius.base, borderWidth: 1, borderColor: "#FCA5A5", backgroundColor: "#FEF2F2" }}
     >
       <Text style={{ color: "#B91C1C", fontSize: 13, lineHeight: 18 }}>
-        This load is too large for our vehicles. Check your dimensions are in metres (e.g. 1.2 × 1.0 × 1.0).
+        This load is too large for our vehicles. Check your dimensions are in centimetres (e.g. 120 × 100 × 100).
       </Text>
     </View>
   );

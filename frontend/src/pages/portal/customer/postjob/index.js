@@ -2,7 +2,7 @@
  * R48 — Barrel export so PostJob.jsx imports from a single path and stays
  * visually clean at the top of the file.
  */
-export { volumeFromDims, fmtDur } from "./helpers";
+export { volumeFromDims, fmtDur, cmToM, mToCm } from "./helpers";
 export {
   QuoteStat,
   Toggle,

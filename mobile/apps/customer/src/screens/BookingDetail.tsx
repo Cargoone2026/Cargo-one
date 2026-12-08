@@ -156,7 +156,8 @@ export function BookingDetailScreen({ route, navigation }: P) {
   if (job?.weight_kg) chips.push({ Icon: Scale, label: `${job.weight_kg} kg` });
   if (job?.item_count) chips.push({ Icon: PackageIcon, label: `${job.item_count} items` });
   if (job?.dimensions_l_m || job?.dimensions_w_m || job?.dimensions_h_m || job?.dimensions) {
-    const d = job.dimensions || `${job.dimensions_l_m}m × ${job.dimensions_w_m}m × ${job.dimensions_h_m}m`;
+    const cm = [job.dimensions_l_m, job.dimensions_w_m, job.dimensions_h_m].filter(Boolean).map((x) => Math.round(Number(x) * 1000) / 10);
+    const d = cm.length ? `${cm.join(" × ")} cm` : job.dimensions;
     chips.push({ Icon: Ruler, label: `${d} L·W·H` });
   }
   const vehicleName = job?.requested_vehicle_name || job?.vehicle_required || job?.recommended_vehicle;

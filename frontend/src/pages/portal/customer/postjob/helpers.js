@@ -9,6 +9,10 @@ export function volumeFromDims(l, w, h) {
   return null;
 }
 
+// Customers type sizes in cm; the API and pricing keep metres.
+export const cmToM = (v) => (v === "" || v == null || !(Number(v) > 0) ? "" : String(Number(v) / 100));
+export const mToCm = (v) => String(Math.round(Number(v) * 10000) / 100);
+
 export function fmtDur(mins) {
   if (mins == null) return "—";
   if (mins < 60) return `${Math.round(mins)}m`;

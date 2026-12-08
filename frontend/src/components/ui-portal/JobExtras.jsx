@@ -64,7 +64,7 @@ export function JobExtras({ job, dense = false }) {
   const dims = [job.dimensions_l_m, job.dimensions_w_m, job.dimensions_h_m].filter(Boolean);
   if (dims.length) {
     chips.push({ key: "dims", icon: Ruler, tone: "neutral",
-      label: `${dims.map((d) => `${d}m`).join(" × ")} L·W·H`,
+      label: `${dims.map((d) => Math.round(d * 1000) / 10).join(" × ")} cm L·W·H`,
       testid: "jobextras-dims" });
   }
   if (job.recommended_vehicle || job.vehicle_label) {

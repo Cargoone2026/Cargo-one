@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { api } from "@/lib/api";
 import { trackConversion } from "@/lib/analytics";
+import { cmToM, mToCm } from "@/pages/portal/customer/postjob/helpers";
 import { Button } from "@/components/ui-portal/Button";
 import { Input } from "@/components/ui-portal/Input";
 import { AddressAutocomplete } from "@/components/ui-portal/AddressAutocomplete";
@@ -60,9 +61,12 @@ export default function CustomerAsapRequest({ guest = false, initialMode } = {})
   const [needsLoadingHelp, setNeedsLoadingHelp] = useState(false);
   const [asapWeightKg, setAsapWeightKg] = useState("");
   const [asapItemCount, setAsapItemCount] = useState("");
-  const [asapLengthM, setAsapLengthM] = useState("");
-  const [asapWidthM, setAsapWidthM] = useState("");
-  const [asapHeightM, setAsapHeightM] = useState("");
+  const [asapLengthCm, setAsapLengthCm] = useState("");
+  const [asapWidthCm, setAsapWidthCm] = useState("");
+  const [asapHeightCm, setAsapHeightCm] = useState("");
+  const asapLengthM = cmToM(asapLengthCm);
+  const asapWidthM = cmToM(asapWidthCm);
+  const asapHeightM = cmToM(asapHeightCm);
   const [photos, setPhotos] = useState([]); // Round 3 — multi-photo attachment for BOTH transport + recovery
   // R26.2 — Customer-picked ASAP TRANSPORT vehicle class. Empty string
   // means "auto-recommend" and the engine will pick the smallest suitable
@@ -128,9 +132,9 @@ export default function CustomerAsapRequest({ guest = false, initialMode } = {})
       if (job.description || job.title) setTransportDescription(job.description || job.title || "");
       if (job.weight_kg != null) setAsapWeightKg(String(job.weight_kg));
       if (job.item_count != null) setAsapItemCount(String(job.item_count));
-      if (job.length_m != null) setAsapLengthM(String(job.length_m));
-      if (job.width_m != null) setAsapWidthM(String(job.width_m));
-      if (job.height_m != null) setAsapHeightM(String(job.height_m));
+      if (job.length_m != null) setAsapLengthCm(mToCm(job.length_m));
+      if (job.width_m != null) setAsapWidthCm(mToCm(job.width_m));
+      if (job.height_m != null) setAsapHeightCm(mToCm(job.height_m));
       if (job.needs_forklift) setNeedsForklift(true);
       if (job.needs_loading_help) setNeedsLoadingHelp(true);
       // Recovery vehicle fields
@@ -811,29 +815,29 @@ export default function CustomerAsapRequest({ guest = false, initialMode } = {})
               <div className="grid grid-cols-3 gap-2">
                 <Input
                   type="number"
-                  step="0.1"
+                  step="1"
                   min="0"
-                  value={asapLengthM}
-                  onChange={(e) => setAsapLengthM(e.target.value)}
-                  placeholder="Length (m)"
+                  value={asapLengthCm}
+                  onChange={(e) => setAsapLengthCm(e.target.value)}
+                  placeholder="Length (cm)"
                   data-testid="asap-length"
                 />
                 <Input
                   type="number"
-                  step="0.1"
+                  step="1"
                   min="0"
-                  value={asapWidthM}
-                  onChange={(e) => setAsapWidthM(e.target.value)}
-                  placeholder="Width (m)"
+                  value={asapWidthCm}
+                  onChange={(e) => setAsapWidthCm(e.target.value)}
+                  placeholder="Width (cm)"
                   data-testid="asap-width"
                 />
                 <Input
                   type="number"
-                  step="0.1"
+                  step="1"
                   min="0"
-                  value={asapHeightM}
-                  onChange={(e) => setAsapHeightM(e.target.value)}
-                  placeholder="Height (m)"
+                  value={asapHeightCm}
+                  onChange={(e) => setAsapHeightCm(e.target.value)}
+                  placeholder="Height (cm)"
                   data-testid="asap-height"
                 />
               </div>

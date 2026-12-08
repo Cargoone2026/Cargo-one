@@ -434,7 +434,7 @@ export default function BookingDetailScreen({ route, navigation }: P) {
                     {job!.weight_kg ? <Chip icon="package" label={`${job!.weight_kg} kg`} /> : null}
                     {job!.item_count ? <Chip icon="box" label={`${job!.item_count} items`} /> : null}
                     {(job!.dimensions_l_m || job!.dimensions || job!.dimensions_w_m || job!.dimensions_h_m) ? (
-                      <Chip icon="maximize" label={`${job!.dimensions || `${job!.dimensions_l_m}×${job!.dimensions_w_m}×${job!.dimensions_h_m}m`} L·W·H`} />
+                      <Chip icon="maximize" label={`${[job!.dimensions_l_m, job!.dimensions_w_m, job!.dimensions_h_m].some(Boolean) ? `${[job!.dimensions_l_m, job!.dimensions_w_m, job!.dimensions_h_m].filter(Boolean).map((x) => Math.round(Number(x) * 1000) / 10).join(" × ")} cm` : job!.dimensions} L·W·H`} />
                     ) : null}
                     {vehicleLabel ? <Chip icon="truck" label={vehicleLabel} /> : null}
                     {job!.needs_forklift ? <Chip icon="tool" label="Forklift required" warn /> : null}
