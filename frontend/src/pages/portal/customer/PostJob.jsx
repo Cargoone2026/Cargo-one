@@ -785,10 +785,10 @@ export default function CustomerPostJob({ guest = false }) {
               <SummaryRow
                 label="Vehicle"
                 value={
-                  quote?.vehicle && !quote.requires_manual_review
-                    ? quote.vehicle
-                    : vehicleKey === NOT_SURE_KEY
-                    ? recs && recs[0]
+                  vehicleKey === NOT_SURE_KEY
+                    ? quote?.vehicle && !quote.requires_manual_review
+                      ? `${quote.vehicle} (recommended)`
+                      : recs && recs[0]
                       ? `${recs[0].name} (recommended)`
                       : "Recommend for me"
                     : selectedVehicle?.name || "—"
