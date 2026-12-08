@@ -1843,6 +1843,18 @@ async def admin_review_document(doc_id: str, payload: DocReview,
 # ---------------------------------------------------------------------------
 
 
+def _job_volume_m3(data: dict) -> Optional[float]:
+    """Volume for Bid/Fixed job pricing: volume_m3, then dimensions_*_m, then legacy length_m/width_m/height_m."""
+    v = data.get("volume_m3")
+    if isinstance(v, (int, float)) and v > 0:
+        return float(v)
+    for keys in (("dimensions_l_m", "dimensions_w_m", "dimensions_h_m"), ("length_m", "width_m", "height_m")):
+        dims = [data.get(k) for k in keys]
+        if all(dims):
+            return float(dims[0]) * float(dims[1]) * float(dims[2])
+    return None
+
+
 @api.post("/jobs")
 async def create_job(payload: JobCreate, user: dict = Depends(require_role("customer"))):
     if user.get("email_verified") is False and user.get("signup_source") == "web":
@@ -1934,10 +1946,7 @@ async def create_job(payload: JobCreate, user: dict = Depends(require_role("cust
                     service_timing=service_timing,
                     transport_category=normalized_category,
                     weight_kg=data.get("weight_kg"),
-                    volume_m3=(
-                        (data.get("length_m") or 0) * (data.get("width_m") or 0) * (data.get("height_m") or 0)
-                        if data.get("length_m") and data.get("width_m") and data.get("height_m")
-                        else None),
+                    volume_m3=_job_volume_m3(data),
                     item_count=data.get("item_count"),
                     needs_forklift=bool(data.get("needs_forklift")),
                     needs_loading_help=bool(data.get("needs_loading_help")),
