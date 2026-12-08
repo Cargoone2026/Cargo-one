@@ -4316,3 +4316,163 @@ MARKETING_ROUTES.push({
     ["Looking for work?", [["Find courier, van & recovery jobs", "/find-jobs"]]],
   ],
 });
+
+// Service-in-town local notes and FAQs (key = "<service slug>/<town slug>").
+export const SERVICE_CITY_LOCAL = {
+  "same-day-courier/telford": {
+    heading: "Same-day courier in Telford: what to know",
+    points: [
+      "Urgent runs often start at Telford's business parks, including Stafford Park, Hortonwood and Halesfield.",
+      "The M54 links Telford to Wolverhampton and the M6, so same-day jobs to Birmingham and the wider Midlands are common.",
+      "Choose ASAP Transport when it has to go now, or post a Bid Job and get offers for a same-day collection later today.",
+    ],
+    faqs: [
+      { q: "Can I book a same-day courier in Telford?", a: "Yes. Post your job with the pickup and drop-off, choose ASAP Transport for an urgent run, and nearby document-checked drivers can respond. Book 24/7." },
+      { q: "Do you collect from Stafford Park and Hortonwood?", a: "Yes. Add the unit name, gate or loading bay details in your job so the driver knows where to go." },
+    ],
+  },
+  "furniture-delivery/liverpool": {
+    heading: "Furniture delivery in Liverpool and Merseyside: what to know",
+    points: [
+      "Collections from shops and retail parks such as Liverpool ONE and the Edge Lane retail parks can be delivered across the city and Merseyside.",
+      "Loading is limited on streets around Liverpool ONE, so add parking and access notes to your job.",
+      "Deliveries to the Wirral use the Mersey tunnels, which are tolled.",
+    ],
+    faqs: [
+      { q: "Can you deliver furniture across Merseyside?", a: "Yes. Post your job with both addresses, from Crosby and Bootle to Allerton and Woolton, and drivers nearby can send offers or accept your fixed price." },
+      { q: "Can I book same-day furniture delivery in Liverpool?", a: "Yes. Choose ASAP Transport for urgent jobs, or post a Bid Job with today's date and get offers." },
+    ],
+  },
+  "same-day-courier/birmingham": {
+    heading: "Same-day courier in Birmingham: what to know",
+    points: [
+      "Birmingham sits at the heart of the motorway network, with the M6 at Spaghetti Junction, the M5 and the M42, so same-day runs across the Midlands and beyond are common.",
+      "Birmingham has a Clean Air Zone inside the A4540 Middleway. Drivers should check whether their vehicle is affected before city-centre jobs.",
+      "Pallets and urgent parts to and from industrial areas such as Tyseley, Aston and Minworth can be posted as ASAP Transport.",
+    ],
+    faqs: [
+      { q: "Can I book a same-day courier in Birmingham?", a: "Yes. Post your job, choose ASAP Transport if it's urgent, and nearby document-checked drivers can respond. Book 24/7." },
+      { q: "Can you move a pallet same day in Birmingham?", a: "Yes. Add the pallet size, weight and whether there's a forklift at each end, so the right vehicle can be sent." },
+    ],
+  },
+  "house-removals/dundee": {
+    heading: "House removals in Dundee: what to know",
+    points: [
+      "Moves cover the city and nearby areas such as Broughty Ferry, Lochee, Monifieth and north Fife.",
+      "Dundee has a Low Emission Zone in the city centre. Drivers should check whether their vehicle is affected.",
+      "Broughty Ferry has narrow streets near the seafront, so add access notes about parking, stairs and floor levels to your job.",
+    ],
+    faqs: [
+      { q: "Can I book single item removals in Dundee?", a: "Yes. Post one item, such as a sofa or wardrobe, as its own job and get offers, or set a fixed price." },
+      { q: "Do you cover home removals from Dundee to other parts of Scotland?", a: "Yes. Enter both addresses, for example Dundee to Perth on the A90, and drivers can send offers." },
+    ],
+  },
+  "man-and-van/cambridge": {
+    heading: "Man and van in Cambridge: what to know",
+    points: [
+      "Central Cambridge has narrow streets, bus gates and many cycle routes, with limited vehicle access around the colleges, so add clear access notes.",
+      "Jobs often run to villages and towns around the city, such as Histon, Ely, St Ives and Newmarket.",
+      "Ideal for student moves, single items and collections from retail parks such as the Beehive Centre and Cambridge Retail Park.",
+    ],
+    faqs: [
+      { q: "Can I book a man with a van in Cambridge?", a: "Yes. Post your job free, then get offers with Bid Jobs or set your own price with Fixed Price Jobs. Book 24/7." },
+      { q: "Can a van get into central Cambridge?", a: "Often, but access is limited around the colleges and bus gates. Add the exact address and any access rules to your job so drivers can plan." },
+    ],
+  },
+  "man-and-van/wakefield": {
+    heading: "Man and van in Wakefield: what to know",
+    points: [
+      "Wakefield is where the M1 and M62 meet, so local moves and runs to Leeds, Sheffield and Huddersfield are common.",
+      "Suburbs like Sandal and Outwood usually have driveways, while the city centre has a busy ring road and one-way streets.",
+      "Jobs also cover nearby towns such as Ossett, Horbury, Pontefract and Castleford.",
+    ],
+    faqs: [
+      { q: "Can I book a man with a van in Wakefield?", a: "Yes. Post your job free and get offers from document-checked drivers, or set a fixed price. Book 24/7." },
+      { q: "Do you cover Ossett, Pontefract and Castleford?", a: "Yes. Enter the pickup and drop-off and drivers nearby can send offers." },
+    ],
+  },
+  "house-removals/plymouth": {
+    heading: "House removals in Plymouth: what to know",
+    points: [
+      "Plymouth is hilly and the Barbican has narrow cobbled streets, so add access notes about steep driveways, parking and stairs.",
+      "Moves often run along the A38 Devon Expressway, and into Cornwall over the Tamar Bridge.",
+      "Areas covered include Plympton, Plymstock, Mutley, Peverell and Mannamead.",
+    ],
+    faqs: [
+      { q: "Can I book house removals in Plymouth?", a: "Yes. Post your move free with what's going and both addresses, then compare offers or set a fixed price." },
+      { q: "Do you cover moves from Plymouth into Cornwall?", a: "Yes. Enter a Cornwall address and you'll see your price. Moves into Cornwall usually cross the Tamar Bridge on the A38." },
+    ],
+  },
+  "same-day-courier/reading": {
+    heading: "Same-day courier in Reading: what to know",
+    points: [
+      "Reading sits on the M4 between junctions 10 and 12, so same-day runs to London, Oxford and Southampton are common.",
+      "Business parks such as Green Park and Thames Valley Park often need urgent collections and deliveries.",
+      "The inner distribution road has bus lanes and the Thames bridges to Caversham can be slow at peak times, so plan collection times.",
+    ],
+    faqs: [
+      { q: "Can I book a same-day courier in Reading?", a: "Yes. Choose ASAP Transport for urgent jobs, or post a Bid Job for later today. Book 24/7." },
+      { q: "Do you cover Wokingham, Bracknell and Newbury?", a: "Yes. Drivers cover Reading and nearby places like Wokingham, Bracknell, Theale and Newbury." },
+    ],
+  },
+  "house-removals/perth": {
+    heading: "House removals in Perth: what to know",
+    points: [
+      "Perth is where the A9, M90 and A90 meet, so moves to Dundee, Stirling, Glasgow and the Highlands are common.",
+      "The city centre has pedestrian streets around the High Street, and the Broxden and Inveralmond roundabouts can be busy at peak times.",
+      "Moves also cover towns across Perth and Kinross, such as Scone, Crieff, Blairgowrie and Kinross.",
+    ],
+    faqs: [
+      { q: "Can I book house removals in Perth?", a: "Yes. Post your move free, then compare offers with Bid Jobs or set a fixed price." },
+      { q: "Do you cover Highland Perthshire?", a: "Yes. Enter addresses such as Pitlochry, Dunkeld or Crieff and drivers can send offers." },
+    ],
+  },
+  "man-and-van/cardiff": {
+    heading: "Man and van in Cardiff: what to know",
+    points: [
+      "Much of the city centre around Queen Street is pedestrianised with bus lanes, while suburbs like Whitchurch and Llandaff are usually easier for loading.",
+      "Jobs often run to Penarth, Barry, Caerphilly and Pontypridd, and along the M4 to Bristol and Swansea.",
+      "Good for flat moves, single items and collections from retail parks such as Cardiff Gate Retail Park.",
+    ],
+    faqs: [
+      { q: "Can I book a man with a van in Cardiff?", a: "Yes. Post your job free and get offers from document-checked drivers, or set your own price. Book 24/7." },
+      { q: "Do you cover Penarth, Barry and the Valleys?", a: "Yes. Drivers cover Cardiff and nearby places like Penarth, Barry, Caerphilly and Pontypridd." },
+    ],
+  },
+  "vehicle-recovery/manchester": {
+    heading: "Vehicle recovery in Manchester: what to know",
+    points: [
+      "The M60 ring road links Manchester's suburbs and industrial areas, with the M62, M56 and M602 feeding into it.",
+      "Choose ASAP Recovery if you've broken down, or post a Bid Job for a planned move of a car, van or non-runner.",
+      "Tell the driver whether the vehicle rolls, steers and brakes, and where it is parked, so a suitable recovery truck is sent.",
+    ],
+    faqs: [
+      { q: "Can I get van recovery in Manchester?", a: "Yes. Choose ASAP Recovery for urgent help or post a Bid Job, and add the van's size and condition." },
+      { q: "How do I book car recovery in Manchester?", a: "Choose ASAP Recovery, add where the vehicle is and where it's going, and nearby document-checked recovery drivers are alerted. Book 24/7." },
+    ],
+  },
+  "same-day-courier/warrington": {
+    heading: "Same-day courier in Warrington: what to know",
+    points: [
+      "Warrington is where the M6, M62 and M56 meet, with big logistics sites at Omega and Birchwood.",
+      "The swing bridges over the Manchester Ship Canal can cause delays, so allow extra time for collections.",
+      "Same-day runs to Liverpool, Manchester, Chester and Wigan are common.",
+    ],
+    faqs: [
+      { q: "Can I book a same-day courier in Warrington?", a: "Yes. Choose ASAP Transport for urgent jobs, or post a Bid Job for later today. Book 24/7." },
+      { q: "Do you cover Widnes, Runcorn and Lymm?", a: "Yes. Enter the pickup and drop-off and drivers nearby can send offers." },
+    ],
+  },
+  "furniture-delivery/maidstone": {
+    heading: "Furniture delivery in Maidstone: what to know",
+    points: [
+      "Collections from shops and retail parks such as Fremlin Walk and Aylesford Retail Park can be delivered across Kent.",
+      "The town centre has a one-way gyratory and pedestrian streets, so add parking and access notes to your job.",
+      "Deliveries often run to Rochester, Chatham, Tonbridge and Sittingbourne, and along the M20 to London.",
+    ],
+    faqs: [
+      { q: "Can I book same-day furniture delivery in Maidstone?", a: "Yes. Choose ASAP Transport for urgent jobs, or post a Bid Job with today's date and get offers." },
+      { q: "Can you deliver a single sofa?", a: "Yes. Post the sofa as its own job with its size and the access at both ends, and get offers or set a fixed price." },
+    ],
+  },
+};

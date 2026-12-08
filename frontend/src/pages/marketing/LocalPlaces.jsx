@@ -6,7 +6,7 @@ import { CATEGORY_IMAGES, IMG } from "@/components/marketing/images";
 import { Section, SectionHeading } from "@/components/marketing/Section";
 import { SEO } from "@/components/marketing/SEO";
 import { RecentJobs } from "@/components/marketing/RecentJobs";
-import { SERVICE_JOB_CATEGORY } from "@/data/seo";
+import { SERVICE_CITY_LOCAL, SERVICE_JOB_CATEGORY } from "@/data/seo";
 import {
   ALL_SERVICE_BY_SLUG, DRIVER_CITY_BY_SLUG, LOCAL_CITY_BY_SLUG, placeNearbyTowns, LOCAL_PLACE_BY_SLUG, PLACE_DRIVER_CITY_BY_SLUG, cityHubJsonLd, placeHubSeo,
   placeHubFaqs, placeNearby, placeService, placeServiceSeo, placeServices, serviceCityJsonLd,
@@ -21,6 +21,24 @@ const STEPS = [
 ];
 
 export const pathParts = (pathname) => pathname.replace(/\/+$/, "").split("/").filter(Boolean);
+
+export function LocalNotes({ notes }) {
+  if (!notes) return null;
+  return (
+    <Section>
+      <div className="mx-auto max-w-[800px]" data-testid="service-city-local-notes">
+        <h2 className="text-[22px] font-bold text-[#111111]">{notes.heading}</h2>
+        <ul className="mt-3 space-y-2">
+          {notes.points.map((t) => (
+            <li key={t} className="flex items-start gap-2 text-[15px] text-[#374151]"><BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#D62828]" /> {t}</li>
+          ))}
+        </ul>
+      </div>
+    </Section>
+  );
+}
+
+export const withLocalFaqs = (service, c, faqs) => [...faqs, ...(SERVICE_CITY_LOCAL[`${service.slug}/${c.slug}`]?.faqs || [])];
 
 export function QuoteButton({ testId }) {
   return (
@@ -200,16 +218,18 @@ export function PlaceService() {
   const seo = placeServiceSeo(service, c);
   const local = placeService(service, c);
   const image = service.heroImage || CATEGORY_IMAGES[service.image] || IMG.heroSeoBoxes;
+  const faqs = withLocalFaqs(service, c, local.faqs);
   return (
     <div data-testid={`service-city-${service.slug}-${c.slug}-page`}>
-      <SEO title={seo.title} description={seo.description} path={seo.path} image={image} jsonLd={serviceCityJsonLd(service, c, local.faqs)} />
+      <SEO title={seo.title} description={seo.description} path={seo.path} image={image} jsonLd={serviceCityJsonLd(service, c, faqs)} />
       <Hero bgImage={image} eyebrow={`${c.name.toUpperCase()} · ${service.name.toUpperCase()}`} title={seo.h1} subtitle={local.lead} compact primaryCta={{ label: "Get a quote", href: QUOTE_HREF }} />
       <Crumbs items={[["Home", "/"], ["Services", "/services"], [service.name, `/services/${service.slug}`], [c.name]]} />
+      <LocalNotes notes={SERVICE_CITY_LOCAL[`${service.slug}/${c.slug}`]} />
       <StepsAndMoves service={service} />
       <PlaceServiceLocal service={service} c={c} local={local} />
       {service.slug === "vehicle-recovery" ? <section className="mx-auto max-w-[1200px] px-4 md:px-10"><Asap247 city={c} /></section> : null}
       <RecentJobs town={c.name} category={SERVICE_JOB_CATEGORY[service.slug]} />
-      <Faqs faqs={local.faqs} />
+      <Faqs faqs={faqs} />
       <Section bg="#F4F4F4">
         <div className="grid gap-8 md:grid-cols-3">
           <LinkList title={`More in ${c.name}`} testId="service-city-hubs" items={[[`All services in ${c.name}`, `/couriers/${c.slug}`], [`${service.name} across the UK`, `/services/${service.slug}`]]} />

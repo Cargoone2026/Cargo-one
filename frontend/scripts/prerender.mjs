@@ -117,9 +117,11 @@ async function main() {
     ...data.SERVICE_PAGES.flatMap((s) => data.LOCAL_CITIES.map((c) => {
       const seo = data.serviceCitySeo(s, c);
       const l = data.localService(s, c);
+      const ln = data.SERVICE_CITY_LOCAL[`${s.slug}/${c.slug}`];
+      const faqs = [...l.faqs, ...(ln ? ln.faqs : [])];
       return {
-        ...seo, image: svcImg(s), intro: l.lead, faqs: l.faqs, jsonLd: data.serviceCityJsonLd(s, c, l.faqs), detail: true,
-        lists: [["What we move", s.moves], ["Vehicles", s.vehicles], ["Areas covered", l.areas], ["Popular routes", l.routes.map((r) => [`${c.name} to ${r.to.name} via the ${r.roads}`, `/services/${s.slug}/${r.to.slug}`])], ["Getting around", [...l.access, ...(c.cleanAir ? [[c.cleanAir.text, c.cleanAir.url]] : [])]], [`More in ${c.name}`, [[`All services in ${c.name}`, `/couriers/${c.slug}`], [`${s.name} across the UK`, `/services/${s.slug}`], ...data.SERVICE_PAGES.filter((o) => o.slug !== s.slug).map((o) => [`${o.name} in ${c.name}`, `/services/${o.slug}/${c.slug}`])]]],
+        ...seo, image: svcImg(s), intro: l.lead, faqs, jsonLd: data.serviceCityJsonLd(s, c, faqs), detail: true,
+        lists: [...(ln ? [[ln.heading, ln.points]] : []), ["What we move", s.moves], ["Vehicles", s.vehicles], ["Areas covered", l.areas], ["Popular routes", l.routes.map((r) => [`${c.name} to ${r.to.name} via the ${r.roads}`, `/services/${s.slug}/${r.to.slug}`])], ["Getting around", [...l.access, ...(c.cleanAir ? [[c.cleanAir.text, c.cleanAir.url]] : [])]], [`More in ${c.name}`, [[`All services in ${c.name}`, `/couriers/${c.slug}`], [`${s.name} across the UK`, `/services/${s.slug}`], ...data.SERVICE_PAGES.filter((o) => o.slug !== s.slug).map((o) => [`${o.name} in ${c.name}`, `/services/${o.slug}/${c.slug}`])]]],
       };
     })),
     // SEO Phase 3 additions
@@ -164,9 +166,11 @@ async function main() {
     ...(data.PLACE_SERVICE_PAIRS || []).map(([s, c]) => {
       const seo = data.placeServiceSeo(s, c);
       const l = data.placeService(s, c);
+      const ln = data.SERVICE_CITY_LOCAL[`${s.slug}/${c.slug}`];
+      const faqs = [...l.faqs, ...(ln ? ln.faqs : [])];
       return {
-        ...seo, image: svcImg(s), intro: l.lead, faqs: l.faqs, jsonLd: data.serviceCityJsonLd(s, c, l.faqs), detail: true,
-        lists: [["What we move", s.moves], ["Vehicles", s.vehicles], ["Areas covered", l.areas], ["Popular routes", l.routes.map((r) => [`${c.name} to ${r.to.name} via the ${r.roads}`, `/services/${s.slug}/${r.to.slug}`])], ["Getting around", [...l.access, ...(c.cleanAir ? [[c.cleanAir.text, c.cleanAir.url]] : [])]], [`More in ${c.name}`, [[`All services in ${c.name}`, `/couriers/${c.slug}`], [`${s.name} across the UK`, `/services/${s.slug}`], ...data.placeServices(c).filter((o) => o.slug !== s.slug).map((o) => [`${o.name} in ${c.name}`, `/services/${o.slug}/${c.slug}`])]]],
+        ...seo, image: svcImg(s), intro: l.lead, faqs, jsonLd: data.serviceCityJsonLd(s, c, faqs), detail: true,
+        lists: [...(ln ? [[ln.heading, ln.points]] : []), ["What we move", s.moves], ["Vehicles", s.vehicles], ["Areas covered", l.areas], ["Popular routes", l.routes.map((r) => [`${c.name} to ${r.to.name} via the ${r.roads}`, `/services/${s.slug}/${r.to.slug}`])], ["Getting around", [...l.access, ...(c.cleanAir ? [[c.cleanAir.text, c.cleanAir.url]] : [])]], [`More in ${c.name}`, [[`All services in ${c.name}`, `/couriers/${c.slug}`], [`${s.name} across the UK`, `/services/${s.slug}`], ...data.placeServices(c).filter((o) => o.slug !== s.slug).map((o) => [`${o.name} in ${c.name}`, `/services/${o.slug}/${c.slug}`])]]],
       };
     }),
     ...(data.PLACE_DRIVER_CITIES || []).map((c) => {

@@ -6,10 +6,11 @@ import { CATEGORY_IMAGES, IMG } from "@/components/marketing/images";
 import { Section, SectionHeading } from "@/components/marketing/Section";
 import { SEO } from "@/components/marketing/SEO";
 import { RecentJobs } from "@/components/marketing/RecentJobs";
+import { LocalNotes, withLocalFaqs } from "@/pages/marketing/LocalPlaces";
 import { SERVICE_JOB_CATEGORY } from "@/data/seo";
 import {
   COURIERS_INDEX_SEO, LOCAL_CITIES, LOCAL_CITY_BY_SLUG, SERVICE_BY_SLUG, SERVICE_PAGES,
-  cityHubFaqs, cityHubJsonLd, cityHubSeo, cityRoutes, localService, serviceCityJsonLd, serviceCitySeo,
+  SERVICE_CITY_LOCAL, cityHubFaqs, cityHubJsonLd, cityHubSeo, cityRoutes, localService, serviceCityJsonLd, serviceCitySeo,
 } from "@/data/seo";
 
 const QUOTE_HREF = "/get-quote";
@@ -198,13 +199,15 @@ export function ServiceCity() {
 function ServiceCityBody({ service, c }) {
   const seo = serviceCitySeo(service, c);
   const local = localService(service, c);
+  const faqs = withLocalFaqs(service, c, local.faqs);
   const image = service.heroImage || CATEGORY_IMAGES[service.image] || IMG.heroSeoBoxes;
   const others = SERVICE_PAGES.filter((s) => s.slug !== service.slug);
   return (
     <div data-testid={`service-city-${service.slug}-${c.slug}-page`}>
-      <SEO title={seo.title} description={seo.description} path={seo.path} image={image} jsonLd={serviceCityJsonLd(service, c, local.faqs)} />
+      <SEO title={seo.title} description={seo.description} path={seo.path} image={image} jsonLd={serviceCityJsonLd(service, c, faqs)} />
       <Hero bgImage={image} eyebrow={`${c.name.toUpperCase()} · ${service.name.toUpperCase()}`} title={seo.h1} subtitle={local.lead} compact primaryCta={{ label: "Get a quote", href: QUOTE_HREF }} />
       <Crumbs items={[["Home", "/"], ["Services", "/services"], [service.name, `/services/${service.slug}`], [c.name]]} />
+      <LocalNotes notes={SERVICE_CITY_LOCAL[`${service.slug}/${c.slug}`]} />
       <Section>
         <SectionHeading eyebrow="HOW IT WORKS" title="Three steps" />
         <ol className="grid gap-4 md:grid-cols-3" data-testid="service-city-steps">
@@ -257,7 +260,7 @@ function ServiceCityBody({ service, c }) {
       </Section>
       {service.slug === "vehicle-recovery" ? <section className="mx-auto max-w-[1200px] px-4 md:px-10"><Asap247 city={c} /></section> : null}
       <RecentJobs town={c.name} category={SERVICE_JOB_CATEGORY[service.slug]} />
-      <Faqs faqs={local.faqs} />
+      <Faqs faqs={faqs} />
       <Section bg="#F4F4F4">
         <div className="grid gap-8 md:grid-cols-3">
           <LinkList title={`More in ${c.name}`} testId="service-city-hubs" items={[[`All services in ${c.name}`, `/couriers/${c.slug}`], [`${service.name} across the UK`, `/services/${service.slug}`]]} />
