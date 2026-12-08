@@ -132,9 +132,9 @@ export default function CustomerPostJob({ guest = false }) {
         });
       }
       if (job.weight_kg != null) setWeightKg(String(job.weight_kg));
-      if (job.length_m != null) setLengthCm(mToCm(job.length_m));
-      if (job.width_m != null) setWidthCm(mToCm(job.width_m));
-      if (job.height_m != null) setHeightCm(mToCm(job.height_m));
+      if ((job.dimensions_l_m ?? job.length_m) != null) setLengthCm(mToCm(job.dimensions_l_m ?? job.length_m));
+      if ((job.dimensions_w_m ?? job.width_m) != null) setWidthCm(mToCm(job.dimensions_w_m ?? job.width_m));
+      if ((job.dimensions_h_m ?? job.height_m) != null) setHeightCm(mToCm(job.dimensions_h_m ?? job.height_m));
       if (job.item_count != null) setItemCount(String(job.item_count));
       if (job.needs_forklift) setNeedsForklift(true);
       if (job.needs_loading_help) setNeedsLoadingHelp(true);

@@ -132,9 +132,9 @@ export default function CustomerAsapRequest({ guest = false, initialMode } = {})
       if (job.description || job.title) setTransportDescription(job.description || job.title || "");
       if (job.weight_kg != null) setAsapWeightKg(String(job.weight_kg));
       if (job.item_count != null) setAsapItemCount(String(job.item_count));
-      if (job.length_m != null) setAsapLengthCm(mToCm(job.length_m));
-      if (job.width_m != null) setAsapWidthCm(mToCm(job.width_m));
-      if (job.height_m != null) setAsapHeightCm(mToCm(job.height_m));
+      if ((job.dimensions_l_m ?? job.length_m) != null) setAsapLengthCm(mToCm(job.dimensions_l_m ?? job.length_m));
+      if ((job.dimensions_w_m ?? job.width_m) != null) setAsapWidthCm(mToCm(job.dimensions_w_m ?? job.width_m));
+      if ((job.dimensions_h_m ?? job.height_m) != null) setAsapHeightCm(mToCm(job.dimensions_h_m ?? job.height_m));
       if (job.needs_forklift) setNeedsForklift(true);
       if (job.needs_loading_help) setNeedsLoadingHelp(true);
       // Recovery vehicle fields
