@@ -60,6 +60,7 @@ export default function CustomerPostJob({ guest = false }) {
   const [pickup, setPickup] = useState(null);
   const [dropoff, setDropoff] = useState(null);
   const [quote, setQuote] = useState(null);
+  const [quoteError, setQuoteError] = useState(null);
 
   const [weightKg, setWeightKg] = useState("");
   const [lengthCm, setLengthCm] = useState("");
@@ -168,6 +169,7 @@ export default function CustomerPostJob({ guest = false }) {
       dropoff &&
       Number.isFinite(Number(dropoff.lat)) &&
       Number.isFinite(Number(dropoff.lng));
+    setQuoteError(null);
     if (!pickupOk || !dropoffOk || !categoryKey || !canPrice) {
       setQuote(null);
       return;
@@ -189,8 +191,13 @@ export default function CustomerPostJob({ guest = false }) {
         if (vol) parts.push(`volume_m3=${vol}`);
         const q = await api(`/quote/estimate?${parts.join("&")}`);
         if (!cancelled) setQuote(q);
-      } catch {
-        if (!cancelled) setQuote(null);
+      } catch (e) {
+        if (!cancelled) {
+          setQuote(null);
+          const d = e?.payload?.detail;
+          setQuoteError((d && typeof d === "object" ? d.message : typeof d === "string" ? d : null)
+            || "We couldn't price this job automatically. Please check the weight and sizes, or email admin@cargoone.co.uk and we'll help.");
+        }
       }
     })();
     return () => {
@@ -555,6 +562,9 @@ export default function CustomerPostJob({ guest = false }) {
                     />
                   </div>
                 ) : null}
+                {quoteError ? (
+                  <p className="text-[13px] text-[#DC2626]" data-testid="postjob-quote-error">{quoteError}</p>
+                ) : null}
               </div>
             )}
           </section>
@@ -772,7 +782,9 @@ export default function CustomerPostJob({ guest = false }) {
               <SummaryRow
                 label="Vehicle"
                 value={
-                  vehicleKey === NOT_SURE_KEY
+                  quote?.vehicle && !quote.requires_manual_review
+                    ? quote.vehicle
+                    : vehicleKey === NOT_SURE_KEY
                     ? recs && recs[0]
                       ? `${recs[0].name} (recommended)`
                       : "Recommend for me"
@@ -823,6 +835,9 @@ export default function CustomerPostJob({ guest = false }) {
                   : "The first suitable driver can accept this delivery."}
               </p>
             </div>
+            {quoteError ? (
+              <p className="mt-2 text-[13px] text-[#DC2626]" data-testid="postjob-summary-quote-error">{quoteError}</p>
+            ) : null}
             {err ? (
               <p className="mt-2 text-[13px] text-[#DC2626]" data-testid="postjob-error">
                 {err}

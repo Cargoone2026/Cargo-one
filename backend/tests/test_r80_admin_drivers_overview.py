@@ -8,7 +8,7 @@ import requests
 
 BASE_URL = os.environ.get("REACT_APP_BACKEND_URL", "https://cargo-repo-bridge.preview.emergentagent.com").rstrip("/")
 API = f"{BASE_URL}/api"
-ADMIN = ("admin@cargoone.com", "Vc9O0sNDGR6SfzKDaa0L1lhp")
+ADMIN = ("admin@example.com", "Vc9O0sNDGR6SfzKDaa0L1lhp")
 DRIVER = ("testdriver@example.com", "DriverTest12345!")
 REQUIRED = ["driving_licence", "insurance", "vehicle_registration", "vehicle_photos", "profile_photo", "proof_of_address"]
 PNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="

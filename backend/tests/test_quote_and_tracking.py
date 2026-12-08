@@ -18,7 +18,7 @@ BASE_URL = os.environ.get(
     "https://cargo-port.preview.emergentagent.com",
 ).rstrip("/")
 
-ADMIN_EMAIL = "admin@cargoone.com"
+ADMIN_EMAIL = "admin@example.com"
 ADMIN_PASSWORD = (os.environ.get("TEST_ADMIN_PASSWORD") or os.environ.get("INITIAL_ADMIN_PASSWORD") or "admin123")
 
 # London -> Manchester (per review request)
@@ -52,7 +52,7 @@ def _auth_headers(token: str) -> dict:
 
 def _register(role: str) -> dict:
     """Register a fresh user of given role, return {token, user}."""
-    email = f"test_{role}_{uuid.uuid4().hex[:10]}@qa.com"
+    email = f"test_{role}_{uuid.uuid4().hex[:10]}@example.com"
     r = requests.post(
         f"{BASE_URL}/api/auth/register",
         json={

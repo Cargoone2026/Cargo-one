@@ -24,7 +24,7 @@ API = f"{BASE}/api"
 be = dotenv_values("/app/backend/.env")
 mdb = MongoClient(be["MONGO_URL"])[be["DB_NAME"]]
 
-ADMIN = ("admin@cargoone.com", "Vc9O0sNDGR6SfzKDaa0L1lhp")
+ADMIN = ("admin@example.com", "Vc9O0sNDGR6SfzKDaa0L1lhp")
 PW = "R69Cert!2026"
 TAG = uuid.uuid4().hex[:8]
 OUT = {"tag": TAG, "results": {}, "issues": []}
@@ -109,13 +109,13 @@ def contact_privacy(ctok, job_id, drv_email):
 
 def main():
     atok, _ = login(*ADMIN)
-    ce = f"r69_lc_cust_{TAG}@cargoone.com"
+    ce = f"r69_lc_cust_{TAG}@example.com"
     ctok, cust = register(ce, "customer", "R69 LC Customer")
     OUT["customer"] = {"email": ce, "id": cust["id"], "password": PW}
 
     drivers = []
     for n in ("a", "b", "c", "d"):
-        de = f"r69_lc_drv_{n}_{TAG}@cargoone.com"
+        de = f"r69_lc_drv_{n}_{TAG}@example.com"
         _t, du = register(de, "driver", f"R69 LC Driver {n.upper()}")
         requests.post(f"{API}/admin/users/{du['id']}/approve", headers=h(atok),
                       timeout=30).raise_for_status()

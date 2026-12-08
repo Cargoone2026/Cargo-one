@@ -25,12 +25,12 @@ BASE_URL = os.environ.get(
 ).rstrip("/")
 API = f"{BASE_URL}/api"
 
-ADMIN_EMAIL = os.environ.get("TEST_ADMIN_EMAIL", "admin@cargoone.com")
+ADMIN_EMAIL = os.environ.get("TEST_ADMIN_EMAIL", "admin@example.com")
 ADMIN_PASSWORD = os.environ.get("TEST_ADMIN_PASSWORD", "Vc9O0sNDGR6SfzKDaa0L1lhp")
 
 
 def _register(role):
-    email = f"lc-{role}-{uuid.uuid4().hex[:10]}@x.io"
+    email = f"lc-{role}-{uuid.uuid4().hex[:10]}@example.com"
     r = requests.post(
         f"{API}/auth/register",
         json={

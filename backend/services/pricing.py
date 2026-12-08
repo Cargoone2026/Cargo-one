@@ -303,6 +303,18 @@ HEAVY_SPECIALIST_CATEGORIES = ("boats", "boats_marine", "machinery", "machinery_
                                "shipping_containers", "static_caravans", "cars_vehicles", "vans", "caravans")
 
 
+def _heavy_specialist_pick(cfg: dict, w: float, v: float) -> Optional[str]:
+    """Size and mid-weight picks for heavy specialist items up to 3,500 kg; None keeps the weight pick."""
+    veh = cfg["vehicles"]
+    if v > float(veh["7_5t_truck"]["volume_m3"]):
+        return "low_loader"
+    if v > float(veh["3_5t_truck"]["volume_m3"]):
+        return "7_5t_truck"
+    if w > float(veh["3_5t_truck"]["capacity_kg"]) * 1.15:
+        return "7_5t_truck"
+    return None
+
+
 def _pick_transport_vehicle(cfg: dict, *, weight_kg: Optional[float],
                              volume_m3: Optional[float],
                              transport_category: Optional[str]) -> str:
@@ -366,6 +378,9 @@ def _pick_transport_vehicle(cfg: dict, *, weight_kg: Optional[float],
     # Machinery / caravans / containers → truck
     if transport_category in ("machinery", "machinery_plant", "agricultural",
                                 "shipping_containers", "static_caravans"):
+        pick = _heavy_specialist_pick(cfg, w, v)
+        if pick:
+            return pick
         if w > 3000:
             return "7_5t_truck"
         return "3_5t_truck"
@@ -373,6 +388,9 @@ def _pick_transport_vehicle(cfg: dict, *, weight_kg: Optional[float],
     # Cars/vans as cargo → recovery vehicles (should not usually hit
     # transport rate cards, but guard the boundary).
     if transport_category in ("cars_vehicles", "vans", "caravans", "boats", "boats_marine"):
+        pick = _heavy_specialist_pick(cfg, w, v)
+        if pick:
+            return pick
         if w > 3500:
             return "7_5t_truck"
         return "3_5t_truck"

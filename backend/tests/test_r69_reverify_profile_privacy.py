@@ -20,7 +20,7 @@ API = f"{BASE}/api"
 be = dotenv_values("/app/backend/.env")
 mdb = MongoClient(be["MONGO_URL"])[be["DB_NAME"]]
 
-ADMIN = {"email": "admin@cargoone.com", "password": "Vc9O0sNDGR6SfzKDaa0L1lhp"}
+ADMIN = {"email": "admin@example.com", "password": "Vc9O0sNDGR6SfzKDaa0L1lhp"}
 PW = "R69Rev!2026"
 TAG = uuid.uuid4().hex[:8]
 PHONE = "+447700900177"
@@ -63,9 +63,9 @@ def admin_tok():
 
 @pytest.fixture(scope="module")
 def actors(admin_tok):
-    cust_email = f"r69_cust_{TAG}@cargoone.com"
+    cust_email = f"r69_cust_{TAG}@example.com"
     ctok, cust = register(cust_email, "customer", "R69 Rev Customer")
-    drv_email = f"r69_drv_{TAG}@cargoone.com"
+    drv_email = f"r69_drv_{TAG}@example.com"
     dtok, drv = register(drv_email, "driver", "R69 Rev Driver")
     ra = requests.post(f"{API}/admin/users/{drv['id']}/approve", headers=h(admin_tok), timeout=30)
     assert ra.status_code in (200, 204), f"approve -> {ra.status_code} {ra.text[:200]}"

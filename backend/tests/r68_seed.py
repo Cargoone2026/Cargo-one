@@ -20,7 +20,7 @@ MONGO_URL = be["MONGO_URL"]
 DB_NAME = be["DB_NAME"]
 mdb = MongoClient(MONGO_URL)[DB_NAME]
 
-ADMIN = {"email": "admin@cargoone.com", "password": "Vc9O0sNDGR6SfzKDaa0L1lhp"}
+ADMIN = {"email": "admin@example.com", "password": "Vc9O0sNDGR6SfzKDaa0L1lhp"}
 PW = "R68Test!23456"
 TAG = uuid.uuid4().hex[:6]
 OUT = {"tag": TAG, "base": BASE, "scenarios": {}, "notes": []}
@@ -86,13 +86,13 @@ def main():
     admin_tok, _ = login(**ADMIN)
     OUT["notes"].append("admin login ok")
 
-    cust_email = f"r68_customer_{TAG}@cargoone.com"
+    cust_email = f"r68_customer_{TAG}@example.com"
     cust_tok, cust = register(cust_email, "customer", "R68 Customer")
     OUT["customer"] = {"email": cust_email, "password": PW, "id": cust["id"]}
 
     drivers = []
     for n in ("a", "b", "c", "d"):
-        de = f"r68_driver_{n}_{TAG}@cargoone.com"
+        de = f"r68_driver_{n}_{TAG}@example.com"
         dtok, du = register(de, "driver", f"R68 Driver {n.upper()}")
         ra = requests.post(f"{API}/admin/users/{du['id']}/approve", headers=h(admin_tok), timeout=30)
         if ra.status_code not in (200, 204):

@@ -176,7 +176,7 @@ def _r43_dispatch_isolation():
 
 
 def _new_email(prefix: str) -> str:
-    return f"{prefix}-{uuid.uuid4().hex[:10]}@x.io"
+    return f"{prefix}-{uuid.uuid4().hex[:10]}@example.com"
 
 
 def _register(role: str) -> dict:

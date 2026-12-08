@@ -12,7 +12,7 @@ import requests
 BASE = "https://cargoone.co.uk"
 TS = int(time.time())
 
-ADMIN_EMAIL = "admin@cargoone.com"
+ADMIN_EMAIL = "admin@example.com"
 ADMIN_PW = "Vc9O0sNDGR6SfzKDaa0L1lhp"
 CUST_EMAIL = f"e2e-acc-cust-{TS}@example.com"
 DRV_EMAIL = f"e2e-acc-drv-{TS}@example.com"

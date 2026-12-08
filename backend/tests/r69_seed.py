@@ -20,7 +20,7 @@ API = f"{BASE}/api"
 be = dotenv_values("/app/backend/.env")
 mdb = MongoClient(be["MONGO_URL"])[be["DB_NAME"]]
 
-ADMIN = {"email": "admin@cargoone.com", "password": "Vc9O0sNDGR6SfzKDaa0L1lhp"}
+ADMIN = {"email": "admin@example.com", "password": "Vc9O0sNDGR6SfzKDaa0L1lhp"}
 PW = "R69Cert!2026"
 TAG = uuid.uuid4().hex[:8]
 
@@ -65,9 +65,9 @@ def make_job(tok, *, title, pricing_type, price=None, timing="scheduled",
 
 def main():
     atok, _ = login(ADMIN["email"], ADMIN["password"])
-    ce = f"r69_cust_{TAG}@cargoone.com"
+    ce = f"r69_cust_{TAG}@example.com"
     ctok, cust = register(ce, "customer", "R69 UI Customer")
-    de = f"r69_drv_{TAG}@cargoone.com"
+    de = f"r69_drv_{TAG}@example.com"
     dtok, drv = register(de, "driver", "R69 UI Driver")
     requests.post(f"{API}/admin/users/{drv['id']}/approve", headers=h(atok), timeout=30).raise_for_status()
     dtok, drv = login(de, PW)

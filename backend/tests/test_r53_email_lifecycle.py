@@ -6,10 +6,7 @@ Mongo `email_log` collection and written to a JSON audit report so we
 can prove — per-event — WHICH template fired, to WHICH recipient, with
 WHICH Resend message-id.
 
-Gmail plus-addressing (`abdulbasit2016diesel+xxx@gmail.com`) is used so
-customer, driver and password-reset accounts all deliver to the same
-physical inbox (abdulbasit2016diesel@gmail.com) — this lets us cap the
-total delivered count under Resend's per-day free-tier ceiling.
+Test accounts use @example.com addresses, which are never delivered.
 
 VERIFICATION ONLY — no template code is modified. Missing templates are
 flagged as `missing` in the audit rather than added here.
@@ -34,15 +31,15 @@ BASE_URL = os.environ["REACT_APP_BACKEND_URL"].rstrip("/") if os.environ.get(
 ) else "https://cargo-repo-bridge.preview.emergentagent.com"
 API = f"{BASE_URL}/api"
 
-ADMIN_EMAIL = os.environ.get("TEST_ADMIN_EMAIL", "admin@cargoone.com")
+ADMIN_EMAIL = os.environ.get("TEST_ADMIN_EMAIL", "admin@example.com")
 ADMIN_PASSWORD = os.environ.get(
     "TEST_ADMIN_PASSWORD", os.environ.get("INITIAL_ADMIN_PASSWORD", "Vc9O0sNDGR6SfzKDaa0L1lhp")
 )
 
 TAG = uuid.uuid4().hex[:6]
-INBOX = "abdulbasit2016diesel@gmail.com"
-CUST_EMAIL = f"abdulbasit2016diesel+custR53{TAG}@gmail.com"
-DRV_EMAIL = f"abdulbasit2016diesel+drvR53{TAG}@gmail.com"
+INBOX = "inbox@example.com"
+CUST_EMAIL = f"r53_custR53{TAG}@example.com"
+DRV_EMAIL = f"r53_drvR53{TAG}@example.com"
 CUST_PW = "R53Cust!23456"
 DRV_PW = "R53Drv!23456"
 

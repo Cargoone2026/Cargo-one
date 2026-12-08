@@ -1,7 +1,7 @@
 """Shared pytest fixtures for Cargo One backend tests.
 
 Bootstraps the fixture users that the wave-3 / final-acceptance suites assume
-exist (`driver1@cargoone.com`, `cust1@cargoone.com`). This was previously done
+exist (`driver1@example.com`, `cust1@example.com`). This was previously done
 out-of-band; centralising it here makes the suite self-contained.
 """
 import os
@@ -30,7 +30,7 @@ API = f"{BASE_URL}/api"
 # on any environment where INITIAL_ADMIN_PASSWORD is set in backend/.env
 # (which is the case on preview + production), without requiring an explicit
 # TEST_ADMIN_PASSWORD export.
-ADMIN_EMAIL = os.environ.get("TEST_ADMIN_EMAIL", "admin@cargoone.com")
+ADMIN_EMAIL = os.environ.get("TEST_ADMIN_EMAIL", "admin@example.com")
 ADMIN_PASSWORD = (
     os.environ.get("TEST_ADMIN_PASSWORD")
     or os.environ.get("INITIAL_ADMIN_PASSWORD")
@@ -38,14 +38,14 @@ ADMIN_PASSWORD = (
 )
 
 FIXTURE_CUSTOMER = {
-    "email": "cust1@cargoone.com",
+    "email": "cust1@example.com",
     "password": "cust1234",
     "name": "Cust One",
     "phone": "+441234500001",
     "role": "customer",
 }
 FIXTURE_DRIVER = {
-    "email": "driver1@cargoone.com",
+    "email": "driver1@example.com",
     "password": "driver123",
     "name": "Driver One",
     "phone": "+441234500002",

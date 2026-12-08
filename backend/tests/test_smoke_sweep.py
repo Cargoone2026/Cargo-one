@@ -34,7 +34,7 @@ def test_section_b_auth():
         # Login
         login_resp = requests.post(
             f"{BASE_URL}/api/auth/login",
-            json={"email": "admin@cargoone.com", "password": (os.environ.get("TEST_ADMIN_PASSWORD") or os.environ.get("INITIAL_ADMIN_PASSWORD") or "admin123")},
+            json={"email": "admin@example.com", "password": (os.environ.get("TEST_ADMIN_PASSWORD") or os.environ.get("INITIAL_ADMIN_PASSWORD") or "admin123")},
             timeout=5
         )
         assert login_resp.status_code == 200, f"Login failed with {login_resp.status_code}"
@@ -193,7 +193,7 @@ def test_section_f_regression(admin_token):
         register_resp = requests.post(
             f"{BASE_URL}/api/auth/register",
             json={
-                "email": f"test_customer_{int(time.time())}@test.com",
+                "email": f"test_customer_{int(time.time())}@example.com",
                 "password": "Test1234!",
                 "name": "Test Customer",
                 "role": "customer"
@@ -204,7 +204,7 @@ def test_section_f_regression(admin_token):
             # Try login if already exists
             login_resp = requests.post(
                 f"{BASE_URL}/api/auth/login",
-                json={"email": "cust1@cargoone.com", "password": "cust1234"},
+                json={"email": "cust1@example.com", "password": "cust1234"},
                 timeout=5
             )
             if login_resp.status_code == 200:

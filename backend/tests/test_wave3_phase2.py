@@ -13,7 +13,7 @@ import pytest
 import requests
 
 BASE_URL = os.environ.get("BACKEND_URL_OVERRIDE", "http://localhost:8001").rstrip("/")
-ADMIN_EMAIL = "admin@cargoone.com"
+ADMIN_EMAIL = "admin@example.com"
 ADMIN_PASSWORD = (os.environ.get("TEST_ADMIN_PASSWORD") or os.environ.get("INITIAL_ADMIN_PASSWORD") or "admin123")
 
 

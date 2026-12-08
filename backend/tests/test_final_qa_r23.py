@@ -20,7 +20,7 @@ CUSTOMER_EMAIL = "testcustomer@example.com"
 CUSTOMER_PASS = "CustomerTest12345!"
 DRIVER_EMAIL = "testdriver@example.com"
 DRIVER_PASS = "DriverTest12345!"
-ADMIN_EMAIL = "admin@cargoone.com"
+ADMIN_EMAIL = "admin@example.com"
 ADMIN_PASS = "Vc9O0sNDGR6SfzKDaa0L1lhp"
 
 

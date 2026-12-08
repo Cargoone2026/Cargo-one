@@ -18,7 +18,7 @@ API = f"{BASE}/api"
 be = dotenv_values("/app/backend/.env")
 mdb = MongoClient(be["MONGO_URL"])[be["DB_NAME"]]
 
-ADMIN = ("admin@cargoone.com", "Vc9O0sNDGR6SfzKDaa0L1lhp")
+ADMIN = ("admin@example.com", "Vc9O0sNDGR6SfzKDaa0L1lhp")
 LC = json.load(open("/app/test_reports/r69_lifecycle.json"))
 PW = LC["customer"]["password"]
 OUT = {}

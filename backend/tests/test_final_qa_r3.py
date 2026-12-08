@@ -103,7 +103,7 @@ def paid_booking():
     drv = _register(_u("driver"), "driver")
 
     # Approve driver via admin
-    admin_email = os.environ.get("TEST_ADMIN_EMAIL", "admin@cargoone.com")
+    admin_email = os.environ.get("TEST_ADMIN_EMAIL", "admin@example.com")
     admin_pass = os.environ.get("TEST_ADMIN_PASSWORD", "Vc9O0sNDGR6SfzKDaa0L1lhp")
     ar = requests.post(f"{API}/auth/login",
                        json={"email": admin_email, "password": admin_pass}, timeout=20)
@@ -452,7 +452,7 @@ def test_new_bid_email_logged():
     cust = _register(_u("bid_cust"), "customer")
     drv = _register(_u("bid_drv"), "driver")
 
-    admin_email = os.environ.get("TEST_ADMIN_EMAIL", "admin@cargoone.com")
+    admin_email = os.environ.get("TEST_ADMIN_EMAIL", "admin@example.com")
     admin_pass = os.environ.get("TEST_ADMIN_PASSWORD", "Vc9O0sNDGR6SfzKDaa0L1lhp")
     ar = requests.post(f"{API}/auth/login",
                        json={"email": admin_email, "password": admin_pass}, timeout=20)

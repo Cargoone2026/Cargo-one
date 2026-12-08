@@ -70,7 +70,7 @@ def test_forgot_password_existing_email_returns_200_and_creates_token():
 def test_forgot_password_nonexistent_email_still_returns_200():
     r = requests.post(
         f"{API}/auth/forgot-password",
-        json={"email": f"nobody-{uuid.uuid4().hex[:8]}@nowhere.tld"},
+        json={"email": f"nobody-{uuid.uuid4().hex[:8]}@example.com"},
         timeout=15,
     )
     assert r.status_code == 200

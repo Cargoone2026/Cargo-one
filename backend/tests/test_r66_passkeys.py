@@ -222,9 +222,9 @@ def _ensure_role_user(role: str) -> tuple[str, str]:
     if role == "admin":
         return ADMIN_EMAIL, ADMIN_PASSWORD
     if role == "customer":
-        payload = {**FIXTURE_CUSTOMER, "email": "r66_customer@cargoone.com"}
+        payload = {**FIXTURE_CUSTOMER, "email": "r66_customer@example.com"}
     elif role == "driver":
-        payload = {**FIXTURE_DRIVER, "email": "r66_driver@cargoone.com"}
+        payload = {**FIXTURE_DRIVER, "email": "r66_driver@example.com"}
     else:
         raise ValueError(role)
     payload["password"] = "R66Passkey!2026"

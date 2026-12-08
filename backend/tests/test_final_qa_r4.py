@@ -68,7 +68,7 @@ def _mongo():
 
 def _admin_token():
     r = requests.post(f"{API}/auth/login", json={
-        "email": os.environ.get("TEST_ADMIN_EMAIL", "admin@cargoone.com"),
+        "email": os.environ.get("TEST_ADMIN_EMAIL", "admin@example.com"),
         "password": os.environ.get(
             "TEST_ADMIN_PASSWORD", "Vc9O0sNDGR6SfzKDaa0L1lhp"),
     }, timeout=20)

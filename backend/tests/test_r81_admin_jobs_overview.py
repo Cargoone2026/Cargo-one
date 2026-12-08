@@ -6,7 +6,7 @@ import pytest
 import requests
 
 BASE_URL = os.environ.get("REACT_APP_BACKEND_URL").rstrip("/")
-ADMIN = {"email": "admin@cargoone.com", "password": "Vc9O0sNDGR6SfzKDaa0L1lhp"}
+ADMIN = {"email": "admin@example.com", "password": "Vc9O0sNDGR6SfzKDaa0L1lhp"}
 CUST = {"email": "testcustomer@example.com", "password": "CustomerTest12345!"}
 VALID_STAGES = {"open_no_bids", "open_with_bids", "in_progress", "completed", "cancelled",
                 "needs_quote", "issue", "other", "deleted"}

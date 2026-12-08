@@ -25,7 +25,7 @@ CUSTOMER_EMAIL = "disptest-5657c8@cargoone-live.example.com"
 CUSTOMER_PASSWORD = "DispTest!23456"
 DRIVER_EMAIL = "livetest-7d06dc@cargoone-live.example.com"
 DRIVER_PASSWORD = "LiveTest!23456"
-ADMIN_EMAIL = "admin@cargoone.com"
+ADMIN_EMAIL = "admin@example.com"
 ADMIN_PASSWORD = "Vc9O0sNDGR6SfzKDaa0L1lhp"
 
 SEED_JOB_ID = "a3d0f636-e2fc-4a47-bb97-d068f2b88bf9"

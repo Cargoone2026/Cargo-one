@@ -20,7 +20,7 @@ API = f"{BASE}/api"
 be = dotenv_values("/app/backend/.env")
 mdb = MongoClient(be["MONGO_URL"])[be["DB_NAME"]]
 
-ADMIN = {"email": "admin@cargoone.com", "password": "Vc9O0sNDGR6SfzKDaa0L1lhp"}
+ADMIN = {"email": "admin@example.com", "password": "Vc9O0sNDGR6SfzKDaa0L1lhp"}
 PW = "R69Cert!2026"
 TAG = uuid.uuid4().hex[:8]
 
@@ -79,10 +79,10 @@ def admin_tok():
 
 @pytest.fixture(scope="session")
 def actors(admin_tok):
-    cust_email = f"r69_cust_{TAG}@cargoone.com"
+    cust_email = f"r69_cust_{TAG}@example.com"
     ctok, cust = register(cust_email, "customer", "R69 Customer")
 
-    drv_email = f"r69_drv_{TAG}@cargoone.com"
+    drv_email = f"r69_drv_{TAG}@example.com"
     dtok, drv = register(drv_email, "driver", "R69 Driver")
     ra = requests.post(f"{API}/admin/users/{drv['id']}/approve", headers=h(admin_tok), timeout=30)
     assert ra.status_code in (200, 204), f"approve -> {ra.status_code} {ra.text[:200]}"
@@ -105,7 +105,7 @@ def actors(admin_tok):
                          {"$set": {"review_count": 2, "rating": 4.5, "total_jobs": 3}})
 
     # second customer for cross-user checks
-    c2_email = f"r69_cust2_{TAG}@cargoone.com"
+    c2_email = f"r69_cust2_{TAG}@example.com"
     c2tok, cust2 = register(c2_email, "customer", "R69 Customer Two")
 
     data = {
@@ -284,7 +284,7 @@ class TestSecurity:
 
     def test_passkey_login_options(self):
         r = requests.post(f"{API}/auth/passkey/login/generate",
-                          json={"email": "r66_customer@cargoone.com"}, timeout=30)
+                          json={"email": "r66_customer@example.com"}, timeout=30)
         assert r.status_code == 200, f"passkey login/generate -> {r.status_code} {r.text[:300]}"
         j = r.json()
         opts = j.get("options") or j.get("publicKey") or j

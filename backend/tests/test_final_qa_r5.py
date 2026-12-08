@@ -134,7 +134,7 @@ def test_fixed_job_checkout_returns_stripe_url():
     drv = _register(_u("fixdrv"), role="driver")
     admin_pass = os.environ.get("TEST_ADMIN_PASSWORD", "Vc9O0sNDGR6SfzKDaa0L1lhp")
     ar = requests.post(f"{API}/auth/login",
-                       json={"email": "admin@cargoone.com", "password": admin_pass}, timeout=15)
+                       json={"email": "admin@example.com", "password": admin_pass}, timeout=15)
     if ar.status_code == 200:
         requests.post(f"{API}/admin/users/{drv['user']['id']}/approve",
                       headers=_bearer(ar.json()["access_token"]), timeout=15)
@@ -208,7 +208,7 @@ def test_cors_backend_middleware_not_wildcard():
     """
     r = requests.post(f"{API}/auth/login",
                       headers={"Origin": "https://evil.example.com"},
-                      json={"email": "x@x.com", "password": "y"}, timeout=15)
+                      json={"email": "x@example.com", "password": "y"}, timeout=15)
     acao = r.headers.get("access-control-allow-origin", "")
     if acao == "*":
         # NOT failing here — this is Cloudflare edge, not our app. Report it.
@@ -222,7 +222,7 @@ def test_cookie_flags_on_login():
     admin_pass = os.environ.get("TEST_ADMIN_PASSWORD", "Vc9O0sNDGR6SfzKDaa0L1lhp")
     s = requests.Session()
     r = s.post(f"{API}/auth/login",
-               json={"email": "admin@cargoone.com", "password": admin_pass}, timeout=15)
+               json={"email": "admin@example.com", "password": admin_pass}, timeout=15)
     assert r.status_code == 200, r.text
     # inspect set-cookie header from response
     raw = r.headers.get("set-cookie", "")

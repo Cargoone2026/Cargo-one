@@ -32,8 +32,8 @@ BASE_URL = os.environ.get(
 ).rstrip("/")
 API = f"{BASE_URL}/api"
 
-CUSTOMER = {"email": "cust1@cargoone.com", "password": "cust1234"}
-DRIVER = {"email": "driver1@cargoone.com", "password": "driver123"}
+CUSTOMER = {"email": "cust1@example.com", "password": "cust1234"}
+DRIVER = {"email": "driver1@example.com", "password": "driver123"}
 
 
 def _login(payload):

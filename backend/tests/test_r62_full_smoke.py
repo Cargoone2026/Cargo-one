@@ -23,12 +23,12 @@ API = f"{BASE_URL}/api"
 MONGO_URL = os.environ.get("MONGO_URL", "mongodb://localhost:27017")
 DB_NAME = os.environ.get("DB_NAME", "test_database")
 
-ADMIN_EMAIL = "admin@cargoone.com"
+ADMIN_EMAIL = "admin@example.com"
 ADMIN_PASSWORD = "Vc9O0sNDGR6SfzKDaa0L1lhp"
 
 TAG = uuid.uuid4().hex[:8]
-CUST_EMAIL = f"abdulbasit2016diesel+r62c{TAG}@gmail.com"
-DRIV_EMAIL = f"dpdgroupprivateuk+r62d{TAG}@gmail.com"
+CUST_EMAIL = f"r53_r62c{TAG}@example.com"
+DRIV_EMAIL = f"r62_r62d{TAG}@example.com"
 PASSWORD = "R62Cert!23456"
 
 STATE: dict = {"tag": TAG}

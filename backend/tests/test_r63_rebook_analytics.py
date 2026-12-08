@@ -16,7 +16,7 @@ BASE = os.environ.get("BASE_URL", "http://localhost:8001") + "/api"
 
 def _admin_token():
     r = requests.post(f"{BASE}/auth/login", json={
-        "email": "admin@cargoone.com",
+        "email": "admin@example.com",
         "password": "Vc9O0sNDGR6SfzKDaa0L1lhp",
     }, timeout=10)
     assert r.status_code == 200, r.text

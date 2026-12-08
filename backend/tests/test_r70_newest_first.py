@@ -21,7 +21,7 @@ from conftest import API
 
 
 def _register(role: str) -> tuple[str, str, dict]:
-    email = f"r70_{role}_{uuid.uuid4().hex[:8]}@cargoone.com"
+    email = f"r70_{role}_{uuid.uuid4().hex[:8]}@example.com"
     payload = {
         "email": email,
         "password": "R70Sort!2026",

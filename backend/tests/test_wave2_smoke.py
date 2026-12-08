@@ -20,7 +20,7 @@ BASE_URL = os.environ.get(
     "https://cargo-port.preview.emergentagent.com",
 ).rstrip("/")
 
-ADMIN_EMAIL = "admin@cargoone.com"
+ADMIN_EMAIL = "admin@example.com"
 ADMIN_PASSWORD = (os.environ.get("TEST_ADMIN_PASSWORD") or os.environ.get("INITIAL_ADMIN_PASSWORD") or "admin123")
 
 

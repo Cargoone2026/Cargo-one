@@ -2,9 +2,9 @@
 
 Covers 9 acceptance criteria (AC-1 … AC-9) end-to-end against the deployed
 backend at $EXPO_PUBLIC_BACKEND_URL. Uses the seeded accounts:
-    admin@cargoone.com  / admin123
-    cust1@cargoone.com  / cust1234
-    driver1@cargoone.com/ driver123
+    admin@example.com  / admin123
+    cust1@example.com  / cust1234
+    driver1@example.com/ driver123
 
 Tests are ordered so the driver-verification flow (AC-7) always resets the
 seeded driver back to `active` at the end so subsequent runs are idempotent.
@@ -24,9 +24,9 @@ BASE_URL = (
     or "https://cargo-port.preview.emergentagent.com"
 ).rstrip("/")
 
-ADMIN = {"email": "admin@cargoone.com", "password": (os.environ.get("TEST_ADMIN_PASSWORD") or os.environ.get("INITIAL_ADMIN_PASSWORD") or "admin123")}
-CUSTOMER = {"email": "cust1@cargoone.com", "password": "cust1234"}
-DRIVER1 = {"email": "driver1@cargoone.com", "password": "driver123"}
+ADMIN = {"email": "admin@example.com", "password": (os.environ.get("TEST_ADMIN_PASSWORD") or os.environ.get("INITIAL_ADMIN_PASSWORD") or "admin123")}
+CUSTOMER = {"email": "cust1@example.com", "password": "cust1234"}
+DRIVER1 = {"email": "driver1@example.com", "password": "driver123"}
 
 # Reference coordinates
 LON = (51.5074, -0.1278)      # London, GB

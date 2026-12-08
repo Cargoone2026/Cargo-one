@@ -19,7 +19,7 @@ import requests
 BASE_URL = os.environ.get("REACT_APP_BACKEND_URL", "").rstrip("/")
 API = f"{BASE_URL}/api"
 
-ADMIN_EMAIL = "admin@cargoone.com"
+ADMIN_EMAIL = "admin@example.com"
 ADMIN_PASSWORD = "Vc9O0sNDGR6SfzKDaa0L1lhp"
 CUSTOMER_EMAIL = "testcustomer@example.com"
 CUSTOMER_PASSWORD = "CustomerTest12345!"

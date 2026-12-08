@@ -38,6 +38,12 @@ def _sender() -> str:
     return os.environ.get("EMAIL_FROM") or "noreply@cargoone.co.uk"
 
 
+def _is_test_address(to: str) -> bool:
+    """Reserved test domains (example.com/org/net, *.example, *.test) are never delivered."""
+    domain = (to or "").rsplit("@", 1)[-1].strip().lower()
+    return domain.endswith((".example", ".test")) or any(domain == d or domain.endswith("." + d) for d in ("example.com", "example.org", "example.net"))
+
+
 def _configured() -> bool:
     return bool((os.environ.get("RESEND_API_KEY") or "").strip())
 
@@ -79,6 +85,14 @@ async def _send_and_log(
         "provider_id": None,
         "error": None,
     }
+
+    if _is_test_address(to):
+        entry.update(status="skipped", reason="test_address")
+        try:
+            await db.email_log.insert_one(entry)
+        except Exception:
+            pass
+        return {"status": "skipped", "reason": "test_address"}
 
     if not _configured():
         entry["status"] = "skipped"
@@ -1906,7 +1920,9 @@ async def _send_newsletter_email(db, *, to: str, subject: str, html: str, text: 
         "subject": subject, "provider": "resend", "sender": sender, "reply_to": NEWSLETTER_ADMIN,
         "status": "pending", "provider_id": None, "error": None,
     }
-    if not _configured():
+    if _is_test_address(to):
+        entry.update(status="skipped", reason="test_address")
+    elif not _configured():
         entry["status"] = "skipped"
         entry["error"] = "RESEND_API_KEY not configured — email not sent"
     else:

@@ -9,7 +9,7 @@ import time
 import requests
 
 BASE = os.environ.get("EXPO_PUBLIC_BACKEND_URL", "https://cargo-repo-bridge.preview.emergentagent.com").rstrip("/")
-ADMIN_EMAIL = "admin@cargoone.com"
+ADMIN_EMAIL = "admin@example.com"
 ADMIN_PASSWORD = os.environ.get("TEST_ADMIN_PASSWORD", "Vc9O0sNDGR6SfzKDaa0L1lhp")
 
 TS = int(time.time())

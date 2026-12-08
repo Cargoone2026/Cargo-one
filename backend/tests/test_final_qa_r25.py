@@ -17,7 +17,7 @@ BASE = os.environ["REACT_APP_BACKEND_URL"].rstrip("/")
 API = f"{BASE}/api"
 
 CUSTOMER = {"email": "testcustomer@example.com", "password": "CustomerTest12345!"}
-ADMIN    = {"email": "admin@cargoone.com",     "password": "Vc9O0sNDGR6SfzKDaa0L1lhp"}
+ADMIN    = {"email": "admin@example.com",     "password": "Vc9O0sNDGR6SfzKDaa0L1lhp"}
 
 # London → Reading approx
 PICKUP  = {"lat": 51.5074, "lng": -0.1278}
