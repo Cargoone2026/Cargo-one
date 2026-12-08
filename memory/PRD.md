@@ -837,3 +837,6 @@ Each future phase must start from the locked baseline.
 ## 2026-12-08 Heavy jobs + cm sizes
 - pricing.py: low_loader vehicle (heavy_recovery rates), HEAVY_SPECIALIST_CATEGORIES >3500kg -> low_loader, 100m3 ceiling skipped for those. Web/mobile size inputs in cm (cmToM/mToCm), displays in cm. Not deployed.
 - KNOWN pre-existing: POST /jobs pricing ignores dimensions_l_m (reads length_m) so posted price omits volume and 100m3 ceiling not enforced; PostJob swallows 422 quote errors; heavy cat 1841-3500kg fails 3.5t capacity; low_loader not in PostJob vehicle list.
+
+## 2026-12-08 Saved price uses size
+- server.py _job_volume_m3 (volume_m3 > dimensions_*_m > length_m) in non-ASAP job create. Test r88. ASAP branch still uses length_m (same bug, not fixed). Not deployed.
