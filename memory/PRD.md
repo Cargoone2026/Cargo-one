@@ -840,3 +840,6 @@ Each future phase must start from the locked baseline.
 
 ## 2026-12-08 Saved price uses size
 - server.py _job_volume_m3 (volume_m3 > dimensions_*_m > length_m) in non-ASAP job create. Test r88. ASAP branch still uses length_m (same bug, not fixed). Not deployed.
+
+## 2026-12-08 ASAP saved price uses size
+- ASAP branch of create_job now volume_m3=_job_volume_m3(data). Test r89. Not deployed.
