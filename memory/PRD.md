@@ -830,3 +830,6 @@ Each future phase must start from the locked baseline.
 
 ## 2026-12-07 Footer pill back + compare links
 - Footer WhatsApp pill shown on "/" again. "Compare UK transport marketplaces" link added to 2 guides, /what-is-cargoone, /how-it-works. Not deployed.
+
+## 2026-12-08 Town page local notes
+- SERVICE_CITY_LOCAL (13 keys) in seo.js; LocalNotes + withLocalFaqs in LocalPlaces.jsx used by ServiceCity (LocalLanding) and PlaceService; prerender adds section + FAQs. Not deployed.
