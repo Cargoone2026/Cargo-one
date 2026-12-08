@@ -843,3 +843,8 @@ Each future phase must start from the locked baseline.
 
 ## 2026-12-08 ASAP saved price uses size
 - ASAP branch of create_job now volume_m3=_job_volume_m3(data). Test r89. Not deployed.
+
+## 2026-12-08 Four fixes + test email safety
+- pricing.py _heavy_specialist_pick (volume>7.5t vol -> low_loader, >3.5t vol -> 7.5t, weight>3.5t cap*1.15 -> 7.5t). PostJob quoteError + summary vehicle from quote.vehicle.
+- email.py _is_test_address: example.com/org/net (+subdomains), *.example, *.test skipped (reason test_address).
+- Preview DB: 83 @cargoone.com test users renamed to @example.com; tests use @example.com.
