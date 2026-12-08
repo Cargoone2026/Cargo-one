@@ -1917,10 +1917,7 @@ async def create_job(payload: JobCreate, user: dict = Depends(require_role("cust
                     vehicle_class=(data.get("vehicle_details") or {}).get("weight_class")
                                     or (data.get("vehicle_details") or {}).get("type"),
                     weight_kg=data.get("weight_kg"),
-                    volume_m3=(
-                        (data.get("length_m") or 0) * (data.get("width_m") or 0) * (data.get("height_m") or 0)
-                        if data.get("length_m") and data.get("width_m") and data.get("height_m")
-                        else None),
+                    volume_m3=_job_volume_m3(data),
                     pallets=data.get("pallets"),
                     item_count=data.get("item_count"),
                     loading_help=bool(data.get("needs_loading_help")),
