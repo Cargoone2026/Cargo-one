@@ -771,6 +771,9 @@ export default function CustomerPostJob({ guest = false }) {
             </div>
 
             {isGuest ? <div className="mt-4"><GuestPriceNote /></div> : null}
+            {quoteError ? (
+              <p className="mt-2 text-[13px] text-[#DC2626]" data-testid="postjob-summary-quote-error">{quoteError}</p>
+            ) : null}
             <div
               className="mt-4 rounded-[16px] border border-[#E5E7EB] bg-white p-4"
               data-testid="postjob-summary"
@@ -835,9 +838,6 @@ export default function CustomerPostJob({ guest = false }) {
                   : "The first suitable driver can accept this delivery."}
               </p>
             </div>
-            {quoteError ? (
-              <p className="mt-2 text-[13px] text-[#DC2626]" data-testid="postjob-summary-quote-error">{quoteError}</p>
-            ) : null}
             {err ? (
               <p className="mt-2 text-[13px] text-[#DC2626]" data-testid="postjob-error">
                 {err}
