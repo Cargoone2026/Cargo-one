@@ -5,11 +5,11 @@ const PLAY_CUSTOMER = "https://play.google.com/store/apps/details?id=co.uk.cargo
 const PLAY_DRIVER = "https://play.google.com/store/apps/details?id=co.uk.cargoone.driver";
 const PLAY_LIVE = true;
 
-const APP_STORE = {
+export const APP_STORE = {
   customer: "https://apps.apple.com/app/cargoone-courier-delivery/id6822449616",
   driver: "https://apps.apple.com/gb/app/cargoone-driver-courier-jobs/id6822450098",
 };
-const PLAY_STORE = { customer: PLAY_CUSTOMER, driver: PLAY_DRIVER };
+export const PLAY_STORE = { customer: PLAY_CUSTOMER, driver: PLAY_DRIVER };
 
 // Official store badges (local copies in /public/images/badges). `onWhite` kept for existing calls; black badges suit all backgrounds.
 // eslint-disable-next-line no-unused-vars
