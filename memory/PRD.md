@@ -848,3 +848,6 @@ Each future phase must start from the locked baseline.
 - pricing.py _heavy_specialist_pick (volume>7.5t vol -> low_loader, >3.5t vol -> 7.5t, weight>3.5t cap*1.15 -> 7.5t). PostJob quoteError + summary vehicle from quote.vehicle.
 - email.py _is_test_address: example.com/org/net (+subdomains), *.example, *.test skipped (reason test_address).
 - Preview DB: 83 @cargoone.com test users renamed to @example.com; tests use @example.com.
+
+## 2026-12-10 Driver sign-up basics
+- Web driver tab: Address heading, Town/Postcode required, phone hint/placeholder; backend rejects 07700 900xxx for drivers; town/postcode required only when signup_source=web. Test r92. Not deployed.
