@@ -3724,6 +3724,124 @@ Object.entries(GUIDE_SEARCH).forEach(([slug, add]) => {
   GUIDE_LAST_FAQS[slug] = [...(GUIDE_LAST_FAQS[slug] || []), ...add.faqs];
 });
 
+// Guides batch 9 Dec 2026: five new guides from search data.
+const L = (label, to) => [label, to];
+GUIDES_BASE.push(
+  {
+    slug: "courier-and-delivery-jobs-for-self-employed-drivers", image: "parcels",
+    title: "Courier Jobs and Delivery Jobs Near Me for Owner Drivers",
+    h1: "Courier jobs and delivery jobs near me: how self-employed drivers find work",
+    description: "Looking for courier jobs or delivery jobs near you? How self-employed van, recovery and haulage owner drivers find and bid on UK jobs with CargoOne.",
+    intro: "If you own a van, recovery truck, transporter or lorry, you can find courier and delivery jobs near you without working for one company. On CargoOne, customers post jobs and self-employed drivers choose the ones that suit their vehicle, area and diary.",
+    sections: [
+      { h: "Where to find courier jobs and delivery jobs near me", p: ["Most self-employed courier work comes from three places: regular contracts with local businesses, subcontracting for larger firms, and job marketplaces where customers post one-off jobs.", "A marketplace suits owner drivers who want to fill gaps in the week, pick up return loads or work in a new area. On CargoOne you see jobs posted by private customers and businesses across England, Scotland, Wales and Northern Ireland, and you decide which ones to take."], list: ["Search jobs by town, such as Aberdeen, Hull or Sunderland, from the Find jobs page.", "Check each job's item details and sizes to make sure it suits your vehicle, from small vans to low loaders.", "Take one-off jobs, return loads or regular work: your choice."] },
+      { h: "Which vehicles and job types are wanted", p: ["Customers post jobs for almost every type of vehicle. Van drivers cover parcels, furniture, single items and small moves. Recovery truck drivers cover breakdowns, non-runners and vehicle moves. Car transporter, HGV, low loader and HIAB owner drivers cover cars, machinery, containers and heavy loads.", "Motorcycle couriers can take urgent documents and small parcels. Light haulage owner drivers can take pallets and business deliveries. The more accurately your profile describes your vehicle, the better the jobs you will be shown."] },
+      { h: "How to become a self-employed courier owner driver on CargoOne", p: ["Signing up as a driver is free. You create a driver account in the CargoOne Driver app, add your vehicle and upload your documents."], list: ["Download the CargoOne Driver app from the App Store or Google Play.", "Add your vehicle type, size and payload.", "Upload your driving licence, vehicle and insurance documents for checking.", "Once your documents are checked and approved, start bidding."], after: ["CargoOne drivers are document-checked. We approve drivers area by area as jobs come in, so it is worth completing your documents early."] },
+      { h: "Bid Jobs and Fixed Price Jobs: how you win work", p: ["There are two main ways to take a job. With Bid Jobs, the customer posts the details and drivers send a price; the customer chooses the bid that suits them. With Fixed Price Jobs, the customer sets the price up front and a driver can accept it."], list: ["Price Bid Jobs on the real distance, loading time, tolls and the return journey.", "Read the item details and photos before you bid.", "Only accept Fixed Price Jobs that work for your costs."] },
+      { h: "HGV, heavy recovery and haulage subcontractor work", p: ["If you run an HGV, 7.5-tonne lorry, low loader or heavy recovery truck, a marketplace can bring in specialist jobs that local firms turn away, such as machinery, boats, containers and heavy vehicles.", "If you run a small company with your own vehicle, you can sign up in the Driver app and bid on jobs the same way. Business and fleet accounts are coming soon."] },
+    ],
+    faqs: [
+      { q: "Where can I find delivery jobs near me?", a: "Open Find jobs on CargoOne and search your town. Jobs are posted by private customers and businesses, and you choose which ones to bid on or accept." },
+      { q: "Do I need my own vehicle for courier jobs?", a: "Yes. CargoOne is for self-employed drivers and companies with their own vehicles, from small vans to HGVs and recovery trucks." },
+      { q: "Can an HGV owner driver or subcontractor use CargoOne?", a: "Yes. HGV, low loader, HIAB and heavy recovery owner drivers can sign up and bid on specialist jobs that need their vehicle." },
+    ],
+    links: [L("Find jobs", "/find-jobs"), L("Self-employed drivers", "/drivers/self-employed"), L("Van drivers", "/drivers/van-drivers"), L("Motorcycle couriers", "/drivers/motorcycle-couriers"), L("Recovery trucks", "/drivers/recovery-trucks"), L("Haulage", "/drivers/haulage"), BT.bid, BT.fixed, L("Have something to move yourself? Post a job", "/get-quote")],
+  },
+  {
+    slug: "time-critical-and-urgent-courier-delivery", image: "parcels",
+    title: "Time Critical Delivery and Urgent Couriers in the UK",
+    h1: "Time critical delivery: urgent, next day and 24 hour courier options",
+    description: "Need a time critical delivery or urgent courier? Compare same-day, next day and 24 hour courier options and book a driver 24/7 with CargoOne.",
+    intro: "A time critical delivery is any job where arriving late causes a real problem: a part that stops a production line, a legal document with a deadline, or stock a shop needs today. The right option depends on how soon it must arrive and how much you are sending.",
+    sections: [
+      { h: "What is a time critical delivery?", p: ["Time critical means the delivery time matters more than anything else. Instead of joining a parcel network with sorting hubs, the item usually goes direct, in one vehicle, from collection to delivery.", "Common examples are spare parts for machines and vehicles, medical and dental supplies, documents for signing, event equipment and goods for a business that has run out of stock."] },
+      { h: "Urgent courier, next day courier or 24 hour courier: which do you need?", p: [], list: ["Urgent or same-day courier: a driver collects and delivers the same day, direct. Best when it must arrive within hours.", "Next day courier: collected today, delivered tomorrow. Works when the deadline is tomorrow and the item is not too large.", "24 hour courier service: a courier you can book at any time of day or night, including evenings and weekends.", "Dedicated courier: one vehicle and one driver for your job only, with no other drops on the way."], after: ["If you are not sure, ask yourself when it must arrive and whether it can share a van. If it must arrive today and cannot wait, choose a direct, dedicated driver."] },
+      { h: "How to book an urgent delivery on CargoOne", p: ["CargoOne gives you two routes for urgent work. ASAP Transport is for jobs that need to move as soon as possible: you post the job and a nearby driver can take it. For jobs with a set time later today or tomorrow, post a Fixed Price Job or a Bid Job and choose your driver."], list: ["Post your job with the collection and delivery addresses.", "Add the size, weight and the time it must arrive.", "Choose ASAP Transport, a Fixed Price Job or a Bid Job.", "Track the driver live once the job is under way."], after: ["You can Book 24/7, including evenings and weekends."] },
+      { h: "What affects the price of an urgent courier", p: ["Urgent deliveries usually cost more than standard parcel services because the vehicle goes direct and the driver drops other work to do it. The main things that change the price are distance, vehicle size, how soon it must be collected, the time of day, waiting time and whether the driver needs help loading.", "To keep the price down, give exact sizes and weights, have the item ready at collection, and give a time window rather than an exact minute where you can."] },
+      { h: "Tips for business senders", p: ["If you send urgent deliveries often, keep a note of the usual sizes and addresses so you can post jobs quickly. Make sure someone is ready to sign at the delivery address, and include a contact number for both ends."] },
+    ],
+    faqs: [
+      { q: "What is the difference between a same-day and a next day courier?", a: "A same-day courier collects and delivers on the same day, usually direct. A next day courier collects today and delivers the following day." },
+      { q: "Can I book a 24 hour courier service at night or at the weekend?", a: "Yes. On CargoOne you can Book 24/7, and ASAP Transport is built for jobs that need to move as soon as possible." },
+      { q: "What is a dedicated courier?", a: "A dedicated courier carries only your job in the vehicle, from collection straight to delivery, with no other stops." },
+    ],
+    links: [BT.asap, L("Same-day courier", "/services/same-day-courier"), L("Document courier", "/services/document-courier"), L("Business and retail deliveries", "/services/business-and-retail-deliveries"), L("Fragile and high value delivery", "/services/fragile-and-high-value-delivery"), L("Post a job", "/get-quote"), BT.bid, BT.fixed],
+  },
+  {
+    slug: "machinery-and-agricultural-machinery-transport", image: "shipping_containers",
+    title: "Machinery Haulage and Agricultural Machinery Transport",
+    h1: "Machinery haulage and agricultural machinery transport in the UK",
+    description: "How machinery haulage and agricultural machinery transport works in the UK: low loaders, HIABs, what to tell the haulier and how to get offers.",
+    intro: "Machinery haulage means moving heavy plant, workshop machines and farm equipment by road, usually on a low loader or a lorry with a crane. Getting the details right before the job is the best way to avoid delays on the day.",
+    sections: [
+      { h: "What is machinery haulage?", p: ["Machinery haulage covers anything too heavy or awkward for a van: diggers and mini excavators, dumpers, forklifts, generators, workshop and factory machines, and catering or industrial equipment.", "Most jobs use one of three vehicles: a low loader for tracked or wheeled plant that can be driven on, a lorry with a HIAB crane for machines that must be lifted, or a flatbed for smaller items loaded by forklift."] },
+      { h: "Agricultural machinery transport and farm equipment hauling", p: ["Farm machinery transport covers tractors, trailers, balers, mowers, sprayers, ATVs and implements. Many farm machines can be driven short distances, but transport is safer and often quicker for longer journeys, between farms or after a sale."], list: ["Tractors and self-propelled machines usually go on a low loader.", "Implements and attachments may fit on a flatbed or plant trailer.", "Very wide or long machines may need special planning (see below)."] },
+      { h: "What to tell the haulier before you book", p: ["Give the haulier the exact make and model, weight, length, width and height. Say whether the machine runs and can be driven on, or needs lifting or winching."], list: ["Collection and delivery addresses, with access details such as gates, tracks or soft ground.", "Who loads and unloads, and what equipment is on site.", "Any attachments, buckets or loose parts travelling with it.", "Photos of the machine and the loading area."] },
+      { h: "Wide, long and heavy loads", p: ["Some machines are wider, longer or heavier than a standard load. These may need to be notified to the police and road authorities before the move, and some need an escort. An experienced haulier will tell you what applies and plan the route.", "Allow extra time for these jobs and give the exact sizes from the manufacturer's data, not a guess."] },
+      { h: "What affects the price of machinery haulage", p: ["The price depends on the vehicle needed, the weight and size of the machine, distance, loading method, site access and any permits or escorts. A low loader or crane lorry costs more to run than a van, so accurate details help you get fair offers.", "On CargoOne you can post a Bid Job and let low loader and HIAB drivers send prices, or set your own price with a Fixed Price Job."] },
+    ],
+    faqs: [
+      { q: "What vehicle is used for machinery haulage?", a: "Usually a low loader for driven-on plant, a lorry with a HIAB crane for machines that need lifting, or a flatbed for smaller items." },
+      { q: "Can I get a tractor or farm machinery transported?", a: "Yes. Post the make, model, weight and sizes, and low loader drivers can bid on the job." },
+      { q: "Do wide machines need special permission to move?", a: "Some do. Very wide, long or heavy loads may need notifying to the police and road authorities, and the haulier plans this with you." },
+    ],
+    links: [L("Machinery haulage", "/services/machinery-haulage"), L("Agricultural machinery transport", "/services/agricultural-machinery-transport"), L("Freight and haulage", "/services/freight-and-haulage"), L("Shipping container transport", "/services/shipping-container-transport"), L("Post a job", "/get-quote"), BT.bid, BT.fixed],
+  },
+  {
+    slug: "commercial-delivery-and-commercial-courier-services", image: "/images/guide-pallet-hero.webp",
+    title: "Commercial Delivery and Commercial Courier Services",
+    h1: "Commercial delivery: how to choose a commercial courier service",
+    description: "A simple guide to commercial delivery for UK businesses: courier, van, pallet and business to business options, and how to book drivers on CargoOne 24/7.",
+    intro: "Commercial delivery is any delivery made for a business: to customers, to other businesses, or between your own sites. The right service depends on what you send, how often and how quickly it has to arrive.",
+    sections: [
+      { h: "What is commercial delivery?", p: ["Commercial delivery covers business to business (B2B) and business to customer deliveries. It includes stock to shops, parts to workshops, orders to customers' homes, goods between branches and returns.", "Unlike a one-off personal move, business deliveries are often regular, need proof of delivery and have to fit opening hours."] },
+      { h: "Types of commercial courier services", p: [], list: ["Same-day courier: a van goes direct for urgent stock or parts.", "Man and van: two-person help for heavy or bulky goods that need carrying in.", "Pallet delivery: for boxed stock, building materials and bulk orders.", "Large item delivery: furniture, appliances and equipment delivered to your customers.", "Haulage: full loads on larger vehicles."] },
+      { h: "Business to business delivery: what to check", p: ["For B2B deliveries, check the receiving site's opening hours, loading bay access, whether a forklift is available and who will sign. Many trade sites will refuse a delivery that arrives outside their goods-in times."], list: ["Give exact addresses with postcodes and site contact numbers.", "Add booking references or purchase order numbers.", "Ask for proof of delivery with a name and time."] },
+      { h: "How to book commercial deliveries on CargoOne", p: ["Post a job with the collection, delivery, item details and timing. You can let drivers bid on the job (Bid Jobs), set your own price (Fixed Price Jobs), or use ASAP Transport when it has to move now. You can Book 24/7.", "Drivers are document-checked, and you can follow the job with live tracking and proof of delivery."] },
+      { h: "What affects the price of a commercial courier", p: ["The price depends on distance, vehicle size, weight, how quickly it must arrive, the number of drops, waiting time and help with loading. Regular, well-planned jobs are usually easier to price than last-minute ones.", "Grouping deliveries on the same route and giving accurate sizes helps you get fair offers."] },
+    ],
+    faqs: [
+      { q: "What is a commercial courier?", a: "A courier that carries goods for businesses, such as stock, parts, orders and documents, rather than personal items." },
+      { q: "Can I book business to business delivery on CargoOne?", a: "Yes. Post the job with both addresses and site details, then choose a driver through Bid Jobs or Fixed Price Jobs." },
+    ],
+    links: [L("Business and retail deliveries", "/services/business-and-retail-deliveries"), L("Pallet delivery", "/services/pallet-delivery"), L("Same-day courier", "/services/same-day-courier"), L("Building materials delivery", "/services/building-materials-delivery"), L("For business", "/business"), L("Post a job", "/get-quote"), BT.bid, BT.fixed],
+  },
+  {
+    slug: "classic-car-transport-guide", image: "/images/car-transporter-hero.webp",
+    title: "Classic Car Transport: How to Move a Classic Safely",
+    h1: "Classic car transport: how to move a classic car safely in the UK",
+    description: "Planning classic car transport? Open vs enclosed transporters, how to prepare a classic, what affects the price and how to get driver offers on CargoOne.",
+    intro: "Classic car transport moves your car on a transporter instead of driving it, which saves miles, wear and risk. It is the usual choice for shows, restorations, sales and cars that are not road-ready.",
+    sections: [
+      { h: "Why use classic car transport?", p: ["Driving a classic long distances adds miles and risks breakdowns, stone chips and bad weather. On a transporter, the car arrives in the same condition it left.", "Transport also suits cars without a current MOT, project cars and non-runners, and cars bought far from home."] },
+      { h: "Open or enclosed classic car transporter?", p: [], list: ["Open transporter: the car travels on an open trailer or truck. Good for shorter trips and cars in everyday condition.", "Enclosed transporter: the car travels inside a covered trailer, away from weather, road dirt and view. Often chosen for valuable, rare or freshly restored cars.", "Single-car transport: one car only, loaded and unloaded at your door, with no other drops."], after: ["Low cars may need a transporter with a low loading angle or ramps. Mention this when you post the job."] },
+      { h: "How to prepare a classic car for transport", p: [], list: ["Wash the car and take dated photos of every side.", "Note existing marks and the mileage.", "Remove loose items and fold mirrors if you can.", "Leave a small amount of fuel and make sure the battery is charged, or tell the driver it is a non-runner.", "Tell the driver about any quirks, such as a tricky handbrake or a low front spoiler."] },
+      { h: "What affects classic car transport cost", p: ["The price depends on distance, open or enclosed transport, whether the car runs, its size and ground clearance, access at both ends and how flexible your dates are. Enclosed and single-car transport usually cost more than open, shared transport.", "On CargoOne you can post a Bid Job and compare offers from car transporter drivers, or set your own price with a Fixed Price Job."] },
+      { h: "Finding classic car transport near me", p: ["Classic car owners search for transport everywhere from Stirling to Cornwall. CargoOne drivers cover England, Scotland, Wales and Northern Ireland, so you can post a job from your door, a garage, a show or an auction collection point.", "Ask each driver about their vehicle, experience with classics and the cover they have, and check your own policy covers the car while it is being moved."] },
+    ],
+    faqs: [
+      { q: "How much does classic car transport cost?", a: "It depends on distance, open or enclosed transport, whether the car runs and access at both ends. Post your job on CargoOne to get offers from drivers." },
+      { q: "Is enclosed transport better for a classic car?", a: "For valuable, rare or freshly restored cars, many owners choose enclosed transport because it keeps the car out of the weather and road dirt." },
+      { q: "Can you transport a classic car that does not run?", a: "Yes. Say it is a non-runner when you post the job so drivers bring a winch or suitable vehicle." },
+    ],
+    links: [L("Classic car transport", "/services/classic-car-transport"), L("Car transport", "/services/car-transport"), L("Non-runner car transport", "/services/non-runner-car-transport"), L("Auction car transport", "/services/auction-car-transport"), L("Post a job", "/get-quote"), BT.bid, BT.fixed],
+  },
+);
+Object.assign(GUIDE_MORE, {
+  "courier-and-delivery-jobs-for-self-employed-drivers": { sections: [], faqs: [] },
+  "time-critical-and-urgent-courier-delivery": { sections: [], faqs: [] },
+  "machinery-and-agricultural-machinery-transport": { sections: [], faqs: [] },
+  "commercial-delivery-and-commercial-courier-services": { sections: [], faqs: [] },
+  "classic-car-transport-guide": { sections: [], faqs: [] },
+});
+Object.assign(GUIDE_FINAL, {
+  "courier-and-delivery-jobs-for-self-employed-drivers": [{ h: "Tips for winning more delivery jobs", p: ["Reply quickly, keep your profile and documents up to date, and write a short, clear note with every bid. After each job, use live tracking and proof of delivery in the Driver app so customers can see the job was done. Good reviews help you win the next one."] }, { q: "Is there a cost to sign up as a driver?", a: "No. Signing up as a driver is free." }],
+  "time-critical-and-urgent-courier-delivery": [{ h: "Urgent deliveries in towns and cities", p: ["Searches for urgent couriers in places like Telford, Birmingham, Coventry, Warrington, Doncaster and Manchester all have the same need: a direct driver, fast. CargoOne drivers cover towns and cities across England, Scotland, Wales and Northern Ireland, so you can post the job wherever the collection is."] }, { q: "How do I get an urgent delivery price?", a: "Post your job with the sizes, weight and deadline. You can set a fixed price or ask drivers to bid." }],
+  "machinery-and-agricultural-machinery-transport": [{ h: "Preparing a machine for transport", p: ["Clean off mud so the machine can be secured and inspected, lower or remove loose arms and attachments, and make sure keys and any manuals travel with it. Check your own insurance covers the machine in transit, and ask the driver what cover they have before the job."] }, { q: "How do I get prices for machinery transport?", a: "Post a job on CargoOne with full details and photos, then compare bids or set a fixed price." }],
+  "commercial-delivery-and-commercial-courier-services": [{ h: "Commercial couriers in your town", p: ["Businesses search for commercial courier services in towns such as Wakefield, Reading, Hull, York and Leeds. CargoOne drivers work across England, Scotland, Wales and Northern Ireland, so you can post a job wherever your business is."] }, { q: "Can I get proof of delivery?", a: "Yes. Drivers use the CargoOne Driver app for live tracking and proof of delivery." }],
+  "classic-car-transport-guide": [{ h: "On the day of collection", p: ["Be there when the driver arrives, walk round the car together and agree its condition before loading. At delivery, check the car again before signing. Keep your photos until you are happy with the job."] }, { q: "How do I find classic car transport near me?", a: "Post your job on CargoOne with the collection and delivery postcodes, and local car transporter drivers can bid." }],
+});
+
 export const GUIDES = GUIDES_BASE.map((g) => {
   const [extraSection, ...extraFaqs] = GUIDE_FINAL[g.slug];
   return { ...g, sections: [...g.sections, ...GUIDE_MORE[g.slug].sections, extraSection, ...(GUIDE_SUMMARY[g.slug] || [])], faqs: [...g.faqs, ...GUIDE_MORE[g.slug].faqs, ...extraFaqs, ...(GUIDE_LAST_FAQS[g.slug] || [])] };
@@ -3775,7 +3893,7 @@ Object.entries(SERVICE_SEARCH).forEach(([slug, add]) => {
 // Related guides shown on /services/:slug pages.
 export const SERVICE_GUIDES = {
   "vehicle-recovery": ["what-to-do-if-your-car-breaks-down", "breaking-down-on-a-motorway", "how-much-does-car-recovery-cost"],
-  "car-transport": ["how-much-does-car-transport-cost", "car-transporter-hire-or-book-a-driver", "car-transport-england-to-northern-ireland"],
+  "car-transport": ["how-much-does-car-transport-cost", "car-transporter-hire-or-book-a-driver", "car-transport-england-to-northern-ireland", "classic-car-transport-guide"],
   "non-runner-car-transport": ["how-to-transport-a-non-running-car", "how-much-does-car-recovery-cost"],
   "auction-car-transport": ["how-to-collect-a-car-from-copart-or-a-car-auction", "buying-a-car-far-away-how-to-get-it-delivered"],
   "large-item-courier": ["large-item-courier-guide", "how-to-send-a-large-or-heavy-item", "how-to-move-a-sofa-or-one-large-item"],
@@ -3789,9 +3907,17 @@ export const SERVICE_GUIDES = {
   "static-caravan-transport": ["moving-a-static-or-touring-caravan"],
   "caravan-transport": ["moving-a-static-or-touring-caravan"],
   "piano-transport": ["piano-transport-guide"],
-  "pallet-delivery": ["pallet-delivery-for-small-businesses"],
+  "pallet-delivery": ["pallet-delivery-for-small-businesses", "commercial-delivery-and-commercial-courier-services"],
   "marketplace-collection": ["how-to-collect-a-marketplace-or-ebay-purchase"],
   "van-transport": ["how-to-transport-a-van"],
+  "same-day-courier": ["courier-and-delivery-jobs-for-self-employed-drivers", "time-critical-and-urgent-courier-delivery"],
+  "freight-and-haulage": ["courier-and-delivery-jobs-for-self-employed-drivers", "machinery-and-agricultural-machinery-transport"],
+  "document-courier": ["time-critical-and-urgent-courier-delivery"],
+  "business-and-retail-deliveries": ["time-critical-and-urgent-courier-delivery", "commercial-delivery-and-commercial-courier-services"],
+  "machinery-haulage": ["machinery-and-agricultural-machinery-transport"],
+  "agricultural-machinery-transport": ["machinery-and-agricultural-machinery-transport"],
+  "building-materials-delivery": ["commercial-delivery-and-commercial-courier-services"],
+  "classic-car-transport": ["classic-car-transport-guide"],
 };
 
 export const serviceGuideLinks = (slug) => (SERVICE_GUIDES[slug] || []).map((g) => GUIDE_BY_SLUG[g]).filter(Boolean).map((g) => [g.h1, `/guides/${g.slug}`]);

@@ -74,6 +74,7 @@ function GuideSection({ s }) {
           {s.list.map((l) => <li key={l} className="flex items-start gap-2 text-[15px] text-[#374151]"><BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#D62828]" /> {l}</li>)}
         </ul>
       ) : null}
+      {(s.after || []).map((t) => <p key={t} className="mt-3 text-[16px] leading-relaxed text-[#374151]">{t}</p>)}
     </section>
   );
 }
