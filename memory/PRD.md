@@ -860,3 +860,6 @@ Each future phase must start from the locked baseline.
 
 ## 2026-12-10 Content fixes
 - 7 guide titles/descriptions, 12 sofa-delivery FAQs (16 total), driver phone example 07123 456789 (web driver block + backend driver profile-update message). Not deployed.
+
+## 2026-12-10 Service SEO titles
+- serviceSeo supports seoTitle/seoDescription; set on 13 main services. Town pages unchanged. Not deployed.
