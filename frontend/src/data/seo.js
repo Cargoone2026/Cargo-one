@@ -1435,6 +1435,18 @@ export const EXTRA_SERVICE_PAGES = [
       { q: "Can you collect a sofa I bought online?", a: "Yes. Add the seller's address, any collection reference and when they're available." },
       { q: "My sofa is very large. Will it fit in a van?", a: "Add the measurements and whether it comes apart. Drivers can then choose a suitable van, such as a Luton." },
       { q: "When can I book?", a: "You can book 24/7. Pick the date that suits you when you post the job." },
+      { q: "How much does corner sofa delivery usually cost?", a: "It depends on the sofa's size and weight, the distance, stairs or lifts at each end and whether two people are needed. Post your job free as a Bid Job and drivers send their own prices, so you can compare before you accept." },
+      { q: "How much extra does fast sofa delivery cost?", a: "If you need it moved urgently, book ASAP Transport and you'll see the price before you confirm. For a planned date, a Bid Job lets you compare prices from drivers first." },
+      { q: "What's a fair delivery and installation charge for a large sofa?", a: "Describe the sofa, the stairs and any assembly you need, such as fitting feet or joining sections. Drivers price the job from those details, and you can compare offers before choosing one." },
+      { q: "What's included in a sofa delivery?", a: "Collection, the journey and carrying the sofa to the room you agree with the driver. Extras like assembly or a second person should be added to the job so drivers can include them in their price." },
+      { q: "I live in a flat with shared stairs. What should I check before booking?", a: "Measure the sofa and the narrowest door, landing and stair turn on the route, and check whether there's a lift and how big it is. Add these details and the floor number to your job." },
+      { q: "Can two people carry a corner sofa bed upstairs?", a: "Corner sofa beds are heavy and often split into sections. Say how many floors there are and ask for a second person in the job so drivers come prepared." },
+      { q: "Can I arrange sofa delivery for after I move house?", a: "Yes. Post the job with the date you want, even weeks ahead, and choose a driver once you've compared prices." },
+      { q: "I need a sofa moved before the end of the month. How can I compare prices?", a: "Post it free as a Bid Job with your dates. Drivers send their prices, and you can compare them before you accept one." },
+      { q: "Are same-day or next-day sofa deliveries available?", a: "You can book 24/7. For urgent moves, ASAP Transport sends your job to available drivers near the pickup. For a set day, post a Bid Job or a Fixed Price Job." },
+      { q: "Do you deliver sofas across the UK, including Devon and Cornwall?", a: "Yes. You can post sofa jobs anywhere in the UK, from local moves to long-distance deliveries." },
+      { q: "How do I move a heavy sofa without damaging it?", a: "Remove cushions and unscrew the feet, wrap it in blankets or covers, and clear the route before the driver arrives. Let the driver advise on the best way to lift and load it." },
+      { q: "Will the driver assemble my sofa?", a: "Simple jobs like refitting feet or joining sections can be agreed with the driver. Say exactly what you need in the job so drivers can quote for it." },
     ],
   },
   {
@@ -2769,9 +2781,9 @@ const COST_FACTORS_FAQ = { q: "Why don't you publish a price list?", a: "Every j
 const GUIDES_BASE = [
   {
     slug: "how-much-does-furniture-delivery-cost", image: "furniture",
-    title: "How Much Does Furniture Delivery Cost? | CargoOne",
+    title: "Furniture Delivery Cost UK: What Affects the Price | CargoOne",
     h1: "How much does furniture delivery cost?",
-    description: "The factors that affect the cost of furniture delivery, from size and distance to stairs, timing and vehicle, and how to get a price for your job.",
+    description: "What sofa, wardrobe and furniture delivery costs depend on: size, distance, stairs, people and timing. Post your job free and compare driver prices.",
     intro: "There's no single price for furniture delivery, because no two jobs are the same. A bedside table across town and a corner sofa up three flights of stairs are very different jobs. This guide explains the factors that shape the cost, so you know what drivers are pricing and how to describe your job to get an accurate quote.",
     sections: [
       { h: "Size and weight of the item", p: ["The biggest factor is what you're moving. Larger and heavier pieces need a bigger vehicle, more space in the load area and often a second person to carry them. A sofa, wardrobe or dining table takes up far more room than a chair or a flat-packed box.", "Measure the height, width and depth of each item and estimate its weight if you can. Mention anything awkward, such as a sofa with fixed arms or a glass tabletop. Accurate details help match a vehicle that fits first time."] },
@@ -2792,9 +2804,9 @@ const GUIDES_BASE = [
   },
   {
     slug: "how-much-does-car-transport-cost", image: "/images/car-transporter-hero.webp",
-    title: "How Much Does Car Transport Cost? | CargoOne",
+    title: "Car Transport Cost UK: What Affects the Price | CargoOne",
     h1: "How much does car transport cost?",
-    description: "What affects the cost of moving a car on a transporter: distance, vehicle size, whether it runs, open or enclosed transport, access and timing.",
+    description: "What moving a car on a transporter depends on: distance, vehicle size, runner or non-runner, open or enclosed, access and timing. Compare driver prices.",
     intro: "Car transport prices vary widely because every vehicle and journey is different. A small hatchback that drives onto a trailer is a simpler job than a low sports car that needs an enclosed trailer, or a non-runner that has to be winched. This guide explains what drivers consider when they price a car move.",
     sections: [
       { h: "Distance and route", p: ["Distance is the starting point. Longer journeys mean more fuel, more driving time and sometimes an overnight stop. The route matters too, as motorways are usually quicker than rural roads, and tolls, bridges or clean air zones can add costs.", "A one-way trip can also mean an empty return for the driver. If your dates are flexible, a driver already travelling your way may be able to take the job."] },
@@ -2860,9 +2872,9 @@ const GUIDES_BASE = [
   },
   {
     slug: "how-to-collect-a-marketplace-or-ebay-purchase", image: "auction_marketplace",
-    title: "How to Collect a Marketplace or eBay Purchase | CargoOne",
+    title: "eBay and Marketplace Collection: Get Your Item Picked Up | CargoOne",
     h1: "How to collect a marketplace or eBay purchase",
-    description: "How to arrange collection of an item bought on eBay, Facebook Marketplace or Gumtree: agreeing with the seller, measuring, staying safe and booking.",
+    description: "Bought something collection only on eBay, Facebook Marketplace or Gumtree? How to arrange pick-up with the seller, measure it and book a driver.",
     intro: "Buying second-hand online is a great way to find furniture, appliances and more, but many listings are collection only. If you don't have a suitable vehicle, you can book a driver to collect it for you. This guide explains how to arrange a smooth collection and avoid common problems.",
     sections: [
       { h: "Check the listing before you buy", p: ["Before you commit, check the item's size, weight and condition. Ask the seller for measurements if they aren't listed, and for photos of any damage. Confirm the item is available and that the seller is happy for a driver to collect on your behalf."] },
@@ -3058,9 +3070,9 @@ const GUIDES_BASE = [
   },
   {
     slug: "how-to-collect-a-car-from-copart-or-a-car-auction", image: "/images/car-transporter-hero.webp",
-    title: "How to Collect a Car from Copart or a Car Auction | CargoOne",
+    title: "Copart Collection: How to Collect an Auction Car | CargoOne",
     h1: "How to collect a car from Copart or a car auction",
-    description: "What to have ready before collecting a car from Copart or another auction yard: lot number, release details, deadlines, runners vs non-runners, keys and booking a driver.",
+    description: "Collecting a car from Copart or another auction: lot number, release details, collection deadlines, non-runners and booking a car transporter or recovery truck.",
     intro: "Winning a car at Copart or another online auction is the easy part. Getting it home can be harder, especially if the yard is miles away or the car doesn't run. This guide explains what to have ready, what to check in the auction's own terms and how to book a driver with the right vehicle.",
     sections: [
       { h: "What to have ready before you book", p: ["Auction yards are busy, and drivers can only collect a vehicle when the paperwork is in order. Before you post a job, gather the details the auction gives you after you win.", "Have these to hand:"], list: ["The lot or stock number for the vehicle", "Proof of purchase or the release details the auction provides", "The full yard address, including any collection gate or bay", "The yard's opening and collection times", "Any collection reference, PIN or authorisation the yard asks a driver to show"] },
@@ -3079,9 +3091,9 @@ const GUIDES_BASE = [
   },
   {
     slug: "how-to-move-a-sofa-or-one-large-item", image: "furniture",
-    title: "How to Move a Sofa or One Large Item | CargoOne",
+    title: "How to Move a Sofa: Step-by-Step Guide | CargoOne",
     h1: "How to move a sofa or one large item",
-    description: "A practical guide to moving a sofa or a single large item: measuring, doorways, one or two people, protection, stairs and parking, van size and booking options.",
+    description: "How to move a sofa or one large item: measuring doors and stairs, taking it apart, one or two people, van size and booking a driver 24/7.",
     intro: "Moving just one big item, such as a sofa, wardrobe or fridge freezer, doesn't need a full removals booking. It does need a bit of planning so the item fits through the door, into the van and into its new room. This guide covers the steps that make a single-item move go smoothly.",
     sections: [
       { h: "Measure the item and the doorways", p: ["Measure the height, width and depth of the item, including any arms, legs or handles that stick out. Then measure the doorways, hallways and stair turns at both ends. Many sofas only fit through a door when tipped on end, so measure the diagonal depth too.", "If the item has removable legs, cushions or doors, take them off before the driver arrives. It makes the item lighter and easier to fit through tight spaces."] },
@@ -3205,9 +3217,9 @@ const GUIDES_BASE = [
   },
   {
     slug: "large-item-courier-guide", image: "/images/guide-large-item-hero.webp",
-    title: "Large Item Courier UK: Send Big and Bulky Items | CargoOne",
+    title: "Large Item Courier UK: Send Big, Heavy and Bulky Items | CargoOne",
     h1: "Large item courier: how to send big and bulky items in the UK",
-    description: "How to send large and bulky items in the UK when they're too big for a parcel service: measuring, packing, vehicles, help carrying and booking a driver.",
+    description: "A courier for items too big for a parcel service: sofas, wardrobes, gym equipment and flat-pack. How to measure, pack and book a van driver.",
     intro: "Some things are simply too big for a parcel service. Sofas, wardrobes, gym equipment, bikes in their boxes, garden furniture and large flat-pack orders all need a van and a driver who can collect and deliver them as one job. This guide explains how a large item courier works, what to measure and prepare, and how to book a driver on CargoOne.",
     sections: [
       { h: "What counts as a large item", p: ["Parcel networks usually set limits on weight and size, and anything beyond them is turned away or charged as an exception. A large item courier collects the item from one address and takes it straight to another in a van, without sorting depots or conveyor belts.", "Typical large items include:"], list: ["Sofas, beds, wardrobes and dining tables", "Fridges, washing machines and other appliances", "Treadmills, rowing machines and weight benches", "Garden furniture, sheds in kit form and hot tub covers", "Large boxes, artwork and items bought online or at auction"] },
@@ -3226,9 +3238,9 @@ const GUIDES_BASE = [
   },
   {
     slug: "washing-machine-and-appliance-delivery", image: "/images/guide-appliance-hero.webp",
-    title: "Washing Machine and Appliance Delivery Guide | CargoOne",
+    title: "Washing Machine and Fridge Freezer Delivery UK | CargoOne",
     h1: "Washing machine and appliance delivery: a practical guide",
-    description: "How to get a washing machine, fridge freezer or other appliance delivered or moved in the UK: preparing it, access, help carrying and booking a driver.",
+    description: "How to move or deliver a washing machine, fridge freezer, cooker or dryer: preparing it, transit bolts, access, help carrying and booking a driver.",
     intro: "Washing machines, fridge freezers, tumble dryers and cookers are heavy, awkward and easy to damage if they're moved the wrong way. Whether you've bought one second-hand, are moving home or need one taken to a new address, this guide explains how to prepare an appliance for transport and how to book a driver on CargoOne.",
     sections: [
       { h: "Prepare the appliance before collection", p: ["Disconnect and drain the appliance before the driver arrives. Drivers move appliances; they don't plumb them in or disconnect gas or water.", "Before collection:"], list: ["Washing machines: drain the water and fit the transit bolts if you have them", "Fridges and freezers: empty, defrost and dry them the day before", "Cookers: have gas cookers disconnected by a qualified engineer", "Tape doors shut and coil cables and hoses so nothing trails"] },

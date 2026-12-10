@@ -70,7 +70,7 @@ export default function Register() {
         return;
       }
       if (!isValidPhone(form.phone)) {
-        setError("Please enter a valid phone number (e.g. 07700 900 123 or +44 7700 900123).");
+        setError("Please enter a valid UK mobile number (e.g. 07123 456789).");
         return;
       }
       if (/^(?:0|44|0044)7700900\d{3}$/.test(form.phone.replace(/\D/g, ""))) {

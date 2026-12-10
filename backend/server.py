@@ -1572,7 +1572,7 @@ async def update_me(update: dict, user: dict = Depends(get_current_user)):
         if not is_valid_phone(phone_val):
             raise HTTPException(
                 status_code=400,
-                detail="A valid UK or international phone number is required for driver accounts (e.g. 07700 900123 or +44 7700 900123).",
+                detail="A valid UK or international phone number is required for driver accounts (e.g. 07123 456789 or +44 7123 456789).",
             )
         patch["phone"] = phone_val
     # Customers may clear or update their phone but if provided it must be
