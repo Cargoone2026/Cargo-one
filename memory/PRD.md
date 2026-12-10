@@ -851,3 +851,6 @@ Each future phase must start from the locked baseline.
 
 ## 2026-12-10 Driver sign-up basics
 - Web driver tab: Address heading, Town/Postcode required, phone hint/placeholder; backend rejects 07700 900xxx for drivers; town/postcode required only when signup_source=web. Test r92. Not deployed.
+
+## 2026-12-10 Guides batch (5 new)
+- Added 5 guides to seo.js (GUIDES_BASE push + GUIDE_MORE + GUIDE_FINAL + SERVICE_GUIDES); Guides.jsx renders optional section `after` paragraphs. Sitemap 895 -> 900. Not deployed. Platform post drafts not posted.
