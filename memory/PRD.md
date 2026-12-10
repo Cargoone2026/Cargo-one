@@ -857,3 +857,6 @@ Each future phase must start from the locked baseline.
 
 ## 2026-12-10 Floating Get the app button
 - FloatingGetApp.jsx above WhatsApp (same hide rules); iOS->App Store, Android->Play, desktop popup with AppStoreButtons; driver app on /drivers & /find-jobs. AppStoreButtons now exports APP_STORE/PLAY_STORE. Not deployed.
+
+## 2026-12-10 Content fixes
+- 7 guide titles/descriptions, 12 sofa-delivery FAQs (16 total), driver phone example 07123 456789 (web driver block + backend driver profile-update message). Not deployed.
