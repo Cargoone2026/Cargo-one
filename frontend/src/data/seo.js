@@ -2,6 +2,8 @@
 export const SERVICE_PAGES = [
   {
     slug: "man-and-van",
+    seoTitle: "Man and Van Prices UK | Free Quotes | CargoOne",
+    seoDescription: "See what shapes your man and van price: van size, loading help, distance and access. Post your job free and compare driver prices.",
     name: "Man and Van",
     image: "single_items",
     intro:
@@ -19,6 +21,8 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "furniture-delivery",
+    seoTitle: "Furniture Courier UK | CargoOne Furniture",
+    seoDescription: "Furniture couriers send you their quotes for your sofa, wardrobe or flat-pack. Post your job free, compare prices and book 24/7.",
     name: "Furniture Delivery",
     image: "furniture",
     intro:
@@ -36,6 +40,8 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "same-day-courier",
+    seoTitle: "Same Day Courier Services UK | Book 24/7 | CargoOne",
+    seoDescription: "Book a same day courier online, 24/7, 365 days a year. Use ASAP Transport for urgent jobs, or post a Bid Job free and compare prices.",
     name: "Same Day Courier",
     image: "same_day",
     intro:
@@ -53,6 +59,8 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "house-removals",
+    seoTitle: "Compare Removal Quotes | House Removals UK | CargoOne",
+    seoDescription: "Compare house removal quotes from UK drivers. Post your move free, get prices from removal drivers and choose the one that suits you.",
     name: "House Removals",
     image: "house_moves",
     intro:
@@ -70,6 +78,8 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "car-transport",
+    seoTitle: "Car Transport UK | CargoOne Vehicles",
+    seoDescription: "Car transport drivers send you their quotes for your job. Post free, compare prices and choose your driver. Book 24/7.",
     name: "Car Transport",
     image: "vehicles",
     heroImage: "/images/car-transporter-hero.webp",
@@ -89,6 +99,8 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "vehicle-recovery",
+    seoTitle: "Vehicle Recovery UK | ASAP Recovery 24/7 | CargoOne",
+    seoDescription: "Broken down or need a non-runner moved? Book ASAP Recovery 24/7, or post a Bid Job free and compare recovery drivers' prices.",
     heroImage: "/images/recovery-truck-hero.webp",
     name: "Vehicle Recovery",
     image: "vans",
@@ -108,6 +120,8 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "motorbike-transport",
+    seoTitle: "Motorcycle Transport UK | CargoOne Motorbikes",
+    seoDescription: "Motorbike transport made easy. Tell us about your bike and transport drivers send their quotes. Post free and compare prices.",
     name: "Motorbike Transport",
     image: "motorcycles",
     intro:
@@ -126,6 +140,8 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "pallet-delivery",
+    seoTitle: "Pallet Delivery for Businesses UK | CargoOne",
+    seoDescription: "Pallet delivery across the UK for businesses. Post your pallet job free, compare driver prices and track it live. Book 24/7.",
     name: "Pallet Delivery",
     image: "pallets",
     intro:
@@ -160,6 +176,8 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "parcel-delivery",
+    seoTitle: "Send Parcels with UK Delivery & Courier Service | CargoOne",
+    seoDescription: "Send parcels across the UK with CargoOne. Post your job free, compare courier prices and track your delivery live. Book 24/7.",
     name: "Parcel Delivery",
     image: "parcels",
     intro:
@@ -177,6 +195,8 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "boat-transport",
+    seoTitle: "Boat Transport UK | CargoOne Boats",
+    seoDescription: "Get your boat moved by road. Post your job free and boat transport drivers send their quotes. Compare prices and choose.",
     name: "Boat Transport",
     image: "boats",
     intro:
@@ -194,6 +214,8 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "machinery-haulage",
+    seoTitle: "Heavy Plant & Machinery Haulage Services | CargoOne",
+    seoDescription: "Plant and machinery haulage for diggers, JCBs, dumpers and heavy equipment across the UK. Post your job free and compare low loader drivers' prices.",
     name: "Machinery Haulage",
     image: "machinery",
     intro:
@@ -416,9 +438,9 @@ export const MARKETING_ROUTES = [
 export function serviceSeo(service) {
   return {
     path: `/services/${service.slug}`,
-    title: `${service.name} – Book 24/7 | CargoOne`,
+    title: service.seoTitle || `${service.name} – Book 24/7 | CargoOne`,
     h1: `${service.name} – book 24/7`,
-    description: `${service.intro.split(". ")[0].replace(/\.$/, "")}. Get a quote and book a document-checked UK driver with live tracking.`,
+    description: service.seoDescription || `${service.intro.split(". ")[0].replace(/\.$/, "")}. Get a quote and book a document-checked UK driver with live tracking.`,
   };
 }
 
@@ -1210,6 +1232,8 @@ export const EXTRA_SERVICE_PAGES = [
   },
   {
     slug: "static-caravan-transport", name: "Static Caravan Transport", image: "static_caravans",
+    seoTitle: "Static Caravan Transport UK | CargoOne",
+    seoDescription: "Move a static caravan or holiday lodge anywhere in the UK. Post your job free, compare caravan transport drivers' prices and book 24/7.",
     intro: "Move a static caravan or holiday lodge between parks, dealers and private land, with a driver and vehicle suited to the size and access.",
     moves: ["Static caravans", "Holiday homes", "Moves between holiday parks", "Deliveries from dealers", "Moves onto private land", "Removals for replacement"],
     vehicles: ["Static Caravan Transport", "Flatbed Truck", "Heavy Recovery / Lowloader"],
@@ -1294,6 +1318,8 @@ export const EXTRA_SERVICE_PAGES = [
   },
   {
     slug: "shipping-container-transport", name: "Shipping Container Transport", image: "shipping_containers",
+    seoTitle: "Shipping Container Delivery & Collection UK | CargoOne",
+    seoDescription: "Shipping container delivery and collection across the UK, 20ft and 40ft. Post your job free and compare HIAB and haulage drivers' prices.",
     intro: "Move a storage or shipping container to a farm, site, yard or business, on a vehicle with a crane or the right equipment for unloading.",
     moves: ["10, 20 and 40 foot containers", "Storage containers", "Site offices and welfare units", "Containers bought privately", "Moves between yards and sites", "Empty container deliveries"],
     vehicles: ["Shipping Container Capable", "Hiab Crane Vehicle", "Flatbed Truck", "Curtain Side Vehicle"],
