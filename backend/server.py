@@ -225,6 +225,7 @@ class UserRegister(UserBase):
 
 class RegisterIn(UserRegister):
     company_website: Optional[str] = None
+    signup_source: Optional[str] = None  # "web" from the website sign-up form
     form_started_at: Optional[float] = None
     form_elapsed_ms: Optional[float] = None
 
@@ -1116,6 +1117,13 @@ async def register(payload: RegisterIn, request: Request, response: Response):
                 status_code=400,
                 detail="A valid UK or international phone number is required for driver accounts so customers can reach you after booking.",
             )
+        if re.match(r"^(?:0|44|0044)7700900\d{3}$", re.sub(r"\D", "", payload.phone or "")):
+            raise HTTPException(status_code=400, detail="Please enter your own UK mobile number.")
+        if payload.signup_source == "web":
+            if not (payload.town or "").strip():
+                raise HTTPException(status_code=400, detail="Please enter your town or city.")
+            if not (payload.postcode or "").strip():
+                raise HTTPException(status_code=400, detail="Please enter your postcode.")
     # Customer-side sanity check: if provided, must be structurally valid.
     elif payload.phone and not is_valid_phone(payload.phone):
         raise HTTPException(

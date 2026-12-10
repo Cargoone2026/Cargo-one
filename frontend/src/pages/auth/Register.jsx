@@ -73,6 +73,18 @@ export default function Register() {
         setError("Please enter a valid phone number (e.g. 07700 900 123 or +44 7700 900123).");
         return;
       }
+      if (/^(?:0|44|0044)7700900\d{3}$/.test(form.phone.replace(/\D/g, ""))) {
+        setError("Please enter your own UK mobile number.");
+        return;
+      }
+      if (!form.town.trim()) {
+        setError("Please enter your town or city.");
+        return;
+      }
+      if (!form.postcode.trim()) {
+        setError("Please enter your postcode.");
+        return;
+      }
     }
     if (form.phone && !isValidPhone(form.phone)) {
       setError("Please enter a valid phone number (e.g. 07700 900 123 or +44 7700 900123).");
@@ -96,6 +108,7 @@ export default function Register() {
         county: form.county.trim() || null,
         postcode: form.postcode.trim() || null,
         country: form.country || null,
+        ...(role === "driver" ? { signup_source: "web" } : {}),
         ...bot.payload(),
       });
       trackConversion("sign_up", { method: "email", role: me?.role === "driver" ? "driver" : "customer" });
@@ -198,11 +211,11 @@ export default function Register() {
               type="tel"
               value={form.phone}
               onChange={upd("phone")}
-              placeholder="07700 900 123"
+              placeholder={role === "driver" ? "07…" : "07700 900 123"}
               autoComplete="tel"
               testId="register-phone-input"
               hint={role === "driver"
-                ? "Required for drivers so customers can reach you after booking."
+                ? "UK mobile number. Required so we can send you jobs."
                 : "UK mobile or landline. Optional but recommended."}
             />
             <TextField
@@ -217,7 +230,7 @@ export default function Register() {
 
             <fieldset className="mt-4 space-y-3 rounded-[12px] border border-[#F3F4F6] bg-[#FAFAFA] p-4">
               <legend className="px-1 text-[12px] font-semibold uppercase tracking-[0.5px] text-[#6B7280]">
-                Address (optional)
+                {role === "driver" ? "Address" : "Address (optional)"}
               </legend>
               <TextField
                 label="Address line 1"
@@ -237,7 +250,7 @@ export default function Register() {
               />
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <TextField
-                  label="Town / City"
+                  label={role === "driver" ? "Town / City (required)" : "Town / City"}
                   value={form.town}
                   onChange={upd("town")}
                   placeholder="London"
@@ -253,7 +266,7 @@ export default function Register() {
                   testId="register-county-input"
                 />
                 <TextField
-                  label="Postcode"
+                  label={role === "driver" ? "Postcode (required)" : "Postcode"}
                   value={form.postcode}
                   onChange={upd("postcode")}
                   placeholder="EC4Y 1AA"
