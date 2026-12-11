@@ -1640,6 +1640,130 @@ export const EXTRA_SERVICE_PAGES = [
       { q: "Which areas do you cover?", a: "England, Scotland, Wales and Northern Ireland. Book 24/7." },
     ],
   },
+  // ---------- SEO Expansion Batch 1 (Dec 2026): new national services ----------
+  {
+    slug: "enclosed-car-transport", name: "Enclosed Car Transport", image: "vehicles", heroImage: "/images/classic-car-transport-hero.webp",
+    title: "Enclosed Car Transport UK – Covered Car Delivery | CargoOne",
+    description: "Enclosed car transport for classic, prestige and sports cars across the UK. Post your job free and get offers from document-checked drivers. Book 24/7.",
+    intro: "Move a classic, prestige, sports or low-mileage car in a covered trailer or box transporter, away from weather and road dirt. Post your job free with the car's details and whether it needs enclosed transport, then get offers or set a fixed price. Book 24/7.",
+    moves: ["Classic and vintage cars", "Prestige, sports and supercars", "New and low-mileage cars", "Cars going to shows, auctions or storage", "Restoration projects", "Low-clearance cars"],
+    vehicles: ["Enclosed Trailer Van", "Enclosed Car Transporter", "Covered Box Transporter"],
+    related: ["classic-car-transport", "car-transport", "auction-car-transport"],
+    faqs: [
+      { q: "What is enclosed car transport?", a: "The car travels inside a covered trailer or box transporter, so it's protected from weather, stone chips and road dirt." },
+      { q: "Can I make sure only enclosed drivers take my job?", a: "Yes. Choose enclosed transport or say so in the job, so drivers can see it before they offer." },
+      { q: "My car is very low. Will that be a problem?", a: "Add the ground clearance and any splitters or spoilers so drivers can bring suitable ramps." },
+      { q: "Can you deliver to a show, auction or storage unit?", a: "Yes. Add the address, arrival time and any entry or booking reference." },
+      VEHICLE_FAQ_TRACK,
+    ],
+  },
+  {
+    slug: "hgv-and-lorry-recovery", name: "HGV & Lorry Recovery", image: "vehicles", heroImage: "/images/driver-low-loader-hero.webp", recovery247: true,
+    title: "HGV & Lorry Recovery UK – Heavy Recovery 24/7 | CargoOne",
+    description: "Heavy recovery for HGVs, lorries, buses, coaches and plant. Post an ASAP Recovery job or a Bid Job and get offers from heavy recovery drivers. Book 24/7.",
+    intro: "Move an HGV, lorry, bus, coach, horsebox or plant machine that can't be driven, or needs moving urgently. Choose ASAP Recovery for a same-day move, or post a Bid Job or Fixed Price Job for a planned move. Book 24/7.",
+    moves: ["HGVs and articulated lorries", "7.5 tonne and rigid lorries", "Buses, coaches and minibuses", "Large vans and motorhomes", "Plant and machinery", "Non-runners and accident-damaged vehicles"],
+    vehicles: ["Heavy Recovery Truck", "Underlift Recovery", "Low Loader", "7.5T Recovery Truck"],
+    related: ["vehicle-recovery", "machinery-haulage", "non-runner-car-transport", "freight-and-haulage"],
+    faqs: [
+      { q: "Can I book heavy recovery right now?", a: "Yes. Choose ASAP Recovery and the job goes to heavy recovery drivers near the pickup. ASAP Recovery is for any urgent vehicle move, whether the vehicle runs or not." },
+      { q: "What details should I add?", a: "The vehicle type, its weight, whether it's loaded, where it is (road, yard or site) and whether it runs, steers and brakes." },
+      { q: "Can you move a loaded trailer?", a: "Say what's on it and roughly how heavy it is, so drivers can bring the right equipment." },
+      { q: "Do you cover motorways and depots?", a: "Add the exact location, junction or depot address and any access limits. Drivers see this before they accept." },
+    ],
+  },
+  {
+    slug: "motorhome-and-campervan-transport", name: "Motorhome & Campervan Transport", image: "caravans", heroImage: "/images/driver-caravan-towing-hero.webp",
+    title: "Motorhome & Campervan Transport UK | CargoOne",
+    description: "Move a motorhome or campervan without driving it, runner or non-runner. Post your job free and get offers from document-checked drivers. Book 24/7.",
+    intro: "Bought a motorhome or campervan far away, need one moved for repairs, or have one that won't run? Post your job free with its size, weight and condition, then get offers from car transporter and heavy recovery drivers, or set a fixed price. Book 24/7.",
+    moves: ["Campervans and van conversions", "Coachbuilt motorhomes", "A-class and large motorhomes", "Motorhomes bought from dealers or private sellers", "Non-running motorhomes", "Moves to storage, repairs or a new owner"],
+    vehicles: ["Car Transporter", "3.5T Recovery Truck", "7.5T Recovery Truck", "Heavy Recovery / Lowloader"],
+    related: ["caravan-transport", "van-transport", "hgv-and-lorry-recovery", "vehicle-recovery"],
+    faqs: [
+      { q: "What details should I give?", a: "The make and model, its length, height and weight, and whether it runs, steers and brakes. Add photos if you can." },
+      { q: "Can it be collected from a dealer or storage site?", a: "Yes. Add the site address, opening times and any release or booking reference the site needs." },
+      { q: "What if the motorhome doesn't run?", a: "Say so in the job. You can book ASAP Recovery, and drivers can bring a winch or a recovery truck suited to its weight." },
+      { q: "Can I book at short notice?", a: "Yes. Choose ASAP and your job goes to drivers available near the pickup, or schedule it for a date that suits you." },
+      VEHICLE_FAQ_TRACK,
+    ],
+  },
+  {
+    slug: "hiab-and-crane-delivery", name: "HIAB & Crane Delivery", image: "building_materials", heroImage: "/images/driver-hiab-hero.webp",
+    title: "HIAB Crane Delivery UK – Cabins & Heavy Loads | CargoOne",
+    description: "Lorry-mounted crane delivery for site cabins, sheds, containers, machinery and building materials. Post your job free and get offers. Book 24/7.",
+    intro: "Need a heavy item lifted on and off rather than carried? Post a HIAB job with the item, its weight and the space at both ends, and drivers with lorry-mounted cranes can offer. Book 24/7.",
+    moves: ["Site cabins and welfare units", "Garden buildings, sheds and summer houses", "Shipping containers", "Machinery and generators", "Building materials on pallets", "Hot tubs and large heavy items"],
+    vehicles: ["HIAB Lorry (rigid)", "HIAB Articulated Lorry", "Grab Lorry"],
+    related: ["shipping-container-transport", "building-materials-delivery", "machinery-haulage", "hot-tub-delivery"],
+    faqs: [
+      { q: "What details do drivers need?", a: "The item's weight and size, how far it needs lifting from the lorry, the ground conditions and any overhead cables or trees at both ends." },
+      { q: "Can the crane reach over a wall or fence?", a: "Give the distance from where the lorry can park to where the item needs to go, so drivers can check their crane's reach." },
+      { q: "Do I need a permit for the road?", a: "Say if the lorry will need to park on the road while lifting. The customer arranges any permit the council needs." },
+      { q: "Can I book HIAB delivery at short notice?", a: "Yes. Use ASAP Transport and your job goes to drivers available near the pickup, or schedule it for a set day." },
+    ],
+  },
+  {
+    slug: "dealer-and-trade-car-delivery", name: "Dealer & Trade Car Delivery", image: "vehicles", heroImage: "/images/car-transporter-hero.webp",
+    title: "Dealer & Trade Car Delivery UK – Vehicle Moves | CargoOne",
+    description: "Vehicle moves for car dealers and traders: stock transfers, customer deliveries and auction collections. Post your job free and get offers. Book 24/7.",
+    intro: "For car dealers, traders and garages moving stock: deliveries to customers, transfers between sites, auction collections and cars going to and from prep or bodyshops. Post each move free, then get offers from document-checked car transporters and drivers, or set a fixed price. Book 24/7.",
+    moves: ["Customer home deliveries", "Transfers between sites", "Auction collections", "Part-exchange collections", "Cars to and from bodyshops, valeting or MOT", "Non-runners and cars without keys"],
+    vehicles: ["Car Transporter", "Car Trailer", "Recovery Truck", "Multi-car Transporter"],
+    related: ["auction-car-transport", "car-transport", "non-runner-car-transport", "enclosed-car-transport"],
+    faqs: [
+      { q: "Can I move several cars at once?", a: "Yes. Add each car to the job, and transporters can check how many they can carry." },
+      { q: "Can the driver hand the car over to my customer?", a: "Yes. Add your customer's name, contact number and any handover notes, so the driver knows what to do on arrival." },
+      { q: "Can I book same-day stock moves?", a: "Yes. Use ASAP Transport for cars that drive, or ASAP Recovery for non-runners, and the job goes to drivers near the pickup." },
+      { q: "Do you offer business accounts?", a: "Business accounts are coming soon. You can post and manage jobs in the app today." },
+      VEHICLE_FAQ_TRACK,
+    ],
+  },
+  {
+    slug: "refrigerated-transport", name: "Refrigerated Transport", image: "freight", heroImage: "/images/driver-refrigerated-hero.webp",
+    title: "Refrigerated Transport UK – Chilled Van Delivery | CargoOne",
+    description: "Chilled and frozen deliveries in refrigerated vans across the UK, for food, drink and other temperature-sensitive goods. Post your job free. Book 24/7.",
+    intro: "Need goods kept chilled or frozen on the way? Post your job with the temperature you need and how long the goods can be out of the cold, and drivers with refrigerated vans can offer. Book 24/7.",
+    moves: ["Chilled food and drink", "Frozen goods", "Flowers and plants", "Catering and event supplies", "Wholesale and shop deliveries", "Other temperature-sensitive goods"],
+    vehicles: ["Refrigerated Small Van", "Refrigerated Large Van", "Refrigerated 7.5T Lorry"],
+    related: ["same-day-courier", "business-and-retail-deliveries", "freight-and-haulage", "pallet-delivery"],
+    faqs: [
+      { q: "How do I make sure the van keeps the right temperature?", a: "State the temperature range in your job and confirm it with the driver before you book." },
+      { q: "Can I book refrigerated transport the same day?", a: "Yes. Use ASAP Transport and your job goes to drivers available near the pickup." },
+      { q: "What about medicines or hazardous goods?", a: "We do not handle hazardous goods. For anything regulated, check the driver can meet the requirements before you book." },
+      { q: "What details should I add?", a: "What the goods are, how they're packed, the number of boxes or pallets, the temperature you need and the delivery time." },
+    ],
+  },
+  {
+    slug: "quad-bike-and-jet-ski-transport", name: "Quad Bike, ATV & Jet Ski Transport", image: "motorcycles", heroImage: "/images/driver-motorcycle-hero.webp",
+    title: "Quad Bike, ATV & Jet Ski Transport UK | CargoOne",
+    description: "Move quad bikes, ATVs, jet skis, golf buggies and ride-on mowers across the UK. Post your job free and get offers from local drivers. Book 24/7.",
+    intro: "Move a quad bike, ATV, buggy, jet ski or ride-on mower with a driver who has the right van or trailer. Post your job free with the size, weight and whether it runs, then get offers or set a fixed price. Book 24/7.",
+    moves: ["Quad bikes and ATVs", "Jet skis on or off their trailer", "Golf buggies", "Ride-on mowers and garden tractors", "Pit bikes and off-road bikes", "Non-running machines"],
+    vehicles: ["Large Van with Ramp", "Car Trailer", "Recovery Truck"],
+    related: ["motorbike-transport", "boat-transport", "horsebox-and-trailer-transport"],
+    faqs: [
+      { q: "What details should I add?", a: "The make and model, its length, width and weight, and whether it runs. Add photos and any access notes at both ends." },
+      { q: "Can you move a jet ski with or without its trailer?", a: "Yes. Say whether it's on its own trailer that can be towed, or needs loading into a van or onto a trailer." },
+      { q: "How is it loaded if it doesn't run?", a: "Say so in the job. Drivers can bring a ramp, a winch or a second person to help load it." },
+      { q: "Can I book at short notice?", a: "Yes. Choose ASAP and your job goes to drivers available near the pickup, or schedule it for later." },
+    ],
+  },
+  {
+    slug: "antique-and-artwork-delivery", name: "Antique & Artwork Delivery", image: "fragile_high_value",
+    title: "Antique & Artwork Delivery UK – Careful Courier | CargoOne",
+    description: "Delivery for antiques, artwork, mirrors and fine furniture across the UK. Post your job free with sizes and packing notes and get offers. Book 24/7.",
+    intro: "Move antiques, paintings, mirrors and fine furniture with a driver who knows they're fragile. Post your job free with the sizes, how they're packed and the access at both ends, then get offers or set a fixed price. Book 24/7.",
+    moves: ["Antique furniture", "Paintings and framed artwork", "Mirrors and glass", "Sculptures and ornaments", "Auction and dealer purchases", "Gallery and exhibition deliveries"],
+    vehicles: ["Long Wheelbase Van", "Luton Van", "Two-person crew"],
+    related: ["fragile-and-high-value-delivery", "furniture-delivery", "large-item-courier", "piano-transport"],
+    faqs: [
+      { q: "How should I pack it?", a: "Wrap and protect it before collection, or ask the driver if they can bring blankets and straps." },
+      { q: "Can two people come?", a: "Yes. Say so in the job, so drivers can bring a second person to carry it." },
+      { q: "Can you collect from an auction house or dealer?", a: "Yes. Add the address, the lot or order reference and the collection times." },
+      { q: "Is my item covered?", a: "Ask the driver about their goods in transit cover before you book, especially for high-value items." },
+    ],
+  },
 ];
 
 export const EXTRA_SERVICE_BY_SLUG = Object.fromEntries(EXTRA_SERVICE_PAGES.map((s) => [s.slug, s]));
@@ -1663,11 +1787,11 @@ export function extraServiceSeo(service) {
 const LOCAL_EXTRA_SERVICES = ["non-runner-car-transport", "van-transport"];
 
 // ---------- SEO Phase 3: extra local places (own hubs, service×place and driver pages) ----------
-const B1_SERVICES = ["man-and-van", "house-removals", "furniture-delivery", "same-day-courier", "car-transport", "vehicle-recovery", "marketplace-collection", ...LOCAL_EXTRA_SERVICES];
-const B3_SERVICES = ["man-and-van", "house-removals", "car-transport", "vehicle-recovery", "same-day-courier"];
+const B1_SERVICES = ["man-and-van", "house-removals", "furniture-delivery", "same-day-courier", "car-transport", "vehicle-recovery", "marketplace-collection", ...LOCAL_EXTRA_SERVICES, "parcel-delivery"];
+const B3_SERVICES = ["man-and-van", "house-removals", "car-transport", "vehicle-recovery", "same-day-courier", "parcel-delivery"];
 
 // ---------- SEO Phase 4: remaining UK cities and big towns (appended to LOCAL_PLACES below) ----------
-const P4_SERVICES = ["man-and-van", "house-removals", "furniture-delivery", "same-day-courier", "car-transport", "vehicle-recovery", "marketplace-collection"];
+const P4_SERVICES = ["man-and-van", "house-removals", "furniture-delivery", "same-day-courier", "car-transport", "vehicle-recovery", "marketplace-collection", "parcel-delivery"];
 const p4 = (slug, name, kind, region, d) => ({
   slug, name, kind, region, services: P4_SERVICES, cleanAir: null, ...d,
   localFaq: {
@@ -2176,6 +2300,178 @@ const P4_NATIONS = [
   }),
 ];
 
+// SEO Expansion Batch 1 (Dec 2026): 15 new towns and cities
+const EXP1_SERVICES = [...P4_SERVICES, "non-runner-car-transport", "van-transport"];
+const p4e = (...a) => ({ ...p4(...a), services: EXP1_SERVICES });
+const GB_FERRIES = "Jobs to and from Great Britain are possible using the ferry routes from Belfast.";
+const P4_EXPANSION_1 = [
+  p4e("solihull", "Solihull", "town", "West Midlands", {
+    residential: ["Shirley", "Knowle", "Dorridge", "Olton", "Castle Bromwich", "Chelmsley Wood"],
+    retail: ["Touchwood", "Mell Square", "Sears Retail Park", "Shirley High Street"],
+    business: ["Solihull town centre", "Blythe Valley Park", "Birmingham Business Park", "the area around the NEC"],
+    industrial: ["Cranmore Industrial Estate", "Lode Lane", "Birmingham Business Park", "the area around Birmingham Airport"],
+    roads: ["M42", "M6", "A41", "A34"],
+    parking: "Solihull town centre has pedestrian areas around Touchwood and Mell Square, while suburbs like Shirley, Knowle and Dorridge usually have driveways or side streets for loading.",
+    character: "Solihull is a West Midlands town on the M42, next to Birmingham Airport and the NEC.",
+    nearby: [["birmingham", "A41"], ["coventry", "A45"], ["walsall", "M42 and M6"], ["lichfield", "M42 and A38"]],
+    nearbyTowns: { text: "Solihull borough runs from the edge of Birmingham out to villages in the Arden countryside.", towns: ["Knowle", "Dorridge", "Balsall Common", "Hampton-in-Arden", "Meriden"] },
+  }),
+  p4e("widnes", "Widnes", "town", "Cheshire", {
+    residential: ["Farnworth", "Ditton", "Hough Green", "Upton Rocks", "Appleton", "West Bank"],
+    retail: ["Widnes Shopping Park", "the Green Oaks shopping centre", "Widnes Market"],
+    business: ["Widnes town centre", "Ditton", "the area around the Mersey Gateway Bridge"],
+    industrial: ["3MG Mersey Multimodal Gateway", "Ditton", "West Bank"],
+    roads: ["A533 Mersey Gateway", "A557", "A562", "M62 junction 7"],
+    parking: "Widnes town centre has short-stay parking around the shopping park, and terraced streets in older areas like West Bank can be narrow, so check where a vehicle can stop.",
+    character: "Widnes is a Cheshire town on the north bank of the Mersey, linked to Runcorn by the Mersey Gateway Bridge.",
+    nearby: [["warrington", "A562 and A57"], ["liverpool", "A562"], ["chester", "A533 and M56"], ["manchester", "M62"]],
+    nearbyTowns: { text: "Widnes sits between Liverpool and Warrington, across the river from Runcorn.", towns: ["Runcorn", "Hale", "Cronton", "Penketh", "Halebank"] },
+  }),
+  p4e("kendal", "Kendal", "town", "Cumbria", {
+    residential: ["Oxenholme", "Burneside", "Natland", "Heron Hill", "Sedgwick"],
+    retail: ["the Westmorland Shopping Centre", "Elephant Yard", "Stricklandgate", "Wainwright's Yard"],
+    business: ["Kendal town centre", "Mintsfeet", "the Lake District Business Park", "the area around Oxenholme station"],
+    industrial: ["Shap Road Industrial Estate", "Mintsfeet", "the Lake District Business Park"],
+    roads: ["M6 junctions 36 and 37", "A591", "A6", "A684"],
+    parking: "Kendal has a one-way system and narrow yards off the main streets, so add access notes for loading, especially in the town centre.",
+    character: "Kendal is a Cumbrian market town on the edge of the Lake District, close to M6 junctions 36 and 37.",
+    nearby: [["lancaster", "A6 or M6"], ["preston", "M6"]],
+    nearbyTowns: { text: "Kendal is the main town for the south Lakes and the Lune and Kent valleys.", towns: ["Windermere", "Kirkby Lonsdale", "Sedbergh", "Milnthorpe", "Grange-over-Sands"] },
+  }),
+  p4e("lowestoft", "Lowestoft", "town", "Suffolk", {
+    residential: ["Oulton Broad", "Pakefield", "Carlton Colville", "Kirkley", "Gunton", "Oulton"],
+    retail: ["the Britten Centre", "London Road North", "North Quay Retail Park"],
+    business: ["Lowestoft town centre", "the Port of Lowestoft", "the PowerPark", "Riverside Road"],
+    industrial: ["South Lowestoft Industrial Estate", "Ellough Industrial Estate", "the Port of Lowestoft"],
+    roads: ["A12", "A146", "A47", "A1117"],
+    parking: "Lowestoft town centre has pedestrian streets around London Road North, while suburbs like Oulton Broad and Carlton Colville usually have driveways for loading.",
+    character: "Lowestoft is the UK's most easterly town, on the Suffolk coast where the A12 and A47 meet.",
+    nearby: [["norwich", "A146"], ["ipswich", "A12"]],
+    nearbyTowns: { text: "Lowestoft serves the Waveney valley and the north Suffolk coast.", towns: ["Beccles", "Kessingland", "Southwold", "Bungay", "Great Yarmouth"] },
+  }),
+  p4e("southport", "Southport", "town", "Merseyside", {
+    residential: ["Birkdale", "Ainsdale", "Churchtown", "Crossens", "Hillside", "Blowick"],
+    retail: ["Lord Street", "Chapel Street", "Ocean Plaza"],
+    business: ["Southport town centre", "Lord Street", "the area around Southport station", "Southport Business Park"],
+    industrial: ["Southport Business Park", "Crossens"],
+    roads: ["A565", "A570", "M58"],
+    parking: "Lord Street and Chapel Street are busy shopping streets with limited loading, while suburbs like Birkdale and Ainsdale usually have driveways or quiet side roads.",
+    character: "Southport is a seaside town on the Sefton coast, north of Liverpool, with the A565 running along the coast.",
+    nearby: [["liverpool", "A565"], ["preston", "A565 and A59"], ["wigan", "A570"]],
+    nearbyTowns: { text: "Southport serves the Sefton coast and the farming villages of West Lancashire.", towns: ["Formby", "Ormskirk", "Banks", "Tarleton", "Burscough"] },
+  }),
+  p4e("wirral", "Wirral", "town", "Merseyside", {
+    residential: ["Birkenhead", "Wallasey", "Bebington", "Heswall", "West Kirby", "Moreton", "Bromborough"],
+    retail: ["the Pyramids in Birkenhead", "Croft Retail Park", "Liscard"],
+    business: ["Birkenhead town centre", "Wirral Waters", "Wirral International Business Park", "Bromborough"],
+    industrial: ["Birkenhead Docks", "Wirral International Business Park", "Twelve Quays"],
+    roads: ["M53", "A41", "Kingsway Tunnel", "Queensway Tunnel"],
+    parking: "Birkenhead and Wallasey have older terraced streets where parking can be tight, while towns like Heswall and West Kirby usually have driveways. The Mersey tunnels are tolled.",
+    character: "Wirral is the peninsula between the Dee and the Mersey, taking in Birkenhead, Wallasey, Bebington and the towns beyond, linked to Liverpool by the Mersey tunnels.",
+    nearby: [["liverpool", "Mersey tunnels"], ["chester", "M53"], ["belfast", "Birkenhead to Belfast ferry"]],
+    nearbyTowns: { text: "Wirral covers the whole peninsula, from Birkenhead and Wallasey on the Mersey to the towns on the Dee estuary.", towns: ["Hoylake", "Neston", "Ellesmere Port", "Heswall", "West Kirby"] },
+  }),
+  p4e("great-yarmouth", "Great Yarmouth", "town", "Norfolk", {
+    residential: ["Gorleston-on-Sea", "Bradwell", "Caister-on-Sea", "Southtown", "Cobholm"],
+    retail: ["the Market Gates Shopping Centre", "Great Yarmouth Market Place", "Gapton Hall Retail Park"],
+    business: ["Great Yarmouth town centre", "South Denes", "Beacon Park", "the outer harbour"],
+    industrial: ["South Denes", "Harfreys Industrial Estate", "Gapton Hall Industrial Estate", "Beacon Park"],
+    roads: ["A47", "A12", "A143", "A149"],
+    parking: "Great Yarmouth's seafront and town centre get very busy in summer, so allow extra time and add loading notes, while Gorleston and Bradwell usually have driveways.",
+    character: "Great Yarmouth is a Norfolk seaside town and port at the end of the A47, where the River Yare meets the sea.",
+    nearby: [["norwich", "A47"], ["ipswich", "A12"]],
+    nearbyTowns: { text: "Great Yarmouth serves the Norfolk Broads and the villages along the east Norfolk coast.", towns: ["Gorleston", "Caister-on-Sea", "Acle", "Hemsby", "Lowestoft"] },
+  }),
+  p4e("stockton-on-tees", "Stockton-on-Tees", "town", "County Durham", {
+    residential: ["Norton", "Ingleby Barwick", "Fairfield", "Hartburn", "Eaglescliffe", "Thornaby"],
+    retail: ["Wellington Square", "Teesside Park", "Stockton High Street"],
+    business: ["Stockton town centre", "Teesdale Business Park", "Preston Farm Business Park", "Durham Lane"],
+    industrial: ["Preston Farm Business Park", "Portrack", "Billingham"],
+    roads: ["A66", "A19", "A135", "A139"],
+    parking: "Stockton High Street is wide but busy on market days, while suburbs like Ingleby Barwick and Norton usually have driveways for loading.",
+    character: "Stockton-on-Tees is a Teesside market town on the River Tees, where the A66 and A19 meet.",
+    nearby: [["middlesbrough", "A66"], ["durham", "A177"], ["sunderland", "A19"], ["york", "A19"]],
+    nearbyTowns: { text: "Stockton sits at the heart of Teesside, with market towns and villages along the Tees valley.", towns: ["Billingham", "Yarm", "Thornaby", "Eaglescliffe", "Sedgefield"] },
+  }),
+  p4e("darlington", "Darlington", "town", "County Durham", {
+    residential: ["Cockerton", "Haughton-le-Skerne", "Hurworth", "Middleton St George", "Harrowgate Hill", "Mowden"],
+    retail: ["the Cornmill Shopping Centre", "High Row", "Darlington Market", "Morton Park"],
+    business: ["Darlington town centre", "Morton Palms", "the area around Darlington station", "Faverdale"],
+    industrial: ["Faverdale", "Morton Park", "Aycliffe Business Park"],
+    roads: ["A1(M)", "A66", "A167", "A68"],
+    parking: "Darlington's town centre has a ring road and pedestrian areas around High Row, while suburbs like Mowden and Hurworth usually have driveways.",
+    character: "Darlington is a County Durham market town on the A1(M) and the East Coast Main Line.",
+    nearby: [["middlesbrough", "A66"], ["durham", "A167"], ["york", "A1(M)"], ["leeds", "A1(M)"]],
+    nearbyTowns: { text: "Darlington serves south Durham and the edge of North Yorkshire.", towns: ["Newton Aycliffe", "Richmond", "Barnard Castle", "Hurworth", "Bishop Auckland"] },
+  }),
+  p4e("barnsley", "Barnsley", "town", "South Yorkshire", {
+    residential: ["Royston", "Darton", "Monk Bretton", "Hoyland", "Wombwell", "Worsbrough"],
+    retail: ["The Glass Works", "the Alhambra Shopping Centre", "Barnsley Market"],
+    business: ["Barnsley town centre", "Capitol Park", "Ashroyds Business Park", "Shortwood Business Park"],
+    industrial: ["Capitol Park", "Shortwood Business Park", "Ashroyds Business Park"],
+    roads: ["M1 junctions 36 and 37", "A61", "A628", "A635"],
+    parking: "Barnsley town centre has pedestrian streets around The Glass Works, and older terraced streets in the villages can be steep and narrow, so add access notes.",
+    character: "Barnsley is a South Yorkshire town just off the M1, between Sheffield and Wakefield.",
+    nearby: [["sheffield", "M1"], ["wakefield", "A61"], ["doncaster", "A635"], ["leeds", "M1"]],
+    nearbyTowns: { text: "Barnsley borough takes in former mining villages and Pennine towns to the west.", towns: ["Penistone", "Wombwell", "Hoyland", "Royston", "Cudworth"] },
+  }),
+  p4e("crewe", "Crewe", "town", "Cheshire", {
+    residential: ["Wistaston", "Shavington", "Willaston", "Leighton", "Haslington"],
+    retail: ["Grand Junction Retail Park", "Crewe Market Hall", "Earle Street"],
+    business: ["Crewe town centre", "Crewe Business Park", "the area around Crewe station", "Crewe Gates"],
+    industrial: ["Crewe Gates", "Basford West", "Crewe Business Park"],
+    roads: ["A500", "M6 junctions 16 and 17", "A530", "A534"],
+    parking: "Crewe town centre has short-stay parking and some pedestrian streets, while suburbs like Wistaston and Shavington usually have driveways for loading.",
+    character: "Crewe is a Cheshire railway town on the A500, between the M6 and Nantwich.",
+    nearby: [["stoke-on-trent", "A500"], ["chester", "A51"], ["warrington", "M6"]],
+    nearbyTowns: { text: "Crewe serves south Cheshire's market towns and villages.", towns: ["Nantwich", "Sandbach", "Alsager", "Middlewich", "Audlem"] },
+  }),
+  p4e("mansfield", "Mansfield", "town", "Nottinghamshire", {
+    residential: ["Mansfield Woodhouse", "Forest Town", "Rainworth", "Clipstone", "Ladybrook", "Pleasley"],
+    retail: ["the Four Seasons Shopping Centre", "St Peter's Retail Park", "Mansfield Market Place"],
+    business: ["Mansfield town centre", "Oakham Business Park", "Ransom Wood Business Park", "the area around Mansfield station"],
+    industrial: ["Crown Farm Industrial Park", "Oakham Business Park", "Ransom Wood Business Park"],
+    roads: ["A38", "A60", "A617", "M1 junctions 28 and 29"],
+    parking: "Mansfield town centre has pedestrian areas around the Market Place, while suburbs like Forest Town and Mansfield Woodhouse usually have driveways or side streets.",
+    character: "Mansfield is a Nottinghamshire market town on the edge of Sherwood Forest, close to the M1.",
+    nearby: [["nottingham", "A60"], ["derby", "A38"], ["sheffield", "M1"]],
+    nearbyTowns: { text: "Mansfield serves the Ashfield towns and the villages around Sherwood Forest.", towns: ["Sutton-in-Ashfield", "Kirkby-in-Ashfield", "Shirebrook", "Ollerton", "Warsop"] },
+  }),
+  p4e("derry-londonderry", "Derry/Londonderry", "city", "County Londonderry", {
+    residential: ["Waterside", "Culmore", "Shantallow", "Creggan", "Prehen", "Rosemount"],
+    retail: ["Foyleside Shopping Centre", "Quayside Shopping Centre", "Crescent Link Retail Park", "the Richmond Centre"],
+    business: ["Derry/Londonderry city centre", "Ebrington", "Waterside", "Pennyburn"],
+    industrial: ["Pennyburn Industrial Estate", "Maydown", "Campsie Industrial Estate", "Springtown Industrial Estate"],
+    roads: ["A6", "A2", "A5", "Foyle Bridge"],
+    parking: "The city centre inside and around the walls has steep, narrow streets and limited loading, while suburbs like Culmore and Prehen usually have driveways.",
+    character: `Derry/Londonderry is Northern Ireland's second city, on the River Foyle in the north-west, with the A6 running to Belfast. ${GB_FERRIES}`,
+    nearby: [["belfast", "A6 and M22"]],
+    nearbyTowns: { text: "Derry/Londonderry serves the north-west of Northern Ireland, from the Foyle valley to the north coast.", towns: ["Limavady", "Strabane", "Eglinton", "Coleraine", "Dungiven"] },
+  }),
+  p4e("lisburn", "Lisburn", "city", "County Antrim, Northern Ireland", {
+    residential: ["Lambeg", "Hilden", "Dunmurry", "Ballymacash", "Moira", "Hillsborough"],
+    retail: ["Bow Street Mall", "Sprucefield Shopping Centre", "Lisburn Square"],
+    business: ["Lisburn city centre", "Sprucefield", "Knockmore", "Blaris"],
+    industrial: ["Knockmore Industrial Estate", "Blaris Industrial Estate", "Altona Industrial Estate"],
+    roads: ["M1", "A1", "A3"],
+    parking: "Lisburn city centre has pedestrian streets around Bow Street, and Sprucefield gets busy at weekends, while suburbs like Lambeg and Hillsborough usually have driveways.",
+    character: `Lisburn is a city in County Antrim on the M1, just south-west of Belfast. ${GB_FERRIES}`,
+    nearby: [["belfast", "M1"], ["glasgow", "Belfast to Cairnryan ferry and A77"], ["liverpool", "Belfast to Birkenhead ferry"]],
+    nearbyTowns: { text: "Lisburn serves the towns and villages along the M1 and the Lagan valley.", towns: ["Moira", "Hillsborough", "Dromore", "Lurgan", "Dunmurry"] },
+  }),
+  p4e("newry", "Newry", "city", "County Down, Northern Ireland", {
+    residential: ["Derrybeg", "Bessbrook", "Camlough", "Warrenpoint", "Rostrevor", "Mayobridge"],
+    retail: ["The Quays Shopping Centre", "the Buttercrane Shopping Centre", "Hill Street"],
+    business: ["Newry city centre", "Greenbank Industrial Estate", "Carnbane Industrial Estate", "Warrenpoint Harbour"],
+    industrial: ["Greenbank Industrial Estate", "Carnbane Industrial Estate", "Warrenpoint Harbour"],
+    roads: ["A1", "A28", "A2", "A25"],
+    parking: "Newry city centre has busy shopping streets around Hill Street and the canal, while villages like Bessbrook and Warrenpoint usually have more space for loading.",
+    character: `Newry is a city on the A1 between Belfast and south Down and Armagh, close to Warrenpoint Harbour. ${GB_FERRIES}`,
+    nearby: [["belfast", "A1 and M1"]],
+    nearbyTowns: { text: "Newry serves south Down and south Armagh, from the Mourne coast to the Ring of Gullion.", towns: ["Warrenpoint", "Banbridge", "Kilkeel", "Armagh", "Rostrevor"] },
+  }),
+];
+
 export const LOCAL_PLACES = [
   {
     slug: "stafford", name: "Stafford", kind: "town", region: "Staffordshire", services: B1_SERVICES,
@@ -2520,7 +2816,15 @@ export const LOCAL_PLACES = [
   ...P4_EAST,
   ...P4_SOUTH,
   ...P4_NATIONS,
+  // SEO Expansion Batch 1
+  ...P4_EXPANSION_1,
 ];
+
+// SEO Expansion Batch 1: pallet pages for these logistics towns (appended at the end of each services list).
+const PALLET_PLACES = ["burton-upon-trent", "warrington", "doncaster", "reading", "gloucester", "wakefield", "peterborough", "northampton", "coventry", "leicester", "stoke-on-trent", "wolverhampton", "telford", "milton-keynes", "swindon"];
+LOCAL_PLACES.forEach((p) => {
+  if (PALLET_PLACES.includes(p.slug)) p.services = [...p.services, "pallet-delivery"];
+});
 
 export const LOCAL_PLACE_BY_SLUG = Object.fromEntries(LOCAL_PLACES.map((p) => [p.slug, p]));
 
@@ -2534,6 +2838,8 @@ const PLACE_LEADS = {
   "marketplace-collection": { facet: "retail", lead: (c, a) => `Found something on a marketplace in ${c.name}? Drivers can collect from sellers across the ${c.kind} and nearby, from shopping areas like ${list(a)} to private homes.` },
   "non-runner-car-transport": { facet: "roads", lead: (c, a) => `Got a car in ${c.name} that won't start or drive? Drivers with recovery vehicles and winches collect from driveways, garages and car parks, using routes like the ${list(a)}.` },
   "van-transport": { facet: "roads", lead: (c, a) => `Need a van moved in or out of ${c.name}? Drivers collect vans from dealers, auctions, businesses and homes, using routes like the ${list(a)}.` },
+  "parcel-delivery": { facet: "business", lead: (c, a) => `Send parcels and boxes across ${c.name}, from offices around ${list(a)} to homes nearby, booked ASAP or scheduled.` },
+  "pallet-delivery": { facet: "industrial", lead: (c, a) => `Pallet jobs in ${c.name} often run to and from areas like ${list(a)}, using tail-lift vans and lorries.` },
 };
 
 const placeOrCity = (slug) => LOCAL_PLACE_BY_SLUG[slug] || LOCAL_CITY_BY_SLUG[slug];
