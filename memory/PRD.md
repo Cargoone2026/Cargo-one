@@ -863,3 +863,6 @@ Each future phase must start from the locked baseline.
 
 ## 2026-12-10 Service SEO titles
 - serviceSeo supports seoTitle/seoDescription; set on 13 main services. Town pages unchanged. Not deployed.
+
+## 2026-12-11 Message approved drivers
+- Admin Drivers page button + modal; /api/admin/driver-announcements/{preview,send} + GET log; services/driver_announcements.py; email.send_driver_announcement; 12h cooldown, duplicate refused; test r93 (mocked). Not deployed.
