@@ -866,3 +866,6 @@ Each future phase must start from the locked baseline.
 
 ## 2026-12-11 Message approved drivers
 - Admin Drivers page button + modal; /api/admin/driver-announcements/{preview,send} + GET log; services/driver_announcements.py; email.send_driver_announcement; 12h cooldown, duplicate refused; test r93 (mocked). Not deployed.
+
+## 2026-12-11 Reject reason presets
+- RejectReasonModal.jsx (REJECT_PRESETS, CHANGES_PRESETS); DriverDetail uses modal instead of window.prompt; chips in Request changes. Not deployed.
