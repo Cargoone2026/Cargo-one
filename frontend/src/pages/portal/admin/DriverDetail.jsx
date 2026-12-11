@@ -14,6 +14,7 @@ import {
 import { AdminVehicleTags } from "@/components/ui-portal/AdminVehicleTags";
 import { api } from "@/lib/api";
 import { Button } from "@/components/ui-portal/Button";
+import { RejectReasonModal, PresetChips, CHANGES_PRESETS } from "@/components/ui-portal/RejectReasonModal";
 
 const DOC_TYPE_LABELS = {
   driving_licence: "Driving Licence",
@@ -109,9 +110,9 @@ export default function AdminDriverDetail() {
       setBusy(false);
     }
   };
-  const rejectDoc = async (docId) => {
-    // eslint-disable-next-line no-alert
-    const reasonText = window.prompt("Reject reason (≥5 chars):", "Photo unclear");
+  const [rejecting, setRejecting] = useState(null);
+  const closeReject = useCallback(() => setRejecting(null), []);
+  const rejectDoc = async (docId, reasonText) => {
     if (!reasonText || reasonText.trim().length < 5) return;
     setBusy(true);
     try {
@@ -119,6 +120,7 @@ export default function AdminDriverDetail() {
         method: "POST",
         body: { action: "reject", reason: reasonText.trim() },
       });
+      setRejecting(null);
       await load();
     } catch (e) {
       // eslint-disable-next-line no-alert
@@ -452,7 +454,7 @@ export default function AdminDriverDetail() {
                     {doc.status !== "rejected" && (
                       <button
                         type="button"
-                        onClick={() => rejectDoc(doc.id)}
+                        onClick={() => setRejecting(doc)}
                         disabled={busy}
                         data-testid={`reject-doc-${doc.doc_type}`}
                         className="inline-flex items-center gap-1 rounded-full bg-[#DC2626] px-3 py-1.5 text-[12px] font-bold text-white hover:bg-[#B91C1C] disabled:opacity-60"
@@ -538,6 +540,13 @@ export default function AdminDriverDetail() {
                   </div>
                 </div>
               )}
+              {modal.kind === "changes" && (
+                <PresetChips
+                  presets={CHANGES_PRESETS}
+                  testPrefix="changes-preset"
+                  onPick={(p) => setReason((r) => (r.trim() ? `${r.replace(/\s+$/, "")}\n${p}` : p))}
+                />
+              )}
               <label className="block">
                 <span className="mb-1 block text-[13px] font-semibold text-[#111111]">
                   Reason (≥10 characters)
@@ -565,6 +574,17 @@ export default function AdminDriverDetail() {
             </footer>
           </div>
         </div>
+      )}
+
+      {rejecting && (
+        <RejectReasonModal
+          key={rejecting.id}
+          docType={rejecting.doc_type}
+          docLabel={DOC_TYPE_LABELS[rejecting.doc_type] || rejecting.doc_type}
+          busy={busy}
+          onCancel={closeReject}
+          onSubmit={(text) => rejectDoc(rejecting.id, text)}
+        />
       )}
 
       {/* Doc preview */}
