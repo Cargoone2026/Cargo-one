@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Search, X as XIcon, Car, FileText, ChevronRight, Download } from "lucide-react";
 import { api } from "@/lib/api";
 import { VEHICLE_GROUPS, VEHICLE_LABEL } from "@/components/ui-portal/AdminVehicleTags";
+import { DriverAnnouncementButton } from "@/components/ui-portal/DriverAnnouncementModal";
 
 // Display-only stages computed by GET /admin/drivers/overview (driver status in the DB is unchanged).
 const STAGES = [
@@ -67,9 +68,12 @@ export default function AdminDrivers() {
           <h1 className="text-[30px] font-bold tracking-tight text-[#111111]">Drivers</h1>
           <p className="mt-1 text-[13px] text-[#6B7280]">{loading ? "Loading…" : `${filtered.length} shown · ${drivers.length} drivers in total`}</p>
         </div>
+        <div className="flex flex-wrap items-start justify-end gap-2">
+        <DriverAnnouncementButton />
         <button type="button" onClick={() => exportCsv(filtered)} disabled={!filtered.length} data-testid="admin-drivers-export-csv" className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#E5E7EB] px-3 py-1.5 text-[12px] font-semibold text-[#111111] hover:bg-[#F4F4F4] disabled:opacity-50">
           <Download className="h-3.5 w-3.5" /> Export CSV
         </button>
+        </div>
       </header>
 
       <div className="mx-4 mt-3 flex items-center gap-2 rounded-[12px] bg-[#F4F4F4] px-3 py-2 md:mx-8">

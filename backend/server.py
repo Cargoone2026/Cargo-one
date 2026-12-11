@@ -5852,6 +5852,52 @@ async def admin_drivers_overview(_: dict = Depends(require_role("admin"))):
     return out
 
 
+from pydantic import field_validator  # noqa: E402
+
+
+class DriverAnnouncementIn(BaseModel):
+    title: str
+    body: str
+    send_push: bool = True
+    send_email: bool = False
+
+    @field_validator("title", "body")
+    @classmethod
+    def _trim_required(cls, v: str, info):
+        from services.driver_announcements import TITLE_MAX, BODY_MAX
+        v = (v or "").strip()
+        limit = TITLE_MAX if info.field_name == "title" else BODY_MAX
+        if not v:
+            raise ValueError(f"{info.field_name} is required")
+        if len(v) > limit:
+            raise ValueError(f"{info.field_name} must be {limit} characters or fewer")
+        return v
+
+
+@api.post("/admin/driver-announcements/preview")
+async def admin_driver_announcement_preview(_payload: DriverAnnouncementIn, _: dict = Depends(require_role("admin"))):
+    from services import driver_announcements as _ann
+    return await _ann.preview(db)
+
+
+@api.post("/admin/driver-announcements/send")
+async def admin_driver_announcement_send(payload: DriverAnnouncementIn, admin: dict = Depends(require_role("admin"))):
+    from services import driver_announcements as _ann
+    from services.email import send_driver_announcement
+    try:
+        return await _ann.start_send(db, title=payload.title, body=payload.body, send_push=payload.send_push,
+                                     send_email=payload.send_email, admin_id=admin["id"],
+                                     push_fn=push_notification, email_fn=send_driver_announcement, spawn=_spawn)
+    except _ann.AnnouncementBlocked as e:
+        raise HTTPException(status_code=e.status, detail=e.message) from None
+
+
+@api.get("/admin/driver-announcements")
+async def admin_driver_announcements_list(_: dict = Depends(require_role("admin"))):
+    from services import driver_announcements as _ann
+    return await _ann.recent(db)
+
+
 class AdminVehicleTags(BaseModel):
     tags: list[str]
 

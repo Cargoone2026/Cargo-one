@@ -1960,3 +1960,29 @@ async def send_newsletter_issue_email(db, *, to: str, token: str, subject: str,
                                       preview_text: str, body: str, template: str = "newsletter_issue") -> dict[str, Any]:
     s, html, text = render_newsletter_issue(subject=subject, preview_text=preview_text, body=body, token=token)
     return await _send_newsletter_email(db, to=to, subject=s, html=html, text=text, template=template, token=token)
+
+
+# --------------------------------------------------------------------------
+# Admin announcement to approved drivers — one email per driver.
+# --------------------------------------------------------------------------
+def render_driver_announcement(*, name: str, title: str, body: str) -> tuple[str, str, str]:
+    import html as _html
+    sign = "" if body.rstrip().endswith("CargoOne Team") else "CargoOne Team"
+    body_html = f"""
+      <p style="margin:0 0 12px;font-size:20px;font-weight:700;letter-spacing:-0.3px;color:{_BRAND_PRIMARY};">{_html.escape(title)}</p>
+      <p style="margin:0 0 12px;font-size:14px;line-height:1.6;color:#374151;">Hi {_html.escape(name or 'there')},</p>
+      <p style="margin:0 0 16px;font-size:14px;line-height:1.6;color:#374151;white-space:pre-line;">{_html.escape(body)}</p>
+      {f'<p style="margin:0;font-size:14px;line-height:1.6;color:#374151;">{sign}</p>' if sign else ''}
+    """
+    text = f"Hi {name or 'there'},\n\n{body}\n\n{sign}".rstrip()
+    return title, _shell(title=_html.escape(title), preview=_html.escape(body[:90]), body_html=body_html), text
+
+
+async def send_driver_announcement(db, *, user: dict, title: str, body: str) -> dict:
+    to = user.get("email")
+    if not to:
+        return {"status": "skipped", "reason": "no_email"}
+    subject, html, text = render_driver_announcement(name=user.get("name") or "", title=title, body=body)
+    return await _send_and_log(db, to=to, subject=subject, html=html, text=text,
+                               template="driver_announcement", user_id=user.get("id"),
+                               reply_to="admin@cargoone.co.uk")
