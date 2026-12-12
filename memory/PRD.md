@@ -872,3 +872,6 @@ Each future phase must start from the locked baseline.
 
 ## 2026-12-11 SEO Expansion Batch 1
 - 8 EXTRA_SERVICE_PAGES, parcel-delivery added to B1/B3/P4 lists, pallet-delivery on 15 places (PALLET_PLACES), 15 new places (P4_EXPANSION_1 via p4e), PLACE_LEADS parcel/pallet. Sitemap 900 -> 1170. New URLs in memory/seo_batch1_new_urls.txt. Batch 2 list pending (see prompt). Not deployed.
+
+## 2026-12-12 /services specialist list
+- Services.jsx Specialist services list (EXTRA_SERVICE_PAGES, sorted); prerender /services All services list. Not deployed.
