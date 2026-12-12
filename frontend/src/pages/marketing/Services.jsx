@@ -11,7 +11,9 @@ import { CATEGORY_IMAGES, IMG } from "@/components/marketing/images";
 import { Section, SectionHeading } from "@/components/marketing/Section";
 import { SEO } from "@/components/marketing/SEO";
 import { useResponsive } from "@/hooks/useResponsive";
-import { SERVICE_PAGES } from "@/data/seo";
+
+const SPECIALIST = [...EXTRA_SERVICE_PAGES].sort((a, b) => a.name.localeCompare(b.name));
+import { SERVICE_PAGES, EXTRA_SERVICE_PAGES } from "@/data/seo";
 
 const SERVICES = [
   { icon: Home, title: "House Removals", body: "Full or part-house moves, studio to 5-bed. Choose the van size and how many helpers you need.", tag: "Studio to 5-bed", image: CATEGORY_IMAGES.house_moves },
@@ -117,6 +119,16 @@ export default function Services() {
         <SectionHeading eyebrow="BROWSE" title="Browse all services" />
         <ul className="grid grid-cols-2 gap-x-6 gap-y-2 md:grid-cols-4" data-testid="services-browse-all">
           {SERVICE_PAGES.map((s) => (
+            <li key={s.slug}>
+              <Link to={`/services/${s.slug}`} className="text-[14px] font-semibold text-[#D62828] hover:underline">
+                {s.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <h3 className="mt-8 mb-3 text-[16px] font-bold text-[#111111]" data-testid="services-specialist-heading">Specialist services</h3>
+        <ul className="grid grid-cols-2 gap-x-6 gap-y-2 md:grid-cols-4" data-testid="services-browse-specialist">
+          {SPECIALIST.map((s) => (
             <li key={s.slug}>
               <Link to={`/services/${s.slug}`} className="text-[14px] font-semibold text-[#D62828] hover:underline">
                 {s.name}

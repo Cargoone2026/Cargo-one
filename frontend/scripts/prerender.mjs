@@ -80,7 +80,10 @@ async function main() {
   const { IMG, CAT } = data;
   const svcImg = (s) => s.heroImage || CAT[s.image] || IMG.heroServices;
   const pages = [
-    ...data.MARKETING_ROUTES.map((r) => ({ ...r, image: IMG[r.img] })),
+    ...data.MARKETING_ROUTES.map((r) => ({
+      ...r, image: IMG[r.img],
+      ...(r.path === "/services" ? { lists: [["All services", data.ALL_SERVICE_PAGES.map((s) => [s.name, `/services/${s.slug}`])]] } : {}),
+    })),
     ...data.SERVICE_PAGES.map((s) => ({
       ...data.serviceSeo(s), image: svcImg(s), intro: s.intro, faqs: s.faqs, jsonLd: data.serviceJsonLd(s), detail: true,
       lists: [["What we move", s.moves], ["Vehicles used", s.vehicles]],
