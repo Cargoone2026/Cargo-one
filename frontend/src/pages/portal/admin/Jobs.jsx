@@ -4,6 +4,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { api } from "@/lib/api";
 import { StatusPill } from "@/components/ui-portal/StatusPill";
 import { JobExtras } from "@/components/ui-portal/JobExtras";
+import { AdminBidsList } from "@/components/ui-portal/AdminBidsList";
 import {
   STAGE_TABS, BOOKING_TYPES, ChipRow, JobMetaLine, SummaryLine, countBy, exportJobsCsv,
 } from "@/components/ui-portal/AdminJobsOrganiser";
@@ -440,24 +441,7 @@ function JobDetailModal({ jobId, onClose, onDeleted }) {
                 </div>
               ) : null}
 
-              {data.bids && data.bids.length > 0 ? (
-                <div>
-                  <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.5px] text-[#6B7280]">
-                    Bids ({data.bids.length})
-                  </p>
-                  <ul className="space-y-1">
-                    {data.bids.slice(0, 10).map((b) => (
-                      <li
-                        key={b.id}
-                        className="flex items-center justify-between rounded-[8px] bg-[#F9FAFB] px-3 py-2 text-[13px]"
-                      >
-                        <span className="truncate">{b.driver_name || b.driver_id?.slice(0, 8)}</span>
-                        <span className="font-semibold">£{b.amount}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
+              <AdminBidsList bids={data.bids} jobOpen={data.job?.status === "posted" && !data.job?.assigned_driver_id} />
 
               {data.booking ? (
                 <div className="rounded-[10px] border border-[#E5E7EB] p-3">

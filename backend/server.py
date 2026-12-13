@@ -2592,7 +2592,8 @@ async def driver_my_bids(user: dict = Depends(require_role("driver"))):
         else:
             b["job"] = None
             b["is_winning"] = False
-    return bids
+    from services.bid_lifecycle import for_driver
+    return [for_driver(b) for b in bids]
 
 
 @api.get("/jobs/{job_id}")
@@ -3604,6 +3605,12 @@ async def submit_bid(job_id: str, payload: BidCreate, user: dict = Depends(requi
         "created_at": now_iso(),
     }
     await db.bids.insert_one(bid)
+    # One live bid per driver per job: older live bids become "replaced".
+    from services.bid_lifecycle import LIVE_QUERY as _LIVE
+    await db.bids.update_many(
+        {"job_id": job_id, "driver_id": user["id"], "id": {"$ne": bid["id"]}, **_LIVE},
+        {"$set": {"status": "replaced", "replaced_at": now_iso(), "replaced_by_bid_id": bid["id"]}},
+    )
     await push_notification(
         job["customer_id"],
         "New bid received",
@@ -3634,6 +3641,9 @@ async def list_bids(job_id: str, user: dict = Depends(get_current_user)):
     if user["role"] == "customer" and job["customer_id"] != user["id"]:
         raise HTTPException(status_code=403, detail="Not your job")
     bids = await db.bids.find({"job_id": job_id}, {"_id": 0}).sort("amount", 1).to_list(200)
+    if user["role"] != "admin":
+        from services.bid_lifecycle import customer_visible
+        bids = customer_visible(bids)
     # Enrich with driver verified status
     driver_ids = list({b["driver_id"] for b in bids})
     drivers = await db.users.find(
@@ -3693,6 +3703,59 @@ async def accept_bid(bid_id: str, user: dict = Depends(require_role("customer"))
         {"job_id": job["id"]},
     )
     return {"ok": True}
+
+
+@api.get("/jobs/{job_id}/my-bid")
+async def driver_my_live_bid(job_id: str, user: dict = Depends(require_role("driver"))):
+    from services.bid_lifecycle import is_live
+    bids = await db.bids.find({"job_id": job_id, "driver_id": user["id"]}, {"_id": 0}).sort("created_at", -1).to_list(50)
+    live = next((b for b in bids if is_live(b)), None)
+    return {"bid": live}
+
+
+@api.post("/bids/{bid_id}/withdraw")
+async def driver_withdraw_bid(bid_id: str, user: dict = Depends(require_role("driver"))):
+    from services.bid_lifecycle import BOOKED_MSG, is_live, job_is_open
+    bid = await db.bids.find_one({"id": bid_id}, {"_id": 0})
+    if not bid or bid["driver_id"] != user["id"]:
+        raise HTTPException(status_code=404, detail="Bid not found")
+    job = await db.jobs.find_one({"id": bid["job_id"]}, {"_id": 0}) or {}
+    if not job_is_open(job) or bid.get("status") == "accepted":
+        raise HTTPException(status_code=400, detail=BOOKED_MSG)
+    if not is_live(bid):
+        raise HTTPException(status_code=409, detail="This bid is no longer active.")
+    now = now_iso()
+    await db.bids.update_one({"id": bid_id}, {"$set": {"status": "withdrawn", "withdrawn_at": now, "withdrawn_reason": "driver_withdrew"}})
+    return {"ok": True, "id": bid_id, "status": "withdrawn", "withdrawn_at": now}
+
+
+class AdminBidRemoveIn(BaseModel):
+    reason: str
+    note: Optional[str] = None
+
+
+@api.post("/admin/bids/{bid_id}/remove")
+async def admin_remove_bid(bid_id: str, payload: AdminBidRemoveIn, admin: dict = Depends(require_role("admin"))):
+    from services.bid_lifecycle import NOTE_MAX, REMOVE_REASONS, is_live, job_is_open
+    if payload.reason not in REMOVE_REASONS:
+        raise HTTPException(status_code=422, detail="Please choose a reason.")
+    note = (payload.note or "").strip()
+    if len(note) > NOTE_MAX:
+        raise HTTPException(status_code=422, detail=f"Note must be {NOTE_MAX} characters or fewer.")
+    if payload.reason == "Other" and not note:
+        raise HTTPException(status_code=422, detail="Please add a note when the reason is Other.")
+    bid = await db.bids.find_one({"id": bid_id}, {"_id": 0})
+    if not bid:
+        raise HTTPException(status_code=404, detail="Bid not found")
+    job = await db.jobs.find_one({"id": bid["job_id"]}, {"_id": 0}) or {}
+    if not job_is_open(job) or bid.get("status") == "accepted":
+        raise HTTPException(status_code=400, detail="This bid can't be removed because the job is already booked.")
+    if not is_live(bid):
+        raise HTTPException(status_code=409, detail="This bid is no longer active.")
+    fields = {"status": "removed_by_admin", "removed_at": now_iso(), "removed_by": admin["id"],
+              "remove_reason": payload.reason, "remove_note": note or None}
+    await db.bids.update_one({"id": bid_id}, {"$set": fields})
+    return {**bid, **fields, "display_status": "removed_by_admin"}
 
 
 # ---------------------------------------------------------------------------
@@ -6024,8 +6087,9 @@ async def admin_jobs_overview(include_deleted: bool = False, _: dict = Depends(r
     jobs = await db.jobs.find({} if include_deleted else {"deleted_at": None},
                               {"_id": 0, **{f: 1 for f in fields}}).sort("created_at", -1).to_list(10000)
     bids = {r["_id"]: r["n"] async for r in db.bids.aggregate([
-        {"$match": {"status": {"$in": ["pending", "accepted"]}}},
-        {"$group": {"_id": "$job_id", "n": {"$sum": 1}}},
+        {"$match": {"$or": [{"status": {"$in": ["pending", "accepted"]}}, {"status": {"$exists": False}}]}},
+        {"$group": {"_id": {"job": "$job_id", "driver": "$driver_id"}}},
+        {"$group": {"_id": "$_id.job", "n": {"$sum": 1}}},
     ])}
     bookings = {r["_id"]: r async for r in db.bookings.aggregate([
         {"$sort": {"created_at": -1}},
@@ -6151,6 +6215,9 @@ async def admin_job_detail(job_id: str,
     bids = await db.bids.find(
         {"job_id": job_id}, {"_id": 0}
     ).sort("created_at", -1).to_list(50)
+    from services.bid_lifecycle import display_status as _bid_display
+    for _b in bids:
+        _b["display_status"] = _bid_display(_b)
     booking = await db.bookings.find_one({"job_id": job_id}, {"_id": 0})
     return {
         "job": job,
@@ -7203,7 +7270,8 @@ async def driver_release_job(job_id: str, user: dict = Depends(require_role("dri
         )
         if eligible:
             await db.bids.update_many(
-                {"job_id": job_id, "driver_id": {"$in": eligible}, "status": "rejected"},
+                {"job_id": job_id, "driver_id": {"$in": eligible}, "status": "rejected",
+                 "removed_at": {"$exists": False}, "replaced_at": {"$exists": False}, "withdrawn_reason": {"$ne": "driver_withdrew"}},
                 {"$set": {"status": "pending"}},
             )
     try:

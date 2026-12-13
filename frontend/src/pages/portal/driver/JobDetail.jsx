@@ -10,6 +10,7 @@ import { RouteMap } from "@/components/ui-portal/RouteMap";
 import { JobExtras } from "@/components/ui-portal/JobExtras";
 import { AcceptanceInfo } from "@/components/ui-portal/AcceptanceInfo";
 import { PhotoGallery } from "@/components/ui-portal/PhotoUpload";
+import { ConfirmModal } from "@/components/ui-portal/ConfirmModal";
 
 export default function DriverJobDetail() {
   const { id } = useParams();
@@ -23,16 +24,19 @@ export default function DriverJobDetail() {
   const [submitting, setSubmitting] = useState(false);
   const [err, setErr] = useState(null);
   const [fee, setFee] = useState(null);
+  const [myBid, setMyBid] = useState(null);
+  const [confirm, setConfirm] = useState(null);
 
   const load = useCallback(async () => {
     if (!id) return;
     setLoading(true);
     try {
       setJob(await api(`/jobs/${id}`));
+      if (user?.role === "driver") setMyBid((await api(`/jobs/${id}/my-bid`).catch(() => null))?.bid || null);
     } finally {
       setLoading(false);
     }
-  }, [id]);
+  }, [id, user?.role]);
 
   useEffect(() => {
     load();
@@ -86,9 +90,25 @@ export default function DriverJobDetail() {
     }
   };
 
+  const withdrawBid = async () => {
+    setErr(null);
+    setSubmitting(true);
+    try {
+      await api(`/bids/${myBid.id}/withdraw`, { method: "POST" });
+      setConfirm(null);
+      await load();
+    } catch (e) {
+      setConfirm(null);
+      setErr(e?.message || "Could not withdraw bid");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   const submitBid = async () => {
     setErr(null);
     if (!bidAmount) return;
+    setConfirm(null);
     setSubmitting(true);
     try {
       await api(`/jobs/${id}/bids`, {
@@ -238,6 +258,19 @@ export default function DriverJobDetail() {
             className="space-y-3 rounded-[12px] border border-[#E5E7EB] p-4"
             data-testid="bid-box"
           >
+            {myBid ? (
+              <div className="flex items-center justify-between gap-2 rounded-[10px] bg-[#F9FAFB] p-3" data-testid="driver-current-bid">
+                <p className="text-[14px] font-semibold text-[#111111]">Your bid: £{Number(myBid.amount).toFixed(2)}</p>
+                <button
+                  type="button"
+                  onClick={() => setConfirm("withdraw")}
+                  data-testid="driver-withdraw-bid"
+                  className="text-[13px] font-semibold text-[#DC2626] hover:underline"
+                >
+                  Withdraw bid
+                </button>
+              </div>
+            ) : null}
             <div>
               <h3 className="text-[18px] font-bold text-[#111111]">Enter Your Bid</h3>
               <p className="mt-1 text-[13px] leading-relaxed text-[#6B7280]">
@@ -288,13 +321,35 @@ export default function DriverJobDetail() {
               </p>
             ) : null}
             <Button
-              title="Place Bid"
+              title={myBid ? "Update your bid" : "Place Bid"}
               loading={submitting}
-              onClick={submitBid}
+              onClick={myBid ? () => bidAmount && setConfirm("replace") : submitBid}
               testID="driver-bid-submit"
             />
           </div>
         )}
+        {confirm === "replace" && myBid ? (
+          <ConfirmModal
+            testId="driver-replace-bid-modal"
+            body={`This replaces your current bid of £${Number(myBid.amount).toFixed(2)}.`}
+            confirmLabel="Replace bid"
+            cancelLabel="Cancel"
+            busy={submitting}
+            onConfirm={submitBid}
+            onCancel={() => setConfirm(null)}
+          />
+        ) : null}
+        {confirm === "withdraw" && myBid ? (
+          <ConfirmModal
+            testId="driver-withdraw-bid-modal"
+            body="Withdraw this bid? The customer will no longer see it."
+            confirmLabel="Withdraw"
+            cancelLabel="Keep bid"
+            busy={submitting}
+            onConfirm={withdrawBid}
+            onCancel={() => setConfirm(null)}
+          />
+        ) : null}
 
         {job.status === "accepted" && user?.id && job.assigned_driver_id === user.id && (
           <div className="space-y-3" data-testid="driver-awaiting-deposit-box">

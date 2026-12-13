@@ -62,12 +62,15 @@ export default function DriverMyJobs() {
         title: bd.job?.title || "Job",
         pickup_town: bd.job?.pickup_town,
         dropoff_town: bd.job?.dropoff_town,
-        status: bd.status === "withdrawn" ? "cancelled" : bd.job?.status || "posted",
+        status: bd.status === "withdrawn" && bd.withdrawn_reason !== "driver_withdrew" ? "cancelled" : bd.job?.status || "posted",
         earning: Number(bd.amount || 0),
         // Deep-link to the job so the driver can re-open their bid.
         link: `/driver/job/${bd.job_id}`,
         awaiting_deposit: false,
-        bid_status: bd.status,           // "pending" | "accepted" | "rejected"
+        bid_status: bd.display_status || bd.status, // "pending" | "accepted" | "rejected" | "replaced" | "withdrawn" | "removed_by_admin"
+        withdrawn_reason: bd.withdrawn_reason,
+        remove_reason: bd.remove_reason,
+        placed_at: bd.created_at || "",
         is_winning: bd.is_winning,
         message: bd.message || "",
         ts: bd.created_at || "",
@@ -84,7 +87,7 @@ export default function DriverMyJobs() {
         ...bookingCards,
         ...acceptedCards.filter((c) => !bookingJobIds.has(c.id)),
         ...bidCards.filter(
-          (c) => !bookingJobIds.has(c.job_id) && !acceptedJobIds.has(c.job_id),
+          (c) => c.bid_status !== "accepted" || (!bookingJobIds.has(c.job_id) && !acceptedJobIds.has(c.job_id)),
         ),
       ];
       merged.sort((a, b) => (b.ts || "").localeCompare(a.ts || ""));
@@ -158,7 +161,7 @@ export default function DriverMyJobs() {
                     <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-semibold ${
                       c.bid_status === "accepted"
                         ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200"
-                        : c.bid_status === "rejected" || c.bid_status === "withdrawn"
+                        : ["rejected", "withdrawn", "replaced", "removed_by_admin"].includes(c.bid_status)
                         ? "bg-neutral-100 text-neutral-600 ring-1 ring-neutral-200"
                         : "bg-amber-50 text-amber-800 ring-1 ring-amber-200"
                     }`}>
@@ -167,9 +170,18 @@ export default function DriverMyJobs() {
                         : c.bid_status === "rejected"
                         ? "Bid not chosen"
                         : c.bid_status === "withdrawn"
-                        ? "Withdrawn by you"
-                        : "Bid pending"}
+                        ? c.withdrawn_reason === "driver_withdrew" ? "Withdrawn" : "Withdrawn by you"
+                        : c.bid_status === "replaced"
+                        ? "Replaced"
+                        : c.bid_status === "removed_by_admin"
+                        ? `Removed${c.remove_reason ? ` · ${c.remove_reason}` : ""}`
+                        : "Active"}
                     </span>
+                    {c.placed_at ? (
+                      <span className="text-[11px] text-neutral-500" data-testid={`driver-bid-placed-${c.id}`}>
+                        Placed {new Date(c.placed_at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
+                      </span>
+                    ) : null}
                     {c.status === "accepted" && !c.is_winning ? (
                       <span className="text-[11px] text-neutral-500">
                         Job assigned to another driver

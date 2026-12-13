@@ -43,6 +43,7 @@ export default function JobDetailScreen() {
   const [bidAmount, setBidAmount] = useState("");
   const [bidMessage, setBidMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [myBid, setMyBid] = useState<any>(null);
   const { user } = useAuth();
 
   const load = useCallback(async () => {
@@ -50,6 +51,7 @@ export default function JobDetailScreen() {
     try {
       const j = await DriverAPI.jobDetail(jobId);
       setJob(j || null);
+      setMyBid(await DriverAPI.myLiveBid(jobId));
     } catch (e: any) {
       setError(e?.message || "Couldn't load this job.");
     }
@@ -102,11 +104,40 @@ export default function JobDetailScreen() {
     );
   }, [job, nav]);
 
-  const onSubmitBid = useCallback(async () => {
+  const onWithdrawBid = useCallback(() => {
+    if (!myBid) return;
+    Alert.alert("Withdraw this bid?", "The customer will no longer see it.", [
+      { text: "Keep bid", style: "cancel" },
+      {
+        text: "Withdraw",
+        style: "destructive",
+        onPress: async () => {
+          setSubmitting(true);
+          try {
+            await DriverAPI.withdrawBid(myBid.id);
+            await load();
+          } catch (e: any) {
+            Alert.alert("Couldn't withdraw", e?.message || "Please try again shortly.");
+          } finally {
+            setSubmitting(false);
+          }
+        },
+      },
+    ]);
+  }, [myBid, load]);
+
+  const onSubmitBid = useCallback(async (confirmed?: boolean) => {
     if (!job) return;
     const amount = Number(bidAmount);
     if (!Number.isFinite(amount) || amount <= 0) {
       Alert.alert("Enter a valid bid", "Your bid must be a positive amount in £.");
+      return;
+    }
+    if (myBid && !confirmed) {
+      Alert.alert("Update your bid", `This replaces your current bid of £${Number(myBid.amount).toFixed(2)}.`, [
+        { text: "Cancel", style: "cancel" },
+        { text: "Replace bid", onPress: () => onSubmitBid(true) },
+      ]);
       return;
     }
     setSubmitting(true);
@@ -122,7 +153,7 @@ export default function JobDetailScreen() {
     } finally {
       setSubmitting(false);
     }
-  }, [job, bidAmount, bidMessage, nav]);
+  }, [job, bidAmount, bidMessage, nav, myBid]);
 
   // Phase 9: scroll bid section into view when the amount input focuses
   // so the iOS numeric keyboard never covers it. These hooks must run on
@@ -362,8 +393,17 @@ export default function JobDetailScreen() {
                 testID="driver-job-detail-accept"
               />
             ) : (
+              <>
+              {myBid ? (
+                <Card testID="driver-current-bid">
+                  <Text style={typography.strong}>Your bid: £{Number(myBid.amount).toFixed(2)}</Text>
+                  {job.status === "posted" ? (
+                    <SecondaryButton title="Withdraw bid" onPress={onWithdrawBid} loading={submitting} testID="driver-withdraw-bid" style={{ marginTop: space[2] }} />
+                  ) : null}
+                </Card>
+              ) : null}
               <PrimaryButton
-                title="Place a bid"
+                title={myBid ? "Update your bid" : "Place a bid"}
                 onPress={() => {
                   const starter =
                     (job as any).suggested_price != null ? String((job as any).suggested_price) :
@@ -373,6 +413,7 @@ export default function JobDetailScreen() {
                 }}
                 testID="driver-job-detail-bid"
               />
+              </>
             )}
             <SecondaryButton
               title="Not now"
@@ -420,7 +461,7 @@ export default function JobDetailScreen() {
               />
               <PrimaryButton
                 title="Submit bid"
-                onPress={onSubmitBid}
+                onPress={() => onSubmitBid()}
                 loading={submitting}
                 testID="driver-bid-submit"
                 style={{ flex: 1 }}

@@ -42,6 +42,9 @@ type Card = {
   bid_status?: "pending" | "accepted" | "rejected" | string;
   is_winning?: boolean;
   awaiting_deposit?: boolean;
+  bid_note?: string;
+  bid_withdrawn_self?: boolean;
+  placed_at?: string;
   ts: string;
 };
 
@@ -115,8 +118,11 @@ export default function MyJobsScreen() {
       status: bd.job?.status || "posted",
       earning: Number(bd.amount || 0),
       priceLabel: "Your bid",
-      terminal: isTerminal(bd.job) || bd.status === "withdrawn" || bd.status === "rejected",
-      bid_status: bd.status,
+      terminal: isTerminal(bd.job) || ["withdrawn", "rejected", "replaced", "removed_by_admin"].includes(bd.display_status || bd.status),
+      bid_status: bd.display_status || bd.status,
+      bid_note: (bd.display_status === "removed_by_admin" && bd.remove_reason) || "",
+      bid_withdrawn_self: bd.withdrawn_reason === "driver_withdrew",
+      placed_at: bd.created_at || "",
       is_winning: bd.is_winning,
       ts: bd.created_at || "",
     }));
@@ -127,7 +133,7 @@ export default function MyJobsScreen() {
       ...bookingCards,
       ...acceptedCards.filter((c) => !bookingJobIds.has(c.id)),
       ...bidCards.filter(
-        (c) => !bookingJobIds.has(c.jobId!) && !acceptedJobIds.has(c.jobId!),
+        (c) => c.bid_status !== "accepted" || (!bookingJobIds.has(c.jobId!) && !acceptedJobIds.has(c.jobId!)),
       ),
     ];
     merged.sort((a, b) => (b.ts || "").localeCompare(a.ts || ""));
@@ -231,7 +237,15 @@ export default function MyJobsScreen() {
                     </View>
                   ) : c.kind === "bid" ? (
                     <View style={{ flexDirection: "row", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-                      <BidPill status={c.bid_status} />
+                      <BidPill status={c.bid_status} selfWithdrawn={c.bid_withdrawn_self} />
+                      {c.bid_note ? (
+                        <Text style={{ fontSize: 11, color: colors.inkMuted }}>{c.bid_note}</Text>
+                      ) : null}
+                      {c.placed_at ? (
+                        <Text style={{ fontSize: 11, color: colors.inkMuted }}>
+                          Placed {new Date(c.placed_at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
+                        </Text>
+                      ) : null}
                       {c.status === "accepted" && !c.is_winning ? (
                         <Text style={{ fontSize: 11, color: colors.inkMuted }}>
                           Job assigned to another driver
@@ -249,13 +263,15 @@ export default function MyJobsScreen() {
   );
 }
 
-function BidPill({ status }: { status?: string }) {
+function BidPill({ status, selfWithdrawn }: { status?: string; selfWithdrawn?: boolean }) {
   const map: Record<string, { bg: string; fg: string; label: string }> = {
     accepted: { bg: "#DCFCE7", fg: "#166534", label: "Bid accepted" },
     rejected: { bg: "#F4F4F4", fg: "#6B7280", label: "Bid not chosen" },
-    withdrawn: { bg: "#F4F4F4", fg: "#6B7280", label: "Withdrawn by you" },
+    withdrawn: { bg: "#F4F4F4", fg: "#6B7280", label: selfWithdrawn ? "Withdrawn" : "Withdrawn by you" },
+    replaced: { bg: "#F4F4F4", fg: "#6B7280", label: "Replaced" },
+    removed_by_admin: { bg: "#F4F4F4", fg: "#6B7280", label: "Removed" },
   };
-  const s = status && map[status] ? map[status] : { bg: colors.warningBg, fg: colors.warningInk, label: "Bid pending" };
+  const s = status && map[status] ? map[status] : { bg: colors.warningBg, fg: colors.warningInk, label: "Active" };
   return (
     <View style={{
       paddingHorizontal: 10, paddingVertical: 3, borderRadius: 999,

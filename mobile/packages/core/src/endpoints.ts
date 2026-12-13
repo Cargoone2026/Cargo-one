@@ -225,6 +225,9 @@ export interface DriverBid {
   amount: number;
   message?: string;
   status?: "pending" | "accepted" | "rejected" | string;
+  display_status?: "pending" | "accepted" | "rejected" | "replaced" | "withdrawn" | "removed_by_admin" | string;
+  withdrawn_reason?: string;
+  remove_reason?: string;
   is_winning?: boolean;
   created_at?: string;
   job?: Partial<Job>;
@@ -372,6 +375,10 @@ export const DriverAPI = {
   acceptedJobs: () =>
     api<Job[]>("/driver/accepted-jobs").catch(() => [] as Job[]),
   myBids: () => api<DriverBid[]>("/driver/my-bids").catch(() => [] as DriverBid[]),
+  // Bid lifecycle: this driver's live bid on a job, and self-withdraw.
+  myLiveBid: (jobId: string) =>
+    api<{ bid: DriverBid | null }>(`/jobs/${jobId}/my-bid`).then((r) => r?.bid || null).catch(() => null),
+  withdrawBid: (bidId: string) => api<{ ok: boolean }>(`/bids/${bidId}/withdraw`, { method: "POST" }),
   bookingDetail: (bookingId: string) => api<Booking>(`/bookings/${bookingId}`),
 
   // ── Dashboard + Earnings (driven from /driver/dashboard) ───────────
