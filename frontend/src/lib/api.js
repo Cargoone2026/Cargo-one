@@ -75,3 +75,19 @@ export async function api(path, opts = {}) {
   }
   return payload;
 }
+
+// 2a — multipart upload (job photos). Same cookie + CSRF transport as api().
+export async function apiUpload(path, file) {
+  const fd = new FormData();
+  fd.append("file", file);
+  const csrf = readCsrfToken();
+  const res = await fetch(`${API_BASE}${path}`, {
+    method: "POST",
+    credentials: "include",
+    headers: csrf ? { "X-CSRF-Token": csrf } : {},
+    body: fd,
+  });
+  const data = await res.json().catch(() => null);
+  if (!res.ok) throw new Error((data && typeof data.detail === "string" && data.detail) || "Upload failed");
+  return data;
+}

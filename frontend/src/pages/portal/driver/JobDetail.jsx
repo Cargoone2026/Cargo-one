@@ -11,6 +11,8 @@ import { JobExtras } from "@/components/ui-portal/JobExtras";
 import { AcceptanceInfo } from "@/components/ui-portal/AcceptanceInfo";
 import { PhotoGallery } from "@/components/ui-portal/PhotoUpload";
 import { ConfirmModal } from "@/components/ui-portal/ConfirmModal";
+import { JobPhotoGallery } from "@/components/ui-portal/JobPhotos";
+import { JobInfoChips } from "@/components/ui-portal/EditJobModal";
 
 export default function DriverJobDetail() {
   const { id } = useParams();
@@ -26,6 +28,7 @@ export default function DriverJobDetail() {
   const [fee, setFee] = useState(null);
   const [myBid, setMyBid] = useState(null);
   const [confirm, setConfirm] = useState(null);
+  const [match, setMatch] = useState(null);
 
   const load = useCallback(async () => {
     if (!id) return;
@@ -33,6 +36,7 @@ export default function DriverJobDetail() {
     try {
       setJob(await api(`/jobs/${id}`));
       if (user?.role === "driver") setMyBid((await api(`/jobs/${id}/my-bid`).catch(() => null))?.bid || null);
+      if (user?.role === "driver") setMatch(await api(`/jobs/${id}/vehicle-match`).catch(() => null));
     } finally {
       setLoading(false);
     }
@@ -210,6 +214,8 @@ export default function DriverJobDetail() {
         <AcceptanceInfo job={job} testIdPrefix="driver-jobdetail-accept" />
 
         <JobExtras job={job} />
+        <JobInfoChips job={job} />
+        <JobPhotoGallery jobId={job.id} testId="driver-job-stored-photos" />
 
         {Array.isArray(job.photos) && job.photos.length > 0 && (
           <div className="rounded-[12px] border border-[#E5E7EB] p-4">
@@ -253,14 +259,23 @@ export default function DriverJobDetail() {
           </div>
         )}
 
-        {!pendingApproval && job.status === "posted" && bidding && (
+        {!pendingApproval && job.status === "posted" && match && !match.allowed ? (
+          <p className="rounded-[12px] bg-[#FEF2F2] p-4 text-[14px] font-semibold text-[#991B1B]" data-testid="driver-vehicle-mismatch">{match.message}</p>
+        ) : null}
+        {!pendingApproval && job.status === "posted" && bidding && match?.warning ? (
+          <p className="rounded-[12px] bg-[#FEF3C7] p-3 text-[13px] font-semibold text-[#92400E]" data-testid="driver-vehicle-warning">{match.warning}</p>
+        ) : null}
+        {!pendingApproval && job.status === "posted" && bidding && (!match || match.allowed) && (
           <div
             className="space-y-3 rounded-[12px] border border-[#E5E7EB] p-4"
             data-testid="bid-box"
           >
             {myBid ? (
               <div className="flex items-center justify-between gap-2 rounded-[10px] bg-[#F9FAFB] p-3" data-testid="driver-current-bid">
-                <p className="text-[14px] font-semibold text-[#111111]">Your bid: £{Number(myBid.amount).toFixed(2)}</p>
+                <p className="text-[14px] font-semibold text-[#111111]">
+                  Your bid: £{Number(myBid.amount).toFixed(2)}
+                  {myBid.job_changed_after_bid ? <span className="ml-2 text-[12px] font-semibold text-[#92400E]" data-testid="driver-bid-job-changed">Job details changed after this bid</span> : null}
+                </p>
                 <button
                   type="button"
                   onClick={() => setConfirm("withdraw")}

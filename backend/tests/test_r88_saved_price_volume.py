@@ -58,7 +58,8 @@ def test_helper_order():
 def test_boat_saved_price_matches_quote(session):
     r = post(session, BOAT)
     assert r.status_code == 200, r.text
-    assert r.json()["suggested_price"] == quote(session, "boats", 6400, BOAT["volume_m3"])
+    # 2a: Bid Jobs over 3,500 kg are specialist — no suggested price, pricing engine not called.
+    assert r.json()["suggested_price"] is None and r.json()["specialist"]["vehicle_label"]
 
 
 def test_furniture_dimensions_only_uses_volume(session):
@@ -76,8 +77,9 @@ def test_no_sizes_price_unchanged(session):
 
 def test_non_heavy_over_100m3_refused(session):
     r = post(session, dict(category="furniture", weight_kg=500, dimensions_l_m=6, dimensions_w_m=5, dimensions_h_m=4, volume_m3=120))
-    assert r.status_code == 422
-    assert r.json()["detail"]["code"] == "volume_too_large"
+    # 2a: beyond the engine's range a Bid Job is saved as specialist with no price (was 422).
+    assert r.status_code == 200, r.text
+    assert r.json()["suggested_price"] is None and r.json()["specialist"]  # 5 m wide → wide-load specialist
 
 
 def test_legacy_length_payload_still_accepted(session):

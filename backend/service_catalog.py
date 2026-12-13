@@ -37,6 +37,10 @@ VEHICLE_SEED = [
     {"key": "articulated_hgv",      "name": "Articulated HGV",      "icon": "train",           "max_weight_kg": 26000, "max_volume_m3": 90.0, "features": ["heavy_freight"],     "description": "44T artic — full loads and long-distance freight."},
     {"key": "hiab_crane",           "name": "Hiab Crane Vehicle",   "icon": "hammer",          "max_weight_kg": 10000, "max_volume_m3": 30.0, "features": ["crane", "machinery"], "description": "Truck-mounted crane for machinery, plant, containers."},
     {"key": "refrigerated",         "name": "Refrigerated Vehicle", "icon": "snow",            "max_weight_kg": 3000,  "max_volume_m3": 20.0, "features": ["refrigerated"],      "description": "Temperature-controlled — food, pharma, fresh produce."},
+    # 2a — specialist-only vehicles (Bid Jobs only, never priced or auto-recommended)
+    {"key": "low_loader",           "name": "Low Loader",           "icon": "construct",       "max_weight_kg": 44000, "max_volume_m3": None, "features": ["heavy_freight", "specialist"], "description": "Low-deck trailer for plant, machinery and tall or wide loads."},
+    {"key": "boat_transporter",     "name": "Boat Transporter",     "icon": "boat",            "max_weight_kg": 30000, "max_volume_m3": None, "features": ["specialist"],      "description": "Boat trailer or transporter for boats, yachts and wide-beam vessels."},
+    {"key": "horsebox",             "name": "Horsebox",             "icon": "paw",             "max_weight_kg": 7500,  "max_volume_m3": None, "features": ["specialist"],      "description": "Horsebox or livestock transporter."},
     {"key": "other",                "name": "Other",                "icon": "help-circle",     "max_weight_kg": 0,     "max_volume_m3": None, "features": ["other"],             "description": "Something else — the driver will confirm requirements."},
 ]
 

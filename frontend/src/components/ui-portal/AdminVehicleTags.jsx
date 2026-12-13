@@ -13,6 +13,14 @@ export const VEHICLE_GROUPS = [
   { key: "hgv", label: "HGV" },
   { key: "motorbike", label: "Motorbike" },
   { key: "other", label: "Other" },
+  { key: "low_loader", label: "Low loader" },
+  { key: "hiab", label: "HIAB / crane lorry" },
+  { key: "boat_transporter", label: "Boat transporter" },
+  { key: "horsebox", label: "Horsebox" },
+  { key: "refrigerated_van", label: "Refrigerated van" },
+  { key: "flatbed", label: "Flatbed" },
+  { key: "heavy_recovery", label: "Heavy recovery" },
+  { key: "caravan_towing", label: "Caravan / trailer towing" },
 ];
 export const VEHICLE_LABEL = Object.fromEntries(VEHICLE_GROUPS.map((g) => [g.key, g.label]));
 

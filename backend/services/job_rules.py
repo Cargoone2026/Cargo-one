@@ -1,0 +1,133 @@
+"""Job rules: contact-detail guard, large-load limits, specialist detection, vehicle match."""
+from __future__ import annotations
+
+import re
+from typing import Optional
+
+CONTACT_MSG = "Contact details can't be shared before booking."
+_F = re.IGNORECASE
+_CONTACT_PATTERNS = [
+    re.compile(r"(?:\+?\d[\s\-().]*){10,}"),  # phone numbers, spaced or not
+    re.compile(r"\b07\d{3}\s?\d{3}\s?\d{3}\b"),
+    re.compile(r"\b[\w.+\-]+@[\w\-]+\.[\w.\-]+\b"),
+    re.compile(r"\b[\w.+\-]+\s*(?:\(at\)|\[at\]|\bat\b)\s*[\w\-]+\s*(?:\(dot\)|\[dot\]|\bdot\b|\.)\s*(?:com|co|uk|net|org|io)\b", _F),
+    re.compile(r"\b(?:gmail|hotmail|yahoo|outlook|icloud|aol|live)\s*(?:\.|\bdot\b)\s*(?:com|co|uk)\b", _F),
+    re.compile(r"(?:https?://|www\.)\S+", _F),
+    re.compile(r"\b[\w\-]{2,}\.(?:com|co\.uk|org\.uk|uk|net|org|io|me|biz)\b", _F),
+    re.compile(r"(?:^|\s)@[A-Za-z0-9_.]{3,}"),
+    re.compile(r"\b(?:whats\s?app|instagram|insta|facebook|snapchat|telegram|tiktok)\b", _F),
+]
+
+
+def contains_contact_details(text: Optional[str]) -> bool:
+    """Reusable check (job notes/title/description today; chat can upgrade it later)."""
+    t = text or ""
+    return any(p.search(t) for p in _CONTACT_PATTERNS)
+
+
+# Input limits for posting and editing.
+MAX_WEIGHT_KG = 44000
+MAX_LENGTH_M = 25
+MAX_WIDTH_M = 5
+MAX_HEIGHT_M = 5
+NOTES_MAX = 1000
+
+
+def limits_error(data: dict) -> Optional[str]:
+    checks = [("weight_kg", MAX_WEIGHT_KG, "Weight", "kg"), ("dimensions_l_m", MAX_LENGTH_M, "Length", "m"),
+              ("dimensions_w_m", MAX_WIDTH_M, "Width", "m"), ("dimensions_h_m", MAX_HEIGHT_M, "Height", "m")]
+    for key, cap, label, unit in checks:
+        v = data.get(key)
+        if v is not None and (v < 0 or v > cap):
+            return f"{label} must be between 0 and {cap:,} {unit}."
+    return None
+
+
+# Vehicle types that only exist for specialist jobs (no pricing, Bid Jobs only).
+SPECIALIST_ONLY_VEHICLES = {"low_loader", "boat_transporter", "horsebox"}
+VEHICLE_LABELS = {
+    "low_loader": "Low loader", "boat_transporter": "Boat transporter", "horsebox": "Horsebox",
+    "hiab_crane": "HIAB / crane lorry", "7_5_tonne": "7.5t lorry", "18_tonne": "HGV", "articulated_hgv": "HGV",
+    "refrigerated": "Refrigerated van", "flatbed_truck": "Flatbed",
+}
+# Admin driver tags that can carry each job vehicle.
+VEHICLE_TAGS = {
+    "low_loader": {"low_loader"}, "boat_transporter": {"boat_transporter", "low_loader"}, "horsebox": {"horsebox"},
+    "hiab_crane": {"hiab"}, "7_5_tonne": {"7_5t", "hgv"}, "18_tonne": {"hgv"}, "articulated_hgv": {"hgv"},
+    "refrigerated": {"refrigerated_van"}, "flatbed_truck": {"flatbed", "low_loader", "hgv"},
+}
+HEAVY_TAGS = {"7_5t", "hgv", "low_loader", "hiab", "flatbed", "heavy_recovery", "boat_transporter"}
+WIDE_TAGS = {"low_loader", "boat_transporter", "heavy_recovery"}
+
+
+def specialist_info(data: dict) -> Optional[dict]:
+    """None for ordinary jobs; otherwise what the job needs."""
+    vk = data.get("vehicle_required")
+    w = data.get("weight_kg") or 0
+    width = data.get("dimensions_w_m") or 0
+    wide = width > 2.55
+    if not (vk in SPECIALIST_ONLY_VEHICLES or w > 3500 or wide):
+        return None
+    if vk in VEHICLE_LABELS:
+        label, tags = VEHICLE_LABELS[vk], set(VEHICLE_TAGS[vk])
+    elif wide:
+        label, tags = "Low loader", set(WIDE_TAGS)
+    else:
+        label, tags = ("7.5t lorry" if w <= 7500 else "HGV"), set(HEAVY_TAGS)
+    if wide:
+        tags = (tags & WIDE_TAGS) or set(WIDE_TAGS)
+    return {"vehicle_key": vk, "vehicle_label": label, "wide_load": wide, "required_tags": sorted(tags), "reason": "size"}
+
+
+def beyond_range_info(data: dict) -> dict:
+    return {"vehicle_key": data.get("vehicle_required"), "vehicle_label": "Specialist vehicle",
+            "wide_load": False, "required_tags": sorted(HEAVY_TAGS), "reason": "beyond_pricing_range"}
+
+
+# Rough size order for the "your vehicle may be too small" warning.
+TAG_RANK = {"motorbike": 1, "car": 2, "small_van": 3, "large_van": 4, "luton": 5, "recovery": 5, "car_transporter": 5,
+            "caravan_towing": 5, "refrigerated_van": 4, "7_5t": 6, "flatbed": 6, "hiab": 6, "heavy_recovery": 7,
+            "hgv": 7, "low_loader": 7, "boat_transporter": 7, "horsebox": 6}
+VEHICLE_RANK = {"motorcycle_courier": 1, "small_van": 3, "swb_van": 3, "lwb_van": 4, "refrigerated": 4, "luton_van": 5,
+                "luton_van_taillift": 5, "recovery_truck": 5, "car_transporter": 5, "7_5_tonne": 6, "flatbed_truck": 6,
+                "curtain_side": 6, "hiab_crane": 6, "18_tonne": 7, "articulated_hgv": 7}
+
+
+def vehicle_match(job: dict, driver_tags: list[str], vehicle_name: Optional[str] = None) -> dict:
+    spec = job.get("specialist")
+    if spec:
+        ok = bool(set(driver_tags or []) & set(spec.get("required_tags") or []))
+        msg = None if ok else f"This job needs a {spec.get('vehicle_label')}. Your vehicle doesn't match."
+        return {"allowed": ok, "message": msg, "warning": None}
+    vk = job.get("vehicle_required")
+    need = VEHICLE_RANK.get(vk)
+    ranks = [TAG_RANK[t] for t in (driver_tags or []) if t in TAG_RANK]
+    warn = None
+    if need and ranks and max(ranks) < need:
+        warn = f"This job suggests a {vehicle_name or vk}. Only bid if your vehicle can carry it."
+    return {"allowed": True, "message": None, "warning": warn}
+
+
+# ---- Edit job ------------------------------------------------------------
+ADDRESS_FIELDS = [f"{side}_{k}" for side in ("pickup", "dropoff")
+                  for k in ("address", "town", "lat", "lng", "postcode", "region", "country", "country_code", "place_id")]
+SIZE_FIELDS = ["item_count", "weight_kg", "dimensions_l_m", "dimensions_w_m", "dimensions_h_m", "volume_m3", "dimensions"]
+DATE_FIELDS = ["collection_date", "delivery_date", "collection_window", "delivery_window"]
+EDITABLE = {
+    "bid": {"title", "description", "driver_notes", "access", "vehicle_required", *ADDRESS_FIELDS, *SIZE_FIELDS, *DATE_FIELDS},
+    "fixed": {"description", "driver_notes", "access", *DATE_FIELDS},
+    "asap": {"driver_notes"},
+}
+# Changes to these mark existing bids "Job details changed after this bid".
+MATERIAL_FIELDS = {*ADDRESS_FIELDS, *SIZE_FIELDS, *DATE_FIELDS, "vehicle_required"}
+LOCKED_MSG = "To change the route, size or vehicle, please post a new job."
+
+
+def job_kind(job: dict) -> str:
+    if (job.get("service_timing") or "scheduled") == "asap":
+        return "asap"
+    return "fixed" if job.get("pricing_type") == "fixed" else "bid"
+
+
+def can_edit(job: dict) -> bool:
+    return job.get("status") == "posted" and not job.get("assigned_driver_id") and not job.get("deleted_at")

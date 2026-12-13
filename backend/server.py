@@ -352,6 +352,10 @@ class JobCreate(BaseModel):
     transport_description: Optional[str] = None
     # R26.2 — ASAP customer-picked vehicle class. Null = auto-recommend.
     requested_vehicle_key: Optional[str] = None
+    # 2a — notes for drivers, access details, stored job photos (ids from /api/job-photos).
+    driver_notes: Optional[str] = None
+    access: Optional[dict] = None  # {pickup_floor, pickup_lift, dropoff_floor, dropoff_lift, parking}
+    photo_ids: list[str] = Field(default_factory=list)
 
 
 class BidCreate(BaseModel):
@@ -1877,6 +1881,21 @@ async def create_job(payload: JobCreate, user: dict = Depends(require_role("cust
         raise HTTPException(status_code=400, detail="Invalid service_type")
     data["service_timing"] = service_timing
     data["service_type"] = service_type
+    from services import job_rules as _jr
+    _lim = _jr.limits_error(data)
+    if _lim:
+        raise HTTPException(status_code=422, detail=_lim)
+    if data.get("driver_notes") and len(data["driver_notes"]) > _jr.NOTES_MAX:
+        raise HTTPException(status_code=422, detail=f"Notes for drivers must be {_jr.NOTES_MAX} characters or fewer.")
+    if _jr.contains_contact_details(data.get("driver_notes")):
+        raise HTTPException(status_code=422, detail=_jr.CONTACT_MSG)
+    photo_ids = data.pop("photo_ids", None) or []
+    specialist = _jr.specialist_info(data)
+    is_bid_job = service_timing == "scheduled" and data.get("pricing_type") == "bidding"
+    if (data.get("vehicle_required") in _jr.SPECIALIST_ONLY_VEHICLES or data.get("requested_vehicle_key") in _jr.SPECIALIST_ONLY_VEHICLES) and not is_bid_job:
+        raise HTTPException(status_code=422, detail="Specialist vehicles can only be booked as Bid Jobs.")
+    if not is_bid_job:
+        specialist = None  # Fixed Price and ASAP keep today's behaviour and limits.
 
     # Classify route so we can flag international jobs for manual pricing review.
     route_class = classify_route(
@@ -1898,7 +1917,13 @@ async def create_job(payload: JobCreate, user: dict = Depends(require_role("cust
     pricing_snapshot: Optional[dict] = None
     pricing_line_items: Optional[list] = None
 
-    if route_class == "domestic_uk":
+    if route_class == "domestic_uk" and specialist:
+        # 2a — specialist Bid Jobs: no pricing engine call, no suggested price.
+        distance_miles, duration_minutes, distance_source = await resolve_route(
+            data["pickup_lat"], data["pickup_lng"],
+            data["dropoff_lat"], data["dropoff_lng"],
+        )
+    elif route_class == "domestic_uk":
         # R26 — ASAP jobs route through services/asap_pricing.py; scheduled
         # continues through services/pricing.py. This isolation protects
         # existing Bidding + Fixed Price pricing from any ASAP changes.
@@ -1958,13 +1983,17 @@ async def create_job(payload: JobCreate, user: dict = Depends(require_role("cust
                     vehicle_details=data.get("vehicle_details"),
                 )
             except PricingError as exc:
-                raise HTTPException(status_code=422, detail={
-                    "code": exc.code, "message": str(exc)})
-            suggested_price = breakdown.driver_charge
-            pricing_snapshot = breakdown.pricing_snapshot
-            pricing_line_items = [asdict_line_item(li) for li in breakdown.line_items]
-            recommended_vehicle_label = breakdown.resolved_vehicle_label
-            recommended_vehicle_key = breakdown.resolved_vehicle_key
+                if not is_bid_job:
+                    raise HTTPException(status_code=422, detail={
+                        "code": exc.code, "message": str(exc)})
+                breakdown = None
+                specialist = _jr.beyond_range_info(data)  # 2a — beyond the engine's range: Bid Job, no price
+            if breakdown is not None:
+                suggested_price = breakdown.driver_charge
+                pricing_snapshot = breakdown.pricing_snapshot
+                pricing_line_items = [asdict_line_item(li) for li in breakdown.line_items]
+                recommended_vehicle_label = breakdown.resolved_vehicle_label
+                recommended_vehicle_key = breakdown.resolved_vehicle_key
     else:
         # Non-UK route — record haversine for admin sanity but never quote.
         # R44 — also compute a conservative duration estimate so the booking
@@ -2033,7 +2062,12 @@ async def create_job(payload: JobCreate, user: dict = Depends(require_role("cust
         job["recommended_vehicle"] = veh_row.get("label") or job["recommended_vehicle"]
         job["recommended_vehicle_key"] = veh_key
 
+    if specialist:
+        job["specialist"] = specialist
+        job["recommended_vehicle"] = specialist["vehicle_label"]
     await db.jobs.insert_one(job)
+    if photo_ids:
+        await _attach_job_photos(job["id"], user["id"], photo_ids)
     return public_job(job, include_private=True)
 
 
@@ -3591,6 +3625,11 @@ async def submit_bid(job_id: str, payload: BidCreate, user: dict = Depends(requi
             ),
         )
 
+    if job.get("specialist"):
+        from services.job_rules import vehicle_match as _vm
+        _m = _vm(job, user.get("admin_vehicle_tags") or [])
+        if not _m["allowed"]:
+            raise HTTPException(status_code=403, detail=_m["message"])
     bid = {
         "id": new_id(),
         "job_id": job_id,
@@ -3756,6 +3795,221 @@ async def admin_remove_bid(bid_id: str, payload: AdminBidRemoveIn, admin: dict =
               "remove_reason": payload.reason, "remove_note": note or None}
     await db.bids.update_one({"id": bid_id}, {"$set": fields})
     return {**bid, **fields, "display_status": "removed_by_admin"}
+
+
+# ---------------------------------------------------------------------------
+# 2a — Job photos (private object storage), edit job, vehicle match
+# ---------------------------------------------------------------------------
+from fastapi import File, UploadFile  # noqa: E402
+
+
+def _can_view_job(user: dict, job: dict) -> bool:
+    if user["role"] == "admin" or job.get("customer_id") == user["id"]:
+        return True
+    return user["role"] == "driver" and (job.get("status") == "posted" or job.get("assigned_driver_id") == user["id"])
+
+
+async def _attach_job_photos(job_id: str, owner_id: str, photo_ids: list[str]) -> None:
+    from services.job_photos import MAX_PHOTOS
+    have = await db.job_photos.count_documents({"job_id": job_id, "is_deleted": False})
+    ids = list(dict.fromkeys(photo_ids))[: max(0, MAX_PHOTOS - have)]
+    await db.job_photos.update_many(
+        {"id": {"$in": ids}, "uploaded_by": owner_id, "job_id": None, "is_deleted": False},
+        {"$set": {"job_id": job_id}},
+    )
+
+
+async def _save_photo(file: UploadFile, user: dict, job_id: Optional[str]) -> dict:
+    from services import job_photos as jp
+    raw = await file.read(jp.MAX_BYTES + 1)
+    try:
+        data = jp.process_image(raw, file.content_type, file.filename)
+    except jp.PhotoError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from None
+    stored = await asyncio.to_thread(jp.store, job_id or f"pending/{user['id']}", data)
+    rec = {"id": new_id(), "job_id": job_id, "uploaded_by": user["id"], "uploader_role": user["role"],
+           "storage_path": stored["storage_path"], "content_type": "image/jpeg", "size": stored["size"],
+           "is_deleted": False, "created_at": now_iso()}
+    await db.job_photos.insert_one(dict(rec))
+    rec.pop("storage_path")
+    return rec
+
+
+@api.post("/job-photos")
+async def upload_pending_job_photo(file: UploadFile = File(...), user: dict = Depends(require_role("customer"))):
+    """Upload before the job exists; pass the returned id in JobCreate.photo_ids."""
+    return await _save_photo(file, user, None)
+
+
+@api.get("/jobs/{job_id}/photos")
+async def list_job_photos(job_id: str, user: dict = Depends(require_role("customer", "driver", "admin"))):
+    job = await db.jobs.find_one({"id": job_id}, {"_id": 0, "customer_id": 1, "status": 1, "assigned_driver_id": 1})
+    if not job or not _can_view_job(user, job):
+        raise HTTPException(status_code=404, detail="Job not found")
+    return await db.job_photos.find({"job_id": job_id, "is_deleted": False}, {"_id": 0, "storage_path": 0}).sort("created_at", 1).to_list(20)
+
+
+@api.post("/jobs/{job_id}/photos")
+async def add_job_photo(job_id: str, file: UploadFile = File(...), user: dict = Depends(require_role("customer", "admin"))):
+    from services.job_photos import MAX_PHOTOS
+    from services.job_rules import can_edit
+    job = await db.jobs.find_one({"id": job_id}, {"_id": 0})
+    if not job or (user["role"] != "admin" and job.get("customer_id") != user["id"]):
+        raise HTTPException(status_code=404, detail="Job not found")
+    if not can_edit(job):
+        raise HTTPException(status_code=400, detail="This job can no longer be edited.")
+    if await db.job_photos.count_documents({"job_id": job_id, "is_deleted": False}) >= MAX_PHOTOS:
+        raise HTTPException(status_code=400, detail=f"You can add up to {MAX_PHOTOS} photos.")
+    rec = await _save_photo(file, user, job_id)
+    await _record_job_edit(job, user, {"photos": {"before": None, "after": f"added {rec['id']}"}})
+    return rec
+
+
+@api.get("/job-photos/{photo_id}")
+async def get_job_photo(photo_id: str, user: dict = Depends(require_role("customer", "driver", "admin"))):
+    from services.job_photos import fetch
+    rec = await db.job_photos.find_one({"id": photo_id, "is_deleted": False}, {"_id": 0})
+    if not rec:
+        raise HTTPException(status_code=404, detail="Photo not found")
+    if rec.get("job_id"):
+        job = await db.jobs.find_one({"id": rec["job_id"]}, {"_id": 0, "customer_id": 1, "status": 1, "assigned_driver_id": 1})
+        if not job or not _can_view_job(user, job):
+            raise HTTPException(status_code=404, detail="Photo not found")
+    elif rec["uploaded_by"] != user["id"]:
+        raise HTTPException(status_code=404, detail="Photo not found")
+    data = await asyncio.to_thread(fetch, rec["storage_path"])
+    return Response(content=data, media_type="image/jpeg", headers={"Cache-Control": "private, max-age=300"})
+
+
+@api.delete("/job-photos/{photo_id}")
+async def delete_job_photo(photo_id: str, user: dict = Depends(require_role("customer", "admin"))):
+    from services.job_photos import wipe
+    rec = await db.job_photos.find_one({"id": photo_id, "is_deleted": False}, {"_id": 0})
+    if not rec:
+        raise HTTPException(status_code=404, detail="Photo not found")
+    job = await db.jobs.find_one({"id": rec.get("job_id")}, {"_id": 0}) if rec.get("job_id") else None
+    owner = (job or {}).get("customer_id") == user["id"] or (not job and rec["uploaded_by"] == user["id"])
+    if user["role"] != "admin" and not owner:
+        raise HTTPException(status_code=404, detail="Photo not found")
+    await db.job_photos.update_one({"id": photo_id}, {"$set": {"is_deleted": True, "deleted_at": now_iso(), "deleted_by": user["id"]}})
+    await asyncio.to_thread(wipe, rec["storage_path"])
+    if job:
+        await _record_job_edit(job, user, {"photos": {"before": f"photo {photo_id}", "after": "deleted"}})
+    return {"ok": True}
+
+
+async def _record_job_edit(job: dict, user: dict, changes: dict) -> None:
+    await db.job_edits.insert_one({"id": new_id(), "job_id": job["id"], "actor_id": user["id"],
+                                   "actor_role": "admin" if user["role"] == "admin" else "customer",
+                                   "at": now_iso(), "changes": changes})
+    if "photos" in changes:
+        await db.jobs.update_one({"id": job["id"]}, {"$set": {"edited_at": now_iso(), "edited_by_role": "admin" if user["role"] == "admin" else "customer"}})
+
+
+class JobEditIn(BaseModel):
+    changes: dict
+
+
+async def _reprice_bid_job(merged: dict) -> dict:
+    """Bid Jobs only: re-run the existing pricing function unchanged."""
+    from services import job_rules as jr
+    from services.pricing import calculate_quote, PricingError
+    out = {"specialist": jr.specialist_info(merged)}
+    if out["specialist"]:
+        out["suggested_price"] = None
+        return out
+    dist, dur, src = await resolve_route(merged["pickup_lat"], merged["pickup_lng"], merged["dropoff_lat"], merged["dropoff_lng"])
+    out.update({"distance_miles": round(dist, 1), "duration_minutes": dur, "distance_source": src})
+    raw_category = merged.get("category") or merged.get("transport_category")
+    try:
+        b = await calculate_quote(
+            db, distance_miles=dist, duration_minutes=dur, distance_source=src,
+            service_type=merged.get("service_type") or "transport", service_timing="scheduled",
+            transport_category=LEGACY_CATEGORY_MAP.get(raw_category, raw_category),
+            weight_kg=merged.get("weight_kg"), volume_m3=_job_volume_m3(merged), item_count=merged.get("item_count"),
+            needs_forklift=bool(merged.get("needs_forklift")), needs_loading_help=bool(merged.get("needs_loading_help")),
+            vehicle_details=merged.get("vehicle_details"),
+        )
+    except PricingError:
+        out.update({"specialist": jr.beyond_range_info(merged), "suggested_price": None})
+        return out
+    out.update({"suggested_price": b.driver_charge, "pricing_snapshot": b.pricing_snapshot,
+                "pricing_line_items": [asdict_line_item(li) for li in b.line_items]})
+    return out
+
+
+async def _apply_job_edit(job_id: str, payload: JobEditIn, user: dict) -> dict:
+    from services import job_rules as jr
+    job = await db.jobs.find_one({"id": job_id}, {"_id": 0})
+    if not job or (user["role"] != "admin" and job.get("customer_id") != user["id"]):
+        raise HTTPException(status_code=404, detail="Job not found")
+    if not jr.can_edit(job) or await db.bids.count_documents({"job_id": job_id, "status": "accepted"}):
+        raise HTTPException(status_code=400, detail="This job can no longer be edited.")
+    kind = jr.job_kind(job)
+    allowed = jr.EDITABLE[kind]
+    bad = [k for k in payload.changes if k not in allowed]
+    if bad:
+        raise HTTPException(status_code=422, detail=jr.LOCKED_MSG if kind == "fixed" else f"These fields can't be edited on this job: {', '.join(bad)}")
+    merged = {**job, **payload.changes}
+    lim = jr.limits_error(merged)
+    if lim:
+        raise HTTPException(status_code=422, detail=lim)
+    if len(merged.get("driver_notes") or "") > jr.NOTES_MAX:
+        raise HTTPException(status_code=422, detail=f"Notes for drivers must be {jr.NOTES_MAX} characters or fewer.")
+    for k in ("driver_notes", "title", "description"):
+        if k in payload.changes and jr.contains_contact_details(payload.changes.get(k)):
+            raise HTTPException(status_code=422, detail=jr.CONTACT_MSG)
+    if kind == "bid" and merged.get("vehicle_required") in jr.SPECIALIST_ONLY_VEHICLES and job.get("pricing_type") != "bidding":
+        raise HTTPException(status_code=422, detail="Specialist vehicles can only be booked as Bid Jobs.")
+    diff = {k: {"before": job.get(k), "after": v} for k, v in payload.changes.items() if job.get(k) != v}
+    if not diff:
+        return public_job(job, include_private=True)
+    now = now_iso()
+    update = {k: d["after"] for k, d in diff.items()}
+    material = bool(set(diff) & jr.MATERIAL_FIELDS)
+    if kind == "bid" and material:
+        priced = await _reprice_bid_job(merged)
+        update.update({k: v for k, v in priced.items() if k != "specialist"})
+        if priced["specialist"]:
+            update["specialist"] = priced["specialist"]
+            update["recommended_vehicle"] = priced["specialist"]["vehicle_label"]
+        elif job.get("specialist"):
+            update["specialist"] = None
+    update.update({"edited_at": now, "edited_by_role": "admin" if user["role"] == "admin" else "customer"})
+    await db.jobs.update_one({"id": job_id}, {"$set": update})
+    await _record_job_edit(job, user, diff)
+    if material:
+        await db.bids.update_many({"job_id": job_id, "created_at": {"$lt": now}},
+                                  {"$set": {"job_changed_after_bid": True, "job_changed_at": now}})
+    return public_job({**job, **update}, include_private=True)
+
+
+@api.patch("/jobs/{job_id}")
+async def customer_edit_job(job_id: str, payload: JobEditIn, user: dict = Depends(require_role("customer"))):
+    return await _apply_job_edit(job_id, payload, user)
+
+
+@api.patch("/admin/jobs/{job_id}")
+async def admin_edit_job(job_id: str, payload: JobEditIn, user: dict = Depends(require_role("admin"))):
+    return await _apply_job_edit(job_id, payload, user)
+
+
+@api.get("/jobs/{job_id}/edits")
+async def job_edit_history(job_id: str, user: dict = Depends(require_role("customer", "admin"))):
+    job = await db.jobs.find_one({"id": job_id}, {"_id": 0, "customer_id": 1})
+    if not job or (user["role"] != "admin" and job.get("customer_id") != user["id"]):
+        raise HTTPException(status_code=404, detail="Job not found")
+    return await db.job_edits.find({"job_id": job_id}, {"_id": 0}).sort("at", -1).to_list(200)
+
+
+@api.get("/jobs/{job_id}/vehicle-match")
+async def job_vehicle_match(job_id: str, user: dict = Depends(require_role("driver"))):
+    from services.job_rules import vehicle_match
+    job = await db.jobs.find_one({"id": job_id}, {"_id": 0, "specialist": 1, "vehicle_required": 1, "recommended_vehicle": 1})
+    if not job:
+        raise HTTPException(status_code=404, detail="Job not found")
+    vt = await db.vehicle_types.find_one({"key": job.get("vehicle_required")}, {"_id": 0, "name": 1}) if job.get("vehicle_required") else None
+    return vehicle_match(job, user.get("admin_vehicle_tags") or [], (vt or {}).get("name"))
 
 
 # ---------------------------------------------------------------------------
@@ -5817,7 +6071,9 @@ async def driver_resubmit_verification(user: dict = Depends(get_current_user)):
 
 
 # ---------- Admin drivers overview (read-only, display stages) + admin vehicle tags ----------
-ADMIN_VEHICLE_TAGS = ["car", "small_van", "large_van", "luton", "recovery", "car_transporter", "7_5t", "hgv", "motorbike", "other"]
+ADMIN_VEHICLE_TAGS = ["car", "small_van", "large_van", "luton", "recovery", "car_transporter", "7_5t", "hgv", "motorbike", "other",
+                      # 2a — specialist tags
+                      "low_loader", "hiab", "boat_transporter", "horsebox", "refrigerated_van", "flatbed", "heavy_recovery", "caravan_towing"]
 # Checked in this order (first match wins) so e.g. "car transporter" isn't read as "car" and "transit connect" isn't "transit".
 _VEHICLE_GROUP_KEYWORDS = [
     ("car_transporter", ["transporter"]),
@@ -8324,6 +8580,8 @@ async def recommend_vehicle(payload: VehicleRecommendRequest):
     if not cat:
         raise HTTPException(status_code=404, detail="Unknown or inactive category")
     vehicles = await db.vehicle_types.find({"active": True}).sort("order", 1).to_list(200)
+    from services.job_rules import SPECIALIST_ONLY_VEHICLES as _SPEC_ONLY
+    vehicles = [v for v in vehicles if v.get("key") not in _SPEC_ONLY]  # 2a — never auto-recommended
 
     volume = payload.volume_m3
     if not volume and all(v is not None for v in [payload.dimensions_l_m, payload.dimensions_w_m, payload.dimensions_h_m]):

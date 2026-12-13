@@ -5,6 +5,8 @@ import { api } from "@/lib/api";
 import { StatusPill } from "@/components/ui-portal/StatusPill";
 import { JobExtras } from "@/components/ui-portal/JobExtras";
 import { AdminBidsList } from "@/components/ui-portal/AdminBidsList";
+import { JobPhotoGallery } from "@/components/ui-portal/JobPhotos";
+import { EditJobButton, JobInfoChips } from "@/components/ui-portal/EditJobModal";
 import {
   STAGE_TABS, BOOKING_TYPES, ChipRow, JobMetaLine, SummaryLine, countBy, exportJobsCsv,
 } from "@/components/ui-portal/AdminJobsOrganiser";
@@ -441,6 +443,9 @@ function JobDetailModal({ jobId, onClose, onDeleted }) {
                 </div>
               ) : null}
 
+              <JobInfoChips job={data.job} />
+              <EditJobButton job={data.job} admin onSaved={(j) => j && setData((d) => ({ ...d, job: { ...d.job, ...j } }))} />
+              <JobPhotoGallery jobId={data.job.id} canDelete reloadKey={data.job.edited_at} testId="admin-job-stored-photos" />
               <AdminBidsList bids={data.bids} jobOpen={data.job?.status === "posted" && !data.job?.assigned_driver_id} />
 
               {data.booking ? (

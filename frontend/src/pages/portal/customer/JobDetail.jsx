@@ -16,6 +16,8 @@ import { Button } from "@/components/ui-portal/Button";
 import { RouteMap } from "@/components/ui-portal/RouteMap";
 import { JobExtras } from "@/components/ui-portal/JobExtras";
 import { PhotoGallery } from "@/components/ui-portal/PhotoUpload";
+import { JobPhotoGallery } from "@/components/ui-portal/JobPhotos";
+import { EditJobButton, JobInfoChips } from "@/components/ui-portal/EditJobModal";
 import { DriverReviewsSheet } from "@/components/customer/DriverReviewsSheet";
 
 export default function CustomerJobDetail() {
@@ -180,6 +182,13 @@ export default function CustomerJobDetail() {
 
         <JobExtras job={job} />
 
+        <JobInfoChips job={job} />
+        {job.specialist ? <p className="text-[13px] text-[#6B7280]" data-testid="job-specialist-note">Specialist hauliers will send you their own prices.</p> : null}
+        <div className="flex flex-wrap items-center gap-2">
+          <EditJobButton job={job} onSaved={() => load()} />
+        </div>
+        <JobPhotoGallery jobId={job.id} canDelete={job.status === "posted" && !job.assigned_driver_id} reloadKey={job.edited_at} testId="customer-job-stored-photos" />
+
         {Array.isArray(job.photos) && job.photos.length > 0 && (
           <div className="rounded-[12px] border border-[#E5E7EB] p-4">
             <p className="mb-2 text-[11px] font-bold uppercase tracking-[1px] text-[#6B7280]">
@@ -287,6 +296,9 @@ export default function CustomerJobDetail() {
                       <p className="mt-2 text-[13px] text-[#6B7280]">
                         {b.message}
                       </p>
+                    ) : null}
+                    {b.job_changed_after_bid ? (
+                      <p className="mt-2 text-[12px] font-semibold text-[#92400E]" data-testid={`bid-job-changed-${b.id}`}>Job details changed after this bid</p>
                     ) : null}
                     <div className="mt-3 flex flex-wrap items-center gap-3">
                       <Button
