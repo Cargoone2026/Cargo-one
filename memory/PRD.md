@@ -875,3 +875,6 @@ Each future phase must start from the locked baseline.
 
 ## 2026-12-12 /services specialist list
 - Services.jsx Specialist services list (EXTRA_SERVICE_PAGES, sorted); prerender /services All services list. Not deployed.
+
+## 2026-12-13 Bid lifecycle
+- Live bid = status pending (or missing). New: replaced/withdrawn(driver_withdrew)/removed_by_admin with timestamps; display_status derived from markers (accept flow overwrites others to rejected). Endpoints: GET /api/jobs/{id}/my-bid, POST /api/bids/{id}/withdraw, POST /api/admin/bids/{id}/remove. services/bid_lifecycle.py. Test r95. Not deployed.
