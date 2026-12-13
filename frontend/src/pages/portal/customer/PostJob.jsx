@@ -74,7 +74,6 @@ export default function CustomerPostJob({ guest = false }) {
   const [heightCm, setHeightCm] = useState("");
   const lengthM = cmToM(lengthCm);
   const widthM = cmToM(widthCm);
-  const isSpecialist = SPECIALIST_VEHICLES.includes(vehicleKey) || Number(weightKg) > 3500 || Number(widthM) > 2.55;
   const limitError =
     Number(weightKg) > LIMITS.weight ? "Weight must be 44,000 kg or less."
       : Number(lengthCm) > LIMITS.lengthCm ? "Length must be 25 m (2,500 cm) or less."
@@ -88,6 +87,7 @@ export default function CustomerPostJob({ guest = false }) {
   const [deliveryDate, setDeliveryDate] = useState("");
 
   const [vehicleKey, setVehicleKey] = useState("");
+  const isSpecialist = SPECIALIST_VEHICLES.includes(vehicleKey) || Number(weightKg) > 3500 || Number(widthM) > 2.55;
   const [recs, setRecs] = useState(null);
   const [recLoading, setRecLoading] = useState(false);
   const [recError, setRecError] = useState(null);
