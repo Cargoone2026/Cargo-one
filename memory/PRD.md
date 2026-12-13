@@ -878,3 +878,9 @@ Each future phase must start from the locked baseline.
 
 ## 2026-12-13 Bid lifecycle
 - Live bid = status pending (or missing). New: replaced/withdrawn(driver_withdrew)/removed_by_admin with timestamps; display_status derived from markers (accept flow overwrites others to rejected). Endpoints: GET /api/jobs/{id}/my-bid, POST /api/bids/{id}/withdraw, POST /api/admin/bids/{id}/remove. services/bid_lifecycle.py. Test r95. Not deployed.
+
+## 2026-12-13 2a Save 1 (backend + web) commit 88611c2
+- services/job_rules.py (contact guard, limits 44t/25x5x5, specialist_info, vehicle_match, edit rules), services/job_photos.py (Emergent object storage, private, EXIF strip, wipe on delete).
+- Endpoints: POST /api/job-photos, GET/POST /api/jobs/{id}/photos, GET/DELETE /api/job-photos/{id}, PATCH /api/jobs/{id}, PATCH /api/admin/jobs/{id}, GET /api/jobs/{id}/edits, GET /api/jobs/{id}/vehicle-match.
+- Job fields: driver_notes, access, specialist, edited_at, edited_by_role; bid: job_changed_after_bid; collections job_photos, job_edits. New vehicle types low_loader/boat_transporter/horsebox; new admin tags.
+- PENDING Save 2: Expo customer + driver app screens.
