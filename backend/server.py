@@ -3806,7 +3806,9 @@ from fastapi import File, UploadFile  # noqa: E402
 def _can_view_job(user: dict, job: dict) -> bool:
     if user["role"] == "admin" or job.get("customer_id") == user["id"]:
         return True
-    return user["role"] == "driver" and (job.get("status") == "posted" or job.get("assigned_driver_id") == user["id"])
+    if user["role"] != "driver" or user.get("status") != "active":
+        return False
+    return job.get("status") == "posted" or job.get("assigned_driver_id") == user["id"]
 
 
 async def _attach_job_photos(job_id: str, owner_id: str, photo_ids: list[str]) -> None:
@@ -3950,6 +3952,9 @@ async def _apply_job_edit(job_id: str, payload: JobEditIn, user: dict) -> dict:
     bad = [k for k in payload.changes if k not in allowed]
     if bad:
         raise HTTPException(status_code=422, detail=jr.LOCKED_MSG if kind == "fixed" else f"These fields can't be edited on this job: {', '.join(bad)}")
+    type_err = jr.edit_type_error(payload.changes)
+    if type_err:
+        raise HTTPException(status_code=422, detail=type_err)
     merged = {**job, **payload.changes}
     lim = jr.limits_error(merged)
     if lim:

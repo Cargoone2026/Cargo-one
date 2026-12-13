@@ -152,6 +152,7 @@ export interface Bid {
   driver_photo?: string | null;
   status: string;
   created_at: string;
+  job_changed_after_bid?: boolean;
 }
 
 export interface Review {

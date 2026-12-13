@@ -3,7 +3,7 @@
  * endpoints the mobile apps consume. Zero business logic — everything
  * flows through the shared `api()` client.
  */
-import { api } from "./api";
+import { api, apiUpload, baseUrl } from "./api";
 import type {
   Bid,
   Booking,
@@ -661,4 +661,30 @@ export const SharedAPI = {
       transport: [],
       recovery: [],
     })),
+};
+
+// ── 2a: private job photos, edit job, vehicle match ─────────────────────
+
+export interface JobPhoto {
+  id: string;
+  job_id: string | null;
+  uploaded_by: string;
+  created_at: string;
+}
+export interface VehicleMatch {
+  allowed: boolean;
+  message: string | null;
+  warning: string | null;
+}
+export type UploadFile = { uri: string; name: string; type: string };
+
+export const JobExtrasAPI = {
+  photos: (jobId: string) => api<JobPhoto[]>(`/jobs/${jobId}/photos`),
+  photoUrl: (photoId: string) => `${baseUrl()}/api/job-photos/${photoId}`,
+  uploadPending: (file: UploadFile) => apiUpload<JobPhoto>("/job-photos", file),
+  uploadToJob: (jobId: string, file: UploadFile) => apiUpload<JobPhoto>(`/jobs/${jobId}/photos`, file),
+  deletePhoto: (photoId: string) => api<{ ok: boolean }>(`/job-photos/${photoId}`, { method: "DELETE" }),
+  editJob: (jobId: string, changes: Record<string, unknown>) =>
+    api<Job>(`/jobs/${jobId}`, { method: "PATCH", body: { changes } }),
+  vehicleMatch: (jobId: string) => api<VehicleMatch>(`/jobs/${jobId}/vehicle-match`),
 };

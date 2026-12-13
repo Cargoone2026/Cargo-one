@@ -87,6 +87,11 @@ export function BidsScreen({ route, navigation }: P) {
                 {item.message ? (
                   <Text style={[typography.caption, { marginTop: 8, lineHeight: 18 }]}>{item.message}</Text>
                 ) : null}
+                {item.job_changed_after_bid ? (
+                  <Text style={{ marginTop: 8, fontSize: 12, fontWeight: "600", color: "#92400E" }} testID={`bid-job-changed-${item.id}`}>
+                    Job details changed after this bid
+                  </Text>
+                ) : null}
                 <View style={{ flexDirection: "row", gap: 12, marginTop: 12, alignItems: "center" }}>
                   <View style={{ flex: 1 }}>
                     <PrimaryButton

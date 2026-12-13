@@ -19,9 +19,13 @@ _CONTACT_PATTERNS = [
 ]
 
 
+# Where the item was bought is fine; "facebook" used for contact is still caught below.
+_ALLOWED_PHRASES = re.compile(r"\b(?:facebook|fb)\s*market\s*place\b", _F)
+
+
 def contains_contact_details(text: Optional[str]) -> bool:
     """Reusable check (job notes/title/description today; chat can upgrade it later)."""
-    t = text or ""
+    t = _ALLOWED_PHRASES.sub(" marketplace ", text or "")
     return any(p.search(t) for p in _CONTACT_PATTERNS)
 
 
@@ -121,6 +125,32 @@ EDITABLE = {
 # Changes to these mark existing bids "Job details changed after this bid".
 MATERIAL_FIELDS = {*ADDRESS_FIELDS, *SIZE_FIELDS, *DATE_FIELDS, "vehicle_required"}
 LOCKED_MSG = "To change the route, size or vehicle, please post a new job."
+
+
+_NUM_FIELDS = {"weight_kg", "dimensions_l_m", "dimensions_w_m", "dimensions_h_m", "volume_m3", "pickup_lat", "pickup_lng",
+               "dropoff_lat", "dropoff_lng"}
+_TEXT_FIELDS = {"title", "description", "driver_notes", "vehicle_required", "dimensions", *DATE_FIELDS,
+                *(f for f in ADDRESS_FIELDS if not f.endswith(("_lat", "_lng")))}
+_REQUIRED = {"title", "description", "collection_date", "delivery_date", "pickup_address", "dropoff_address",
+             "pickup_lat", "pickup_lng", "dropoff_lat", "dropoff_lng"}
+
+
+def edit_type_error(changes: dict) -> Optional[str]:
+    """Clear message for a wrongly-typed edit value, else None."""
+    for k, v in changes.items():
+        if v is None:
+            if k in _REQUIRED:
+                return f"{k} can't be empty."
+            continue
+        if k in _NUM_FIELDS and (isinstance(v, bool) or not isinstance(v, (int, float))):
+            return f"{k} must be a number."
+        if k == "item_count" and (isinstance(v, bool) or not isinstance(v, int)):
+            return "item_count must be a whole number."
+        if k in _TEXT_FIELDS and not isinstance(v, str):
+            return f"{k} must be text."
+        if k == "access" and not isinstance(v, dict):
+            return "access must be an object."
+    return None
 
 
 def job_kind(job: dict) -> str:

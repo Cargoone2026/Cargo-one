@@ -56,10 +56,13 @@ import {
 import { useShellMenu } from "../components/AppShell";
 import { AddressAutocomplete, PlaceResult } from "../components/AddressAutocomplete";
 import { RouteMap } from "../components/RouteMap";
-import { PhotoUpload } from "../components/PhotoUpload";
+import { JobPhotoUploader } from "../components/JobPhotos";
 
 const STEP_COUNT = 5;
 const NOT_SURE_KEY = "__not_sure__";
+// 2a — large loads + specialist-only vehicles (Bid Jobs only, no suggested price).
+const SPECIALIST_VEHICLES = ["low_loader", "boat_transporter", "horsebox"];
+const LIMITS = { weight: 44000, lengthCm: 2500, widthCm: 500, heightCm: 500 };
 
 // Customers type sizes in cm; the API and pricing keep metres.
 const cmToM = (v: string) => (!v || !(Number(v) > 0) ? "" : String(Number(v) / 100));
@@ -113,7 +116,9 @@ export function PostJobScreen() {
   const [needsLoadingHelp, setNeedsLoadingHelp] = useState(false);
   const [collectionDate, setCollectionDate] = useState("");
   const [deliveryDate, setDeliveryDate] = useState("");
-  const [photos, setPhotos] = useState<string[]>([]);
+  const [photos] = useState<string[]>([]);
+  const [photoIds, setPhotoIds] = useState<string[]>([]);
+  const [driverNotes, setDriverNotes] = useState("");
 
   const [vehicleKey, setVehicleKey] = useState("");
   const [pricingType, setPricingType] = useState<"bidding" | "fixed">("bidding");
@@ -172,6 +177,17 @@ export function PostJobScreen() {
     setRebookApplied(true);
   }, [rebook, rebookApplied]);
 
+  const isSpecialist = SPECIALIST_VEHICLES.includes(vehicleKey) || Number(weightKg) > 3500 || Number(widthM) > 2.55;
+  const wideLoad = Number(widthM) > 2.55;
+  const limitError =
+    Number(weightKg) > LIMITS.weight ? "Weight must be 44,000 kg or less."
+      : Number(lengthCm) > LIMITS.lengthCm ? "Length must be 25 m (2,500 cm) or less."
+      : Number(widthCm) > LIMITS.widthCm ? "Width must be 5 m (500 cm) or less."
+      : Number(heightCm) > LIMITS.heightCm ? "Height must be 5 m (500 cm) or less." : null;
+  useEffect(() => {
+    if (isSpecialist && pricingType !== "bidding") setPricingType("bidding");
+  }, [isSpecialist, pricingType]);
+
   const selectedCategory = useMemo(
     () => categories.find((c) => c.key === categoryKey) || null,
     [categories, categoryKey],
@@ -192,8 +208,9 @@ export function PostJobScreen() {
       pickup && Number.isFinite(Number(pickup.lat)) && Number.isFinite(Number(pickup.lng));
     const dropoffOk =
       dropoff && Number.isFinite(Number(dropoff.lat)) && Number.isFinite(Number(dropoff.lng));
-    if (!pickupOk || !dropoffOk || !categoryKey) {
+    if (!pickupOk || !dropoffOk || !categoryKey || isSpecialist) {
       setQuote(null);
+      if (isSpecialist) setLoadTooLarge(false);
       return;
     }
     let cancelled = false;
@@ -244,7 +261,7 @@ export function PostJobScreen() {
       cancelled = true;
       if (retryTimer) clearTimeout(retryTimer);
     };
-  }, [pickup, dropoff, categoryKey, weightKg, lengthM, widthM, heightM, routeRetryTick]);
+  }, [pickup, dropoff, categoryKey, weightKg, lengthM, widthM, heightM, routeRetryTick, isSpecialist]);
 
   const retryRoute = () => {
     setRouteFailed(false);
@@ -279,7 +296,7 @@ export function PostJobScreen() {
 
   const canNext1 = !!categoryKey && title.trim().length > 0;
   const canNext2 = !!pickup && !!dropoff;
-  const canNext3 = !!collectionDate && !!deliveryDate;
+  const canNext3 = !!collectionDate && !!deliveryDate && !limitError;
   const canNext4 = !!vehicleKey;
   const canSubmit = pricingType === "fixed" ? !!fixedPrice && Number(fixedPrice) > 0 : true;
 
@@ -329,6 +346,8 @@ export function PostJobScreen() {
         max_budget: maxBudget ? Number(maxBudget) : null,
         vehicle_required: effectiveVehicleKey || null,
         photos: photos,
+        photo_ids: photoIds,
+        driver_notes: driverNotes.trim() || null,
       };
       const job: any = await CustomerAPI.createJob(body);
       if (pricingType === "bidding") {
@@ -416,8 +435,20 @@ export function PostJobScreen() {
                 style={styles.textarea}
               />
               <View style={{ marginTop: 12 }}>
-                <PhotoUpload photos={photos} onChange={setPhotos} max={4} testID="postjob-photos" />
+                <Text style={[typography.micro, { marginBottom: 6 }]}>Photos (optional)</Text>
+                <JobPhotoUploader ids={photoIds} onIds={setPhotoIds} testID="postjob-photos" />
               </View>
+              <Label>{`Notes for drivers (optional, ${driverNotes.length}/1000)`}</Label>
+              <TextInput
+                value={driverNotes}
+                onChangeText={setDriverNotes}
+                maxLength={1000}
+                placeholder="Access, parking, anything the driver should know. Contact details can't be shared before booking."
+                placeholderTextColor={colors.inkMuted}
+                multiline
+                testID="postjob-driver-notes"
+                style={styles.textarea}
+              />
             </View>
           )}
 
@@ -510,6 +541,11 @@ export function PostJobScreen() {
                   <Input value={heightCm} onChangeText={setHeightCm} placeholder="90" keyboardType="decimal-pad" testID="postjob-height" />
                 </View>
               </View>
+              <Text style={[typography.small, { marginTop: 6 }]}>Up to 44,000 kg and 2,500 × 500 × 500 cm (25 × 5 × 5 m).</Text>
+              {limitError ? (
+                <Text style={{ marginTop: 6, color: colors.errorInk, fontSize: 13, fontWeight: "600" }} testID="postjob-limit-error">{limitError}</Text>
+              ) : null}
+              {isSpecialist ? <SpecialistNote wide={wideLoad} testID="postjob-specialist-note" /> : null}
               <View style={{ marginTop: 12, gap: 8 }}>
                 <Toggle
                   label="Forklift / loading equipment available?"
@@ -584,7 +620,9 @@ export function PostJobScreen() {
               </Text>
               <View style={styles.pricingTabs}>
                 <PriceTab active={pricingType === "bidding"} onPress={() => setPricingType("bidding")} Icon={Megaphone} label="Open to Bids" testID="pricing-bidding-tab" />
-                <PriceTab active={pricingType === "fixed"} onPress={() => setPricingType("fixed")} Icon={Tag} label="Fixed Price" testID="pricing-fixed-tab" />
+                {!isSpecialist ? (
+                  <PriceTab active={pricingType === "fixed"} onPress={() => setPricingType("fixed")} Icon={Tag} label="Fixed Price" testID="pricing-fixed-tab" />
+                ) : null}
               </View>
               {pricingType === "fixed" ? (
                 <>
@@ -610,6 +648,7 @@ export function PostJobScreen() {
                 </>
               )}
 
+              {isSpecialist ? <SpecialistNote wide={wideLoad} testID="postjob-specialist-note-review" /> : null}
               <View style={[styles.summaryCard, { marginTop: 16 }]} testID="postjob-summary">
                 <Text style={typography.micro}>Quote Summary</Text>
                 <View style={{ marginTop: 8 }}>
@@ -681,6 +720,15 @@ function LoadTooLargeNote({ testID }: { testID: string }) {
       <Text style={{ color: "#B91C1C", fontSize: 13, lineHeight: 18 }}>
         This load is too large for our vehicles. Check your dimensions are in centimetres (e.g. 120 × 100 × 100).
       </Text>
+    </View>
+  );
+}
+
+function SpecialistNote({ wide, testID }: { wide: boolean; testID: string }) {
+  return (
+    <View testID={testID} style={{ marginTop: 8, padding: 12, borderRadius: radius.base, backgroundColor: "#FEF3C7" }}>
+      <Text style={{ color: "#92400E", fontSize: 13, fontWeight: "700" }}>Specialist vehicle needed{wide ? " · Wide load" : ""}</Text>
+      <Text style={{ color: "#92400E", fontSize: 13, marginTop: 2 }}>Specialist hauliers will send you their own prices.</Text>
     </View>
   );
 }

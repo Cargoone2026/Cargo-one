@@ -19,7 +19,7 @@ import {
   Text, TextInput, View,
 } from "react-native";
 import { useNavigation, useRoute, type RouteProp } from "@react-navigation/native";
-import { DriverAPI, type Job } from "@cargoone/core";
+import { DriverAPI, JobExtrasAPI, type Job, type VehicleMatch } from "@cargoone/core";
 import {
   Page, PageHeader, Section, Card, Icon, IconButton, PrimaryButton,
   SecondaryButton, Caption, colors, radius, space, typography,
@@ -27,6 +27,7 @@ import {
 import { RouteMap, MapFallback } from "../components/RouteMap";
 import type { RootStackParamList } from "../App";
 import { useAuth } from "../AuthContext";
+import { JobInfoChips, JobPhotoStrip } from "../components/JobExtras";
 
 type Route = RouteProp<RootStackParamList, "JobDetail">;
 
@@ -44,6 +45,7 @@ export default function JobDetailScreen() {
   const [bidMessage, setBidMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [myBid, setMyBid] = useState<any>(null);
+  const [match, setMatch] = useState<VehicleMatch | null>(null);
   const { user } = useAuth();
 
   const load = useCallback(async () => {
@@ -52,6 +54,7 @@ export default function JobDetailScreen() {
       const j = await DriverAPI.jobDetail(jobId);
       setJob(j || null);
       setMyBid(await DriverAPI.myLiveBid(jobId));
+      setMatch(await JobExtrasAPI.vehicleMatch(jobId).catch(() => null));
     } catch (e: any) {
       setError(e?.message || "Couldn't load this job.");
     }
@@ -321,6 +324,9 @@ export default function JobDetailScreen() {
           </Card>
         ) : null}
 
+        <JobInfoChips job={job} />
+        <JobPhotoStrip jobId={job.id!} />
+
         {/* Photos */}
         {photos.length > 0 ? (
           <Card>
@@ -397,11 +403,26 @@ export default function JobDetailScreen() {
               {myBid ? (
                 <Card testID="driver-current-bid">
                   <Text style={typography.strong}>Your bid: £{Number(myBid.amount).toFixed(2)}</Text>
+                  {myBid.job_changed_after_bid ? (
+                    <Text style={{ marginTop: 4, fontSize: 12, fontWeight: "600", color: "#92400E" }} testID="driver-bid-job-changed">
+                      Job details changed after this bid
+                    </Text>
+                  ) : null}
                   {job.status === "posted" ? (
                     <SecondaryButton title="Withdraw bid" onPress={onWithdrawBid} loading={submitting} testID="driver-withdraw-bid" style={{ marginTop: space[2] }} />
                   ) : null}
                 </Card>
               ) : null}
+              {job.status === "posted" && match?.warning && match.allowed ? (
+                <Card testID="driver-vehicle-warning" style={{ backgroundColor: "#FEF3C7", borderColor: "#FDE68A" }}>
+                  <Text style={{ fontSize: 13, fontWeight: "600", color: "#92400E" }}>{match.warning}</Text>
+                </Card>
+              ) : null}
+              {job.status === "posted" && match && !match.allowed ? (
+                <Card testID="driver-vehicle-mismatch" style={{ backgroundColor: "#FEF2F2", borderColor: "#FECACA" }}>
+                  <Text style={{ fontSize: 14, fontWeight: "600", color: "#991B1B" }}>{match.message}</Text>
+                </Card>
+              ) : (
               <PrimaryButton
                 title={myBid ? "Update your bid" : "Place a bid"}
                 onPress={() => {
@@ -413,6 +434,7 @@ export default function JobDetailScreen() {
                 }}
                 testID="driver-job-detail-bid"
               />
+              )}
               </>
             )}
             <SecondaryButton

@@ -5,7 +5,7 @@
  * so the screen never collapses to text-only (R71 map-consistency).
  */
 import React, { useCallback, useEffect, useState } from "react";
-import { Alert, RefreshControl, ScrollView, Text, View } from "react-native";
+import { Alert, Image, RefreshControl, ScrollView, Text, View } from "react-native";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { CheckCircle2, RotateCcw, Trash2 } from "lucide-react-native";
 import type { RootStackParamList } from "../App";
@@ -13,6 +13,9 @@ import { CustomerAPI, Job, Bid } from "@cargoone/core";
 import { colors, radius, typography } from "../theme";
 import { Page, PageHeader, PrimaryButton, SecondaryButton, StatusPill, SummaryRow } from "../ui";
 import { RouteMap } from "../components/RouteMap";
+import { JobInfoChips, canEditJob } from "../components/JobInfo";
+import { JobPhotoGallery } from "../components/JobPhotos";
+import { EditJobSheet } from "../components/EditJobSheet";
 
 type P = NativeStackScreenProps<RootStackParamList, "JobDetail">;
 
@@ -52,6 +55,7 @@ export function JobDetailScreen({ route, navigation }: P) {
     !!j && j.service_timing !== "asap" && j.status === "accepted" && !!j.assigned_driver_id && !j.cancelled_at;
   const showBidsButton = !!j && j.pricing_type !== "fixed" && !awaitingDeposit;
   const [paying, setPaying] = useState(false);
+  const [editOpen, setEditOpen] = useState(false);
 
   async function continueToPayment() {
     if (paying) return;
@@ -89,6 +93,23 @@ export function JobDetailScreen({ route, navigation }: P) {
                 durationMinutes: job!.duration_minutes,
               }}
             />
+          ) : null}
+          <JobInfoChips job={job} />
+          {j?.specialist ? (
+            <Text style={typography.small} testID="job-specialist-note">Specialist hauliers will send you their own prices.</Text>
+          ) : null}
+          {canEditJob(j) ? (
+            <SecondaryButton title="Edit job" onPress={() => setEditOpen(true)} testID="edit-job-button" />
+          ) : null}
+          {job ? (
+            <JobPhotoGallery jobId={jobId} canDelete={canEditJob(j)} reloadKey={j?.edited_at} testID="customer-job-stored-photos" />
+          ) : null}
+          {Array.isArray(j?.photos) && j.photos.length ? (
+            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }} testID="customer-job-legacy-photos">
+              {j.photos.map((uri: string, i: number) => (
+                <Image key={i} source={{ uri }} style={{ width: 76, height: 76, borderRadius: radius.base, backgroundColor: colors.bgSecondary }} />
+              ))}
+            </View>
           ) : null}
           <View style={styles.card}>
             <Text style={typography.micro}>Details</Text>
@@ -175,6 +196,9 @@ export function JobDetailScreen({ route, navigation }: P) {
           ) : null}
         </View>
       </ScrollView>
+      {job && editOpen ? (
+        <EditJobSheet job={job} visible={editOpen} onClose={() => { setEditOpen(false); load(); }} onSaved={() => { setEditOpen(false); load(); }} />
+      ) : null}
     </Page>
   );
 }

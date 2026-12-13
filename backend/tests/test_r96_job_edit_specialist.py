@@ -146,3 +146,55 @@ def test_photo_exif_gps_stripped_and_resized():
         jp.process_image(b"x" * (jp.MAX_BYTES + 1), "image/jpeg", "big.jpg")
     with pytest.raises(jp.PhotoError):
         jp.process_image(b"%PDF", "application/pdf", "a.pdf")
+
+
+def test_photos_only_for_approved_drivers(monkeypatch):
+    monkeypatch.setattr(jp, "fetch", lambda path: b"jpegbytes")
+
+    async def t(db):
+        j = await server.create_job(base(weight_kg=80), user=CUST)
+        await db.job_photos.insert_one({"id": "p1", "job_id": j["id"], "uploaded_by": "c1", "storage_path": "x/p1.jpg",
+                                        "is_deleted": False, "created_at": "2026-12-01"})
+        for u in (VAN, CUST, ADMIN):
+            assert (await server.get_job_photo("p1", user=u)).status_code == 200
+            assert len(await server.list_job_photos(j["id"], user=u)) == 1
+        for st in ("pending", "on_hold", "suspended", "rejected"):
+            d = {**VAN, "id": f"d_{st}", "status": st}
+            for call in (server.get_job_photo("p1", user=d), server.list_job_photos(j["id"], user=d)):
+                with pytest.raises(HTTPException) as e:
+                    await call
+                assert e.value.status_code == 404
+    run(t)
+
+
+def test_marketplace_allowed_facebook_contact_blocked():
+    for t in ["Bought on Facebook Marketplace, collect from seller", "Found it on Marketplace", "facebook marketplace listing",
+              "FB Marketplace sofa"]:
+        assert not jr.contains_contact_details(t), t
+    for t in ["find me on facebook", "my facebook is Dave Boats", "facebook me", "Facebook Marketplace item, message me on facebook"]:
+        assert jr.contains_contact_details(t), t
+
+    async def t(db):
+        j = await server.create_job(base(weight_kg=80), user=CUST)
+        out = await server.customer_edit_job(j["id"], server.JobEditIn(changes={"title": "Marketplace sofa",
+                "description": "From Facebook Marketplace", "driver_notes": "Seller found via Marketplace"}), user=CUST)
+        assert out["title"] == "Marketplace sofa"
+        with pytest.raises(HTTPException) as e:
+            await server.customer_edit_job(j["id"], server.JobEditIn(changes={"driver_notes": "find me on facebook"}), user=CUST)
+        assert e.value.status_code == 422 and e.value.detail == jr.CONTACT_MSG
+    run(t)
+
+
+def test_edit_wrong_type_is_clear_422():
+    async def t(db):
+        j = await server.create_job(base(weight_kg=80), user=CUST)
+        cases = [({"weight_kg": "heavy"}, "weight_kg must be a number."), ({"dimensions_w_m": "3m"}, "dimensions_w_m must be a number."),
+                 ({"item_count": 2.5}, "item_count must be a whole number."), ({"driver_notes": 123}, "driver_notes must be text."),
+                 ({"access": "stairs"}, "access must be an object."), ({"weight_kg": True}, "weight_kg must be a number."),
+                 ({"title": None}, "title can't be empty.")]
+        for changes, msg in cases:
+            with pytest.raises(HTTPException) as e:
+                await server.customer_edit_job(j["id"], server.JobEditIn(changes=changes), user=CUST)
+            assert e.value.status_code == 422 and e.value.detail == msg, changes
+        assert (await server.customer_edit_job(j["id"], server.JobEditIn(changes={"weight_kg": 95}), user=CUST))["weight_kg"] == 95
+    run(t)

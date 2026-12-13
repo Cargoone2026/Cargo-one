@@ -143,3 +143,37 @@ export async function api<T = any>(
   }
   return parsed as T;
 }
+
+/** Bearer header for requests made outside `api()` (e.g. private <Image> sources). */
+export async function authHeaders(): Promise<Record<string, string>> {
+  const t = await readToken();
+  return t ? { Authorization: `Bearer ${t}` } : {};
+}
+
+/** Multipart upload of one local file (field name "file") to `/api{path}`. */
+export async function apiUpload<T = any>(path: string, file: { uri: string; name: string; type: string }): Promise<T> {
+  const form = new FormData();
+  form.append("file", file as any);
+  let res: Response;
+  try {
+    res = await fetch(`${baseUrl()}/api${path}`, {
+      method: "POST",
+      headers: { Accept: "application/json", ...(await authHeaders()) },
+      body: form,
+    });
+  } catch {
+    throw new NetworkError();
+  }
+  const text = await res.text();
+  let parsed: any = null;
+  try {
+    parsed = text ? JSON.parse(text) : null;
+  } catch {
+    parsed = text;
+  }
+  if (!res.ok) {
+    const detail = (parsed && parsed.detail) || "Upload failed";
+    throw new ApiError(typeof detail === "string" ? detail : "Upload failed", res.status);
+  }
+  return parsed as T;
+}
