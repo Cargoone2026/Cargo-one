@@ -884,3 +884,10 @@ Each future phase must start from the locked baseline.
 - Endpoints: POST /api/job-photos, GET/POST /api/jobs/{id}/photos, GET/DELETE /api/job-photos/{id}, PATCH /api/jobs/{id}, PATCH /api/admin/jobs/{id}, GET /api/jobs/{id}/edits, GET /api/jobs/{id}/vehicle-match.
 - Job fields: driver_notes, access, specialist, edited_at, edited_by_role; bid: job_changed_after_bid; collections job_photos, job_edits. New vehicle types low_loader/boat_transporter/horsebox; new admin tags.
 - PENDING Save 2: Expo customer + driver app screens.
+
+## 2026-12-13 — 2a Save 2 (commit ac2b6b5, not deployed)
+- Customer app: Edit job sheet (Bid/Fixed/ASAP rules), private job photos (upload/gallery/delete), notes for drivers, 44t/25×5×5m limits, specialist note + Bid-only, "Job details changed after this bid" on Bids.
+- Driver app: private photo strip, specialist/wide-load chips, notes, vehicle mismatch blocks bid, size warning, job-changed label on own bid.
+- Core: authHeaders, apiUpload, JobExtrasAPI.
+- Backend fixes: job photos only for drivers with status "active"; "Facebook Marketplace"/"Marketplace" allowed in contact guard; edit job wrong field types → clear 422.
+- Backlog: admin edit-history view on mobile; device test of photo upload on iOS/Android builds.
