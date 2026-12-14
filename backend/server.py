@@ -1098,6 +1098,11 @@ async def register(payload: RegisterIn, request: Request, response: Response):
     if sg.is_disposable(payload.email):
         logger.warning("signup blocked (disposable) ip=%s email=%s", ip, canon)
         raise HTTPException(status_code=400, detail="Please use a permanent email address.")
+    from services.email_check import check_email
+    chk = await check_email(payload.email)
+    if not chk["ok"]:
+        logger.warning("signup blocked (email check: %s) ip=%s email=%s", chk["problem"], ip, canon)
+        raise HTTPException(status_code=400, detail=chk["message"])
     if await sg.register_limited(db, ip):
         logger.warning("signup rate-limited ip=%s email=%s", ip, canon)
         raise HTTPException(status_code=429, detail=sg.RATE_MSG)
@@ -1249,6 +1254,10 @@ async def change_unverified_email(payload: ChangeUnverifiedEmailIn, request: Req
             raise HTTPException(status_code=409, detail="An account with this email already exists. Try logging in.")
         if sg.is_disposable(email):
             raise HTTPException(status_code=400, detail="Please use a permanent email address.")
+        from services.email_check import check_email
+        chk = await check_email(email)
+        if not chk["ok"]:
+            raise HTTPException(status_code=400, detail=chk["message"])
     err = await sg.resend_limited(db, user["id"])
     if err:
         raise HTTPException(status_code=429, detail=err)
@@ -5791,6 +5800,30 @@ async def admin_set_test_flag(user_id: str, payload: AdminTestFlag, _: dict = De
 class AdminTestFlagBulk(BaseModel):
     user_ids: list[str] = Field(..., min_length=1, max_length=200)
     is_test: bool
+
+
+@api.get("/admin/users/email-check")
+async def admin_users_email_check(_: dict = Depends(require_role("admin"))):
+    """Read-only: users with a likely bad email, or unverified 48h after sign-up."""
+    from services.email_check import check_many
+    users = await db.users.find(
+        {"deleted_at": None},
+        {"_id": 0, "id": 1, "name": 1, "role": 1, "email": 1, "created_at": 1, "email_verified": 1},
+    ).sort("created_at", -1).to_list(20000)
+    checks = await check_many([u.get("email") or "" for u in users])
+    cutoff = (datetime.now(timezone.utc) - timedelta(hours=48)).isoformat()
+    out = []
+    for u, c in zip(users, checks):
+        problem, suggestion = c["problem"], c["suggestion"]
+        if not problem and u.get("email_verified") is False and str(u.get("created_at") or "") < cutoff:
+            problem = "unverified_48h"
+        if problem:
+            out.append({"id": u["id"], "name": u.get("name"), "role": u.get("role"), "email": u.get("email"),
+                        "created_at": u.get("created_at"), "email_verified": u.get("email_verified", True) is not False,
+                        "problem": problem, "suggestion": suggestion})
+        if len(out) >= 500:
+            break
+    return out
 
 
 @api.post("/admin/users/suspicious-signups/preview")

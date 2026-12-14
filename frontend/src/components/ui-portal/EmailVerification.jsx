@@ -42,11 +42,34 @@ const DOMAIN_FIXES = {
   "outlok.com": "outlook.com", "outloo.com": "outlook.com", "outlook.co": "outlook.com",
   "yaho.co.uk": "yahoo.co.uk", "yahoo.co": "yahoo.co.uk", "yaho.com": "yahoo.com", "yahoo.con": "yahoo.com",
   "icloud.co": "icloud.com", "iclod.com": "icloud.com", "icloud.con": "icloud.com",
+  "gnail.com": "gmail.com", "gmaill.com": "gmail.com", "gmail.cm": "gmail.com", "gmail.om": "gmail.com",
+  "gmail.comm": "gmail.com", "gmail.co.uk": "gmail.com", "gmali.com": "gmail.com", "gmsil.com": "gmail.com",
+  "gmil.com": "gmail.com", "gmaio.com": "gmail.com", "gmail.cpm": "gmail.com", "googlemail.co": "googlemail.com",
+  "hotmai.com": "hotmail.com", "hotmail.cm": "hotmail.com", "hotmil.com": "hotmail.com", "hotmali.com": "hotmail.com",
+  "hotmail.couk": "hotmail.co.uk", "hotmail.co.um": "hotmail.co.uk", "hitmail.com": "hotmail.com",
+  "outllok.com": "outlook.com", "outlook.con": "outlook.com", "outlook.cm": "outlook.com", "otlook.com": "outlook.com",
+  "live.co": "live.co.uk", "live.con": "live.com",
+  "yahooo.com": "yahoo.com", "yahoo.cm": "yahoo.com", "yhoo.com": "yahoo.com", "yahoo.couk": "yahoo.co.uk",
+  "icoud.com": "icloud.com", "icloud.cm": "icloud.com", "iclould.com": "icloud.com",
+  "btinternet.co": "btinternet.com", "btinterent.com": "btinternet.com", "btinternet.con": "btinternet.com",
+  "aol.co": "aol.com", "aol.con": "aol.com",
 };
+
+// TLD typos on any domain (".cm" only for well-known providers), same as backend email_check.py.
+const TLD_FIXES = [[".couk", ".co.uk"], [".co.um", ".co.uk"], [".org.um", ".org.uk"], [".con", ".com"], [".cmo", ".com"], [".comm", ".com"]];
+const PROVIDERS = ["gmail", "googlemail", "hotmail", "outlook", "live", "yahoo", "icloud", "me", "aol", "btinternet", "sky", "virginmedia"];
+
+function fixTld(domain) {
+  const hit = TLD_FIXES.find(([bad]) => domain.endsWith(bad));
+  if (hit) return domain.slice(0, -hit[0].length) + hit[1];
+  if (domain.endsWith(".cm") && PROVIDERS.includes(domain.slice(0, -3))) return `${domain.slice(0, -3)}.com`;
+  return null;
+}
 
 export function suggestEmail(email) {
   const [local, domain] = (email || "").trim().split("@");
-  const fix = local && domain ? DOMAIN_FIXES[domain.toLowerCase()] : null;
+  const d = (domain || "").toLowerCase();
+  const fix = local && d ? DOMAIN_FIXES[d] || fixTld(d) : null;
   return fix ? `${local}@${fix}` : null;
 }
 
