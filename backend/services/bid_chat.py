@@ -51,14 +51,14 @@ _EMAIL_FIXES = [
 ]
 _EXTRA = [
     re.compile(r"\b(?:gmail|hotmail|yahoo|outlook|icloud|btinternet|protonmail)\b", _F),
-    re.compile(r"\b(?:snap|messenger|wechat|viber|linkedin|twitter|socials|dm\s*me)\b", _F),
+    re.compile(r"\b(?:messenger|wechat|viber|linkedin|twitter|socials|dm\s*me)\b", _F),
     re.compile(r"\bwa\.?\s*me\b", _F),
     re.compile(r"\bfb\b", _F),
     re.compile(r"\b(?:call|ring|text|phone|bell|buzz|email|e-mail|mail|whatsapp)\s+me\b", _F),
     re.compile(r"\b(?:find|add|follow|look)\s+(?:me|us)\s+(?:up|on)\b", _F),
     re.compile(r"\bsearch\s+(?:for\s+)?(?:my|our)\s+(?:company|business|name|page|firm)\b", _F),
     re.compile(r"\bgoogle\s+(?:me|us|my|our)\b", _F),
-    re.compile(r"\b(?:my|our)\s+(?:number|mobile|phone|email|e-mail|website)\b", _F),
+    re.compile(r"\b(?:my|our)\s+(?:number|mobile|phone|email|e-mail|website)\s*(?:is\b|:|\d)", _F),
     re.compile(r"\bpay\s+(?:me\s+)?(?:direct(?:ly)?|cash|outside|off)\b", _F),
     re.compile(r"\b(?:cash|bank\s+transfer|paypal)\b.{0,30}\b(?:outside|off|instead|direct)\b", _F),
     re.compile(r"\b(?:outside|off)\s+(?:the\s+)?(?:app|site|platform|cargo\s*one)\b", _F),
@@ -68,11 +68,22 @@ _EXTRA = [
 _DATES_TIMES = re.compile(r"\b\d{1,2}[/.\-]\d{1,2}[/.\-]\d{2,4}\b|\b\d{1,2}[:.]\d{2}\s*(?:am|pm)?\b", _F)
 
 
+_UNITS = re.compile(r"\d\s*(?:cm|mm|m|kg|x)\b|\bx\s*\d", _F)
+_SHORT_SPACED = re.compile(r"(?<!\d)(?<!\d )\d{1,3}(?: +\d{1,3})+(?! ?\d)")
+
+
+def _split_measurements(text: str) -> str:
+    """Sizes/weights like "200 150 120 cm": keep short space-separated numbers apart."""
+    if not _UNITS.search(text or ""):
+        return text or ""
+    return _SHORT_SPACED.sub(lambda m: " ; ".join(m.group(0).split()), text)
+
+
 def _digit_runs(text: str) -> list[str]:
     """Collapse number words, o/oh, double/triple and any separators into runs of digits."""
     text = _DATES_TIMES.sub(" ; ", text)
     t = re.sub(r"(?<=\d)[oO]|[oO](?=\d)", "0", text)
-    tokens = re.findall(r"[A-Za-z]+|\d+", t)
+    tokens = re.findall(r"[A-Za-z]+|\d+|;", t)
     runs, cur, repeat = [], "", 1
     for i, tok in enumerate(tokens):
         low = tok.lower()
@@ -96,9 +107,10 @@ def _digit_runs(text: str) -> list[str]:
 
 def filter_blocks(text: str) -> bool:
     """Chat-only filter: base job_rules check plus disguised numbers, emails, socials and off-platform asks."""
+    text = _split_measurements(text)
     if contains_contact_details(text):
         return True
-    t = _MARKETPLACE.sub(" marketplace ", text or "")
+    t = _MARKETPLACE.sub(" marketplace ", text)
     for pat, rep in _EMAIL_FIXES:
         t = pat.sub(rep, t)
     if contains_contact_details(t) or any(p.search(t) for p in _EXTRA):
