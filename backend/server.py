@@ -1899,7 +1899,8 @@ async def create_job(payload: JobCreate, user: dict = Depends(require_role("cust
     if _jr.contains_contact_details(data.get("driver_notes")):
         raise HTTPException(status_code=422, detail=_jr.CONTACT_MSG)
     photo_ids = data.pop("photo_ids", None) or []
-    specialist = _jr.specialist_info(data)
+    _spec_cat = data.get("category") or data.get("transport_category")
+    specialist = _jr.specialist_info(data, LEGACY_CATEGORY_MAP.get(_spec_cat, _spec_cat))
     is_bid_job = service_timing == "scheduled" and data.get("pricing_type") == "bidding"
     if (data.get("vehicle_required") in _jr.SPECIALIST_ONLY_VEHICLES or data.get("requested_vehicle_key") in _jr.SPECIALIST_ONLY_VEHICLES) and not is_bid_job:
         raise HTTPException(status_code=422, detail="Specialist vehicles can only be booked as Bid Jobs.")
@@ -3925,7 +3926,8 @@ async def _reprice_bid_job(merged: dict) -> dict:
     """Bid Jobs only: re-run the existing pricing function unchanged."""
     from services import job_rules as jr
     from services.pricing import calculate_quote, PricingError
-    out = {"specialist": jr.specialist_info(merged)}
+    _spec_cat = merged.get("category") or merged.get("transport_category")
+    out = {"specialist": jr.specialist_info(merged, LEGACY_CATEGORY_MAP.get(_spec_cat, _spec_cat))}
     if out["specialist"]:
         out["suggested_price"] = None
         return out

@@ -44,6 +44,9 @@ const STEP_COUNT = 5;
 const NOT_SURE_KEY = "__not_sure__";
 // 2a — large loads + specialist-only vehicles (Bid Jobs only, no suggested price).
 const SPECIALIST_VEHICLES = ["low_loader", "boat_transporter", "horsebox"];
+// Same items as backend services/pricing.py HEAVY_SPECIALIST_CATEGORIES (catalogue keys): over 1,840 kg = specialist.
+const HEAVY_SPECIALIST_CATEGORIES = ["boats_marine", "machinery_plant", "agricultural", "shipping_containers", "static_caravans", "cars_vehicles", "vans", "caravans"];
+const HEAVY_SPECIALIST_MIN_KG = 1840;
 const LIMITS = { weight: 44000, lengthCm: 2500, widthCm: 500, heightCm: 500 };
 
 export default function CustomerPostJob({ guest = false }) {
@@ -87,7 +90,8 @@ export default function CustomerPostJob({ guest = false }) {
   const [deliveryDate, setDeliveryDate] = useState("");
 
   const [vehicleKey, setVehicleKey] = useState("");
-  const isSpecialist = SPECIALIST_VEHICLES.includes(vehicleKey) || Number(weightKg) > 3500 || Number(widthM) > 2.55;
+  const isSpecialist = SPECIALIST_VEHICLES.includes(vehicleKey) || Number(weightKg) > 3500 || Number(widthM) > 2.55 ||
+    (HEAVY_SPECIALIST_CATEGORIES.includes(categoryKey) && Number(weightKg) > HEAVY_SPECIALIST_MIN_KG);
   const [recs, setRecs] = useState(null);
   const [recLoading, setRecLoading] = useState(false);
   const [recError, setRecError] = useState(null);

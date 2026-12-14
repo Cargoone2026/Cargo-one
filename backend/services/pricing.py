@@ -112,7 +112,7 @@ DEFAULT_PRICING_CONFIG: dict = {
         "3_5t_truck":    {"label": "3.5t Truck",        "base_charge": 55.0, "per_mile": 2.10, "per_minute": 0.65, "minimum_charge": 95.0,  "capacity_kg": 1600,  "volume_m3": 20.0},
         "7_5t_truck":    {"label": "7.5t Truck",        "base_charge": 85.0, "per_mile": 2.60, "per_minute": 0.80, "minimum_charge": 140.0, "capacity_kg": 3500,  "volume_m3": 32.0},
         "18t_hgv":       {"label": "18t HGV",           "base_charge": 120.0,"per_mile": 3.20, "per_minute": 1.00, "minimum_charge": 220.0, "capacity_kg": 12000, "volume_m3": 55.0},
-        "low_loader":    {"label": "Low Loader / HGV",  "base_charge": 160.0,"per_mile": 4.20, "per_minute": 1.35, "minimum_charge": 275.0, "capacity_kg": 26000, "volume_m3": 0},
+        "low_loader":    {"label": "Low Loader / Flatbed",  "base_charge": 160.0,"per_mile": 4.20, "per_minute": 1.35, "minimum_charge": 275.0, "capacity_kg": 26000, "volume_m3": 0},
 
         # Recovery vehicles — separate rate card. NEVER used for transport.
         "motorcycle_recovery": {"label": "Motorcycle Recovery",  "base_charge": 55.0, "per_mile": 2.20, "per_minute": 0.60, "minimum_charge": 95.0,  "capacity_kg": 400,  "volume_m3": 0, "recovery": True},
@@ -301,11 +301,17 @@ def _deep_merge(base: dict, override: dict) -> dict:
 
 HEAVY_SPECIALIST_CATEGORIES = ("boats", "boats_marine", "machinery", "machinery_plant", "agricultural",
                                "shipping_containers", "static_caravans", "cars_vehicles", "vans", "caravans")
+# 3.5t truck capacity (1,600 kg) plus the 15% tolerance: above this a heavy specialist item needs a specialist vehicle.
+HEAVY_SPECIALIST_MIN_KG = 1840
 
 
 def _heavy_specialist_pick(cfg: dict, w: float, v: float) -> Optional[str]:
     """Size and mid-weight picks for heavy specialist items up to 3,500 kg; None keeps the weight pick."""
     veh = cfg["vehicles"]
+    # Weight first: large but light items keep the normal weight pick. The second check keeps exactly
+    # 1,840 kg on today's pick (1,600 x 1.15 is 1839.999… in floating point, so the 3.5t would reject it).
+    if w <= HEAVY_SPECIALIST_MIN_KG and w <= float(veh["3_5t_truck"]["capacity_kg"]) * 1.15:
+        return None
     if v > float(veh["7_5t_truck"]["volume_m3"]):
         return "low_loader"
     if v > float(veh["3_5t_truck"]["volume_m3"]):

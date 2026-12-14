@@ -64,13 +64,15 @@ HEAVY_TAGS = {"7_5t", "hgv", "low_loader", "hiab", "flatbed", "heavy_recovery", 
 WIDE_TAGS = {"low_loader", "boat_transporter", "heavy_recovery"}
 
 
-def specialist_info(data: dict) -> Optional[dict]:
-    """None for ordinary jobs; otherwise what the job needs."""
+def specialist_info(data: dict, category: Optional[str] = None) -> Optional[dict]:
+    """None for ordinary jobs; otherwise what the job needs. `category` is the normalised category key."""
+    from services.pricing import HEAVY_SPECIALIST_CATEGORIES, HEAVY_SPECIALIST_MIN_KG
     vk = data.get("vehicle_required")
     w = data.get("weight_kg") or 0
     width = data.get("dimensions_w_m") or 0
     wide = width > 2.55
-    if not (vk in SPECIALIST_ONLY_VEHICLES or w > 3500 or wide):
+    heavy_item = category in HEAVY_SPECIALIST_CATEGORIES and w > HEAVY_SPECIALIST_MIN_KG
+    if not (vk in SPECIALIST_ONLY_VEHICLES or w > 3500 or wide or heavy_item):
         return None
     if vk in VEHICLE_LABELS:
         label, tags = VEHICLE_LABELS[vk], set(VEHICLE_TAGS[vk])
