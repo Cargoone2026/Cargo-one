@@ -13,6 +13,7 @@ import { PhotoGallery } from "@/components/ui-portal/PhotoUpload";
 import { ConfirmModal } from "@/components/ui-portal/ConfirmModal";
 import { JobPhotoGallery } from "@/components/ui-portal/JobPhotos";
 import { JobInfoChips } from "@/components/ui-portal/EditJobModal";
+import { BidChat, BidChatButton } from "@/components/ui-portal/BidChat";
 
 export default function DriverJobDetail() {
   const { id } = useParams();
@@ -29,6 +30,8 @@ export default function DriverJobDetail() {
   const [myBid, setMyBid] = useState(null);
   const [confirm, setConfirm] = useState(null);
   const [match, setMatch] = useState(null);
+  const [chatThread, setChatThread] = useState(null);
+  const [chatOpen, setChatOpen] = useState(false);
 
   const load = useCallback(async () => {
     if (!id) return;
@@ -37,6 +40,7 @@ export default function DriverJobDetail() {
       setJob(await api(`/jobs/${id}`));
       if (user?.role === "driver") setMyBid((await api(`/jobs/${id}/my-bid`).catch(() => null))?.bid || null);
       if (user?.role === "driver") setMatch(await api(`/jobs/${id}/vehicle-match`).catch(() => null));
+      if (user?.role === "driver") setChatThread(((await api(`/jobs/${id}/bid-chats`).catch(() => [])) || [])[0] || null);
     } finally {
       setLoading(false);
     }
@@ -363,6 +367,20 @@ export default function DriverJobDetail() {
             busy={submitting}
             onConfirm={withdrawBid}
             onCancel={() => setConfirm(null)}
+          />
+        ) : null}
+
+        {bidding && (myBid || chatThread) ? (
+          <div data-testid="driver-bid-chat-entry">
+            <BidChatButton label="View replies" unread={chatThread?.unread || 0} onClick={() => setChatOpen(true)} testID="driver-view-replies" />
+          </div>
+        ) : null}
+        {chatOpen ? (
+          <BidChat
+            threadId={chatThread?.id}
+            jobId={id}
+            title={job.title}
+            onClose={() => { setChatOpen(false); load(); }}
           />
         ) : null}
 

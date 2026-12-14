@@ -59,13 +59,16 @@ export default function AdminQueues() {
         <TabBtn active={tab === "newsletter"} onClick={() => setTab("newsletter")} testID="queue-tab-newsletter">
           Newsletter ({subs.length})
         </TabBtn>
+        <TabBtn active={tab === "chat_flags"} onClick={() => setTab("chat_flags")} testID="queue-tab-chat-flags">
+          Chat flags
+        </TabBtn>
       </div>
 
       {loading && (
         <p className="mx-4 mt-3 text-[13px] text-[#6B7280] md:mx-8">Loading…</p>
       )}
 
-      {tab === "contact" ? (
+      {tab === "chat_flags" ? <ChatFlags /> : tab === "contact" ? (
         <ul className="mx-4 mt-3 space-y-3 md:mx-8">
           {contact.length === 0 ? (
             <li className="flex flex-col items-center gap-2 py-16 text-center" data-testid="contact-empty">
@@ -345,6 +348,71 @@ function ReplyModal({ msg, onClose, onSent }) {
         </div>
       </div>
     </div>
+  );
+}
+
+// 2b — blocked and not-AI-checked bid chat messages, with unpause.
+function ChatFlags() {
+  const [rows, setRows] = useState(null);
+  const [busy, setBusy] = useState(null);
+  const load = useCallback(() => api("/admin/bid-chat-flags").then((r) => setRows(Array.isArray(r) ? r : [])).catch(() => setRows([])), []);
+  useEffect(() => {
+    load();
+  }, [load]);
+  const unpause = async (uid) => {
+    setBusy(uid);
+    try {
+      await api(`/admin/bid-chats/unpause/${uid}`, { method: "POST" });
+      await load();
+    } finally {
+      setBusy(null);
+    }
+  };
+  if (!rows) return <p className="mx-4 mt-3 text-[13px] text-[#6B7280] md:mx-8">Loading…</p>;
+  return (
+    <ul className="mx-4 mt-3 space-y-3 md:mx-8" data-testid="chat-flags-list">
+      {rows.length === 0 ? (
+        <li className="py-16 text-center text-[13px] text-[#6B7280]" data-testid="chat-flags-empty">No flagged chat messages.</li>
+      ) : (
+        rows.map((r) => (
+          <li key={r.id} className="rounded-[12px] border border-[#E5E7EB] p-4" data-testid={`chat-flag-row-${r.id}`}>
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div className="min-w-0">
+                <p className="text-[14px] font-semibold text-[#111111]">
+                  {r.sender_name || "User"} <span className="font-normal capitalize text-[#6B7280]">· {r.sender_role}</span>
+                </p>
+                <p className="text-[12px] text-[#6B7280]">{r.job_title || "Job"}</p>
+              </div>
+              <div className="text-right">
+                <span
+                  className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.5px] ${r.status === "blocked" ? "bg-[#FEE2E2] text-[#991B1B]" : "bg-[#FEF3C7] text-[#92400E]"}`}
+                  data-testid={`chat-flag-status-${r.id}`}
+                >
+                  {r.status === "blocked" ? `Blocked · ${r.source}` : "Not AI-checked"}
+                </span>
+                <span className="mt-1 block text-[11px] text-[#9CA3AF]">{r.created_at ? new Date(r.created_at).toLocaleString() : ""}</span>
+              </div>
+            </div>
+            <p className="mt-2 whitespace-pre-wrap break-words text-[13px] text-[#111111]">{r.text}</p>
+            {r.reason ? <p className="mt-1 text-[12px] text-[#6B7280]">Reason: {r.reason}</p> : null}
+            <div className="mt-2 flex items-center gap-3 text-[12px] text-[#6B7280]">
+              <span>Strikes: {r.strikes} of 3</span>
+              {r.paused ? (
+                <button
+                  type="button"
+                  disabled={busy === r.sender_id}
+                  onClick={() => unpause(r.sender_id)}
+                  data-testid={`chat-flag-unpause-${r.id}`}
+                  className="rounded-full bg-[#111111] px-3 py-1 text-[12px] font-semibold text-white hover:bg-[#D62828] disabled:opacity-60"
+                >
+                  {busy === r.sender_id ? "Unpausing…" : "Unpause chat"}
+                </button>
+              ) : null}
+            </div>
+          </li>
+        ))
+      )}
+    </ul>
   );
 }
 

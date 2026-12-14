@@ -4018,6 +4018,203 @@ async def job_vehicle_match(job_id: str, user: dict = Depends(require_role("driv
 
 
 # ---------------------------------------------------------------------------
+# 2b — Private bid chat
+# ---------------------------------------------------------------------------
+class BidChatStart(BaseModel):
+    driver_id: Optional[str] = None
+
+
+class BidChatSend(BaseModel):
+    text: Optional[str] = None
+
+
+def _first_name(name: Optional[str]) -> str:
+    return ((name or "").strip().split(" ") or [""])[0] or "CargoOne user"
+
+
+async def _bid_chat_state(job: Optional[dict], driver_id: str) -> str:
+    """open / accepted / closed — always worked out from live data."""
+    from services.bid_lifecycle import LIVE_QUERY, is_live
+    if not job or job.get("deleted_at") or job.get("pricing_type") != "bidding":
+        return "closed"
+    if job.get("status") == "posted" and not job.get("assigned_driver_id"):
+        drv = await db.users.find_one({"id": driver_id}, {"_id": 0, "status": 1})
+        if not drv or drv.get("status") != "active" or driver_id in (job.get("blocked_driver_ids") or []):
+            return "closed"
+        bids = await db.bids.find({"job_id": job["id"], "driver_id": driver_id, **LIVE_QUERY}, {"_id": 0}).to_list(20)
+        return "open" if any(is_live(b) for b in bids) else "closed"
+    if job.get("status") == "accepted" and job.get("assigned_driver_id") == driver_id:
+        paid = await db.bookings.find_one({"job_id": job["id"], "payment_status": "paid"}, {"_id": 0, "id": 1})
+        return "closed" if paid else "accepted"
+    return "closed"
+
+
+async def _bid_chat_paused(user_id: str) -> tuple[int, bool]:
+    from services.bid_chat import STRIKE_LIMIT
+    doc = await db.chat_strikes.find_one({"user_id": user_id}, {"_id": 0, "strikes": 1})
+    n = int((doc or {}).get("strikes") or 0)
+    return n, n >= STRIKE_LIMIT
+
+
+async def _bid_chat_thread_for(thread_id: str, user: dict) -> tuple[dict, dict]:
+    t = await db.bid_chat_threads.find_one({"id": thread_id}, {"_id": 0})
+    job = await db.jobs.find_one({"id": t["job_id"]}, {"_id": 0}) if t else None
+    if not t or not job or (user["role"] != "admin" and user["id"] not in (job.get("customer_id"), t["driver_id"])):
+        raise HTTPException(status_code=404, detail="Chat not found")
+    return t, job
+
+
+async def _bid_chat_unread(thread_id: str, viewer_id: str) -> int:
+    return await db.bid_chat_messages.count_documents(
+        {"thread_id": thread_id, "blocked": False, "sender_id": {"$ne": viewer_id}, "read_at": None})
+
+
+async def _bid_chat_summary(t: dict, job: dict, viewer: dict) -> dict:
+    drv = await db.users.find_one({"id": t["driver_id"]}, {"_id": 0, "name": 1})
+    return {"id": t["id"], "job_id": t["job_id"], "driver_id": t["driver_id"],
+            "driver_name": (drv or {}).get("name") or "Driver", "state": await _bid_chat_state(job, t["driver_id"]),
+            "unread": 0 if viewer["role"] == "admin" else await _bid_chat_unread(t["id"], viewer["id"]),
+            "last_message_at": t.get("last_message_at"), "created_at": t.get("created_at")}
+
+
+@api.post("/jobs/{job_id}/bid-chats")
+async def bid_chat_start(job_id: str, payload: BidChatStart, user: dict = Depends(require_role("customer", "driver"))):
+    job = await db.jobs.find_one({"id": job_id}, {"_id": 0})
+    if not job or (user["role"] == "customer" and job.get("customer_id") != user["id"]):
+        raise HTTPException(status_code=404, detail="Job not found")
+    driver_id = payload.driver_id if user["role"] == "customer" else user["id"]
+    if not driver_id:
+        raise HTTPException(status_code=400, detail="driver_id is required")
+    t = await db.bid_chat_threads.find_one({"job_id": job_id, "driver_id": driver_id}, {"_id": 0})
+    if not t:
+        if job.get("pricing_type") != "bidding" or await _bid_chat_state(job, driver_id) != "open":
+            raise HTTPException(status_code=400, detail="Chat is only available with a driver who has a live bid on this job.")
+        doc = {"id": new_id(), "job_id": job_id, "driver_id": driver_id, "customer_id": job.get("customer_id"),
+               "created_at": now_iso(), "last_message_at": None}
+        await db.bid_chat_threads.update_one({"job_id": job_id, "driver_id": driver_id}, {"$setOnInsert": doc}, upsert=True)
+        t = await db.bid_chat_threads.find_one({"job_id": job_id, "driver_id": driver_id}, {"_id": 0})
+    return await _bid_chat_summary(t, job, user)
+
+
+@api.get("/jobs/{job_id}/bid-chats")
+async def bid_chat_list(job_id: str, user: dict = Depends(get_current_user)):
+    job = await db.jobs.find_one({"id": job_id}, {"_id": 0})
+    if not job or user["role"] not in ("customer", "driver", "admin") or (
+            user["role"] == "customer" and job.get("customer_id") != user["id"]):
+        raise HTTPException(status_code=404, detail="Job not found")
+    q = {"job_id": job_id, **({"driver_id": user["id"]} if user["role"] == "driver" else {})}
+    threads = await db.bid_chat_threads.find(q, {"_id": 0}).sort("created_at", 1).to_list(200)
+    return [await _bid_chat_summary(t, job, user) for t in threads]
+
+
+@api.get("/bid-chats/me/status")
+async def bid_chat_my_status(user: dict = Depends(get_current_user)):
+    n, paused = await _bid_chat_paused(user["id"])
+    return {"strikes": n, "paused": paused}
+
+
+@api.get("/bid-chats/{thread_id}/messages")
+async def bid_chat_messages(thread_id: str, user: dict = Depends(get_current_user)):
+    from services import bid_chat as bc
+    t, job = await _bid_chat_thread_for(thread_id, user)
+    state = await _bid_chat_state(job, t["driver_id"])
+    if user["role"] != "admin":
+        await db.bid_chat_messages.update_many(
+            {"thread_id": thread_id, "blocked": False, "sender_id": {"$ne": user["id"]}, "read_at": None},
+            {"$set": {"read_at": now_iso()}})
+    bids = await db.bids.find({"job_id": t["job_id"], "driver_id": t["driver_id"]},
+                              {"_id": 0, "id": 1, "amount": 1, "message": 1, "created_at": 1}).to_list(100)
+    msgs = await db.bid_chat_messages.find({"thread_id": thread_id, "blocked": False},
+                                           {"_id": 0, "id": 1, "sender_id": 1, "sender_role": 1, "text": 1,
+                                            "created_at": 1, "read_at": 1}).to_list(2000)
+    items = [{"kind": "bid", "id": b["id"], "sender_role": "driver", "label": f"Bid £{float(b.get('amount') or 0):.2f}",
+              "text": b.get("message") or "", "created_at": b.get("created_at") or ""} for b in bids]
+    items += [{"kind": "message", **m} for m in msgs]
+    items.sort(key=lambda x: x.get("created_at") or "")
+    for it in items:
+        it["mine"] = (it.get("sender_id") or (t["driver_id"] if it["kind"] == "bid" else None)) == user["id"]
+    if state == "closed":
+        warning = bc.CLOSED_MSG
+    else:
+        warning = bc.WARNING_DRIVER if user["role"] == "driver" else bc.WARNING_CUSTOMER
+    _, paused = await _bid_chat_paused(user["id"])
+    summary = await _bid_chat_summary(t, job, user)
+    return {"thread": {**summary, "job_title": job.get("title")}, "state": state, "warning": warning,
+            "paused": paused and state != "closed", "paused_message": bc.PAUSED_MSG if paused and state != "closed" else None,
+            "items": items}
+
+
+@api.post("/bid-chats/{thread_id}/messages")
+async def bid_chat_send(thread_id: str, payload: BidChatSend, user: dict = Depends(get_current_user)):
+    from services import bid_chat as bc
+    t, job = await _bid_chat_thread_for(thread_id, user)
+    if user["role"] == "admin":
+        raise HTTPException(status_code=403, detail="Admin can read bid chats but not send.")
+    text = (payload.text or "").strip()
+    if not text:
+        raise HTTPException(status_code=400, detail="Please type a message.")
+    if len(text) > bc.TEXT_MAX:
+        raise HTTPException(status_code=400, detail="Messages can be up to 1,000 characters.")
+    if await _bid_chat_state(job, t["driver_id"]) == "closed":
+        raise HTTPException(status_code=400, detail=bc.CLOSED_MSG)
+    strikes, paused = await _bid_chat_paused(user["id"])
+    if paused:
+        raise HTTPException(status_code=403, detail=bc.PAUSED_MSG)
+    source, reason, ai_checked = None, None, False
+    if bc.filter_blocks(text):
+        source, reason = "filter", "Contact details or off-platform request"
+    else:
+        verdict = await bc.ai_check(text)
+        ai_checked = verdict is not None
+        if verdict and verdict["block"]:
+            source, reason = "ai", verdict["reason"] or "Flagged by AI"
+    msg = {"id": new_id(), "thread_id": thread_id, "job_id": t["job_id"], "sender_id": user["id"],
+           "sender_role": user["role"], "text": text, "blocked": bool(source), "block_source": source,
+           "block_reason": reason, "ai_checked": ai_checked, "read_at": None, "created_at": now_iso()}
+    await db.bid_chat_messages.insert_one(msg)
+    if source:
+        doc = await db.chat_strikes.find_one_and_update(
+            {"user_id": user["id"]}, {"$inc": {"strikes": 1}, "$set": {"updated_at": now_iso()}},
+            upsert=True, return_document=True, projection={"_id": 0, "strikes": 1})
+        raise HTTPException(status_code=400, detail=bc.blocked_msg(int((doc or {}).get("strikes") or strikes + 1)))
+    await db.bid_chat_threads.update_one({"id": thread_id}, {"$set": {"last_message_at": msg["created_at"]}})
+    other_id = t["driver_id"] if user["id"] != t["driver_id"] else job.get("customer_id")
+    await push_notification(other_id, f"New message from {_first_name(user.get('name'))}",
+                            f"About your {job.get('title') or 'CargoOne'} job",
+                            {"job_id": t["job_id"], "thread_id": thread_id, "target": "bid_chat"})
+    return {"id": msg["id"], "sender_id": user["id"], "sender_role": user["role"], "text": text,
+            "created_at": msg["created_at"], "kind": "message", "mine": True}
+
+
+@api.get("/admin/bid-chat-flags")
+async def admin_bid_chat_flags(user: dict = Depends(require_role("admin"))):
+    from services.bid_chat import STRIKE_LIMIT
+    rows = await db.bid_chat_messages.find({"$or": [{"blocked": True}, {"ai_checked": False}]}, {"_id": 0}) \
+        .sort("created_at", -1).to_list(300)
+    users = {u["id"]: u for u in await db.users.find(
+        {"id": {"$in": list({r["sender_id"] for r in rows})}}, {"_id": 0, "id": 1, "name": 1}).to_list(300)}
+    strikes = {s["user_id"]: int(s.get("strikes") or 0) for s in await db.chat_strikes.find(
+        {"user_id": {"$in": list(users)}}, {"_id": 0}).to_list(300)}
+    jobs = {j["id"]: j.get("title") for j in await db.jobs.find(
+        {"id": {"$in": list({r["job_id"] for r in rows})}}, {"_id": 0, "id": 1, "title": 1}).to_list(300)}
+    return [{"id": r["id"], "thread_id": r["thread_id"], "job_id": r["job_id"], "job_title": jobs.get(r["job_id"]),
+             "sender_id": r["sender_id"], "sender_name": (users.get(r["sender_id"]) or {}).get("name"),
+             "sender_role": r.get("sender_role"), "text": r.get("text"),
+             "status": "blocked" if r.get("blocked") else "not_ai_checked",
+             "source": r.get("block_source") or "Not AI-checked", "reason": r.get("block_reason"),
+             "created_at": r.get("created_at"), "strikes": strikes.get(r["sender_id"], 0),
+             "paused": strikes.get(r["sender_id"], 0) >= STRIKE_LIMIT} for r in rows]
+
+
+@api.post("/admin/bid-chats/unpause/{user_id}")
+async def admin_bid_chat_unpause(user_id: str, user: dict = Depends(require_role("admin"))):
+    await db.chat_strikes.update_one({"user_id": user_id},
+                                     {"$set": {"strikes": 0, "updated_at": now_iso(), "unpaused_by": user["id"]}})
+    return {"strikes": 0, "paused": False}
+
+
+
+# ---------------------------------------------------------------------------
 # Bookings + Payments
 # ---------------------------------------------------------------------------
 

@@ -19,6 +19,7 @@ import { PhotoGallery } from "@/components/ui-portal/PhotoUpload";
 import { JobPhotoGallery } from "@/components/ui-portal/JobPhotos";
 import { EditJobButton, JobInfoChips } from "@/components/ui-portal/EditJobModal";
 import { DriverReviewsSheet } from "@/components/customer/DriverReviewsSheet";
+import { BidChat, BidChatButton } from "@/components/ui-portal/BidChat";
 
 export default function CustomerJobDetail() {
   const { id } = useParams();
@@ -36,6 +37,8 @@ export default function CustomerJobDetail() {
     if (driverId) setReviewsFor({ id: driverId, name: driverName || null });
   }, []);
   const closeReviews = useCallback(() => setReviewsFor(null), []);
+  const [chatWith, setChatWith] = useState(null);
+  const [chatUnread, setChatUnread] = useState({});
 
   const load = useCallback(async () => {
     if (!id) return;
@@ -47,6 +50,10 @@ export default function CustomerJobDetail() {
       ]);
       setJob(j);
       setBids(Array.isArray(bs) ? bs : []);
+      if (j?.pricing_type === "bidding") {
+        const threads = await api(`/jobs/${id}/bid-chats`).catch(() => []);
+        setChatUnread(Object.fromEntries((Array.isArray(threads) ? threads : []).map((t) => [t.driver_id, t.unread])));
+      }
     } catch {
       // silent
     } finally {
@@ -297,6 +304,9 @@ export default function CustomerJobDetail() {
                         {b.message}
                       </p>
                     ) : null}
+                    <div className="mt-2">
+                      <BidChatButton label="Reply" unread={chatUnread[b.driver_id] || 0} onClick={() => setChatWith(b)} testID={`bid-reply-${b.id}`} />
+                    </div>
                     {b.job_changed_after_bid ? (
                       <p className="mt-2 text-[12px] font-semibold text-[#92400E]" data-testid={`bid-job-changed-${b.id}`}>Job details changed after this bid</p>
                     ) : null}
@@ -400,6 +410,15 @@ export default function CustomerJobDetail() {
           </button>
         </div>
       )}
+
+      {chatWith ? (
+        <BidChat
+          jobId={id}
+          driverId={chatWith.driver_id}
+          title={chatWith.driver_name || "Driver"}
+          onClose={() => { setChatWith(null); load(); }}
+        />
+      ) : null}
 
       {/* R69 — Driver reviews inspector (bidding + fixed-price accepted). */}
       <DriverReviewsSheet
