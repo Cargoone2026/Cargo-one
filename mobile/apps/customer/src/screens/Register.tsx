@@ -4,6 +4,7 @@
 import React, { useState } from "react";
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
+import { suggestEmail } from "@cargoone/core";
 import { useAuth } from "../AuthContext";
 import { colors, radius, typography } from "../theme";
 import { Input, Label, Page, PrimaryButton } from "../ui";
@@ -46,6 +47,15 @@ export function RegisterScreen({ navigation }: P) {
             keyboardType="email-address"
             testID="register-email"
           />
+          {suggestEmail(email) ? (
+            <Text style={{ marginTop: 4, fontSize: 12, color: colors.inkMuted }} testID="register-email-hint">
+              Did you mean{" "}
+              <Text onPress={() => setEmail(suggestEmail(email) as string)} style={{ fontWeight: "700", color: colors.brand, textDecorationLine: "underline" }} testID="register-email-hint-apply">
+                {suggestEmail(email)}
+              </Text>
+              ?
+            </Text>
+          ) : null}
           <Label>Phone</Label>
           <Input value={phone} onChangeText={setPhone} keyboardType="phone-pad" testID="register-phone" />
           <Label>Password</Label>

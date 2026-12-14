@@ -5,6 +5,7 @@ import React, { useState } from "react";
 import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import type { RootStackParamList } from "../App";
+import { suggestEmail } from "@cargoone/core";
 import { useAuth } from "../AuthContext";
 import { isValidPhone } from "../validators";
 import { Caption, Input, Label, Page, PageHeader, PrimaryButton, Section, colors, space } from "../ui";
@@ -70,6 +71,15 @@ export default function RegisterScreen({ navigation }: P) {
             editable={!submitting}
             testID="register-email"
           />
+          {suggestEmail(email) ? (
+            <Text style={{ marginTop: 4, fontSize: 12, color: colors.inkMuted }} testID="register-email-hint">
+              Did you mean{" "}
+              <Text onPress={() => setEmail(suggestEmail(email) as string)} style={{ fontWeight: "700", color: colors.brand, textDecorationLine: "underline" }} testID="register-email-hint-apply">
+                {suggestEmail(email)}
+              </Text>
+              ?
+            </Text>
+          ) : null}
           <Label>Phone (required)</Label>
           <Input
             value={phone}
