@@ -85,11 +85,13 @@ BLOCK = ["07700 900123", "0 7 7 0 0 9 0 0 1 2 3", "zero seven seven double oh ni
          "john at gmail dot com", "add me on insta", "whatsapp me", "call me", "find me on facebook",
          "o7 nine double four 5 6 7 8 9 0 1", "seven-nine-eight-four-five-six-one-two-three-four",
          "john(at)hot mail[dot]com", "pay me direct", "cash outside the app", "my socials", "text me later",
-         "search my company", "7.7.0.0/9-0-0 1 2 3 4", "my number is 07700 900123"]
+         "search my company", "7.7.0.0/9-0-0 1 2 3 4", "my number is 07700 900123",
+         "0 7 7 0 0 9 0 0 1 2 3 and it is 2 x 3 m", "077 009 001 23 - 50 kg"]
 ALLOW = ["Facebook Marketplace", "£250", "pickup SE16 at 9am", "it's 2 x 3 m and 400 kg", "collection 15 Dec",
          "It's 10 ft, L3 area", "Collect 15/12/2026 at 10:30 for £1,250",
          "Will you snap a photo when loaded?", "Can you check my phone booking later",
-         "Please send me my number of items again", "Dims 200 150 120 100 90 cm"]
+         "Please send me my number of items again", "Dims 200 150 120 100 90 cm",
+         "sofa 210 95 85 cm, 60 kg"]
 
 
 def test_filter_blocks_and_allows():

@@ -69,7 +69,8 @@ _DATES_TIMES = re.compile(r"\b\d{1,2}[/.\-]\d{1,2}[/.\-]\d{2,4}\b|\b\d{1,2}[:.]\
 
 
 _UNITS = re.compile(r"\d\s*(?:cm|mm|m|kg|x)\b|\bx\s*\d", _F)
-_SHORT_SPACED = re.compile(r"(?<!\d)(?<!\d )\d{1,3}(?: +\d{1,3})+(?! ?\d)")
+# Every number 2-3 digits and none starting with 0 (phone numbers start with 0, sizes don't).
+_SHORT_SPACED = re.compile(r"(?<!\d)(?<!\d )[1-9]\d{1,2}(?: +[1-9]\d{1,2})+(?! ?\d)")
 
 
 def _split_measurements(text: str) -> str:
