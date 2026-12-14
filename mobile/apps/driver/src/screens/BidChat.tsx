@@ -3,11 +3,10 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { useIsFocused } from "@react-navigation/native";
-import { Send } from "lucide-react-native";
 import { BidChatAPI, type BidChatItem, type BidChatView } from "@cargoone/core";
 import type { RootStackParamList } from "../App";
 import { colors, radius, typography } from "../theme";
-import { Page, PageHeader } from "../ui";
+import { Icon, Page, PageHeader } from "../ui";
 
 type P = NativeStackScreenProps<RootStackParamList, "BidChat">;
 const POLL_MS = 6000;
@@ -104,7 +103,7 @@ export function BidChatScreen({ route, navigation }: P) {
                 style={{ flex: 1, minHeight: 44, maxHeight: 120, borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, fontSize: 14, color: colors.ink }} />
               <Pressable onPress={send} disabled={busy || !text.trim()} testID="bid-chat-send" accessibilityLabel="Send"
                 style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: colors.brand, alignItems: "center", justifyContent: "center", opacity: busy || !text.trim() ? 0.5 : 1 }}>
-                {busy ? <ActivityIndicator color="#FFFFFF" size="small" /> : <Send size={18} color="#FFFFFF" />}
+                {busy ? <ActivityIndicator color="#FFFFFF" size="small" /> : <Icon name="send" size={18} color="#FFFFFF" />}
               </Pressable>
             </View>
             <View style={{ flexDirection: "row", justifyContent: "space-between", marginTop: 4, gap: 8 }}>
