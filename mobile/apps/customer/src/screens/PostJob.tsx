@@ -62,6 +62,8 @@ const STEP_COUNT = 5;
 const NOT_SURE_KEY = "__not_sure__";
 // 2a — large loads + specialist-only vehicles (Bid Jobs only, no suggested price).
 const SPECIALIST_VEHICLES = ["low_loader", "boat_transporter", "horsebox"];
+const HEAVY_SPECIALIST_CATEGORIES = ["boats_marine", "machinery_plant", "agricultural", "shipping_containers", "static_caravans", "cars_vehicles", "vans", "caravans"];
+const HEAVY_SPECIALIST_MIN_KG = 1840;
 const LIMITS = { weight: 44000, lengthCm: 2500, widthCm: 500, heightCm: 500 };
 
 // Customers type sizes in cm; the API and pricing keep metres.
@@ -102,6 +104,7 @@ export function PostJobScreen() {
   routeRef.current = routeInfo;
   const [routeFailed, setRouteFailed] = useState(false);
   const [loadTooLarge, setLoadTooLarge] = useState(false);
+  const [quoteError, setQuoteError] = useState<string | null>(null);
   const [routeRetryTick, setRouteRetryTick] = useState(0);
 
   const [weightKg, setWeightKg] = useState("");
@@ -177,7 +180,8 @@ export function PostJobScreen() {
     setRebookApplied(true);
   }, [rebook, rebookApplied]);
 
-  const isSpecialist = SPECIALIST_VEHICLES.includes(vehicleKey) || Number(weightKg) > 3500 || Number(widthM) > 2.55;
+  const isSpecialist = SPECIALIST_VEHICLES.includes(vehicleKey) || Number(weightKg) > 3500 || Number(widthM) > 2.55
+    || (HEAVY_SPECIALIST_CATEGORIES.includes(categoryKey) && Number(weightKg) > HEAVY_SPECIALIST_MIN_KG);
   const wideLoad = Number(widthM) > 2.55;
   const limitError =
     Number(weightKg) > LIMITS.weight ? "Weight must be 44,000 kg or less."
@@ -208,6 +212,7 @@ export function PostJobScreen() {
       pickup && Number.isFinite(Number(pickup.lat)) && Number.isFinite(Number(pickup.lng));
     const dropoffOk =
       dropoff && Number.isFinite(Number(dropoff.lat)) && Number.isFinite(Number(dropoff.lng));
+    setQuoteError(null);
     if (!pickupOk || !dropoffOk || !categoryKey || isSpecialist) {
       setQuote(null);
       if (isSpecialist) setLoadTooLarge(false);
@@ -230,6 +235,7 @@ export function PostJobScreen() {
     const onOk = (q: QuoteEstimate) => {
       setQuote(q);
       setLoadTooLarge(false);
+      setQuoteError(null);
       if (q?.distance_miles != null && q?.duration_minutes != null) {
         setRouteInfo({ distance_miles: q.distance_miles, duration_minutes: q.duration_minutes });
         setRouteFailed(false);
@@ -243,6 +249,7 @@ export function PostJobScreen() {
         if (cancelled) return;
         setQuote(null);
         setLoadTooLarge(OVER_LIMIT_CODES.has(e?.code));
+        setQuoteError(quoteErrorText(e));
         if (routeRef.current) return;
         // No previous distance/time: one retry of the same request after ~2 s.
         retryTimer = setTimeout(async () => {
@@ -252,6 +259,7 @@ export function PostJobScreen() {
           } catch (e: any) {
             if (cancelled) return;
             setLoadTooLarge(OVER_LIMIT_CODES.has(e?.code));
+            setQuoteError(quoteErrorText(e));
             if (!routeRef.current) setRouteFailed(true);
           }
         }, 2000);
@@ -503,6 +511,7 @@ export function PostJobScreen() {
                     </View>
                   ) : null}
                   {routeFailed && !routeInfo ? <RouteRetry onPress={retryRoute} /> : null}
+                  {quoteError ? <Text style={styles.quoteError} testID="postjob-quote-error">{quoteError}</Text> : null}
                 </View>
               ) : null}
             </View>
@@ -658,6 +667,7 @@ export function PostJobScreen() {
                   <SummaryRow label="Journey time" value={routeInfo ? fmtDur(routeInfo.duration_minutes) : "—"} />
                   {routeFailed && !routeInfo ? <RouteRetry onPress={retryRoute} /> : null}
                   {loadTooLarge ? <LoadTooLargeNote testID="postjob-load-too-large" /> : null}
+                  {quoteError ? <Text style={styles.quoteError} testID="postjob-summary-quote-error">{quoteError}</Text> : null}
                   <View style={styles.divider} />
                   <SummaryRow label="Driver charge" value={previewCharge ? `£${previewCharge.toFixed(2)}` : "—"} emphasise />
                   <SummaryRow
@@ -710,6 +720,12 @@ export function PostJobScreen() {
 
 // Over-limit PricingError codes from /quote/estimate (display only).
 const OVER_LIMIT_CODES = new Set(["vehicle_capacity_exceeded", "weight_too_large", "volume_too_large", "too_many_items"]);
+
+// Real pricing errors show the server's message; over-limit and network keep their own notes.
+function quoteErrorText(e: any): string | null {
+  if (OVER_LIMIT_CODES.has(e?.code) || e?.code === "network") return null;
+  return e?.message || "We couldn't price this job automatically. Please check the weight and sizes, or email admin@cargoone.co.uk and we'll help.";
+}
 
 function LoadTooLargeNote({ testID }: { testID: string }) {
   return (
@@ -830,6 +846,7 @@ function PriceTab({ active, onPress, Icon, label, testID }: { active: boolean; o
 }
 
 const styles = StyleSheet.create({
+  quoteError: { color: colors.errorInk, fontSize: 13, marginTop: 8 },
   header: {
     flexDirection: "row",
     alignItems: "center",
