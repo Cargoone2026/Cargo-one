@@ -42,7 +42,7 @@ export type PushDataPayload = {
    * pushes omit this field, which safely falls through to the Overview
    * tab in `App.tsx` → `PushBridge.navigate`.
    */
-  target?: "chat" | "pod";
+  target?: "chat" | "pod" | "bid_chat";
   // Notification title, merged in client-side for the title fallback below.
   title?: string;
   [k: string]: unknown;
@@ -151,6 +151,12 @@ export function resolveBookingTab(target?: string, title?: string | null): "chat
     if (title.startsWith("Delivery complete")) return "pod";
   }
   return undefined;
+}
+
+/** 2b — bid chat pushes carry { target: "bid_chat", thread_id, job_id } and open the BidChat screen. */
+export function bidChatRoute(data: PushDataPayload): { threadId: string; jobId?: string } | null {
+  if (data.target !== "bid_chat" || typeof data.thread_id !== "string" || !data.thread_id) return null;
+  return { threadId: data.thread_id, jobId: typeof data.job_id === "string" ? data.job_id : undefined };
 }
 
 export function usePushNavigation(navigate: (data: PushDataPayload) => void) {

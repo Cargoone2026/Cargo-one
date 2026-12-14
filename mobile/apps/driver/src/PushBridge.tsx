@@ -7,6 +7,7 @@ import {
   registerForPushNotifications,
   unregisterCurrentToken,
   usePushNavigation,
+  bidChatRoute,
 } from "./pushNotifications";
 import { resolveDriverRoute, type DriverPushData } from "./pushRoutes";
 
@@ -34,6 +35,11 @@ export function PushBridge({
   const navigate = useCallback((data: DriverPushData) => {
     if (!navigationRef.isReady()) {
       setTimeout(() => navigate(data), 300);
+      return;
+    }
+    const bidChat = bidChatRoute(data);
+    if (bidChat) {
+      (navigationRef as any).navigate("BidChat", bidChat);
       return;
     }
     const r = resolveDriverRoute(data);

@@ -73,6 +73,12 @@ export async function unregisterCurrentToken(
   }
 }
 
+/** 2b — bid chat pushes carry { target: "bid_chat", thread_id, job_id } and open the BidChat screen. */
+export function bidChatRoute(data: DriverPushData): { threadId: string; jobId?: string } | null {
+  if (data.target !== "bid_chat" || typeof data.thread_id !== "string" || !data.thread_id) return null;
+  return { threadId: data.thread_id, jobId: typeof data.job_id === "string" ? data.job_id : undefined };
+}
+
 export function usePushNavigation(navigate: (data: DriverPushData) => void) {
   const coldStartHandled = useRef(false);
   const lastHandledResponseId = useRef<string | null>(null);

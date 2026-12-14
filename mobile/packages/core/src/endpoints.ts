@@ -688,3 +688,43 @@ export const JobExtrasAPI = {
     api<Job>(`/jobs/${jobId}`, { method: "PATCH", body: { changes } }),
   vehicleMatch: (jobId: string) => api<VehicleMatch>(`/jobs/${jobId}/vehicle-match`),
 };
+
+// ── 2b: private bid chat ────────────────────────────────────────────────
+
+export interface BidChatThread {
+  id: string;
+  job_id: string;
+  driver_id: string;
+  driver_name: string;
+  state: "open" | "accepted" | "closed";
+  unread: number;
+  last_message_at: string | null;
+  job_title?: string;
+}
+export interface BidChatItem {
+  kind: "bid" | "message";
+  id: string;
+  sender_role: string;
+  label?: string;
+  text: string;
+  created_at: string;
+  mine: boolean;
+}
+export interface BidChatView {
+  thread: BidChatThread;
+  state: "open" | "accepted" | "closed";
+  warning: string;
+  paused: boolean;
+  paused_message: string | null;
+  items: BidChatItem[];
+}
+
+export const BidChatAPI = {
+  start: (jobId: string, driverId?: string) =>
+    api<BidChatThread>(`/jobs/${jobId}/bid-chats`, { method: "POST", body: driverId ? { driver_id: driverId } : {} }),
+  list: (jobId: string) => api<BidChatThread[]>(`/jobs/${jobId}/bid-chats`),
+  messages: (threadId: string) => api<BidChatView>(`/bid-chats/${threadId}/messages`),
+  send: (threadId: string, text: string) =>
+    api<BidChatItem>(`/bid-chats/${threadId}/messages`, { method: "POST", body: { text } }),
+  myStatus: () => api<{ strikes: number; paused: boolean }>("/bid-chats/me/status"),
+};

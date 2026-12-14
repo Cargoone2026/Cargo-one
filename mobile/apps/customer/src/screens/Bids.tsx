@@ -5,7 +5,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Alert, Modal, Pressable, ScrollView, Text, View } from "react-native";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
-import { Bid, CustomerAPI, DriverProfile, money, Review } from "@cargoone/core";
+import { Bid, BidChatAPI, CustomerAPI, DriverProfile, money, Review } from "@cargoone/core";
 import { Star, X } from "lucide-react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import type { RootStackParamList } from "../App";
@@ -21,15 +21,19 @@ export function BidsScreen({ route, navigation }: P) {
   const [profile, setProfile] = useState<DriverProfile | null>(null);
   const [inspecting, setInspecting] = useState<string | null>(null);
   const [accepting, setAccepting] = useState<string | null>(null);
+  const [unread, setUnread] = useState<Record<string, number>>({});
 
   const load = useCallback(async () => {
     const rows = await CustomerAPI.listBids(jobId).catch(() => [] as Bid[]);
     setBids(Array.isArray(rows) ? rows : []);
+    const threads = await BidChatAPI.list(jobId).catch(() => []);
+    setUnread(Object.fromEntries((threads || []).map((t) => [t.driver_id, t.unread])));
   }, [jobId]);
 
   useEffect(() => {
     load();
-  }, [load]);
+    return navigation.addListener("focus", load);
+  }, [load, navigation]);
 
   useEffect(() => {
     if (!inspecting) return;
@@ -87,6 +91,15 @@ export function BidsScreen({ route, navigation }: P) {
                 {item.message ? (
                   <Text style={[typography.caption, { marginTop: 8, lineHeight: 18 }]}>{item.message}</Text>
                 ) : null}
+                <Pressable
+                  onPress={() => navigation.navigate("BidChat", { jobId, driverId: item.driver_id, title: item.driver_name || "Driver" })}
+                  testID={`bid-reply-${item.id}`}
+                  style={{ alignSelf: "flex-start", marginTop: 8, borderWidth: 1, borderColor: colors.border, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6 }}
+                >
+                  <Text style={{ fontSize: 13, fontWeight: "700", color: colors.ink }}>
+                    {unread[item.driver_id] ? `Reply (${unread[item.driver_id]})` : "Reply"}
+                  </Text>
+                </Pressable>
                 {item.job_changed_after_bid ? (
                   <Text style={{ marginTop: 8, fontSize: 12, fontWeight: "600", color: "#92400E" }} testID={`bid-job-changed-${item.id}`}>
                     Job details changed after this bid

@@ -25,6 +25,7 @@ import DeleteAccountScreen from "./screens/DeleteAccount";
 import HomeScreen from "./screens/Home";
 import AvailableJobsScreen from "./screens/AvailableJobs";
 import JobDetailScreen from "./screens/JobDetail";
+import { BidChatScreen } from "./screens/BidChat";
 import LiveModeScreen from "./screens/LiveMode";
 import MyJobsScreen from "./screens/MyJobs";
 import EarningsScreen from "./screens/Earnings";
@@ -60,6 +61,7 @@ export type RootStackParamList = {
   Register: undefined;
   ForgotPassword: undefined;
   DeleteAccount: undefined;
+  BidChat: { threadId?: string; jobId?: string; driverId?: string; title?: string };
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -89,6 +91,7 @@ function AuthenticatedStack() {
         <Stack.Screen name="Home" component={HomeScreen} />
         <Stack.Screen name="AvailableJobs" component={AvailableJobsScreen} />
         <Stack.Screen name="JobDetail" component={JobDetailScreen} />
+        <Stack.Screen name="BidChat" component={BidChatScreen} />
         <Stack.Screen name="LiveMode" component={LiveModeScreen} />
         <Stack.Screen name="MyJobs" component={MyJobsScreen} />
         <Stack.Screen name="BookingDetail" component={BookingDetailScreen} />

@@ -19,7 +19,7 @@ import {
   Text, TextInput, View,
 } from "react-native";
 import { useNavigation, useRoute, type RouteProp } from "@react-navigation/native";
-import { DriverAPI, JobExtrasAPI, type Job, type VehicleMatch } from "@cargoone/core";
+import { BidChatAPI, DriverAPI, JobExtrasAPI, type BidChatThread, type Job, type VehicleMatch } from "@cargoone/core";
 import {
   Page, PageHeader, Section, Card, Icon, IconButton, PrimaryButton,
   SecondaryButton, Caption, colors, radius, space, typography,
@@ -46,6 +46,7 @@ export default function JobDetailScreen() {
   const [submitting, setSubmitting] = useState(false);
   const [myBid, setMyBid] = useState<any>(null);
   const [match, setMatch] = useState<VehicleMatch | null>(null);
+  const [chatThread, setChatThread] = useState<BidChatThread | null>(null);
   const { user } = useAuth();
 
   const load = useCallback(async () => {
@@ -55,6 +56,7 @@ export default function JobDetailScreen() {
       setJob(j || null);
       setMyBid(await DriverAPI.myLiveBid(jobId));
       setMatch(await JobExtrasAPI.vehicleMatch(jobId).catch(() => null));
+      setChatThread(((await BidChatAPI.list(jobId).catch(() => [])) || [])[0] || null);
     } catch (e: any) {
       setError(e?.message || "Couldn't load this job.");
     }
@@ -326,6 +328,15 @@ export default function JobDetailScreen() {
 
         <JobInfoChips job={job} />
         <JobPhotoStrip jobId={job.id!} />
+        {!isFixed && (myBid || chatThread) ? (
+          <Card testID="driver-bid-chat-entry">
+            <SecondaryButton
+              title={chatThread?.unread ? `View replies (${chatThread.unread})` : "View replies"}
+              onPress={() => nav.navigate("BidChat", { threadId: chatThread?.id, jobId: job.id!, title: job.title })}
+              testID="driver-view-replies"
+            />
+          </Card>
+        ) : null}
 
         {/* Photos */}
         {photos.length > 0 ? (

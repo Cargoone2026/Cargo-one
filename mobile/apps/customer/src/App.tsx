@@ -15,6 +15,7 @@ import { BookingsScreen } from "./screens/Bookings";
 import { BookingDetailScreen } from "./screens/BookingDetail";
 import { CreateJobScreen } from "./screens/CreateJob";
 import { BidsScreen } from "./screens/Bids";
+import { BidChatScreen } from "./screens/BidChat";
 import { PaymentScreen } from "./screens/Payment";
 import { ReviewScreen } from "./screens/Review";
 import { SettingsScreen } from "./screens/Settings";
@@ -43,6 +44,7 @@ import {
   unregisterCurrentToken,
   usePushNavigation,
   resolveBookingTab,
+  bidChatRoute,
   type PushDataPayload,
 } from "./pushNotifications";
 
@@ -81,6 +83,7 @@ export type RootStackParamList = {
   JobDetail: { jobId: string };
   Dispatch: { jobId: string; bookingId?: string };
   DriverProfile: { driverId: string };
+  BidChat: { threadId?: string; jobId?: string; driverId?: string; title?: string };
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -122,6 +125,11 @@ function PushBridge() {
     // POD-uploaded pushes). Missing / unknown targets fall through to the
     // Overview tab, matching every other BookingDetail call site that passes
     // only { bookingId }.
+    const bidChat = bidChatRoute(data);
+    if (bidChat) {
+      nav.navigate("BidChat", bidChat);
+      return;
+    }
     const initialTab = resolveBookingTab(data.target, data.title);
     if (typeof data.booking_id === "string" && data.booking_id) {
       nav.navigate("BookingDetail", initialTab ? { bookingId: data.booking_id, initialTab } : { bookingId: data.booking_id });
@@ -198,6 +206,7 @@ export function App() {
                     <Stack.Screen name="BookingDetail" component={BookingDetailScreen} />
                     <Stack.Screen name="CreateJob" component={CreateJobScreen} />
                     <Stack.Screen name="Bids" component={BidsScreen} />
+                    <Stack.Screen name="BidChat" component={BidChatScreen} />
                     <Stack.Screen name="Payment" component={PaymentScreen} />
                     <Stack.Screen name="Review" component={ReviewScreen} />
                     <Stack.Screen name="Passkeys" component={PasskeysScreen} />
