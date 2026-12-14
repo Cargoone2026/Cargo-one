@@ -62,6 +62,7 @@ VEHICLE_TAGS = {
 }
 HEAVY_TAGS = {"7_5t", "hgv", "low_loader", "hiab", "flatbed", "heavy_recovery", "boat_transporter"}
 WIDE_TAGS = {"low_loader", "boat_transporter", "heavy_recovery"}
+VEHICLE_CARRIER_TAGS = {"car_transporter", "recovery", "heavy_recovery", "low_loader", "flatbed"}
 
 
 def specialist_info(data: dict, category: Optional[str] = None) -> Optional[dict]:
@@ -78,6 +79,10 @@ def specialist_info(data: dict, category: Optional[str] = None) -> Optional[dict
         label, tags = VEHICLE_LABELS[vk], set(VEHICLE_TAGS[vk])
     elif wide:
         label, tags = "Low loader", set(WIDE_TAGS)
+    elif heavy_item and category in ("cars_vehicles", "vans", "caravans") and w <= 3500:
+        label, tags = "Car transporter or recovery truck", set(VEHICLE_CARRIER_TAGS)
+        if category == "caravans":
+            tags.add("caravan_towing")
     else:
         label, tags = ("7.5t lorry" if w <= 7500 else "HGV"), set(HEAVY_TAGS)
     if wide:

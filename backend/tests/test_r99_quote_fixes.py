@@ -80,7 +80,8 @@ def test_bid_job_heavy_specialist_threshold(category):
             j = await server.create_job(base(category=category, weight_kg=w), user=CUST)
             assert bool(j.get("specialist")) is spec, (category, w)
             if spec:
-                assert j.get("suggested_price") is None and j["specialist"]["vehicle_label"] == "7.5t lorry"
+                want = "Car transporter or recovery truck" if category == "cars_vehicles" else "7.5t lorry"
+                assert j.get("suggested_price") is None and j["specialist"]["vehicle_label"] == want
             else:
                 assert j.get("suggested_price")
     run(t)
@@ -158,3 +159,60 @@ def test_asap_quotes_unchanged(kw):
             config=mod._deep_copy(mod.ASAP_DEFAULT_CONFIG), **kw))
     a, b = go(asap_pricing), go(OLD_ASAP)
     assert a.driver_charge == b.driver_charge
+
+
+CARRIER = "Car transporter or recovery truck"
+
+
+def _allows(job, tags):
+    return jr.vehicle_match(job, tags)["allowed"]
+
+
+@pytest.mark.parametrize("category,w,allow,block", [
+    ("cars_vehicles", 2000, [["car_transporter"], ["recovery"], ["heavy_recovery"]], [["large_van"]]),
+    ("vans", 2500, [["car_transporter"], ["recovery"], ["heavy_recovery"]], [["large_van"]]),
+    ("caravans", 1900, [["caravan_towing"], ["car_transporter"], ["recovery"]], [["small_van"]]),
+])
+def test_vehicle_carriers_can_bid(category, w, allow, block):
+    async def t(db):
+        j = await server.create_job(base(category=category, weight_kg=w), user=CUST)
+        sp = j["specialist"]
+        assert sp["vehicle_label"] == CARRIER and sp["reason"] == "size" and j.get("suggested_price") is None
+        tags = set(jr.VEHICLE_CARRIER_TAGS) | ({"caravan_towing"} if category == "caravans" else set())
+        assert set(sp["required_tags"]) == tags
+        assert all(_allows(j, t) for t in allow) and not any(_allows(j, t) for t in block)
+    run(t)
+
+
+def test_boat_2000_unchanged():
+    async def t(db):
+        j = await server.create_job(base(category="boats_marine", weight_kg=2000), user=CUST)
+        assert j["specialist"]["vehicle_label"] == "7.5t lorry"
+        assert not _allows(j, ["car_transporter"]) and _allows(j, ["7_5t"])
+    run(t)
+
+
+def test_car_over_3500_and_wide_unchanged():
+    assert jr.specialist_info({"weight_kg": 3600}, "cars_vehicles") == {
+        "vehicle_key": None, "vehicle_label": "7.5t lorry", "wide_load": False,
+        "required_tags": sorted(jr.HEAVY_TAGS), "reason": "size"}
+    assert jr.specialist_info({"weight_kg": 2000, "dimensions_w_m": 2.8}, "cars_vehicles") == {
+        "vehicle_key": None, "vehicle_label": "Low loader", "wide_load": True,
+        "required_tags": sorted(jr.WIDE_TAGS), "reason": "size"}
+
+
+def test_car_1800_priced():
+    async def t(db):
+        j = await server.create_job(base(category="cars_vehicles", weight_kg=1800), user=CUST)
+        assert j.get("specialist") is None and j.get("suggested_price")
+    run(t)
+
+
+def test_edit_car_to_2200_gets_carrier_label():
+    async def t(db):
+        j = await server.create_job(base(category="cars_vehicles", weight_kg=1500), user=CUST)
+        assert j.get("specialist") is None
+        out = await server.customer_edit_job(j["id"], server.JobEditIn(changes={"weight_kg": 2200}), user=CUST)
+        assert out["specialist"]["vehicle_label"] == CARRIER
+        assert set(out["specialist"]["required_tags"]) == set(jr.VEHICLE_CARRIER_TAGS)
+    run(t)
