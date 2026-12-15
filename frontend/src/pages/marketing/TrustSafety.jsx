@@ -10,19 +10,19 @@ import { Section, SectionHeading } from "@/components/marketing/Section";
 import { SEO } from "@/components/marketing/SEO";
 
 const PILLARS = [
-  { icon: ShieldCheck, title: "Driver verification", body: "Every driver's licence, insurance, V5, ID and address is manually reviewed before their first job." },
+  { icon: ShieldCheck, title: "Document-checked drivers", body: "Our team checks each driver's licence, insurance documents, vehicle registration (V5C), proof of address and photos before they're approved." },
   { icon: Lock, title: "Secure payments", body: "All card payments are processed by Stripe (PCI-DSS Level 1). We never see or store card data." },
-  { icon: CreditCard, title: "Booking-fee model", body: "Only a small deposit is charged upfront. The rest goes directly to the driver on delivery." },
-  { icon: Navigation, title: "Live tracking", body: "Real-time GPS location, ETA, and route history — shareable with recipients and family." },
-  { icon: Camera, title: "Photo proof of delivery", body: "Time-stamped, GPS-tagged photos and optional signature captured on every completed job." },
-  { icon: MessageSquare, title: "Private in-app messaging", body: "Talk to your driver without ever sharing your phone number. Chat history is retained for disputes." },
+  { icon: CreditCard, title: "Booking-fee model", body: "You pay CargoOne's booking fee by card. The driver's price is paid directly to the driver on delivery." },
+  { icon: Navigation, title: "Live tracking", body: "Follow your driver on the map and see the estimated arrival time." },
+  { icon: Camera, title: "Photo proof of delivery", body: "The driver uploads photos at delivery, with an optional signature." },
+  { icon: MessageSquare, title: "In-app messaging", body: "Contact details stay private until you book. Messages before booking are checked automatically, including by AI." },
 ];
 
 const POLICIES = [
-  { icon: FileText, title: "GDPR compliant", body: "Registered with the UK Information Commissioner's Office. Right to erase and data portability supported." },
-  { icon: HeartPulse, title: "Insured drivers", body: "All drivers carry a minimum of £10M public liability insurance with hire-and-reward cover." },
-  { icon: TriangleAlert, title: "Zero-tolerance policy", body: "Strict rules on undisclosed subcontracting, damage, and no-shows. Repeat offenders are banned." },
-  { icon: Headphones, title: "24/7 support", body: "Real humans on chat and phone for both customers and drivers, day or night." },
+  { icon: FileText, title: "Your data", body: "We handle personal data under UK GDPR. You can ask to see, correct or delete your data. See our Privacy Policy." },
+  { icon: HeartPulse, title: "Driver insurance", body: "Drivers upload insurance documents for our team to check before approval. Cover varies by driver. For high-value items, post a Bid Job and ask about cover before you accept an offer." },
+  { icon: TriangleAlert, title: "Clear rules", body: "Drivers who cancel repeatedly, give false information or put others at risk may be restricted or suspended." },
+  { icon: Headphones, title: "Support", body: "Email us or message us on WhatsApp. You can book 24/7." },
 ];
 
 export default function TrustSafety() {
@@ -38,12 +38,12 @@ export default function TrustSafety() {
         bgImage={IMG.heroTrust}
         eyebrow="TRUST & SAFETY"
         title="Peace of mind, built in."
-        subtitle="Six layers of protection surrounding every CargoOne booking — from driver checks to encrypted payments to real-time tracking."
+        subtitle="How CargoOne helps keep bookings safe, from driver document checks to card payments by Stripe and live tracking."
         compact
       />
 
       <Section bg="#fff">
-        <SectionHeading eyebrow="OUR SIX PILLARS" title="Every safeguard on every booking" />
+        <SectionHeading eyebrow="HOW IT WORKS" title="Safeguards built into CargoOne" />
         <div className="flex flex-wrap gap-4">
           {PILLARS.map((p) => (
             <FeatureCard key={p.title} icon={p.icon} title={p.title} body={p.body} />
@@ -52,7 +52,7 @@ export default function TrustSafety() {
       </Section>
 
       <Section bg="#F4F4F4">
-        <SectionHeading eyebrow="POLICIES & COMPLIANCE" title="Independently verified. Fully accountable." />
+        <SectionHeading eyebrow="POLICIES & COMPLIANCE" title="What you can expect from us" />
         <div className="flex flex-wrap gap-4">
           {POLICIES.map((p) => (
             <div key={p.title} className="flex min-w-[260px] flex-1 basis-[300px] gap-3 rounded-[20px] border border-[#E5E7EB] bg-white p-5">
@@ -75,9 +75,9 @@ export default function TrustSafety() {
           <div className="flex-1 space-y-1">
             <p className="text-[20px] font-bold text-[#111111]">Safety incidents &amp; disputes</p>
             <p className="text-[14px] leading-relaxed text-[#111111]">
-              For urgent safety concerns, contact our 24/7 line:{" "}
-              <span className="font-bold">07983 299049</span>. For payment disputes or complaints, email{" "}
-              <span className="font-bold">trust@cargoone.co.uk</span>. We aim to respond within 2 hours for safety matters and 24 hours for all other queries.
+              If anyone is in danger, call 999 first. For safety concerns, payment disputes or complaints, email{" "}
+              <span className="font-bold">admin@cargoone.co.uk</span> or message us on WhatsApp on{" "}
+              <span className="font-bold">07983 299049</span> (messages only, no calls). We aim to reply within 24 hours on weekdays.
             </p>
           </div>
         </div>

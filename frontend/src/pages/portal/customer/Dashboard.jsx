@@ -153,7 +153,7 @@ export default function CustomerDashboard() {
               under 60 seconds
             </p>
             <span className="mt-1 inline-flex items-center gap-1 text-[14px] font-semibold text-white">
-              Get instant quotes
+              Get quotes
               <ArrowRight className="h-4 w-4" />
             </span>
           </div>
@@ -232,7 +232,7 @@ export default function CustomerDashboard() {
               No active shipments
             </h3>
             <p className="max-w-[320px] text-[13px] leading-relaxed text-[#6B7280]">
-              Post a job to receive instant quotes from vetted drivers.
+              Post a job to receive quotes from document-checked drivers.
             </p>
           </div>
         ) : (

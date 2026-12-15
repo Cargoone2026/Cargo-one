@@ -254,7 +254,7 @@ export default function DriverProfile() {
               data-testid="verified-driver-badge"
             >
               <ShieldCheck className="h-3.5 w-3.5" />
-              VERIFIED DRIVER
+              DOCUMENT-CHECKED DRIVER
             </span>
           )}
           <span

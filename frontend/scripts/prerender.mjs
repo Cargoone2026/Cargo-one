@@ -45,7 +45,7 @@ function headTags({ url, title, description, jsonLd, image }) {
   ].join("\n        ");
 }
 
-function bodyContent({ h1, description, intro, lists = [], faqs, cta = ["Get an instant quote", "/auth/register?role=customer"] }) {
+function bodyContent({ h1, description, intro, lists = [], faqs, cta = ["Get a quote", "/auth/register?role=customer"] }) {
   let html = `<main><h1>${esc(h1)}</h1><p>${esc(intro || description)}</p>`;
   const li = (i) => (Array.isArray(i) ? `<li><a href="${esc(i[1])}">${esc(i[0])}</a></li>` : `<li>${esc(i)}</li>`);
   for (const [title, items] of lists) html += `<h2>${esc(title)}</h2><ul>${items.map(li).join("")}</ul>`;

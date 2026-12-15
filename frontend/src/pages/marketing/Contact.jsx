@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { ArrowRight, Building2, CheckCircle2, Headphones, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, Building2, CheckCircle2, Mail, MapPin, MessageCircle } from "lucide-react";
 import { api } from "@/lib/api";
 import { Hero } from "@/components/marketing/Hero";
 import { IMG } from "@/components/marketing/images";
@@ -59,7 +59,7 @@ export default function Contact() {
         bgImage={IMG.heroContact}
         eyebrow="CONTACT"
         title="We're here to help"
-        subtitle="Have a question, need support, or want to talk business? We answer every message within 24 hours."
+        subtitle="Have a question, need support, or want to talk business? We aim to reply within 24 hours on weekdays."
         compact
       />
 
@@ -70,7 +70,7 @@ export default function Contact() {
               <CheckCircle2 className="h-16 w-16 text-[#16A34A]" />
               <h3 className="text-[24px] font-bold text-[#111111]">Message sent</h3>
               <p className="text-[14px] text-[#111111]">
-                Thanks! One of our team will reply within 24 hours.
+                Thanks! We aim to reply within 24 hours on weekdays.
               </p>
               <button
                 type="button"
@@ -93,12 +93,9 @@ export default function Contact() {
               </div>
               <div className="space-y-3">
                 {[
-                  { icon: Mail, title: "Email", body: "hello@cargoone.co.uk", tag: "Reply within 24h", href: "mailto:hello@cargoone.co.uk", testId: "contact-channel-email" },
-                  { icon: Phone, title: "Office", body: "07983 299049", tag: "Mon–Fri, 8am–8pm", href: "tel:+447983299049", testId: "contact-channel-phone-office" },
-                  { icon: Phone, title: "Mobile / Direct line", body: "07983 299049", tag: "Click to call — 24/7", href: "tel:+447983299049", testId: "contact-channel-phone-mobile" },
-                  { icon: MessageCircle, title: "WhatsApp", body: "Chat with our team on WhatsApp", tag: "07983 299049 — usually replies within minutes", href: "https://wa.me/447983299049", target: "_blank", testId: "contact-channel-whatsapp" },
+                  { icon: Mail, title: "Email", body: "admin@cargoone.co.uk", tag: "We aim to reply within 24 hours on weekdays", href: "mailto:admin@cargoone.co.uk", testId: "contact-channel-email" },
+                  { icon: MessageCircle, title: "WhatsApp", body: "Chat with our team on WhatsApp", tag: "07983 299049 · messages only, no calls", href: "https://wa.me/447983299049", target: "_blank", testId: "contact-channel-whatsapp" },
                   { icon: MapPin, title: "Business address", body: "CargoOne, Suite RA01, 195–197 Wood Street, London E17 3NU", tag: "By post", href: "https://www.google.com/maps?q=195-197+Wood+Street+London+E17+3NU", target: "_blank", testId: "contact-channel-office" },
-                  { icon: Headphones, title: "Emergency line", body: "For safety incidents in progress", tag: "07983 299049", href: "tel:+447983299049", testId: "contact-channel-emergency" },
                 ].map((c) => {
                   const isWhatsApp = c.title === "WhatsApp";
                   return (
@@ -217,7 +214,7 @@ export default function Contact() {
                 </button>
                 <p className="text-[12px] text-[#6B7280]">
                   By submitting you agree to our{" "}
-                  <span className="font-semibold text-[#D62828]">Privacy Policy</span>. We'll never share your details with third parties.
+                  <span className="font-semibold text-[#D62828]">Privacy Policy</span>. We only use your details to deal with your enquiry.
                 </p>
               </form>
             </div>
@@ -226,12 +223,10 @@ export default function Contact() {
       </Section>
 
       <Section bg="#F4F4F4">
-        <SectionHeading eyebrow="OFFICES" title="Where we're based" />
+        <SectionHeading eyebrow="OUR ADDRESS" title="Where we're based" />
         <div className="flex flex-wrap justify-center gap-4">
           {[
             { city: "London", body: "Suite RA01, 195–197 Wood Street, London E17 3NU" },
-            { city: "Manchester", body: "Peter House, Oxford St, Manchester M1 5AN" },
-            { city: "Birmingham", body: "6 Brindley Place, Birmingham B1 2JB" },
           ].map((o) => (
             <div key={o.city} className="flex min-w-[240px] flex-1 flex-col items-center gap-2 rounded-[20px] border border-[#E5E7EB] bg-white p-6">
               <Building2 className="h-6 w-6 text-[#D62828]" />

@@ -58,6 +58,6 @@ export const CATEGORY_META = {
   auction_marketplace: { icon: Gavel,       hint: "eBay / auction pickup" },
   same_day_express:    { icon: Zap,         hint: "Urgent delivery" },
   long_distance_uk:    { icon: MapPinned,   hint: "Nationwide moves" },
-  fragile_high_value:  { icon: ShieldCheck, hint: "Delicate / insured" },
+  fragile_high_value:  { icon: ShieldCheck, hint: "Delicate / valuable" },
   other:               { icon: HelpCircle,  hint: "Describe below" },
 };

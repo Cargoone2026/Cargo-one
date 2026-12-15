@@ -94,7 +94,7 @@ CargoOne — cargoone.co.uk — support@cargoone.co.uk`,
   },
   privacy: {
     title: "Privacy Policy",
-    body: `Last updated: 12 November 2026
+    body: `Last updated: 15 December 2026
 
 This policy explains, in plain English, what personal data CargoOne collects, why, who we share it with, and your rights. It applies to customers, drivers and admin users of cargoone.co.uk and the CargoOne customer and driver apps.
 
@@ -108,7 +108,7 @@ CargoOne (cargoone.co.uk) is the data controller for the personal data described
 - Driver location: when a driver is online (Live Mode) or on an active job, the driver app shares the driver's location while the app is open in the foreground. We use it to offer nearby jobs and to show the customer live tracking and arrival times. We do not track drivers in the background or when they are offline.
 - Customer location: only if you allow it, to show your position on the map. We do not store it.
 - Proof of delivery: photos, signature and notes uploaded by the driver.
-- Messages between customer and driver, and ratings and reviews.
+- Messages between customer and driver, including bid chat messages that were blocked and not delivered, and ratings and reviews.
 - Payment information: payments are processed by Stripe. We receive payment confirmations, amounts and refund status, but we never see or store your full card number.
 - Device push tokens, so we can send booking and job notifications.
 - Technical data: basic server logs (for example IP address, device and browser type, and error details) used for security and troubleshooting.
@@ -122,6 +122,17 @@ CargoOne (cargoone.co.uk) is the data controller for the personal data described
 
 Public job listings: to show that CargoOne is active and to help drivers find work, we may display a short anonymised summary of posted jobs on our website: the type of item and the pickup and drop-off towns only. We never show your name, address, postcode, contact details, photos, description or price. You can ask us to remove a listing at any time by emailing admin@cargoone.co.uk.
 
+Automatic and AI checks on bid chat: before a booking is confirmed, customers and drivers can message each other about a bid ("bid chat"). Each bid chat message is checked automatically before it is delivered, to keep contact details private until booking and to prevent fraud and payments outside CargoOne.
+- A filter checks the message first. If the message passes, its text is then checked by an AI service.
+- We send the AI service the text of the message only. We do not add your name, contact details or account details, but the text includes anything you type in it.
+- If a message is blocked, it is not delivered and we tell you. We keep a copy of it with the reason it was blocked.
+- After 3 blocked messages, your bid chat is paused. This pauses bid chat only, not your account.
+- If the AI check is not available, the message may be delivered without it and listed for our team to review.
+- Our team can read bid chat messages to review these checks, deal with problems and lift a pause. If you think a message was blocked or your chat was paused by mistake, email support@cargoone.co.uk and a person will review it.
+- Messages in the chat for a confirmed booking are not sent to the AI service.
+
+Lawful basis: our legitimate interests in running a safe marketplace and preventing fraud and misuse. You have the right to object (see section 8).
+
 4. WHO WE SHARE IT WITH
 - The other party on a booking: drivers see the customer's name, contact number and addresses for their job once it is confirmed; customers see their driver's name, photo, vehicle, rating, contact number and live location during the job.
 - Stripe (payments and refunds).
@@ -130,6 +141,7 @@ Public job listings: to show that CargoOne is active and to help drivers find wo
 - Our email provider, for transactional emails such as receipts and password resets.
 - Expo and Apple push notification services, to deliver app notifications.
 - Our hosting and infrastructure providers, who store and run the service on our behalf.
+- Emergent (our app platform provider) and OpenAI (the AI model provider), which process the text of bid chat messages for the AI check described in section 3.
 - Google (Google Analytics), only if you accept analytics cookies on the website, to understand how the website is used. See section 7.
 - The police or other authorities where the law requires it.
 We do not sell your personal data, and we do not share it with advertisers.
@@ -138,6 +150,7 @@ We do not sell your personal data, and we do not share it with advertisers.
 - Account data is kept while your account is active.
 - Booking, payment and invoice records are kept for as long as required for tax and accounting, typically 6 years.
 - Driver documents are deleted when the driver account is deleted (or earlier when replaced).
+- Bid chat messages, including blocked ones, are kept with the job record for as long as we need them to run the service, deal with disputes and keep the platform safe.
 - Server logs are kept for a short period for security and troubleshooting.
 
 6. DELETING YOUR ACCOUNT
@@ -153,7 +166,7 @@ Under UK GDPR you have the right to access your data, correct it, have it erased
 CargoOne is not intended for anyone under 18, and we do not knowingly collect data from children.
 
 10. INTERNATIONAL TRANSFERS
-Some of our providers (for example Stripe, Google, Mapbox and our hosting providers) may process data outside the UK. Where that happens we rely on appropriate safeguards such as the UK International Data Transfer Agreement, the UK Addendum to the EU Standard Contractual Clauses, or UK adequacy regulations.
+Some of our providers (for example Stripe, Google, Mapbox, Emergent, OpenAI and our hosting providers) may process data outside the UK. Where that happens we rely on appropriate safeguards such as the UK International Data Transfer Agreement, the UK Addendum to the EU Standard Contractual Clauses, or UK adequacy regulations.
 
 11. CHANGES TO THIS POLICY
 We may update this policy. If we make important changes we will tell you in the app or by email. The "Last updated" date shows the current version.
@@ -185,9 +198,9 @@ Contact support@cargoone.co.uk. See also our Privacy Policy at cargoone.co.uk/pr
   },
   about: {
     title: "About CargoOne",
-    body: `CargoOne — Ship Anything. Anywhere. Instant Quotes.
+    body: `CargoOne — Your transport. Your choice. Your price.
 
-CargoOne is a premium logistics marketplace connecting customers with verified transport providers across the UK. We handle furniture, pallets, cars, motorcycles, house moves, parcels, freight, documents, boats and machinery.
+CargoOne is a UK transport marketplace connecting customers with document-checked drivers. We handle furniture, pallets, cars, motorcycles, house moves, parcels, freight, documents, boats and machinery.
 
 Our model:
 - Free to post a job
@@ -229,9 +242,11 @@ export default function Settings() {
           </p>
         </div>
         <p className="mt-3 text-[14px] leading-relaxed text-[#111111]">
-          When you delete your account, we permanently remove your profile,
-          chat history, uploaded documents and ratings. Booking records are
-          anonymised and kept for 7 years for tax compliance.
+          When you delete your account, we remove your uploaded documents and
+          notifications and anonymise your personal details. Your name is
+          replaced with "Deleted user" on past bookings, messages and reviews.
+          Booking and payment records are kept in anonymised form where the law
+          requires it. See our Privacy Policy for details.
         </p>
         {!confirmDelete ? (
           <Button
@@ -280,14 +295,14 @@ export default function Settings() {
         <div className="mt-3 overflow-hidden rounded-[12px] border border-[#E5E7EB]">
           <ExternalRow
             Icon={Mail}
-            label="support@cargoone.com"
-            href="mailto:support@cargoone.com"
+            label="support@cargoone.co.uk"
+            href="mailto:support@cargoone.co.uk"
             testID="support-email"
           />
           <ExternalRow
             Icon={Mail}
             label="Report a Problem"
-            href="mailto:support@cargoone.com?subject=Report a Problem"
+            href="mailto:support@cargoone.co.uk?subject=Report a Problem"
             testID="support-report"
           />
           <InternalRow
@@ -322,7 +337,7 @@ export default function Settings() {
       </Section>
       <Section title="Support">
         <InternalRow Icon={Mail} label="Contact Support" to="/settings/support" testID="settings-support" />
-        <ExternalRow Icon={Star} label="Rate CargoOne" href="mailto:support@cargoone.com?subject=Feedback" testID="settings-rate" />
+        <ExternalRow Icon={Star} label="Rate CargoOne" href="mailto:support@cargoone.co.uk?subject=Feedback" testID="settings-rate" />
       </Section>
       <Section title="Account">
         <InternalRow Icon={Info} label="About CargoOne" to="/settings/about" testID="settings-about" />

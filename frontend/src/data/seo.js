@@ -3821,7 +3821,7 @@ const GUIDE_MORE = {
   },
   "how-to-choose-a-courier-or-man-and-van": {
     sections: [
-      { h: "Things to watch out for", p: ["Be cautious of prices that seem unusually low, vague descriptions of what's included, or a driver who won't confirm the vehicle size. Make sure you know who is coming and when. Booking through a platform that verifies drivers, shows the price before you book and lets you track the job gives you more confidence."] },
+      { h: "Things to watch out for", p: ["Be cautious of prices that seem unusually low, vague descriptions of what's included, or a driver who won't confirm the vehicle size. Make sure you know who is coming and when. Booking through a platform that checks drivers' documents, shows the price before you book and lets you track the job gives you more confidence."] },
       { h: "Business and regular deliveries", p: ["If you run a business, look for a service that can handle regular runs, different vehicle sizes and urgent jobs. Live tracking and photo proof of delivery help you keep customers updated. You can post jobs whenever you need them."] },
       { h: "After the job", p: ["Check items on arrival and raise any problem straight away. Photo proof of delivery helps if there's a question later. If you were happy with the job, a review helps other customers choose."] },
     ],

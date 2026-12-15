@@ -9,7 +9,7 @@ export default function Welcome() {
     <>
       <SEO
         title="Welcome to CargoOne"
-        description="Ship anything. Anywhere. Instant quotes. Trusted drivers. Live tracking."
+        description="Post your job free and choose from document-checked drivers. Live tracking. Book 24/7."
         path="/auth/welcome"
         image={IMG.heroWelcome}
       />
@@ -37,7 +37,7 @@ export default function Welcome() {
               {"Ship Anything.\nAnywhere."}
             </h1>
             <p className="mt-3 text-[16px] leading-relaxed text-white/75">
-              Instant Quotes. Trusted Drivers. Live Tracking.
+              Your Price. Document-Checked Drivers. Live Tracking.
             </p>
           </div>
 

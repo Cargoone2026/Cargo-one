@@ -149,13 +149,13 @@ export default function DriverProfilePublic() {
           </div>
           <h2 className="mt-2 text-[22px] font-bold text-[#111111]">{p.name}</h2>
           <p className="text-[12px] uppercase tracking-[1.5px] text-[#6B7280]">
-            {p.role === "driver" ? "Verified transport partner" : p.role}
+            {p.role === "driver" ? "Independent driver" : p.role}
           </p>
           <div className="mt-2 flex flex-wrap items-center justify-center gap-1.5">
             {p.verified_driver && (
               <span className="inline-flex items-center gap-1 rounded-full bg-[#16A34A] px-3 py-1 text-[11px] font-bold tracking-[0.8px] text-white">
                 <ShieldCheck className="h-3.5 w-3.5" />
-                VERIFIED DRIVER
+                DOCUMENT-CHECKED DRIVER
               </span>
             )}
             <span className="inline-flex items-center gap-1 rounded-full bg-[#FFF7ED] px-3 py-1 text-[12px] font-semibold text-[#E55E00]">

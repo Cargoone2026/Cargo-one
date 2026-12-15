@@ -86,7 +86,7 @@ export function DriverReviewsSheet({ driverId, driverName, open, onClose }) {
                   data-testid="driver-reviews-verified"
                 >
                   <ShieldCheck className="h-2.5 w-2.5" />
-                  VERIFIED
+                  DOCS CHECKED
                 </span>
               )}
             </div>

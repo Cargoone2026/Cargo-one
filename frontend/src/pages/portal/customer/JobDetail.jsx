@@ -277,7 +277,7 @@ export default function CustomerJobDetail() {
                               data-testid={`verified-${b.id}`}
                             >
                               <ShieldCheck className="h-2.5 w-2.5" />
-                              VERIFIED
+                              DOCS CHECKED
                             </span>
                           )}
                         </div>
