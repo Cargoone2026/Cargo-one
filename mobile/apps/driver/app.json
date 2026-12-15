@@ -16,7 +16,7 @@
     },
     "ios": {
       "bundleIdentifier": "co.uk.cargoone.driver",
-      "buildNumber": "110",
+      "buildNumber": "112",
       "supportsTablet": true,
       "associatedDomains": ["webcredentials:cargoone.co.uk", "applinks:cargoone.co.uk"],
       "infoPlist": {

@@ -10,6 +10,7 @@
  */
 import React from "react";
 import { Alert, Linking, ScrollView, Text, View } from "react-native";
+import Constants from "expo-constants";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import {
   Code,
@@ -30,7 +31,7 @@ import { MenuRow, Page, PageHeader } from "../ui";
 
 type P = NativeStackScreenProps<RootStackParamList, "Settings">;
 
-const APP_VERSION = "1.0.0";
+const APP_VERSION = (Constants as any).expoConfig?.version || "1.1.0";
 
 export function SettingsScreen({ navigation }: P) {
   const { user, logout } = useAuth();
@@ -40,8 +41,8 @@ export function SettingsScreen({ navigation }: P) {
 
   const openMail = (subject?: string) => {
     const q = subject ? `?subject=${encodeURIComponent(subject)}` : "";
-    Linking.openURL(`mailto:support@cargoone.com${q}`).catch(() => {
-      Alert.alert("Email", "Please email support@cargoone.com");
+    Linking.openURL(`mailto:support@cargoone.co.uk${q}`).catch(() => {
+      Alert.alert("Email", "Please email support@cargoone.co.uk");
     });
   };
 

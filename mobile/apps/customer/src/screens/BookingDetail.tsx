@@ -332,7 +332,7 @@ export function BookingDetailScreen({ route, navigation }: P) {
 
               {/* Driver card */}
               {contactVisible(b) && driver ? (
-                <DriverCard name={driverName} photo={driver.profile_photo} rating={driverRating} jobs={driverJobs} phone={driverPhone} />
+                <DriverCard name={driverName} photo={driver.profile_photo} rating={driverRating} jobs={driverJobs} phone={driverPhone} newDriver={!(Number((driver as any).review_count) > 0)} />
               ) : null}
 
               {/* Pricing */}

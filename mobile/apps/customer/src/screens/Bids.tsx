@@ -5,7 +5,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Alert, Modal, Pressable, ScrollView, Text, View } from "react-native";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
-import { Bid, BidChatAPI, CustomerAPI, DriverProfile, money, Review } from "@cargoone/core";
+import { Bid, BidChatAPI, CustomerAPI, DriverProfile, Review } from "@cargoone/core";
 import { Star, X } from "lucide-react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import type { RootStackParamList } from "../App";
@@ -14,6 +14,16 @@ import { colors, radius, typography } from "../theme";
 import { EmptyState, Page, PageHeader, PrimaryButton, SecondaryButton } from "../ui";
 
 type P = NativeStackScreenProps<RootStackParamList, "Bids">;
+
+// Pounds and pence. The shared money() helper rounds to whole pounds, which would hide pence in the fee.
+const gbp = (v: number | null | undefined) => `£${Number(v || 0).toFixed(2)}`;
+
+function acceptText(bid: Bid, otherBids: boolean) {
+  const pay = bid.booking_fee != null
+    ? `Next, you pay the ${gbp(bid.booking_fee)} booking fee by card. You then pay ${gbp(bid.amount)} to the driver on delivery. Total: ${gbp(bid.customer_total)}.`
+    : `The driver's price is ${gbp(bid.amount)}, paid to the driver on delivery. You'll see the booking fee on the next page before you pay.`;
+  return otherBids ? `${pay}\n\nAccepting this bid closes your other bids.` : pay;
+}
 
 export function BidsScreen({ route, navigation }: P) {
   const { jobId } = route.params;
@@ -55,6 +65,18 @@ export function BidsScreen({ route, navigation }: P) {
     }
   }
 
+  function confirmAccept(b: Bid) {
+    if (accepting) return;
+    Alert.alert(
+      `Accept ${b.driver_name || "this driver"}'s bid?`,
+      acceptText(b, bids.length > 1),
+      [
+        { text: "Go back", style: "cancel" },
+        { text: "Accept and continue", onPress: () => accept(b) },
+      ],
+    );
+  }
+
   return (
     <Page testID="bids-screen" scroll={false}>
       <ScrollView>
@@ -78,16 +100,35 @@ export function BidsScreen({ route, navigation }: P) {
                   <View style={{ flex: 1 }}>
                     <Text style={typography.cardTitle}>{item.driver_name || "Driver"}</Text>
                     <View style={{ flexDirection: "row", alignItems: "center", gap: 4, marginTop: 4 }}>
-                      <Star size={14} color={colors.accent} fill={colors.accent} />
+                      {Number(item.driver_review_count) > 0 ? (
+                        <Star size={14} color={colors.accent} fill={colors.accent} />
+                      ) : null}
                       <Text style={typography.caption}>
-                        {Number(item.driver_rating || 0).toFixed(1)} · {item.driver_review_count ?? 0} review
-                        {(item.driver_review_count ?? 0) === 1 ? "" : "s"}
+                        {Number(item.driver_review_count) > 0
+                          ? `${Number(item.driver_rating || 0).toFixed(1)} · ${item.driver_review_count} review${item.driver_review_count === 1 ? "" : "s"}`
+                          : "New driver"}
                         {item.eta_hours ? ` · ~${item.eta_hours}h ETA` : ""}
                       </Text>
                     </View>
                   </View>
-                  <Text style={typography.priceBig}>{money(item.amount)}</Text>
+                  <Text style={typography.priceBig}>{gbp(item.customer_total ?? item.amount)}</Text>
                 </View>
+                {item.booking_fee != null ? (
+                  <View style={styles.breakdown} testID={`bid-breakdown-${item.id}`}>
+                    <View style={styles.breakdownRow}>
+                      <Text style={styles.breakdownLabel}>Booking fee, paid by card when you accept</Text>
+                      <Text style={styles.breakdownValue}>{gbp(item.booking_fee)}</Text>
+                    </View>
+                    <View style={styles.breakdownRow}>
+                      <Text style={styles.breakdownLabel}>Driver's price, paid to the driver on delivery</Text>
+                      <Text style={styles.breakdownValue}>{gbp(item.amount)}</Text>
+                    </View>
+                    <View style={styles.breakdownRow}>
+                      <Text style={[styles.breakdownLabel, styles.breakdownTotal]}>Total</Text>
+                      <Text style={[styles.breakdownValue, styles.breakdownTotal]}>{gbp(item.customer_total)}</Text>
+                    </View>
+                  </View>
+                ) : null}
                 {item.message ? (
                   <Text style={[typography.caption, { marginTop: 8, lineHeight: 18 }]}>{item.message}</Text>
                 ) : null}
@@ -109,7 +150,7 @@ export function BidsScreen({ route, navigation }: P) {
                   <View style={{ flex: 1 }}>
                     <PrimaryButton
                       title={accepting === item.id ? "Accepting…" : "Accept bid"}
-                      onPress={() => accept(item)}
+                      onPress={() => confirmAccept(item)}
                       disabled={accepting !== null}
                       testID={`bid-accept-${item.id}`}
                     />
@@ -141,7 +182,9 @@ export function BidsScreen({ route, navigation }: P) {
               {profile && (
                 <>
                   <Text style={typography.caption}>
-                    ★ {Number((profile as any).rating || 0).toFixed(1)} · {(profile as any).review_count ?? 0} reviews
+                    {Number((profile as any).review_count) > 0
+                      ? `★ ${Number((profile as any).rating || 0).toFixed(1)} · ${(profile as any).review_count} review${(profile as any).review_count === 1 ? "" : "s"}`
+                      : "New driver, no reviews yet"}
                   </Text>
                   {((profile as any).reviews || []).length === 0 && (
                     <Text style={typography.caption}>No written reviews yet.</Text>
@@ -171,6 +214,17 @@ export function BidsScreen({ route, navigation }: P) {
 }
 
 const styles = {
+  breakdown: {
+    marginTop: 12,
+    padding: 12,
+    gap: 4,
+    borderRadius: radius.sm,
+    backgroundColor: colors.bgSecondary,
+  },
+  breakdownRow: { flexDirection: "row" as const, justifyContent: "space-between" as const, gap: 12 },
+  breakdownLabel: { flex: 1, fontSize: 13, color: colors.ink },
+  breakdownValue: { fontSize: 13, color: colors.ink },
+  breakdownTotal: { fontWeight: "700" as const },
   card: {
     padding: 16,
     borderRadius: radius.base,

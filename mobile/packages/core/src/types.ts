@@ -153,6 +153,9 @@ export interface Bid {
   status: string;
   created_at: string;
   job_changed_after_bid?: boolean;
+  /** Sent to the customer only: the booking fee for this bid, and bid + fee. */
+  booking_fee?: number;
+  customer_total?: number;
 }
 
 export interface Review {

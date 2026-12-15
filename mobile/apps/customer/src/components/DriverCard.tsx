@@ -14,8 +14,8 @@ export function DriverAvatar({ name, photo, size = 44 }: { name: string; photo?:
 }
 
 export function DriverCard({
-  name, photo, rating, jobs, phone,
-}: { name: string; photo?: string | null; rating?: number | null; jobs?: number; phone?: string | null }) {
+  name, photo, rating, jobs, phone, newDriver,
+}: { name: string; photo?: string | null; rating?: number | null; jobs?: number; phone?: string | null; newDriver?: boolean }) {
   return (
     <View style={styles.card} testID="driver-card">
       <Text style={typography.micro}>YOUR DRIVER</Text>
@@ -23,11 +23,11 @@ export function DriverCard({
         <DriverAvatar name={name} photo={photo} />
         <View style={{ flex: 1 }}>
           <Text style={typography.cardTitle} testID="driver-card-name">{name}</Text>
-          {rating != null ? (
+          {newDriver || rating != null ? (
             <View style={{ flexDirection: "row", alignItems: "center", gap: 4, marginTop: 2 }}>
               <Star size={12} color={colors.accent} fill={colors.accent} />
               <Text style={typography.small} testID="driver-card-rating">
-                {Number(rating).toFixed(1)} · {jobs ?? 0} jobs
+                {newDriver ? "New driver" : Number(rating).toFixed(1)} · {jobs ?? 0} jobs
               </Text>
             </View>
           ) : null}
