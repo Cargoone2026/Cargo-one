@@ -23,7 +23,7 @@ import { BOOKING_TYPES } from "@/data/seo";
 
 const STEPS = [
   { icon: ClipboardEdit, title: "Post your delivery", body: "Choose your category, add pickup & drop-off, dates, dimensions and any photos. Set a fixed price or accept bids." },
-  { icon: Coins, title: "Get quotes", body: "See a suggested price for most jobs, or let drivers send you bids and compare them side by side." },
+  { icon: Coins, title: "Get quotes", body: "Our engine calculates distance, vehicle type and price in seconds. Compare bids side-by-side." },
   { icon: User, title: "Pick your driver", body: "Drivers are document-checked: licence, insurance documents, vehicle registration and proof of address. See ratings and reviews." },
   { icon: CreditCard, title: "Pay a small booking fee", body: "Only the booking fee is charged now via Stripe. The driver's bid is paid directly on delivery." },
   { icon: Navigation, title: "Track live in-app", body: "Watch your driver in real time. Chat in the app. See ETA and status updates end-to-end." },
@@ -83,9 +83,9 @@ export default function HowItWorks() {
               YOU PAY NOW
             </div>
             <p className="mt-2 text-[16px] font-medium text-[#6B7280]">CargoOne Booking Fee</p>
-            <p className="text-[36px] font-bold tracking-[-1px] text-[#111111]">Shown before you pay</p>
+            <p className="text-[36px] font-bold tracking-[-1px] text-[#111111]">From £10</p>
             <p className="mt-2 text-[14px] leading-relaxed text-[#6B7280]">
-              Paid by card through Stripe. It's a percentage of the driver's price, based on job value.
+              Charged securely via Stripe. Calculated based on job value bands.
             </p>
           </div>
           <div className="min-w-[260px] flex-1 space-y-1 rounded-[20px] border border-[#111] bg-[#0B0B0F] p-6">
@@ -95,19 +95,19 @@ export default function HowItWorks() {
             <p className="mt-2 text-[16px] font-medium text-white">Driver Bid</p>
             <p className="text-[36px] font-bold tracking-[-1px] text-white">Direct to Driver</p>
             <p className="mt-2 text-[14px] leading-relaxed text-white/70">
-              The exact amount the driver quoted. Agree how you'll pay with your driver.
+              The exact amount the driver quoted. Paid cash or card on delivery.
             </p>
           </div>
         </div>
       </Section>
 
       <Section bg="#fff">
-        <SectionHeading eyebrow="BUILT-IN SAFEGUARDS" title="How we help keep bookings safe" />
+        <SectionHeading eyebrow="BUILT IN SAFEGUARDS" title="Every booking is protected" />
         <div className="flex flex-wrap gap-4">
           <FeatureCard icon={Lock} title="Encrypted payments" body="Stripe handles all card processing. We never see or store your card details." />
-          <FeatureCard icon={ShieldCheck} title="Document-checked drivers" body="Our team checks each driver's licence, insurance documents, vehicle registration and proof of address." />
-          <FeatureCard icon={Camera} title="Photo POD" body="The driver uploads photos at delivery, with an optional signature." />
-          <FeatureCard icon={MessageSquare} title="In-app chat" body="Message your driver in the app. Contact details stay private until you book." />
+          <FeatureCard icon={ShieldCheck} title="Document-checked drivers" body="Every driver's licence, insurance, ID and address is confirmed by our team." />
+          <FeatureCard icon={Camera} title="Photo POD" body="Every delivery ends with time-stamped photos and an optional signature." />
+          <FeatureCard icon={MessageSquare} title="Private in-app chat" body="Talk to your driver without ever exchanging phone numbers." />
         </div>
       </Section>
 
@@ -122,7 +122,7 @@ export default function HowItWorks() {
         <div className="flex flex-col items-center gap-3 text-center">
           <h2 className="text-[28px] font-bold text-white md:text-[32px]">Ready to try it?</h2>
           <p className="text-[16px] text-white/90 md:text-[18px]">
-            Post your first job free. Book 24/7.
+            Post your first delivery and see the difference in 60 seconds.
           </p>
           <Link
             to="/get-quote"

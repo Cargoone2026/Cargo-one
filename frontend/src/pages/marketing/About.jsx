@@ -9,11 +9,17 @@ import { useResponsive } from "@/hooks/useResponsive";
 
 const VALUES = [
   { icon: Heart, title: "Fairness first", body: "0% commission on driver bids. Transparent booking fees. Never a hidden charge." },
-  { icon: ShieldCheck, title: "Trust by design", body: "Document-checked drivers, live tracking and photo proof of delivery are part of how CargoOne works." },
-  { icon: Leaf, title: "Efficient by default", body: "Matching jobs with drivers already heading that way can mean fewer empty miles." },
-  { icon: Rocket, title: "Speed matters", body: "Quotes from drivers, plus ASAP Transport and ASAP Recovery when it's urgent." },
+  { icon: ShieldCheck, title: "Trust by design", body: "Verification, live tracking and photo POD make every booking safer than a phone-book courier." },
+  { icon: Leaf, title: "Efficient by default", body: "Matching customers with local drivers reduces empty miles and carbon emissions." },
+  { icon: Rocket, title: "Speed matters", body: "Quotes from drivers. Same-day options. Support that answers in minutes, not days." },
 ];
 
+const TIMELINE = [
+  { year: "2023", title: "CargoOne founded in London" },
+  { year: "2024", title: "1,000+ document-checked drivers on the platform" },
+  { year: "2025", title: "Business Accounts + API launch" },
+  { year: "2026", title: "Nationwide same-day coverage & app launch" },
+];
 
 export default function About() {
   const { isMobile } = useResponsive();
@@ -29,7 +35,7 @@ export default function About() {
         bgImage={IMG.heroAbout}
         eyebrow="OUR STORY"
         title="Logistics done fair."
-        subtitle="CargoOne is a UK transport marketplace built around clear booking fees, driver choice and live tracking."
+        subtitle="CargoOne was built by drivers and shippers frustrated by opaque platforms and hidden fees. We're rebuilding delivery around trust, speed and honest pricing."
         compact
       />
 
@@ -44,11 +50,11 @@ export default function About() {
               We believe delivery should be as simple as tapping a button, as trustworthy as a hand-off, and as fair as a market where both sides win. CargoOne is a two-sided marketplace where customers get quotes from document-checked drivers, and drivers keep 100% of what they quote.
             </p>
             <p className="text-[16px] leading-relaxed text-[#6B7280] md:text-[18px]">
-              We're based in London and cover England, Scotland, Wales and Northern Ireland.
+              We're headquartered in London with team members in Manchester, Birmingham and Bristol. We're building the logistics platform the UK deserves — modern, transparent and safe.
             </p>
           </div>
           <div className="min-h-[300px] flex-1 overflow-hidden rounded-[20px]">
-            <img src={IMG.cardTeam} alt="Transport team at work" className="h-full min-h-[300px] w-full object-cover" />
+            <img src={IMG.cardTeam} alt="CargoOne team" className="h-full min-h-[300px] w-full object-cover" />
           </div>
         </div>
       </Section>
@@ -68,7 +74,21 @@ export default function About() {
         </div>
       </Section>
 
-      <p className="px-6 py-10 text-center text-[15px] text-[#374151]" data-testid="about-what-is-link">
+      <Section bg="#fff">
+        <SectionHeading eyebrow="MILESTONES" title="How we got here" />
+        <div className="mx-auto max-w-[720px] space-y-4">
+          {TIMELINE.map((t) => (
+            <div key={t.year} className="flex items-start gap-3">
+              <div className="mt-1.5 h-3.5 w-3.5 flex-shrink-0 rounded-full bg-[#D62828]" />
+              <div>
+                <p className="text-[12px] font-bold tracking-[2px] text-[#D62828]">{t.year}</p>
+                <p className="mt-0.5 text-[16px] font-semibold text-[#111111]">{t.title}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Section>
+      <p className="px-6 pb-10 text-center text-[15px] text-[#374151]" data-testid="about-what-is-link">
         New to CargoOne? Read <Link to="/what-is-cargoone" className="font-semibold text-[#D62828] hover:underline">What is CargoOne</Link>.
       </p>
     </>

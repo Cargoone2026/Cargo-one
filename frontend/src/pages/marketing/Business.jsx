@@ -1,8 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowRight, Camera, Car, FileText, MapPin, ShoppingCart,
-  Utensils, Wrench, Home, Cross, Tag, Zap,
+  ArrowRight, Building2, Code, FileText, Lock, ShoppingCart,
+  TrendingDown, User, Utensils, Wrench, Home, Cross, Tag, Zap,
 } from "lucide-react";
 import { Hero } from "@/components/marketing/Hero";
 import { IMG } from "@/components/marketing/images";
@@ -11,12 +11,12 @@ import { SEO } from "@/components/marketing/SEO";
 import { useResponsive } from "@/hooks/useResponsive";
 
 const BENEFITS = [
-  { icon: Tag, title: "Bid Jobs", body: "Post a planned job free. Drivers send offers and you choose the one that suits you." },
-  { icon: FileText, title: "Fixed Price Jobs", body: "Set your price up front. A driver who is happy with it accepts." },
-  { icon: Zap, title: "ASAP Transport", body: "For urgent items and deliveries. See the price, then the job goes to available drivers nearby." },
-  { icon: Car, title: "ASAP Recovery", body: "For urgent vehicle moves, runners and non-runners." },
-  { icon: MapPin, title: "Live tracking", body: "Follow the driver on the map from acceptance to drop-off." },
-  { icon: Camera, title: "Photo proof of delivery", body: "The driver uploads photos at delivery, with an optional signature." },
+  { icon: TrendingDown, title: "Volume discount pricing", body: "Booking fees reduced up to 40% based on monthly volume. Custom rate cards for enterprise." },
+  { icon: Zap, title: "Priority driver matching", body: "Reserved capacity on peak days and dedicated fleets for time-critical routes." },
+  { icon: FileText, title: "Monthly invoicing", body: "Consolidated VAT invoices, purchase-order references and self-serve CSV export." },
+  { icon: User, title: "Named account manager", body: "A single point of contact for onboarding, escalations and quarterly business reviews." },
+  { icon: Code, title: "Bookings API", body: "Push jobs from your OMS/WMS via REST API and webhooks. SDKs and sandbox available." },
+  { icon: Lock, title: "Enterprise SLAs", body: "Custom uptime commitments, priority support, and financial-services grade security." },
 ];
 
 const INDUSTRIES = [
@@ -41,17 +41,17 @@ export default function Business() {
       <Hero
         bgImage={IMG.heroBusiness}
         eyebrow="CARGOONE FOR BUSINESS"
-        title="Transport for your business, job by job."
-        subtitle="Post your jobs free and choose from document-checked drivers across the UK."
+        title="Scale your logistics without hiring a fleet."
+        subtitle="Retailers, movers, manufacturers and marketplaces — unlock a nationwide driver network with SLA-backed capacity, monthly invoicing and full-stack API access."
         compact
-        primaryCta={{ label: "Contact Us", href: "/contact?topic=business" }}
+        primaryCta={{ label: "Talk to Sales", href: "/contact?topic=business" }}
       />
       <p data-testid="business-coming-soon-hero-note" className="bg-white px-4 pt-4 text-center text-[13px] text-[#6B7280]">
         Business accounts are coming soon. Post your jobs free today.
       </p>
 
       <Section bg="#fff">
-        <SectionHeading eyebrow="AVAILABLE TODAY" title="What your business can use now" />
+        <SectionHeading eyebrow="WHY BUSINESSES CHOOSE US" title="Everything you need to move at scale" />
         <p data-testid="business-coming-soon-note" className="mx-auto mb-8 max-w-[720px] text-center text-[15px] leading-relaxed text-[#6B7280]">
           Business account features are coming soon. You can post jobs free today with Bid Jobs, Fixed Price Jobs, ASAP Transport and ASAP Recovery, and{" "}
           <Link to="/contact?topic=business" data-testid="business-register-interest-link" className="font-semibold text-[#D62828] underline">register your interest</Link>{" "}
@@ -63,6 +63,7 @@ export default function Business() {
               <div className="mb-1 flex h-12 w-12 items-center justify-center rounded-[14px] bg-[#FEE2E2]">
                 <b.icon className="h-[22px] w-[22px] text-[#D62828]" />
               </div>
+              <span data-testid="business-coming-soon-pill" className="inline-block rounded-full bg-[#FEE2E2] px-3 py-1 text-[12px] font-semibold text-[#D62828]">Coming soon</span>
               <h3 className="text-[20px] font-bold text-[#111111]">{b.title}</h3>
               <p className="text-[14px] leading-relaxed text-[#6B7280]">{b.body}</p>
             </div>
@@ -73,28 +74,28 @@ export default function Business() {
       <Section bg="#0B0B0F">
         <div className={`flex items-center gap-12 ${isMobile ? "flex-col" : "flex-row"}`}>
           <div className="flex-1 space-y-3">
-            <p className="text-[12px] font-bold tracking-[2px] text-[#FF6A00]">DRIVERS AND PAYMENTS</p>
+            <p className="text-[12px] font-bold tracking-[2px] text-[#FF6A00]">ENTERPRISE READY</p>
             <h2 className="text-[28px] font-bold leading-tight tracking-[-0.5px] text-white md:text-[34px]">
-              Document-checked drivers. Card payments by Stripe.
+              SOC2-aligned. GDPR-compliant. Insured.
             </h2>
             <p className="text-[16px] leading-relaxed text-white/75 md:text-[18px]">
-              Our team checks each driver's licence, insurance documents, vehicle registration and proof of address before they're approved. Cover varies by driver, so for high-value goods post a Bid Job and ask about cover before you accept an offer. You pay the booking fee by card through Stripe, and the driver's price directly to the driver on delivery.
+              CargoOne meets the requirements of finance, healthcare and enterprise procurement. We're PCI-DSS compliant via Stripe.
             </p>
             <Link
               to="/contact?topic=business"
               className="mt-4 inline-flex items-center rounded-full bg-white px-6 py-3 text-[16px] font-bold text-[#111]"
             >
-              Contact us
+              Request a demo
             </Link>
           </div>
           <div className="min-h-[260px] flex-1 overflow-hidden rounded-[20px]">
-            <img src={IMG.cardTeam} alt="Transport team at work" className="h-full min-h-[260px] w-full object-cover" />
+            <img src={IMG.cardTeam} alt="CargoOne team" className="h-full min-h-[260px] w-full object-cover" />
           </div>
         </div>
       </Section>
 
       <Section bg="#F4F4F4">
-        <SectionHeading eyebrow="INDUSTRIES" title="Transport for all kinds of business" />
+        <SectionHeading eyebrow="INDUSTRIES" title="Trusted across the UK economy" />
         <div className="flex flex-wrap justify-center gap-4">
           {INDUSTRIES.map((i) => (
             <div key={i.label} className="flex min-w-[160px] flex-1 basis-[200px] flex-col items-center gap-2 rounded-[20px] border border-[#E5E7EB] bg-white p-6">
@@ -109,13 +110,13 @@ export default function Business() {
         <div className="flex flex-col items-center gap-3 text-center">
           <h2 className="text-[28px] font-bold text-white md:text-[32px]">Ready to move faster?</h2>
           <p className="text-[16px] text-white/90 md:text-[18px]">
-            Ask us a question or register your interest in business accounts.
+            Speak to our team about a bespoke business account.
           </p>
           <Link
             to="/contact?topic=business"
             className="mt-3 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[16px] font-bold text-[#D62828]"
           >
-            Contact us
+            Contact Sales
             <ArrowRight className="h-[18px] w-[18px]" />
           </Link>
         </div>

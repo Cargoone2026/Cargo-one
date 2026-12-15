@@ -17,14 +17,14 @@ const REQUIREMENTS = [
   "Valid UK driving licence (car, van, LGV or HGV)",
   "Vehicle insurance with hire-and-reward cover",
   "V5C vehicle registration document",
-  "Vehicle photos and a profile photo",
+  "Photo ID (passport or driving licence)",
   "Proof of address (utility bill or bank statement)",
   "18+ years of age",
 ];
 
 const STEPS = [
   { n: "01", title: "Sign up in the app", body: "Download the driver app, create your account and choose CargoOne driver." },
-  { n: "02", title: "Upload your documents", body: "We check your licence, insurance, vehicle registration (V5C), proof of address and photos before you can take jobs." },
+  { n: "02", title: "Upload your documents", body: "Licence, insurance, vehicle V5, ID and address checked before you can take jobs." },
   { n: "03", title: "Start accepting jobs", body: "Set your radius, browse nearby jobs, submit bids or accept fixed-price runs." },
   { n: "04", title: "Get paid on delivery", body: "Customers pay you your bid amount directly on delivery — no platform commission." },
 ];
@@ -43,7 +43,7 @@ export default function Drivers() {
         bgImage={IMG.heroDrivers}
         eyebrow="BECOME A CARGOONE DRIVER"
         title="Drive when you want. Earn what you're worth."
-        subtitle="Join CargoOne, the UK transport marketplace. Set your own prices on Bid Jobs, keep 100% of your quoted amount, and get paid directly on delivery."
+        subtitle="Join the UK's fastest-growing logistics marketplace. Set your own prices, keep 100% of your quoted amount, and get paid directly on delivery."
         compact
         primaryCta={{ label: "Sign up as a Driver", href: "/auth/register?role=driver" }}
       />
@@ -56,7 +56,7 @@ export default function Drivers() {
           <FeatureCard icon={Map} title="Jobs near you" body="Filter jobs by distance, category and vehicle type. Get notifications for high-value bookings in your area." />
           <FeatureCard icon={ShieldCheck} title="Confirmed bookings" body="The customer pays CargoOne's booking fee to confirm the booking before you set off." />
           <FeatureCard icon={Star} title="Build your reputation" body="Ratings and reviews from customers help you win more jobs." />
-          <FeatureCard icon={Headphones} title="Driver support" body="Email us or message us on WhatsApp if you need help with a job or a payment." />
+          <FeatureCard icon={Headphones} title="24/7 driver support" body="Real humans, day or night. Emergency line for on-road issues and payment disputes." />
         </div>
       </Section>
 

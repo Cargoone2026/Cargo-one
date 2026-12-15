@@ -141,7 +141,7 @@ Lawful basis: our legitimate interests in running a safe marketplace and prevent
 - Our email provider, for transactional emails such as receipts and password resets.
 - Expo and Apple push notification services, to deliver app notifications.
 - Our hosting and infrastructure providers, who store and run the service on our behalf.
-- Emergent (our app platform provider) and OpenAI (the AI model provider), which process the text of bid chat messages for the AI check described in section 3.
+- An AI service provider, which processes the text of bid chat messages for the AI check described in section 3.
 - Google (Google Analytics), only if you accept analytics cookies on the website, to understand how the website is used. See section 7.
 - The police or other authorities where the law requires it.
 We do not sell your personal data, and we do not share it with advertisers.
@@ -166,7 +166,7 @@ Under UK GDPR you have the right to access your data, correct it, have it erased
 CargoOne is not intended for anyone under 18, and we do not knowingly collect data from children.
 
 10. INTERNATIONAL TRANSFERS
-Some of our providers (for example Stripe, Google, Mapbox, Emergent, OpenAI and our hosting providers) may process data outside the UK. Where that happens we rely on appropriate safeguards such as the UK International Data Transfer Agreement, the UK Addendum to the EU Standard Contractual Clauses, or UK adequacy regulations.
+Some of our providers (for example Stripe, Google, Mapbox and our hosting providers) may process data outside the UK. Where that happens we rely on appropriate safeguards such as the UK International Data Transfer Agreement, the UK Addendum to the EU Standard Contractual Clauses, or UK adequacy regulations.
 
 11. CHANGES TO THIS POLICY
 We may update this policy. If we make important changes we will tell you in the app or by email. The "Last updated" date shows the current version.
@@ -242,11 +242,9 @@ export default function Settings() {
           </p>
         </div>
         <p className="mt-3 text-[14px] leading-relaxed text-[#111111]">
-          When you delete your account, we remove your uploaded documents and
-          notifications and anonymise your personal details. Your name is
-          replaced with "Deleted user" on past bookings, messages and reviews.
-          Booking and payment records are kept in anonymised form where the law
-          requires it. See our Privacy Policy for details.
+          When you delete your account, we permanently remove your profile,
+          chat history, uploaded documents and ratings. Booking records are
+          anonymised and kept for 7 years for tax compliance.
         </p>
         {!confirmDelete ? (
           <Button
