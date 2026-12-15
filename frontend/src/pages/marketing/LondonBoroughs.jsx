@@ -1,6 +1,7 @@
 import React from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 import { ArrowRight, ExternalLink, MapPin, Route } from "lucide-react";
+import { AppStoreButtons } from "@/components/marketing/AppStoreButtons";
 import { Hero } from "@/components/marketing/Hero";
 import { IMG } from "@/components/marketing/images";
 import { Section, SectionHeading } from "@/components/marketing/Section";
@@ -56,6 +57,7 @@ export function BoroughHub() {
               <h2 className="text-[20px] font-bold">Ready to book in {b.name}?</h2>
               <p className="mt-1 text-[14px] text-white/70">See your price in a few seconds, then book a document-checked driver.</p>
               <div className="mt-4"><QuoteButton testId="borough-quote-btn-bottom" /></div>
+              <div className="mt-4"><AppStoreButtons /></div>
             </div>
           </div>
         </div>
@@ -108,6 +110,10 @@ export function LondonAreas() {
         </Link>
       </Section>
       <Faqs faqs={LONDON_AREAS_FAQS} />
+      <Section bg="#F4F4F4">
+        <h2 className="mb-4 text-[20px] font-bold text-[#111111]">Get the CargoOne app</h2>
+        <AppStoreButtons />
+      </Section>
     </div>
   );
 }

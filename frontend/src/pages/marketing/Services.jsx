@@ -6,6 +6,7 @@ import {
   Megaphone, Package, ShoppingBag, Store, Tag, Truck, Wrench, Zap,
 } from "lucide-react";
 import { CardImage } from "@/components/marketing/CardImage";
+import { AppStoreButtons } from "@/components/marketing/AppStoreButtons";
 import { Hero } from "@/components/marketing/Hero";
 import { CATEGORY_IMAGES, IMG } from "@/components/marketing/images";
 import { Section, SectionHeading } from "@/components/marketing/Section";
@@ -141,6 +142,11 @@ export default function Services() {
             Can't find your item? Browse the full transport directory →
           </Link>
         </p>
+      </Section>
+
+      <Section bg="#F4F4F4">
+        <h2 className="mb-4 text-[20px] font-bold text-[#111111]">Get the CargoOne app</h2>
+        <AppStoreButtons />
       </Section>
     </>
   );

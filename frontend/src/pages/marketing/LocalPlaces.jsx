@@ -1,6 +1,7 @@
 import React from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 import { ArrowRight, BadgeCheck, ChevronRight, Clock, ExternalLink, MapPin, Route, Truck } from "lucide-react";
+import { AppStoreButtons } from "@/components/marketing/AppStoreButtons";
 import { Hero } from "@/components/marketing/Hero";
 import { CATEGORY_IMAGES, IMG } from "@/components/marketing/images";
 import { Section, SectionHeading } from "@/components/marketing/Section";
@@ -10,6 +11,7 @@ import { SERVICE_CITY_LOCAL, SERVICE_JOB_CATEGORY } from "@/data/seo";
 import {
   ALL_SERVICE_BY_SLUG, DRIVER_CITY_BY_SLUG, LOCAL_CITY_BY_SLUG, placeNearbyTowns, LOCAL_PLACE_BY_SLUG, PLACE_DRIVER_CITY_BY_SLUG, cityHubJsonLd, placeHubSeo,
   placeHubFaqs, placeNearby, placeService, placeServiceSeo, placeServices, serviceCityJsonLd,
+  serviceGuideLinks,
 } from "@/data/seo";
 
 // Same layout as LocalLanding.jsx (Wave 1), driven by the Phase 3 LOCAL_PLACES data.
@@ -149,6 +151,7 @@ function BookPanel({ title, testId }) {
       <h2 className="text-[20px] font-bold">{title}</h2>
       <p className="mt-1 text-[14px] text-white/70">See your price in a few seconds, then book a document-checked driver.</p>
       <div className="mt-4"><QuoteButton testId={testId} /></div>
+      <div className="mt-4"><AppStoreButtons /></div>
     </div>
   );
 }
@@ -237,6 +240,9 @@ export function PlaceService() {
           <BookPanel title="Ready to book?" testId="service-city-quote-btn-bottom" />
         </div>
       </Section>
+      {serviceGuideLinks(service.slug).length ? (
+        <Section><LinkList title="Related guides" testId="service-city-related-guides" items={serviceGuideLinks(service.slug)} /></Section>
+      ) : null}
     </div>
   );
 }

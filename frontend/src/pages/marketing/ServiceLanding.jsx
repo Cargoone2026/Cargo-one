@@ -1,6 +1,7 @@
 import React from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowRight, BadgeCheck, CalendarClock, ChevronRight, Clock, MapPin, Truck, Zap } from "lucide-react";
+import { AppStoreButtons } from "@/components/marketing/AppStoreButtons";
 import { Hero } from "@/components/marketing/Hero";
 import { CATEGORY_IMAGES, IMG } from "@/components/marketing/images";
 import { Section, SectionHeading } from "@/components/marketing/Section";
@@ -203,6 +204,7 @@ function ServiceLandingBody({ service }) {
             <h2 className="text-[20px] font-bold">Ready to book?</h2>
             <p className="mt-1 text-[14px] text-white/70">See your price in a few seconds, then book a document-checked driver.</p>
             <div className="mt-4"><QuoteButton testId="service-quote-btn-bottom" /></div>
+            <div className="mt-4"><AppStoreButtons /></div>
             <Link to="/drivers" data-testid="service-drive-link" className="mt-4 inline-flex items-center gap-1 text-[14px] font-semibold text-white underline">
               Drive with CargoOne <ArrowRight className="h-4 w-4" />
             </Link>

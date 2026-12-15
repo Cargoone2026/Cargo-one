@@ -1,6 +1,7 @@
 import React from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowRight, BadgeCheck, ChevronRight, Clock, ExternalLink, MapPin, Route, Truck } from "lucide-react";
+import { AppStoreButtons } from "@/components/marketing/AppStoreButtons";
 import { Hero } from "@/components/marketing/Hero";
 import { CATEGORY_IMAGES, IMG } from "@/components/marketing/images";
 import { Section, SectionHeading } from "@/components/marketing/Section";
@@ -10,7 +11,7 @@ import { LocalNotes, withLocalFaqs } from "@/pages/marketing/LocalPlaces";
 import { SERVICE_JOB_CATEGORY } from "@/data/seo";
 import {
   COURIERS_INDEX_SEO, LOCAL_CITIES, LOCAL_CITY_BY_SLUG, SERVICE_BY_SLUG, SERVICE_PAGES,
-  SERVICE_CITY_LOCAL, cityHubFaqs, cityHubJsonLd, cityHubSeo, cityRoutes, localService, serviceCityJsonLd, serviceCitySeo,
+  SERVICE_CITY_LOCAL, cityHubFaqs, cityHubJsonLd, cityHubSeo, cityRoutes, localService, serviceCityJsonLd, serviceCitySeo, serviceGuideLinks,
 } from "@/data/seo";
 
 const QUOTE_HREF = "/get-quote";
@@ -133,6 +134,10 @@ export function CouriersIndex() {
       <Section>
         <LinkList title="Choose your city" testId="couriers-index-cities" cols items={LOCAL_CITIES.map((c) => [`Couriers in ${c.name}`, `/couriers/${c.slug}`])} />
       </Section>
+      <Section bg="#F4F4F4">
+        <h2 className="mb-4 text-[20px] font-bold text-[#111111]">Get the CargoOne app</h2>
+        <AppStoreButtons />
+      </Section>
     </div>
   );
 }
@@ -180,6 +185,7 @@ export function CityHub() {
             <h2 className="text-[20px] font-bold">Ready to book in {c.name}?</h2>
             <p className="mt-1 text-[14px] text-white/70">See your price in a few seconds, then book a document-checked driver.</p>
             <div className="mt-4"><QuoteButton testId="city-hub-quote-btn-bottom" /></div>
+            <div className="mt-4"><AppStoreButtons /></div>
           </div>
         </div>
       </Section>
@@ -269,9 +275,13 @@ function ServiceCityBody({ service, c }) {
             <h2 className="text-[20px] font-bold">Ready to book?</h2>
             <p className="mt-1 text-[14px] text-white/70">See your price in a few seconds, then book a document-checked driver.</p>
             <div className="mt-4"><QuoteButton testId="service-city-quote-btn-bottom" /></div>
+            <div className="mt-4"><AppStoreButtons /></div>
           </div>
         </div>
       </Section>
+      {serviceGuideLinks(service.slug).length ? (
+        <Section><LinkList title="Related guides" testId="service-city-related-guides" items={serviceGuideLinks(service.slug)} /></Section>
+      ) : null}
     </div>
   );
 }
