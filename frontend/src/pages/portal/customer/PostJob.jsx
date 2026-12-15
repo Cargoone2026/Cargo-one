@@ -205,6 +205,9 @@ export default function CustomerPostJob({ guest = false }) {
         if (weightKg) parts.push(`weight_kg=${weightKg}`);
         const vol = volumeFromDims(lengthM, widthM, heightM);
         if (vol) parts.push(`volume_m3=${vol}`);
+        if (Number(itemCount) >= 1) parts.push(`item_count=${Math.round(Number(itemCount))}`);
+        if (needsForklift) parts.push("needs_forklift=true");
+        if (needsLoadingHelp) parts.push("needs_loading_help=true");
         const q = await api(`/quote/estimate?${parts.join("&")}`);
         if (!cancelled) setQuote(q);
       } catch (e) {
@@ -219,7 +222,7 @@ export default function CustomerPostJob({ guest = false }) {
     return () => {
       cancelled = true;
     };
-  }, [pickup, dropoff, categoryKey, weightKg, lengthM, widthM, heightM, canPrice, isSpecialist]);
+  }, [pickup, dropoff, categoryKey, weightKg, lengthM, widthM, heightM, itemCount, needsForklift, needsLoadingHelp, canPrice, isSpecialist]);
   useEffect(() => {
     if (isSpecialist && pricingType !== "bidding") setPricingType("bidding");
   }, [isSpecialist, pricingType]);
@@ -863,8 +866,8 @@ export default function CustomerPostJob({ guest = false }) {
                 testID="postjob-summary-total"
               />
               <p className="mt-3 text-[12px] leading-relaxed text-[#6B7280]">
-                Only the Cargo One booking fee is charged now via Stripe. The
-                driver charge is paid directly on delivery.
+                Nothing is charged now. You pay the booking fee by card once a driver
+                is agreed, and the driver's price on delivery.
               </p>
             </div>
             <div className="mt-3 flex items-start gap-2 rounded-[10px] bg-[#FFF7ED] p-3">

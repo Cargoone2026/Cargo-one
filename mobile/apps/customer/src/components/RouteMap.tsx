@@ -39,8 +39,11 @@ export function RouteMap({
   };
 }) {
   const bounds = useMemo(() => {
-    const ne = { lng: Math.max(pickup.lng, dropoff.lng), lat: Math.max(pickup.lat, dropoff.lat) };
-    const sw = { lng: Math.min(pickup.lng, dropoff.lng), lat: Math.min(pickup.lat, dropoff.lat) };
+    // Never frame less than about 2 km, so close addresses don't zoom in too far.
+    const padLng = Math.max(0, (0.03 - Math.abs(pickup.lng - dropoff.lng)) / 2);
+    const padLat = Math.max(0, (0.02 - Math.abs(pickup.lat - dropoff.lat)) / 2);
+    const ne = { lng: Math.max(pickup.lng, dropoff.lng) + padLng, lat: Math.max(pickup.lat, dropoff.lat) + padLat };
+    const sw = { lng: Math.min(pickup.lng, dropoff.lng) - padLng, lat: Math.min(pickup.lat, dropoff.lat) - padLat };
     return { ne, sw };
   }, [pickup, dropoff]);
 
@@ -50,7 +53,7 @@ export function RouteMap({
     cameraRef.current?.fitBounds(
       [bounds.ne.lng, bounds.ne.lat],
       [bounds.sw.lng, bounds.sw.lat],
-      [40, 40, 40, 40],
+      [80, 32, 32, 66],
       400,
     );
   };
@@ -100,16 +103,17 @@ export function RouteMap({
           scrollEnabled={true}
           pitchEnabled={true}
           rotateEnabled={true}
+          onDidFinishLoadingMap={recenter}
         >
           <Mapbox.Camera
             ref={cameraRef}
             bounds={{
               ne: [bounds.ne.lng, bounds.ne.lat],
               sw: [bounds.sw.lng, bounds.sw.lat],
-              paddingLeft: 40,
-              paddingRight: 40,
-              paddingTop: 40,
-              paddingBottom: 40,
+              paddingLeft: 66,
+              paddingRight: 32,
+              paddingTop: 80,
+              paddingBottom: 32,
             }}
             animationDuration={400}
           />

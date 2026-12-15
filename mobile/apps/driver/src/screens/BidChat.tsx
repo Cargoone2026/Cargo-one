@@ -3,6 +3,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { useIsFocused } from "@react-navigation/native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BidChatAPI, type BidChatItem, type BidChatView } from "@cargoone/core";
 import type { RootStackParamList } from "../App";
 import { colors, radius, typography } from "../theme";
@@ -37,6 +38,7 @@ export function BidChatScreen({ route, navigation }: P) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const focused = useIsFocused();
+  const insets = useSafeAreaInsets();
   const scrollRef = useRef<ScrollView>(null);
 
   useEffect(() => {
@@ -78,7 +80,7 @@ export function BidChatScreen({ route, navigation }: P) {
   const closed = data?.state === "closed";
   return (
     <Page testID="bid-chat-screen" scroll={false}>
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined} keyboardVerticalOffset={Platform.OS === "ios" ? insets.top : 0}>
         <PageHeader title={data?.thread?.job_title || title || "Messages"}
           onBack={() => (navigation.canGoBack() ? navigation.goBack() : navigation.navigate("MyJobs"))} />
         {data ? (

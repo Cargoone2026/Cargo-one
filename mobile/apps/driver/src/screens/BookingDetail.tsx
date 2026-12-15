@@ -158,11 +158,12 @@ export default function BookingDetailScreen({ route, navigation }: P) {
 
   const job = b.job;
   const jx = (job || {}) as any;
-  const showNav = !TERMINAL_STATUSES.has(b.status) && !b.cancelled_at;
+  const paid = (b as any).payment_status === "paid";
+  const showNav = paid && !TERMINAL_STATUSES.has(b.status) && !b.cancelled_at;
   const pickupNav: NavTarget = { lat: jx.pickup_lat, lng: jx.pickup_lng, address: jx.pickup_address || jx.pickup_postcode };
   const dropoffNav: NavTarget = { lat: jx.dropoff_lat, lng: jx.dropoff_lng, address: jx.dropoff_address || jx.dropoff_postcode };
-  const nextStep = PROGRESSION.find((p) => p.from === b.status);
-  const paid = (b as any).payment_status === "paid";
+  const nextStep = paid ? PROGRESSION.find((p) => p.from === b.status) : undefined;
+  const awaitingPayment = !paid && !TERMINAL_STATUSES.has(b.status) && !b.cancelled_at;
   const canCancel = paid && CANCELLABLE.has(b.status) && !b.cancelled_at;
   const canRelease = !paid && b.status === "accepted" && !b.cancelled_at && !!b.job_id;
   const canReport = ON_BOARD.has(b.status) && !b.cancelled_at;
@@ -346,6 +347,14 @@ export default function BookingDetailScreen({ route, navigation }: P) {
                     </Text>
                   </View>
                 </View>
+              ) : null}
+
+              {awaitingPayment ? (
+                <Card testID="booking-awaiting-payment" style={{ backgroundColor: "#FEF3C7", borderColor: "#FDE68A" }}>
+                  <Text style={{ fontSize: 13, lineHeight: 18, fontWeight: "600", color: "#92400E" }}>
+                    Waiting for the customer to pay the booking fee. Once it's paid, you can navigate and start this job.
+                  </Text>
+                </Card>
               ) : null}
 
               {/* Status progression CTA */}

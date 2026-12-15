@@ -22,8 +22,8 @@ export function AboutScreen({ navigation }: P) {
         <View style={{ paddingHorizontal: 16, paddingBottom: 32, gap: 16 }}>
           <Text style={[typography.body, { lineHeight: 22 }]}>
             Cargo One is the UK marketplace for on-demand transport, vehicle recovery and large-freight jobs. We connect
-            customers directly with vetted independent drivers — instant quotes, live tracking, photo proof of delivery
-            and secure Stripe payments in one app.
+            customers directly with document-checked independent drivers, with Bid Jobs, Fixed Price Jobs, live tracking,
+            photo proof of delivery and secure Stripe payments in one app.
           </Text>
           <View style={styles.card}>
             <MenuRow label={`App version ${version}`} onPress={() => null} right={<Text style={typography.small}>{version}</Text>} testID="about-version" />

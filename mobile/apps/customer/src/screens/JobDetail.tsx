@@ -9,7 +9,7 @@ import { Alert, Image, RefreshControl, ScrollView, Text, View } from "react-nati
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { CheckCircle2, RotateCcw, Trash2 } from "lucide-react-native";
 import type { RootStackParamList } from "../App";
-import { CustomerAPI, Job, Bid } from "@cargoone/core";
+import { CustomerAPI, Job, Bid, SharedAPI } from "@cargoone/core";
 import { colors, radius, typography } from "../theme";
 import { Page, PageHeader, PrimaryButton, SecondaryButton, StatusPill, SummaryRow } from "../ui";
 import { RouteMap } from "../components/RouteMap";
@@ -24,6 +24,11 @@ export function JobDetailScreen({ route, navigation }: P) {
   const [job, setJob] = useState<Job | null>(null);
   const [bids, setBids] = useState<Bid[]>([]);
   const [refreshing, setRefreshing] = useState(false);
+  const [categories, setCategories] = useState<any[]>([]);
+
+  useEffect(() => {
+    SharedAPI.categories().then((c) => setCategories(Array.isArray(c) ? c : []));
+  }, []);
 
   const load = useCallback(async () => {
     setRefreshing(true);
@@ -51,6 +56,10 @@ export function JobDetailScreen({ route, navigation }: P) {
 
   // Scheduled (fixed-price or bid) job a driver has accepted but deposit not yet paid. ASAP excluded.
   const j = job as any;
+  const categoryKey = String(j?.category || "");
+  const categoryName =
+    categories.find((c) => c.key === categoryKey)?.name ||
+    categoryKey.replace(/_/g, " ").replace(/\b\w/g, (ch) => ch.toUpperCase());
   const awaitingDeposit =
     !!j && j.service_timing !== "asap" && j.status === "accepted" && !!j.assigned_driver_id && !j.cancelled_at;
   const showBidsButton = !!j && j.pricing_type !== "fixed" && !awaitingDeposit;
@@ -116,7 +125,7 @@ export function JobDetailScreen({ route, navigation }: P) {
             <View style={{ marginTop: 8 }}>
               <SummaryRow label="From" value={(job as any)?.pickup?.address || (job as any)?.pickup_address || "—"} />
               <SummaryRow label="To" value={(job as any)?.dropoff?.address || (job as any)?.dropoff_address || "—"} />
-              <SummaryRow label="Category" value={(job as any)?.category || "—"} />
+              <SummaryRow label="Category" value={categoryName || "—"} />
               <SummaryRow label="Bids received" value={String(bids.length)} emphasise />
             </View>
           </View>

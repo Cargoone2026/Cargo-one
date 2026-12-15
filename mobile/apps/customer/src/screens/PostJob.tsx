@@ -231,6 +231,9 @@ export function PostJobScreen() {
       dropoff_country_code: dropoff!.country_code,
       weight_kg: weightKg || null,
       volume_m3: vol,
+      item_count: Number(itemCount) >= 1 ? Math.round(Number(itemCount)) : null,
+      needs_forklift: needsForklift ? "true" : null,
+      needs_loading_help: needsLoadingHelp ? "true" : null,
     };
     const onOk = (q: QuoteEstimate) => {
       setQuote(q);
@@ -269,7 +272,7 @@ export function PostJobScreen() {
       cancelled = true;
       if (retryTimer) clearTimeout(retryTimer);
     };
-  }, [pickup, dropoff, categoryKey, weightKg, lengthM, widthM, heightM, routeRetryTick, isSpecialist]);
+  }, [pickup, dropoff, categoryKey, weightKg, lengthM, widthM, heightM, itemCount, needsForklift, needsLoadingHelp, routeRetryTick, isSpecialist]);
 
   const retryRoute = () => {
     setRouteFailed(false);
@@ -684,7 +687,7 @@ export function PostJobScreen() {
                   />
                 </View>
                 <Text style={[typography.small, { marginTop: 12, lineHeight: 18 }]}>
-                  Only the Cargo One booking fee is charged now via Stripe. The driver charge is paid on delivery.
+                  Nothing is charged now. You pay the booking fee by card once a driver is agreed, and the driver's price on delivery.
                 </Text>
               </View>
               {err ? (

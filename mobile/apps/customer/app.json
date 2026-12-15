@@ -16,7 +16,8 @@
     },
     "ios": {
       "bundleIdentifier": "co.uk.cargoone.customer",
-      "buildNumber": "112",
+      "buildNumber": "113",
+      "config": { "usesNonExemptEncryption": false },
       "supportsTablet": true,
       "associatedDomains": ["webcredentials:cargoone.co.uk", "applinks:cargoone.co.uk"],
       "infoPlist": {
@@ -57,7 +58,7 @@
         "expo-location",
         {
           "locationWhenInUsePermission": "Show pickup and track your driver in real time.",
-          "locationAlwaysAndWhenInUsePermission": false,
+          "locationAlwaysAndWhenInUsePermission": "CargoOne uses your location only while the app is open, to show your pickup on the map and track your driver.",
           "locationAlwaysPermission": false,
           "isIosBackgroundLocationEnabled": false
         }

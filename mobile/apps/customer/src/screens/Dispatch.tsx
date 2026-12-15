@@ -248,9 +248,12 @@ export function DispatchScreen({ route, navigation }: P) {
 
   const bounds = useMemo(() => {
     if (!pickupPt || !dropoffPt) return null;
+    // Never frame less than about 2 km, so close addresses don't zoom in too far.
+    const padLng = Math.max(0, (0.03 - Math.abs(pickupPt.lng - dropoffPt.lng)) / 2);
+    const padLat = Math.max(0, (0.02 - Math.abs(pickupPt.lat - dropoffPt.lat)) / 2);
     return {
-      ne: [Math.max(pickupPt.lng, dropoffPt.lng), Math.max(pickupPt.lat, dropoffPt.lat)] as [number, number],
-      sw: [Math.min(pickupPt.lng, dropoffPt.lng), Math.min(pickupPt.lat, dropoffPt.lat)] as [number, number],
+      ne: [Math.max(pickupPt.lng, dropoffPt.lng) + padLng, Math.max(pickupPt.lat, dropoffPt.lat) + padLat] as [number, number],
+      sw: [Math.min(pickupPt.lng, dropoffPt.lng) - padLng, Math.min(pickupPt.lat, dropoffPt.lat) - padLat] as [number, number],
     };
   }, [pickupPt, dropoffPt]);
 
@@ -371,6 +374,7 @@ export function DispatchScreen({ route, navigation }: P) {
               pitchEnabled={false}
               rotateEnabled={false}
               testID="asap-dispatch-map"
+              onDidFinishLoadingMap={recenter}
             >
               <Mapbox.Camera ref={cameraRef} animationDuration={400} />
               {routeGeoJSON ? (

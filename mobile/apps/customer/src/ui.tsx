@@ -22,7 +22,7 @@ import {
   Platform,
 } from "react-native";
 import { SafeAreaView, type Edge } from "react-native-safe-area-context";
-import { ChevronRight, MapPin, LucideIcon } from "lucide-react-native";
+import { ChevronRight, MapPin, Search, LucideIcon } from "lucide-react-native";
 import { CARGO, STATUS_COLOR, STATUS_LABELS, colors, radius, shadow, typography } from "./theme";
 
 export { CARGO };
@@ -355,36 +355,7 @@ export function SearchInputRow({
 }
 
 function SearchGlyph({ size = 18 }: { size?: number }) {
-  // Simple SVG-free replacement using two views — a circle + a line — so
-  // we don't pull the whole lucide package into a low-level primitive.
-  return (
-    <View style={{ width: size, height: size, alignItems: "center", justifyContent: "center" }}>
-      <View
-        style={{
-          width: size * 0.72,
-          height: size * 0.72,
-          borderWidth: 2,
-          borderColor: colors.inkMuted,
-          borderRadius: size,
-          position: "absolute",
-          top: 0,
-          left: 0,
-        }}
-      />
-      <View
-        style={{
-          width: 2,
-          height: size * 0.35,
-          backgroundColor: colors.inkMuted,
-          borderRadius: 1,
-          position: "absolute",
-          bottom: 0,
-          right: 0,
-          transform: [{ rotate: "45deg" }],
-        }}
-      />
-    </View>
-  );
+  return <Search size={size} color={colors.inkMuted} strokeWidth={2} />;
 }
 
 /* ------------------------------------------------------------------ */
@@ -779,6 +750,8 @@ export function SummaryRow({
           fontSize: big ? 20 : 14,
           fontWeight: emphasise || big ? "700" : "500",
           color: colors.ink,
+          maxWidth: "72%",
+          textAlign: "right",
         }}
       >
         {value}

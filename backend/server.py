@@ -581,12 +581,26 @@ def _handover_public(h: Optional[dict]) -> Optional[dict]:
     return {k: v for k, v in h.items() if k != "from_driver_phone"}
 
 
-def public_job(job: dict, include_private: bool = False) -> dict:
+def _postcode_district(pc: Any) -> Optional[str]:
+    """First half of a UK postcode: 'SE16 1AA' -> 'SE16'."""
+    s = str(pc or "").strip().upper()
+    if not s:
+        return None
+    m = re.fullmatch(r"([A-Z]{1,2}\d[A-Z\d]?)\s*\d[A-Z]{2}", s)
+    return m.group(1) if m else s.split()[0]
+
+
+def public_job(job: dict, include_private: bool = False, full_postcode: bool = False) -> dict:
     """Return job dict; hides exact addresses/contact until deposit paid."""
     out = {k: v for k, v in job.items() if k not in ("_id",)}
     if not include_private:
         out.pop("pickup_address", None)
         out.pop("dropoff_address", None)
+        # Drivers see only the first half of each postcode until the booking fee is paid.
+        if not full_postcode:
+            for _k in ("pickup_postcode", "dropoff_postcode"):
+                if out.get(_k):
+                    out[_k] = _postcode_district(out[_k])
         # Keep towns and approximate coords for map preview
     # Round 9 — always surface a Suitable Vehicle. Historic jobs written
     # before the create-time deriver won't have `recommended_vehicle` set;
@@ -2408,6 +2422,9 @@ async def quote_estimate(pickup_lat: float, pickup_lng: float,
                           dropoff_country_code: Optional[str] = None,
                           service_type: str = "transport",
                           service_timing: str = "scheduled",
+                          item_count: Optional[int] = None,
+                          needs_forklift: bool = False,
+                          needs_loading_help: bool = False,
                           user: dict = Depends(get_current_user)):
     """Legacy quote endpoint — retained for backwards compatibility with
     the scheduled PostJob form. R25 rerouted this through the authoritative
@@ -2460,6 +2477,9 @@ async def quote_estimate(pickup_lat: float, pickup_lng: float,
             transport_category=normalized_cat,
             weight_kg=weight_kg,
             volume_m3=volume_m3,
+            item_count=item_count,
+            needs_forklift=needs_forklift,
+            needs_loading_help=needs_loading_help,
         )
     except PricingError as exc:
         raise HTTPException(status_code=422, detail={"code": exc.code, "message": str(exc)})
@@ -3672,7 +3692,7 @@ async def submit_bid(job_id: str, payload: BidCreate, user: dict = Depends(requi
     await push_notification(
         job["customer_id"],
         "New bid received",
-        f"{user['name']} bid £{payload.amount} on your {job['title']} job.",
+        f"{user['name']} bid £{payload.amount:.2f} on your {job['title']} job.",
         {"job_id": job_id, "bid_id": bid["id"]},
     )
     # Round 3 — also email the customer the branded "New bid" notification.
@@ -4878,7 +4898,7 @@ async def my_bookings(user: dict = Depends(get_current_user)):
     for b in bookings:
         include_private = b.get("payment_status") == "paid"
         job = jobs_map.get(b["job_id"])
-        b["job"] = public_job(job, include_private=include_private) if job else None
+        b["job"] = public_job(job, include_private=include_private, full_postcode=user["role"] != "driver") if job else None
         # Projection: mirror the job's assigned_driver_* onto the booking so
         # downstream UI has a stable field regardless of the atomic-claim path.
         if job:
@@ -4902,7 +4922,12 @@ async def get_booking(booking_id: str, user: dict = Depends(get_current_user)):
         raise HTTPException(status_code=403, detail="Forbidden")
     job = await db.jobs.find_one({"id": b["job_id"]}, {"_id": 0})
     include_private = b.get("payment_status") == "paid" or user["role"] == "admin"
-    b["job"] = public_job(job, include_private=include_private) if job else None
+    b["job"] = public_job(job, include_private=include_private, full_postcode=user["role"] != "driver") if job else None
+    # Until the booking fee is paid the driver gets the area (about 1 km), not the exact point.
+    if b["job"] and not include_private and user["role"] == "driver":
+        for _k in ("pickup_lat", "pickup_lng", "dropoff_lat", "dropoff_lng"):
+            if isinstance(b["job"].get(_k), (int, float)):
+                b["job"][_k] = round(b["job"][_k], 2)
     # Projection — see /bookings/mine for rationale.
     if job:
         b["assigned_driver_id"] = job.get("assigned_driver_id") or b.get("driver_id")
@@ -4957,6 +4982,9 @@ async def _reject_if_cancelled(b: dict) -> None:
         raise HTTPException(status_code=409, detail="This booking was cancelled by the customer and can no longer be updated.")
 
 
+BOOKING_FEE_UNPAID_MSG = "The customer hasn't paid the booking fee yet. You can start this job once it's paid."
+
+
 @api.post("/bookings/{booking_id}/status")
 async def update_booking_status(booking_id: str, payload: StatusUpdate,
                                  user: dict = Depends(get_current_user)):
@@ -4970,6 +4998,9 @@ async def update_booking_status(booking_id: str, payload: StatusUpdate,
         raise HTTPException(status_code=400, detail="Invalid status")
     if user["role"] == "driver":
         await _reject_if_cancelled(b)
+        # A driver can't start or progress a job until the booking fee is paid.
+        if b.get("payment_status") != "paid":
+            raise HTTPException(status_code=409, detail=BOOKING_FEE_UNPAID_MSG)
 
     await db.bookings.update_one({"id": booking_id}, {"$set": {"status": payload.status,
                                                                  "updated_at": now_iso()}})
@@ -5538,6 +5569,8 @@ async def upload_pod(booking_id: str, payload: PODUpload,
     if not b or b.get("driver_id") != user["id"]:
         raise HTTPException(status_code=404, detail="Not found")
     await _reject_if_cancelled(b)
+    if b.get("payment_status") != "paid":
+        raise HTTPException(status_code=409, detail=BOOKING_FEE_UNPAID_MSG)
     doc = {
         "id": new_id(),
         "booking_id": booking_id,

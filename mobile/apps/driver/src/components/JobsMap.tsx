@@ -61,7 +61,13 @@ export function JobsMap({
         sw: [sw[0] - 0.08, sw[1] - 0.08] as [number, number],
       };
     }
-    return { ne, sw };
+    // Never frame less than about 2 km, so close jobs don't zoom in too far.
+    const padLng = Math.max(0, (0.03 - (ne[0] - sw[0])) / 2);
+    const padLat = Math.max(0, (0.02 - (ne[1] - sw[1])) / 2);
+    return {
+      ne: [ne[0] + padLng, ne[1] + padLat] as [number, number],
+      sw: [sw[0] - padLng, sw[1] - padLat] as [number, number],
+    };
   }, [geoJobs]);
 
   const recenter = () => {
@@ -90,6 +96,7 @@ export function JobsMap({
         pitchEnabled={false}
         rotateEnabled={false}
         onPress={closeSheet}
+        onDidFinishLoadingMap={recenter}
         onMapLoadingError={((e: any) =>
           console.log('[DriverMapError]', JSON.stringify(e?.nativeEvent))) as any}
       >

@@ -136,7 +136,7 @@ export default function ProfileScreen({ navigation }: P) {
           {user.verified_driver ? (
             <View style={[styles.verifiedPill]} testID="verified-driver-badge">
               <Icon name="shield" size={13} color="#FFFFFF" />
-              <Text style={styles.verifiedPillText}>VERIFIED DRIVER</Text>
+              <Text style={styles.verifiedPillText}>DOCUMENTS CHECKED</Text>
             </View>
           ) : null}
 

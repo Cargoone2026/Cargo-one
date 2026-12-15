@@ -65,15 +65,18 @@ export function ActiveJobMap({
     if (pts.length === 0) return null;
     const lngs = pts.map((p) => p.lng);
     const lats = pts.map((p) => p.lat);
+    // Never frame less than about 2 km, so close points don't zoom in too far.
+    const padLng = Math.max(0, (0.03 - (Math.max(...lngs) - Math.min(...lngs))) / 2);
+    const padLat = Math.max(0, (0.02 - (Math.max(...lats) - Math.min(...lats))) / 2);
     return {
-      ne: [Math.max(...lngs), Math.max(...lats)] as [number, number],
-      sw: [Math.min(...lngs), Math.min(...lats)] as [number, number],
+      ne: [Math.max(...lngs) + padLng, Math.max(...lats) + padLat] as [number, number],
+      sw: [Math.min(...lngs) - padLng, Math.min(...lats) - padLat] as [number, number],
     };
   }, [pickup, dropoff, driver]);
 
   const recenter = () => {
     if (!cameraRef.current || !bounds) return;
-    cameraRef.current.fitBounds(bounds.ne, bounds.sw, [80, 40, 200, 40], 800);
+    cameraRef.current.fitBounds(bounds.ne, bounds.sw, [80, 40, 40, 40], 800);
   };
 
   const straightLine = useMemo(() => {
@@ -113,7 +116,7 @@ export function ActiveJobMap({
   return (
     <View style={styles.wrap}>
       <View style={styles.mapWrap}>
-        <Mapbox.MapView style={StyleSheet.absoluteFill} styleURL={Mapbox.StyleURL.Street} logoEnabled={false} attributionEnabled compassEnabled>
+        <Mapbox.MapView style={StyleSheet.absoluteFill} styleURL={Mapbox.StyleURL.Street} logoEnabled={false} attributionEnabled compassEnabled onDidFinishLoadingMap={recenter}>
           <Mapbox.Camera
             ref={cameraRef}
             defaultSettings={{

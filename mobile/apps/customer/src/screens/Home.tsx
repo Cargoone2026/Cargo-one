@@ -122,7 +122,7 @@ export function HomeScreen() {
           subtitle="Ship Anything. Anywhere."
           right={
             <>
-              <IconButton onPress={() => null} testID="customer-search-button" accessibilityLabel="Search">
+              <IconButton onPress={() => navigation.navigate("Bookings")} testID="customer-search-button" accessibilityLabel="Search">
                 <Search size={20} color={colors.ink} strokeWidth={2} />
               </IconButton>
               <IconButton
@@ -138,7 +138,7 @@ export function HomeScreen() {
         />
 
         <View style={{ paddingHorizontal: 16, gap: 16, maxWidth: wide ? 720 : undefined, alignSelf: wide ? "center" : undefined, width: "100%" }}>
-          <SearchPill placeholder="Search categories, vehicles or jobs…" testID="customer-search-pill" onPress={() => null} />
+          <SearchPill placeholder="Search your jobs and bookings…" testID="customer-search-pill" onPress={() => navigation.navigate("Bookings")} />
 
           {/* Hero */}
           <Pressable
@@ -152,7 +152,7 @@ export function HomeScreen() {
                 <Text style={styles.heroKicker}>NEW SHIPMENT</Text>
                 <Text style={styles.heroTitle}>Post a job in{"\n"}under 60 seconds</Text>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 4, marginTop: 4 }}>
-                  <Text style={styles.heroCta}>Get instant quotes</Text>
+                  <Text style={styles.heroCta}>Post your job free</Text>
                   <ArrowRight color="#FFFFFF" size={16} strokeWidth={2.4} />
                 </View>
               </View>
@@ -201,7 +201,7 @@ export function HomeScreen() {
               </View>
               <Text style={[typography.cardTitle, { marginTop: 8 }]}>No active shipments</Text>
               <Text style={[typography.caption, { textAlign: "center", maxWidth: 320 }]}>
-                Post a job to receive instant quotes from vetted drivers.
+                Post a job to receive offers from document-checked drivers.
               </Text>
             </View>
           ) : (
