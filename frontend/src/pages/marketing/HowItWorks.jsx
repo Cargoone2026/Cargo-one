@@ -83,7 +83,7 @@ export default function HowItWorks() {
               YOU PAY NOW
             </div>
             <p className="mt-2 text-[16px] font-medium text-[#6B7280]">CargoOne Booking Fee</p>
-            <p className="text-[36px] font-bold tracking-[-1px] text-[#111111]">From £10</p>
+            <p className="text-[36px] font-bold tracking-[-1px] text-[#111111]">Shown before you pay</p>
             <p className="mt-2 text-[14px] leading-relaxed text-[#6B7280]">
               Charged securely via Stripe. Calculated based on job value bands.
             </p>
