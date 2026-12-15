@@ -2084,6 +2084,15 @@ async def create_job(payload: JobCreate, user: dict = Depends(require_role("cust
 @api.get("/jobs/mine")
 async def my_jobs(user: dict = Depends(require_role("customer"))):
     jobs = await db.jobs.find({"customer_id": user["id"], "deleted_at": None}, {"_id": 0}).sort("created_at", -1).to_list(200)
+    # Read-only count of live offers on open Bid Jobs, for the customer dashboard.
+    from services.bid_lifecycle import customer_visible, is_live
+    open_ids = [j["id"] for j in jobs if j.get("status") == "posted" and j.get("pricing_type") == "bidding"]
+    by_job: dict[str, list] = {}
+    if open_ids:
+        for b in await db.bids.find({"job_id": {"$in": open_ids}}, {"_id": 0}).to_list(2000):
+            by_job.setdefault(b["job_id"], []).append(b)
+    for j in jobs:
+        j["live_offers"] = sum(1 for b in customer_visible(by_job.get(j["id"], [])) if is_live(b))
     return jobs
 
 
@@ -3673,9 +3682,11 @@ async def submit_bid(job_id: str, payload: BidCreate, user: dict = Depends(requi
             {"id": job["customer_id"]}, {"_id": 0, "password_hash": 0}
         )
         if customer:
+            _fee = await calculate_booking_fee_detail(float(payload.amount))
             await send_new_bid_email(
                 db, customer=customer, driver=user, job=job, bid=bid,
                 verified_driver=bool(user.get("verified_driver")),
+                booking_fee=_fee["amount"],
             )
     except Exception:
         logger.exception("new-bid email failed; continuing")
@@ -3709,6 +3720,11 @@ async def list_bids(job_id: str, user: dict = Depends(get_current_user)):
         # can see it BEFORE accepting a bid. Individual review comments
         # remain fetchable via GET /api/users/{driver_id}/profile.
         b["driver_review_count"] = int(d.get("review_count", 0)) if d else 0
+        # Show the booking fee before the customer accepts. Same calculation as the booking itself.
+        if user["role"] in ("customer", "admin"):
+            fee = await calculate_booking_fee_detail(float(b.get("amount") or 0))
+            b["booking_fee"] = fee["amount"]
+            b["customer_total"] = round(float(b.get("amount") or 0) + fee["amount"], 2)
     return bids
 
 

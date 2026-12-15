@@ -997,9 +997,23 @@ def render_new_bid(
     driver_rating: float,
     verified_driver: bool,
     review_url: str,
+    review_count: int = 0,
+    booking_fee: float | None = None,
 ) -> tuple[str, str, str]:
     """Emailed to the customer whenever a driver bids on their job."""
-    subject = f"New bid: £{amount:.2f} from {driver_name} — Cargo One"
+    subject = f"New offer: £{amount:.2f} from {driver_name} — Cargo One"
+    rating_line = (
+        f"★ {float(driver_rating):.1f} ({review_count} review{'' if review_count == 1 else 's'})"
+        if review_count > 0 else "New driver"
+    )
+    fee_rows = ""
+    if booking_fee is not None:
+        fee_rows = (
+            f"<tr><td style=\"font-size:13px;color:{_BRAND_MUTED};padding-top:4px;\">Booking fee (paid by card when you accept)</td>"
+            f"<td align=\"right\" style=\"font-size:13px;color:#374151;padding-top:4px;\">£{booking_fee:.2f}</td></tr>"
+            f"<tr><td style=\"font-size:14px;font-weight:700;color:#111111;padding-top:8px;\">Total</td>"
+            f"<td align=\"right\" style=\"font-size:16px;font-weight:700;color:#111111;padding-top:8px;\">£{amount + booking_fee:.2f}</td></tr>"
+        )
     badge = ""
     if verified_driver:
         badge = (
@@ -1017,48 +1031,54 @@ def render_new_bid(
     body = f"""
       <p style="margin:0 0 12px;font-size:15px;">Hi {customer_name or 'there'},</p>
       <p style="margin:0 0 20px;font-size:14px;line-height:1.6;color:#374151;">
-        A driver just placed a bid on your job <strong>{job_title}</strong>.
+        A driver has sent you an offer for your job <strong>{job_title}</strong>.
       </p>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fafafa;border:1px solid #eeeeee;border-radius:10px;">
         <tr><td style="padding:16px 18px;">
           <table width="100%"><tr>
             <td style="font-size:14px;font-weight:600;color:#111111;">{driver_name} {badge}</td>
-            <td align="right" style="font-size:12px;color:{_BRAND_MUTED};">★ {float(driver_rating):.1f}</td>
+            <td align="right" style="font-size:12px;color:{_BRAND_MUTED};">{rating_line}</td>
           </tr></table>
           <table width="100%" style="margin-top:12px;">
             <tr>
-              <td style="font-size:13px;color:{_BRAND_MUTED};">Bid amount</td>
+              <td style="font-size:13px;color:{_BRAND_MUTED};">Driver's price (paid to the driver on delivery)</td>
               <td align="right" style="font-size:20px;font-weight:700;color:{_BRAND_PRIMARY};">£{amount:.2f}</td>
             </tr>
+            {fee_rows}
             {eta_line}
           </table>
         </td></tr>
       </table>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:22px;">
         <tr><td align="center">
-          <a href="{review_url}" style="display:inline-block;background:{_BRAND_ACCENT};color:#ffffff;font-weight:700;font-size:14px;padding:12px 22px;border-radius:999px;text-decoration:none;">Review this bid</a>
+          <a href="{review_url}" style="display:inline-block;background:{_BRAND_ACCENT};color:#ffffff;font-weight:700;font-size:14px;padding:12px 22px;border-radius:999px;text-decoration:none;">View this offer</a>
         </td></tr>
       </table>
       <p style="margin:22px 0 0;font-size:12px;color:{_BRAND_MUTED};line-height:1.6;">
-        You can compare all bids and accept the one that suits you best.
+        Compare your offers and accept the one that suits you best. Your booking is confirmed when you pay the booking fee.
       </p>
     """
     text = "\n".join([
-        f"New bid: £{amount:.2f} from {driver_name}",
+        f"New offer: £{amount:.2f} from {driver_name}",
         "",
         f"Hi {customer_name or 'there'},",
         "",
         f"Job: {job_title}",
-        f"Driver: {driver_name}  ★ {float(driver_rating):.1f}"
+        f"Driver: {driver_name}  {rating_line}"
         + ("  [Verified]" if verified_driver else ""),
-        f"Bid amount: £{amount:.2f}",
+        f"Driver's price (paid to the driver on delivery): £{amount:.2f}",
+        (f"Booking fee (paid by card when you accept): £{booking_fee:.2f}" if booking_fee is not None else ""),
+        (f"Total: £{amount + booking_fee:.2f}" if booking_fee is not None else ""),
         (f"Estimated pickup: {float(eta_hours):.1f} h" if eta_hours is not None else ""),
         "",
-        f"Review this bid: {review_url}",
+        "Your booking is confirmed when you pay the booking fee.",
+        f"View this offer: {review_url}",
         "",
         "— Cargo One",
     ])
     html = _shell(title=subject, preview=f"£{amount:.2f} from {driver_name}", body_html=body)
+    # Offer email only: fit phone screens so the prices on the right are not cut off.
+    html = html.replace('width="600" style="max-width:600px;', 'width="600" style="width:100%;max-width:600px;', 1)
     return subject, html, text
 
 
@@ -1126,6 +1146,7 @@ async def send_new_message_email(
 
 async def send_new_bid_email(
     db, *, customer: dict, driver: dict, job: dict, bid: dict, verified_driver: bool = False,
+    booking_fee: float | None = None,
 ) -> dict:
     to = customer.get("email")
     if not to:
@@ -1140,6 +1161,8 @@ async def send_new_bid_email(
         driver_rating=float(driver.get("rating") or 5.0),
         verified_driver=bool(verified_driver),
         review_url=review_url,
+        review_count=int(driver.get("review_count") or 0),
+        booking_fee=booking_fee,
     )
     return await _send_and_log(
         db, to=to, subject=subject, html=html, text=text,

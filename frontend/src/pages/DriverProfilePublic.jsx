@@ -160,13 +160,13 @@ export default function DriverProfilePublic() {
             )}
             <span className="inline-flex items-center gap-1 rounded-full bg-[#FFF7ED] px-3 py-1 text-[12px] font-semibold text-[#E55E00]">
               <Star className="h-3.5 w-3.5" />
-              {Number(p.rating || 0).toFixed(1)} · {p.total_jobs || 0} jobs
+              {Number(p.review_count) > 0 ? Number(p.rating || 0).toFixed(1) : p.role === "driver" ? "New driver" : "No reviews yet"} · {p.total_jobs || 0} jobs
             </span>
           </div>
         </section>
 
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3" data-testid="dpp-stats">
-          <Stat label="Rating" value={`${Number(p.rating || 5).toFixed(1)}★`} />
+          <Stat label="Rating" value={Number(p.review_count) > 0 ? `${Number(p.rating || 0).toFixed(1)}★` : "New"} />
           <Stat label="Deliveries" value={String(p.completed_bookings ?? p.total_jobs ?? 0)} />
           <Stat label="Reviews" value={String(p.review_count ?? 0)} />
         </div>

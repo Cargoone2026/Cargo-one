@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ChevronLeft, KeyRound } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { SEO } from "@/components/marketing/SEO";
@@ -12,8 +12,25 @@ function roleLanding(role) {
   return "/";
 }
 
+// Where to go after login: the page in ?next=, but only a page on this site that this role can open.
+export function afterLogin(role, next) {
+  const home = roleLanding(role);
+  if (!next || home === "/" || !next.startsWith("/") || /[\\\s]/.test(next)) return home;
+  let url;
+  try {
+    url = new URL(next, window.location.origin);
+  } catch {
+    return home;
+  }
+  if (url.origin !== window.location.origin) return home;
+  const allowed = url.pathname === home || url.pathname.startsWith(`${home}/`) || url.pathname.startsWith("/driver-profile/");
+  return allowed ? url.pathname + url.search : home;
+}
+
 export default function Login() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const next = searchParams.get("next");
   const { login, refresh } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -28,7 +45,7 @@ export default function Login() {
     setLoading(true);
     try {
       const me = await login(email.trim(), password);
-      navigate(roleLanding(me?.role), { replace: true });
+      navigate(afterLogin(me?.role, next), { replace: true });
     } catch (err) {
       setError(err?.message || "Login failed");
     } finally {
@@ -48,7 +65,7 @@ export default function Login() {
       const res = await loginWithPasskey(em);
       // Backend has set the session + CSRF cookies; hydrate user state.
       const me = await refresh();
-      navigate(roleLanding(me?.role || res?.user?.role), { replace: true });
+      navigate(afterLogin(me?.role || res?.user?.role, next), { replace: true });
     } catch (err) {
       // NotAllowedError = user cancelled / no matching passkey — generic msg.
       if (err?.name === "NotAllowedError") {

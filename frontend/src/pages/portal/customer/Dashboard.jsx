@@ -34,6 +34,7 @@ export default function CustomerDashboard() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [bookings, setBookings] = useState([]);
+  const [jobs, setJobs] = useState([]);
   const [notes, setNotes] = useState([]);
   const [msgUnread, setMsgUnread] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -47,11 +48,13 @@ export default function CustomerDashboard() {
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const [b, n, u] = await Promise.all([
+      const [b, n, u, j] = await Promise.all([
         api("/bookings/mine").catch(() => []),
         api("/notifications").catch(() => []),
         api("/messages/unread-count").catch(() => ({ total: 0 })),
+        api("/jobs/mine").catch(() => []),
       ]);
+      setJobs(Array.isArray(j) ? j : []);
       setBookings(Array.isArray(b) ? b : []);
       setNotes(Array.isArray(n) ? n : []);
       setMsgUnread(Number(u?.total || 0));
@@ -71,6 +74,7 @@ export default function CustomerDashboard() {
       ),
     [bookings],
   );
+  const offerJobs = jobs.filter((j) => j.status === "posted" && Number(j.live_offers) > 0);
   const unreadCount = Math.max(
     notifChime.unread,
     notes.filter((n) => !n.read).length,
@@ -203,6 +207,33 @@ export default function CustomerDashboard() {
           </Link>
         </div>
 
+        {/* Offers waiting on open Bid Jobs */}
+        {offerJobs.length > 0 && (
+          <ul className="space-y-3" data-testid="dashboard-offers">
+            {offerJobs.map((j) => (
+              <li key={j.id}>
+                <Link
+                  to={`/customer/job/${j.id}`}
+                  data-testid={`dashboard-offer-${j.id}`}
+                  className="flex items-center justify-between gap-3 rounded-[12px] border-2 border-[#D62828] bg-[#FEF2F2] p-4 hover:bg-[#FEE2E2]"
+                >
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[16px] font-bold text-[#111111]">
+                      You have {j.live_offers} {j.live_offers === 1 ? "offer" : "offers"}
+                    </span>
+                    <span className="mt-0.5 block truncate text-[13px] text-[#374151]">
+                      {j.title}: {j.pickup_town} → {j.dropoff_town}
+                    </span>
+                  </span>
+                  <span className="shrink-0 rounded-full bg-[#D62828] px-4 py-2 text-[14px] font-semibold text-white">
+                    View offers
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+
         {/* Active shipments */}
         <div className="mt-3 flex items-center justify-between">
           <h2 className="text-[20px] font-bold text-[#111111]">
@@ -219,6 +250,10 @@ export default function CustomerDashboard() {
         {loading ? (
           <p className="rounded-[12px] bg-[#F4F4F4] px-4 py-4 text-[13px] text-[#6B7280]">
             Loading shipments…
+          </p>
+        ) : active.length === 0 && offerJobs.length > 0 ? (
+          <p className="text-[13px] text-[#6B7280]" data-testid="no-active-but-offers">
+            Your booking will appear here once you accept an offer.
           </p>
         ) : active.length === 0 ? (
           <div

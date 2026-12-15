@@ -76,9 +76,15 @@ export function DriverReviewsSheet({ driverId, driverName, open, onClose }) {
             </h2>
             <div className="mt-1 flex flex-wrap items-center gap-2 text-[13px] text-[#6B7280]">
               <span className="inline-flex items-center gap-1">
-                <Star className="h-3.5 w-3.5 fill-[#FF6A00] text-[#FF6A00]" />
-                <b className="text-[#111111]">{rating.toFixed(1)}</b>
-                <span>· {reviewCount} review{reviewCount === 1 ? "" : "s"}</span>
+                {reviewCount > 0 ? (
+                  <>
+                    <Star className="h-3.5 w-3.5 fill-[#FF6A00] text-[#FF6A00]" />
+                    <b className="text-[#111111]">{rating.toFixed(1)}</b>
+                    <span>· {reviewCount} review{reviewCount === 1 ? "" : "s"}</span>
+                  </>
+                ) : (
+                  <span>New driver, no reviews yet</span>
+                )}
               </span>
               {verified && (
                 <span

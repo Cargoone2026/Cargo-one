@@ -710,7 +710,7 @@ export default function CustomerBookingDetail() {
                   <div className="mt-0.5 flex items-center gap-1 text-[12px] text-[#6B7280]">
                     <Star className="h-3 w-3 fill-[#FF6A00] text-[#FF6A00]" />
                     <span>
-                      {Number(b.other_party.rating || 0).toFixed(1)} ·{" "}
+                      {Number(b.other_party.review_count) > 0 ? Number(b.other_party.rating || 0).toFixed(1) : "New driver"} ·{" "}
                       {b.other_party.total_jobs || 0} jobs
                     </span>
                   </div>

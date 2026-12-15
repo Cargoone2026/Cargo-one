@@ -20,6 +20,16 @@ import { JobPhotoGallery } from "@/components/ui-portal/JobPhotos";
 import { EditJobButton, JobInfoChips } from "@/components/ui-portal/EditJobModal";
 import { DriverReviewsSheet } from "@/components/customer/DriverReviewsSheet";
 import { BidChat, BidChatButton } from "@/components/ui-portal/BidChat";
+import { ConfirmModal } from "@/components/ui-portal/ConfirmModal";
+
+const gbp = (v) => `£${Number(v || 0).toFixed(2)}`;
+
+function acceptText(bid, otherOffers) {
+  const pay = bid.booking_fee != null
+    ? `Next, you pay the ${gbp(bid.booking_fee)} booking fee by card. You then pay ${gbp(bid.amount)} to the driver on delivery. Total: ${gbp(bid.customer_total)}.`
+    : `The driver's price is ${gbp(bid.amount)}, paid to the driver on delivery. You'll see the booking fee on the next page before you pay.`;
+  return otherOffers ? `${pay} Accepting this offer closes your other offers.` : pay;
+}
 
 export default function CustomerJobDetail() {
   const { id } = useParams();
@@ -28,6 +38,7 @@ export default function CustomerJobDetail() {
   const [bids, setBids] = useState([]);
   const [loading, setLoading] = useState(false);
   const [accepting, setAccepting] = useState(null);
+  const [confirmBid, setConfirmBid] = useState(null);
   // R69 — Reviews inspector state. `reviewsFor` holds the driver we are
   // currently inspecting; the sheet renders when it is non-null. The
   // customer can preview any bidder's OR the currently accepted driver's
@@ -91,6 +102,7 @@ export default function CustomerJobDetail() {
       alert(e?.message || "Could not accept bid");
     } finally {
       setAccepting(null);
+      setConfirmBid(null);
     }
   }
 
@@ -282,13 +294,17 @@ export default function CustomerJobDetail() {
                           )}
                         </div>
                         <div className="mt-0.5 flex items-center gap-1 text-[12px] text-[#6B7280]">
-                          <Star className="h-3 w-3 fill-[#FF6A00] text-[#FF6A00]" />
-                          <span>{Number(b.driver_rating || 0).toFixed(1)}</span>
-                          {typeof b.driver_review_count === "number" && (
-                            <span data-testid={`bid-review-count-${b.id}`}>
-                              · {b.driver_review_count} review
-                              {b.driver_review_count === 1 ? "" : "s"}
-                            </span>
+                          {Number(b.driver_review_count) > 0 ? (
+                            <>
+                              <Star className="h-3 w-3 fill-[#FF6A00] text-[#FF6A00]" />
+                              <span>{Number(b.driver_rating || 0).toFixed(1)}</span>
+                              <span data-testid={`bid-review-count-${b.id}`}>
+                                · {b.driver_review_count} review
+                                {b.driver_review_count === 1 ? "" : "s"}
+                              </span>
+                            </>
+                          ) : (
+                            <span data-testid={`bid-new-driver-${b.id}`}>New driver</span>
                           )}
                           {b.eta_hours ? (
                             <span>· ~{b.eta_hours}h ETA</span>
@@ -296,9 +312,16 @@ export default function CustomerJobDetail() {
                         </div>
                       </div>
                       <p className="text-[20px] font-bold text-[#111111]">
-                        £{Number(b.amount).toFixed(0)}
+                        {gbp(b.customer_total ?? b.amount)}
                       </p>
                     </div>
+                    {b.booking_fee != null ? (
+                      <div className="mt-3 space-y-1 rounded-[8px] bg-[#F9FAFB] p-3 text-[13px] text-[#374151]" data-testid={`bid-breakdown-${b.id}`}>
+                        <p className="flex justify-between gap-3"><span>Booking fee, paid by card when you accept</span><span>{gbp(b.booking_fee)}</span></p>
+                        <p className="flex justify-between gap-3"><span>Driver&apos;s price, paid to the driver on delivery</span><span>{gbp(b.amount)}</span></p>
+                        <p className="flex justify-between gap-3 font-bold text-[#111111]"><span>Total</span><span>{gbp(b.customer_total)}</span></p>
+                      </div>
+                    ) : null}
                     {b.message ? (
                       <p className="mt-2 text-[13px] text-[#6B7280]">
                         {b.message}
@@ -312,11 +335,11 @@ export default function CustomerJobDetail() {
                     ) : null}
                     <div className="mt-3 flex flex-wrap items-center gap-3">
                       <Button
-                        title="Accept Bid"
+                        title="Accept offer"
                         small
                         variant="primary"
                         loading={accepting === b.id}
-                        onClick={() => acceptBid(b.id)}
+                        onClick={() => setConfirmBid(b)}
                         testID={`accept-bid-${b.id}`}
                       />
                       <button
@@ -366,7 +389,7 @@ export default function CustomerJobDetail() {
                 </p>
                 {job.assigned_driver_id && (
                   <div className="mt-2 flex flex-wrap items-center gap-3 text-[12px] text-[#6B7280]">
-                    {typeof job.assigned_driver_rating === "number" && (
+                    {Number(bids.find((x) => x.driver_id === job.assigned_driver_id)?.driver_review_count) > 0 && (
                       <span className="inline-flex items-center gap-1">
                         <Star className="h-3 w-3 fill-[#FF6A00] text-[#FF6A00]" />
                         <b className="text-[#111111]">
@@ -410,6 +433,19 @@ export default function CustomerJobDetail() {
           </button>
         </div>
       )}
+
+      {confirmBid ? (
+        <ConfirmModal
+          title={`Accept ${confirmBid.driver_name || "this driver"}'s offer?`}
+          body={acceptText(confirmBid, bids.length > 1)}
+          confirmLabel="Accept and continue"
+          cancelLabel="Go back"
+          busy={accepting === confirmBid.id}
+          onConfirm={() => acceptBid(confirmBid.id)}
+          onCancel={() => { if (!accepting) setConfirmBid(null); }}
+          testId="accept-offer-confirm"
+        />
+      ) : null}
 
       {chatWith ? (
         <BidChat
