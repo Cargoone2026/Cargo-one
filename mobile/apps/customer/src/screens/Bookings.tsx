@@ -148,13 +148,18 @@ export function BookingsScreen() {
   const active = useMemo(() => items.filter((b) => !isTerminal(b)), [items]);
   const past = useMemo(() => items.filter((b) => isTerminal(b)), [items]);
   const bookedJobIds = useMemo(() => new Set(items.map((b) => b.job_id).filter(Boolean)), [items]);
+  // A cancelled booking doesn't count: after a driver releases a job, the job is open again and must show here.
+  const liveBookedJobIds = useMemo(
+    () => new Set(items.filter((b: any) => !b.cancelled_at && b.status !== "cancelled").map((b) => b.job_id).filter(Boolean)),
+    [items],
+  );
   const openJobs = useMemo(
     () =>
       jobs
         .filter((j) => ["posted", "accepted"].includes(j.status) && !isTerminal(j))
-        .filter((j) => !bookedJobIds.has(j.id))
+        .filter((j) => !liveBookedJobIds.has(j.id))
         .map((j) => ({ ...j, _isJob: true as const })),
-    [jobs, bookedJobIds],
+    [jobs, liveBookedJobIds],
   );
   // R71.14 — cancelled NORMAL Jobs that never turned into a Booking are
   // still first-class history items. Surface them in Past with a Rebook

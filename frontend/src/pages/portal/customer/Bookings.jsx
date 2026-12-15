@@ -102,7 +102,8 @@ export default function CustomerBookings() {
   // filtered `posted` only, which made accepted fixed-price jobs vanish
   // before the customer had a chance to pay the deposit.
   const bookedJobIds = useMemo(
-    () => new Set(items.map((b) => b.job_id).filter(Boolean)),
+    // A cancelled booking doesn't count: after a driver releases a job, the job is open again and must show here.
+    () => new Set(items.filter((b) => !b.cancelled_at && b.status !== "cancelled").map((b) => b.job_id).filter(Boolean)),
     [items],
   );
   const openJobs = useMemo(
