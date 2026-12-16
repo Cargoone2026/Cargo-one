@@ -92,7 +92,7 @@ export default function EarningsScreen() {
             testID="earnings-pending"
           >
             <Icon name="clock" size={18} color={colors.accentDark} />
-            <Text style={styles.statValue}>£{stats.pending.toFixed(0)}</Text>
+            <Text style={styles.statValue}>£{stats.pending.toFixed(2)}</Text>
             <Text style={styles.statLabel}>Pending balance</Text>
           </View>
           <View
@@ -152,7 +152,7 @@ export default function EarningsScreen() {
                   </Text>
                 </View>
                 <Text style={{ fontSize: 16, fontWeight: "700", color: colors.success }}>
-                  +£{Number(b.driver_charge ?? b.balance_due ?? 0).toFixed(0)}
+                  +£{Number(b.driver_charge ?? b.balance_due ?? 0).toFixed(2)}
                 </Text>
               </View>
             ))}

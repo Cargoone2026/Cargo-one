@@ -119,7 +119,7 @@ export function LiveMap({
 
         {geoOffers.map((o) => {
           const active = selectedJobId === o.job_id;
-          const price = Math.round(Number(o.accepted_price || 0));
+          const price = Number(o.accepted_price || 0).toFixed(2);
           return (
             <Mapbox.PointAnnotation
               key={o.job_id}

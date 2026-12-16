@@ -771,7 +771,7 @@ export function BookingRow({
           <View>
             <Text style={typography.small}>{priceLabel}</Text>
             <Text style={[typography.priceBig, muted && { color: colors.inkMuted }]}>
-              £{Number(price).toFixed(0)}
+              £{Number(price).toFixed(2)}
             </Text>
           </View>
           <Feather name="chevron-right" size={20} color={colors.inkFaint} />

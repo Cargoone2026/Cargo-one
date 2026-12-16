@@ -12,5 +12,6 @@ export * from "./auth";
 export * from "./passkey";
 export * from "./navigate";
 export * from "./bookings";
+export * from "./jobDisplay";
 export * from "./endpoints";
 export * from "./emailSuggest";

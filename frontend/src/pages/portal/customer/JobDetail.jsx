@@ -15,6 +15,7 @@ import { StatusPill } from "@/components/ui-portal/StatusPill";
 import { Button } from "@/components/ui-portal/Button";
 import { RouteMap } from "@/components/ui-portal/RouteMap";
 import { JobExtras } from "@/components/ui-portal/JobExtras";
+import { JobFacts } from "@/components/ui-portal/JobFacts";
 import { PhotoGallery } from "@/components/ui-portal/PhotoUpload";
 import { JobPhotoGallery } from "@/components/ui-portal/JobPhotos";
 import { EditJobButton, JobInfoChips } from "@/components/ui-portal/EditJobModal";
@@ -200,6 +201,7 @@ export default function CustomerJobDetail() {
         </div>
 
         <JobExtras job={job} />
+        <JobFacts job={job} />
 
         <JobInfoChips job={job} />
         {job.specialist ? <p className="text-[13px] text-[#6B7280]" data-testid="job-specialist-note">Specialist hauliers will send you their own prices.</p> : null}
@@ -223,7 +225,7 @@ export default function CustomerJobDetail() {
               {job.pricing_type === "fixed" ? "Fixed price" : "Suggested price"}
             </p>
             <p className="mt-0.5 text-[28px] font-bold tracking-tight">
-              £{Number(job.fixed_price || job.suggested_price).toFixed(0)}
+              £{Number(job.fixed_price || job.suggested_price).toFixed(2)}
             </p>
           </div>
           <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-[12px] font-semibold text-[#111111]">

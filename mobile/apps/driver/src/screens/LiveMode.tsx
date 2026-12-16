@@ -150,7 +150,7 @@ function OfferCard({
             <Icon name="clock" size={12} color="#92400E" />
             <Text style={styles.countdownText}>{left}s</Text>
           </View>
-          <Text style={styles.offerPrice}>£{offer.accepted_price ?? 0}</Text>
+          <Text style={styles.offerPrice}>£{Number(offer.accepted_price ?? 0).toFixed(2)}</Text>
         </View>
       </View>
 
@@ -195,7 +195,7 @@ function OfferCard({
           style={{ flex: 1 }}
         />
         <PrimaryButton
-          title={claiming ? "…" : `Accept · £${offer.accepted_price ?? 0}`}
+          title={claiming ? "…" : `Accept · £${Number(offer.accepted_price ?? 0).toFixed(2)}`}
           onPress={onAccept}
           disabled={claiming}
           testID={`driver-live-accept-${offer.job_id}`}
@@ -390,7 +390,7 @@ export default function LiveModeScreen() {
         if (!cancelled) {
           setTodayStats({
             jobs: todays.length,
-            earnings: Math.round(earnings),
+            earnings,
           });
         }
       } catch {
@@ -593,7 +593,7 @@ export default function LiveModeScreen() {
             {online ? (
               <>
                 <Text style={[styles.topPillMain, { color: pillTint.fg }]}>
-                  £{todayStats.earnings}
+                  £{todayStats.earnings.toFixed(2)}
                 </Text>
                 <Text style={[styles.topPillRight, { color: pillTint.fg }]}>
                   {todayStats.jobs} jobs
@@ -729,7 +729,7 @@ export default function LiveModeScreen() {
                 <View style={styles.statTile}>
                   <Text style={typography.micro}>Today</Text>
                   <Text style={typography.priceBig}>
-                    £{todayStats.earnings}
+                    £{todayStats.earnings.toFixed(2)}
                   </Text>
                 </View>
                 <View style={styles.statTile}>

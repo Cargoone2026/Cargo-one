@@ -83,9 +83,9 @@ describe("navigateTargetForPhase", () => {
 
 describe("formatters", () => {
   test("money", () => {
-    expect(money(0)).toBe("£0");
-    expect(money(199.6)).toBe("£200");
-    expect(money(null)).toBe("£0");
+    expect(money(0)).toBe("£0.00");
+    expect(money(199.6)).toBe("£199.60");
+    expect(money(null)).toBe("£0.00");
   });
   test("miles", () => {
     expect(miles(12.345)).toBe("12.3 mi");

@@ -267,7 +267,7 @@ function BidPill({ status, selfWithdrawn }: { status?: string; selfWithdrawn?: b
   const map: Record<string, { bg: string; fg: string; label: string }> = {
     accepted: { bg: "#DCFCE7", fg: "#166534", label: "Bid accepted" },
     rejected: { bg: "#F4F4F4", fg: "#6B7280", label: "Bid not chosen" },
-    withdrawn: { bg: "#F4F4F4", fg: "#6B7280", label: selfWithdrawn ? "Withdrawn" : "Withdrawn by you" },
+    withdrawn: { bg: "#F4F4F4", fg: "#6B7280", label: selfWithdrawn ? "Withdrawn by you" : "Withdrawn" },
     replaced: { bg: "#F4F4F4", fg: "#6B7280", label: "Replaced" },
     removed_by_admin: { bg: "#F4F4F4", fg: "#6B7280", label: "Removed" },
   };

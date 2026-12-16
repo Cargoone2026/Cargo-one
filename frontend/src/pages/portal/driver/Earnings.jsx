@@ -108,7 +108,7 @@ export default function DriverEarnings() {
           <div className="rounded-[12px] bg-[#FFF7ED] p-4" data-testid="earnings-pending">
             <Hourglass className="h-5 w-5 text-[#FF6A00]" />
             <p className="mt-2 text-[24px] font-bold text-[#111111]">
-              £{stats.pending.toFixed(0)}
+              £{stats.pending.toFixed(2)}
             </p>
             <p className="text-[13px] text-[#6B7280]">Pending balance</p>
           </div>
@@ -161,7 +161,7 @@ export default function DriverEarnings() {
                   </p>
                 </div>
                 <p className="text-[16px] font-bold text-[#16A34A]">
-                  +£{Number(b.driver_charge ?? b.balance_due ?? 0).toFixed(0)}
+                  +£{Number(b.driver_charge ?? b.balance_due ?? 0).toFixed(2)}
                 </p>
               </li>
             ))}

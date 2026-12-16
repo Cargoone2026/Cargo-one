@@ -170,7 +170,7 @@ export default function DriverMyJobs() {
                         : c.bid_status === "rejected"
                         ? "Bid not chosen"
                         : c.bid_status === "withdrawn"
-                        ? c.withdrawn_reason === "driver_withdrew" ? "Withdrawn" : "Withdrawn by you"
+                        ? c.withdrawn_reason === "driver_withdrew" ? "Withdrawn by you" : "Withdrawn"
                         : c.bid_status === "replaced"
                         ? "Replaced"
                         : c.bid_status === "removed_by_admin"
@@ -195,7 +195,7 @@ export default function DriverMyJobs() {
                       {c.kind === "bid" ? "Your bid" : "Your earning"}
                     </p>
                     <p className="text-[18px] font-bold text-[#111111]">
-                      £{c.earning.toFixed(0)}
+                      £{c.earning.toFixed(2)}
                     </p>
                   </div>
                   <ChevronRight className="h-5 w-5 text-[#9CA3AF]" />

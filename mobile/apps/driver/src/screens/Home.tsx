@@ -91,7 +91,8 @@ function todayLabel(d: Date = new Date()) {
 }
 
 function fmt0(n: unknown) {
-  return Number(n || 0).toFixed(0);
+  // Whole pounds only: the pence are drawn separately, so this must not round up.
+  return fmt2(n).split(".")[0];
 }
 function fmt2(n: unknown) {
   return Number(n || 0).toFixed(2);
@@ -196,7 +197,7 @@ export default function HomeScreen() {
   const docsVerified = Number(verify.docs_verified || 0);
   const docsPending = Number(verify.docs_pending || 0);
   const docsRejected = Number(verify.docs_rejected || 0);
-  const docsTotal = Math.max(5, docsVerified + docsPending + docsRejected);
+  const docsTotal = Math.max(6, docsVerified + docsPending + docsRejected);
   const docSegments = Array.from({ length: docsTotal }).map((_, i) => {
     if (i < docsVerified) return "verified";
     if (i < docsVerified + docsPending) return "pending";
@@ -475,7 +476,7 @@ export default function HomeScreen() {
                   ) : null}
                 </View>
                 <Text style={styles.nextPrice}>
-                  £{fmt0(nextUp.driver_charge || nextUp.total_price)}
+                  £{fmt2(nextUp.driver_charge || nextUp.total_price)}
                 </Text>
               </View>
 

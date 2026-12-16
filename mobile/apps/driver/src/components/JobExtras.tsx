@@ -1,7 +1,7 @@
 /** 2a — read-only private job photos + specialist / notes chips for drivers. */
 import React, { useEffect, useState } from "react";
 import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
-import { authHeaders, JobExtrasAPI } from "@cargoone/core";
+import { authHeaders, jobAccess, jobDates, JobExtrasAPI, jobLoad } from "@cargoone/core";
 import { colors, radius, space, typography } from "../theme";
 import { Card } from "../ui";
 
@@ -63,6 +63,38 @@ export function JobInfoChips({ job }: { job: any }) {
   );
 }
 
+/** Dates, load and access for drivers. `showLoad` is off where the load is already shown. */
+export function JobFacts({ job, paid = false, showLoad = true }: { job: any; paid?: boolean; showLoad?: boolean }) {
+  const d = jobDates(job);
+  const l = jobLoad(job);
+  const a = jobAccess(job, paid);
+  const rows = ([
+    ["Collection date", d.collection],
+    ["Delivery date", d.delivery],
+    ["Weight", showLoad ? l.weight : ""],
+    ["Items", showLoad ? l.items : ""],
+    ["Size (L × W × H)", showLoad ? l.size : ""],
+    ["Pickup access", a.pickup],
+    ["Drop-off access", a.dropoff],
+    ["Parking", a.parking],
+  ] as [string, string][]).filter(([, value]) => value);
+  if (!rows.length) return null;
+  return (
+    <Card testID="job-facts">
+      <Text style={typography.cardTitle}>Job details</Text>
+      {rows.map(([label, value]) => (
+        <View key={label} style={styles.factRow}>
+          <Text style={styles.factLabel}>{label}</Text>
+          <Text style={styles.factValue}>{value}</Text>
+        </View>
+      ))}
+    </Card>
+  );
+}
+
 const styles = StyleSheet.create({
+  factRow: { flexDirection: "row", justifyContent: "space-between", gap: space[3], marginTop: space[2] },
+  factLabel: { fontSize: 14, color: colors.inkMuted },
+  factValue: { flex: 1, fontSize: 14, fontWeight: "600", color: colors.ink, textAlign: "right" },
   photo: { width: 128, height: 96, borderRadius: 10, backgroundColor: colors.bgSecondary, borderWidth: 1, borderColor: colors.border },
 });

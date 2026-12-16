@@ -716,7 +716,7 @@ export function BookingRow({
         <View>
           {priceLabel && price != null ? <Text style={typography.small}>{priceLabel}</Text> : null}
           <Text style={[typography.price, cancelled && { color: "#991B1B" }]}>
-            {price != null ? `£${Number(price).toFixed(0)}` : "Price pending"}
+            {price != null ? `£${Number(price).toFixed(2)}` : "Price pending"}
           </Text>
         </View>
         <ChevronRight size={20} color={colors.inkFaint} />

@@ -44,6 +44,7 @@ import {
 import { RouteMap, MapFallback } from "../components/RouteMap";
 import { SignaturePad } from "../components/SignaturePad";
 import { ReasonSheet } from "../components/ReasonSheet";
+import { JobFacts } from "../components/JobExtras";
 import { hasNavTarget, openNavigation, type NavTarget } from "../lib/navigate";
 
 type P = NativeStackScreenProps<RootStackParamList, "BookingDetail">;
@@ -337,11 +338,13 @@ export default function BookingDetailScreen({ route, navigation }: P) {
                 </View>
               </View>
 
+              <JobFacts job={job} paid={paid} showLoad={false} />
+
               {b.cancelled_at ? (
                 <View style={styles.cancelledBanner} testID="booking-cancelled-banner">
                   <Icon name="x-circle" size={18} color="#B91C1C" />
                   <View style={{ flex: 1 }}>
-                    <Text style={{ color: "#991B1B", fontWeight: "700", fontSize: 14 }}>Cancelled by customer</Text>
+                    <Text style={{ color: "#991B1B", fontWeight: "700", fontSize: 14 }}>{cancelledTitle(b)}</Text>
                     <Text style={{ color: "#7F1D1D", fontSize: 13, marginTop: 2 }}>
                       This booking is no longer active. Please don't travel to the pickup.
                     </Text>
@@ -441,7 +444,7 @@ export default function BookingDetailScreen({ route, navigation }: P) {
                   <Text style={typography.cardTitle}>Cargo details</Text>
                   <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 10 }}>
                     {job!.weight_kg ? <Chip icon="package" label={`${job!.weight_kg} kg`} /> : null}
-                    {job!.item_count ? <Chip icon="box" label={`${job!.item_count} items`} /> : null}
+                    {job!.item_count ? <Chip icon="box" label={`${job!.item_count} item${Number(job!.item_count) === 1 ? "" : "s"}`} /> : null}
                     {(job!.dimensions_l_m || job!.dimensions || job!.dimensions_w_m || job!.dimensions_h_m) ? (
                       <Chip icon="maximize" label={`${[job!.dimensions_l_m, job!.dimensions_w_m, job!.dimensions_h_m].some(Boolean) ? `${[job!.dimensions_l_m, job!.dimensions_w_m, job!.dimensions_h_m].filter(Boolean).map((x) => Math.round(Number(x) * 1000) / 10).join(" × ")} cm` : job!.dimensions} L·W·H`} />
                     ) : null}
@@ -521,6 +524,13 @@ export default function BookingDetailScreen({ route, navigation }: P) {
       />
     </Page>
   );
+}
+
+function cancelledTitle(b: any): string {
+  if (b.cancel_reason === "driver_released") return "You released this job";
+  if (b.cancelled_by === "customer") return "Cancelled by customer";
+  if (b.cancelled_by === "admin") return "Cancelled by CargoOne";
+  return "Booking cancelled";
 }
 
 function humanizeKey(k: string): string {

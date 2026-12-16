@@ -27,7 +27,7 @@ import {
   StyleSheet, Text, TextInput, View,
 } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import { DriverAPI, type Job } from "@cargoone/core";
+import { DriverAPI, jobDates, jobLoad, jobPrice, type Job } from "@cargoone/core";
 import {
   Page, PageHeader, Section, Icon, IconButton, Card, Caption,
   EmptyState, PrimaryButton, SegmentedTabs, colors, radius, space, typography,
@@ -292,8 +292,11 @@ export default function AvailableJobsScreen() {
 
 function JobCard({ job, onPress }: { job: Job; onPress: () => void }) {
   const isFixed = job.pricing_type === "fixed";
-  const priceValue = isFixed ? job.fixed_price : (job as any).max_budget ?? (job as any).suggested_price ?? 0;
-  const priceLabel = isFixed ? "FIXED" : "MAX";
+  const price = jobPrice(job);
+  const dates = jobDates(job);
+  const load = jobLoad(job);
+  const dateText = [dates.collection && `Collect ${dates.collection}`, dates.delivery && `Deliver ${dates.delivery}`].filter(Boolean).join(" · ");
+  const loadText = [load.weight, load.items, load.size].filter(Boolean).join(" · ");
   const ctaLabel = isFixed ? "Accept" : "Bid";
   const photos = Array.isArray((job as any).photos) ? ((job as any).photos as string[]) : [];
   return (
@@ -308,8 +311,8 @@ function JobCard({ job, onPress }: { job: Job; onPress: () => void }) {
           </Text>
         </View>
         <View style={{ alignItems: "flex-end" }}>
-          <Text style={typography.priceBig}>£{Number(priceValue || 0).toFixed(0)}</Text>
-          <Text style={typography.micro}>{priceLabel}</Text>
+          <Text style={typography.priceBig}>{price.text}</Text>
+          <Text style={typography.micro}>{price.label.toUpperCase()}</Text>
         </View>
       </View>
 
@@ -319,6 +322,8 @@ function JobCard({ job, onPress }: { job: Job; onPress: () => void }) {
         <Text style={styles.routeArrow}>→</Text>
         <Text style={styles.routeTown} numberOfLines={1}>{job.dropoff_town || "—"}</Text>
       </View>
+      {dateText ? <Text style={typography.small} testID={`driver-job-dates-${job.id}`}>{dateText}</Text> : null}
+      {loadText ? <Text style={typography.small} testID={`driver-job-load-${job.id}`}>{loadText}</Text> : null}
 
       {photos.length > 0 ? (
         <View style={styles.photoStrip} testID={`driver-job-photos-${job.id}`}>

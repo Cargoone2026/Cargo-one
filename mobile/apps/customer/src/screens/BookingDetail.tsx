@@ -36,9 +36,11 @@ import {
   api,
   bookingPhase,
   contactVisible,
+  jobDates,
+  jobVehicleName,
   money,
 } from "@cargoone/core";
-import { Page, PageHeader, PrimaryButton, SecondaryButton, StatusPill, SegmentedTabs } from "../ui";
+import { Page, PageHeader, PrimaryButton, SecondaryButton, StatusPill, SegmentedTabs, SummaryRow } from "../ui";
 import { colors, radius, typography } from "../theme";
 import { ActiveJobMap } from "../ActiveJobMap";
 import { RouteMap } from "../components/RouteMap";
@@ -60,6 +62,15 @@ export function BookingDetailScreen({ route, navigation }: P) {
   const [b, setB] = useState<Booking | null>(null);
   const [tracking, setTracking] = useState<TrackingResponse | null>(null);
   const [tab, setTab] = useState<Tab>(initialTab ?? "overview");
+  const [vehicleNames, setVehicleNames] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    SharedAPI.vehicles().then((rows) => {
+      const m: Record<string, string> = {};
+      (Array.isArray(rows) ? rows : []).forEach((v: any) => { if (v?.key) m[v.key] = v.name || v.key; });
+      setVehicleNames(m);
+    });
+  }, []);
 
   const load = useCallback(async () => {
     const bk = await CustomerAPI.bookingDetail(bookingId);
@@ -154,13 +165,14 @@ export function BookingDetailScreen({ route, navigation }: P) {
 
   const chips: { Icon: any; label: string }[] = [];
   if (job?.weight_kg) chips.push({ Icon: Scale, label: `${job.weight_kg} kg` });
-  if (job?.item_count) chips.push({ Icon: PackageIcon, label: `${job.item_count} items` });
+  if (job?.item_count) chips.push({ Icon: PackageIcon, label: `${job.item_count} item${Number(job.item_count) === 1 ? "" : "s"}` });
   if (job?.dimensions_l_m || job?.dimensions_w_m || job?.dimensions_h_m || job?.dimensions) {
     const cm = [job.dimensions_l_m, job.dimensions_w_m, job.dimensions_h_m].filter(Boolean).map((x) => Math.round(Number(x) * 1000) / 10);
     const d = cm.length ? `${cm.join(" × ")} cm` : job.dimensions;
     chips.push({ Icon: Ruler, label: `${d} L·W·H` });
   }
-  const vehicleName = job?.requested_vehicle_name || job?.vehicle_required || job?.recommended_vehicle;
+  const vehicleName = jobVehicleName(job, vehicleNames);
+  const dates = jobDates(job);
   if (vehicleName) {
     chips.push({ Icon: Truck, label: vehicleName });
   }
@@ -275,6 +287,9 @@ export function BookingDetailScreen({ route, navigation }: P) {
                     <Text style={typography.strong}>{job?.dropoff_town || job?.dropoff_address || "—"}</Text>
                   </View>
                 </View>
+                {dates.collection || dates.delivery ? <View style={{ height: 12 }} /> : null}
+                {dates.collection ? <SummaryRow label="Collection date" value={dates.collection} testID="booking-collection-date" /> : null}
+                {dates.delivery ? <SummaryRow label="Delivery date" value={dates.delivery} testID="booking-delivery-date" /> : null}
               </View>
 
               {/* Vehicle */}

@@ -19,7 +19,7 @@ import {
   Text, TextInput, View,
 } from "react-native";
 import { useNavigation, useRoute, type RouteProp } from "@react-navigation/native";
-import { BidChatAPI, DriverAPI, JobExtrasAPI, type BidChatThread, type Job, type VehicleMatch } from "@cargoone/core";
+import { BidChatAPI, DriverAPI, JobExtrasAPI, jobPrice, type BidChatThread, type Job, type VehicleMatch } from "@cargoone/core";
 import {
   Page, PageHeader, Section, Card, Icon, IconButton, PrimaryButton,
   SecondaryButton, Caption, colors, radius, space, typography,
@@ -27,7 +27,7 @@ import {
 import { RouteMap, MapFallback } from "../components/RouteMap";
 import type { RootStackParamList } from "../App";
 import { useAuth } from "../AuthContext";
-import { JobInfoChips, JobPhotoStrip } from "../components/JobExtras";
+import { JobFacts, JobInfoChips, JobPhotoStrip } from "../components/JobExtras";
 
 type Route = RouteProp<RootStackParamList, "JobDetail">;
 
@@ -201,7 +201,7 @@ export default function JobDetailScreen() {
   }
 
   const isFixed = job.pricing_type === "fixed";
-  const price = isFixed ? job.fixed_price : ((job as any).max_budget ?? (job as any).suggested_price ?? 0);
+  const price = jobPrice(job);
   const photos = Array.isArray((job as any).photos) ? ((job as any).photos as string[]) : [];
 
   return (
@@ -241,8 +241,8 @@ export default function JobDetailScreen() {
               </Text>
             </View>
             <View style={{ alignItems: "flex-end" }}>
-              <Text style={typography.priceBig}>£{Number(price || 0).toFixed(0)}</Text>
-              <Text style={typography.micro}>{isFixed ? "FIXED" : "MAX"}</Text>
+              <Text style={typography.priceBig}>{price.text}</Text>
+              <Text style={typography.micro}>{price.label.toUpperCase()}</Text>
             </View>
           </View>
         </Card>
@@ -315,6 +315,8 @@ export default function JobDetailScreen() {
             <MetaChip>{((job as any).service_timing || "scheduled").toUpperCase()}</MetaChip>
           </View>
         </Card>
+
+        <JobFacts job={job} />
 
         {/* Description */}
         {job.description ? (
@@ -459,7 +461,7 @@ export default function JobDetailScreen() {
           <Card>
             <Text style={typography.cardTitle}>Your bid</Text>
             <Caption style={{ marginTop: 4 }}>
-              Up to £{Number((job as any).max_budget ?? (job as any).suggested_price ?? 0).toFixed(0)} max.
+              {price.label === "Max" ? `Up to ${price.text} max.` : price.label === "Estimate" ? `Estimate: ${price.text}.` : "No estimate for this job."}{" "}
               Customers accept the best mix of price, timing and driver rating.
             </Caption>
             <View style={styles.bidAmountRow}>

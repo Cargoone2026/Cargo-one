@@ -456,7 +456,7 @@ export default function DriverDashboard() {
                     </div>
                     <div className="text-right">
                       <p className="text-[16px] font-bold text-[#111111]">
-                        £{Number(j.driver_charge || j.total_price || 0).toFixed(0)}
+                        £{Number(j.driver_charge || j.total_price || 0).toFixed(2)}
                       </p>
                       <p className="text-[10px] uppercase tracking-[0.6px] text-[#6B7280]">
                         {j.status?.replace(/_/g, " ")}
@@ -590,7 +590,7 @@ function EarnCell({ label, value, accent = "#111111" }) {
   return (
     <div className="rounded-[10px] bg-[#F9FAFB] p-3">
       <p className="text-[20px] font-bold leading-none tracking-tight" style={{ color: accent }}>
-        £{Number(value || 0).toFixed(0)}
+        £{Number(value || 0).toFixed(2)}
       </p>
       <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.6px] text-[#6B7280]">{label}</p>
     </div>

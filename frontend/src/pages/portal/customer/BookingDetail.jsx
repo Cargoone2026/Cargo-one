@@ -22,6 +22,7 @@ import { Button } from "@/components/ui-portal/Button";
 import { RouteMap } from "@/components/ui-portal/RouteMap";
 import { ActiveJobMapPanel } from "@/components/asap-uber";
 import { JobExtras } from "@/components/ui-portal/JobExtras";
+import { JobFacts } from "@/components/ui-portal/JobFacts";
 import { AcceptanceInfo } from "@/components/ui-portal/AcceptanceInfo";
 import { PhotoGallery } from "@/components/ui-portal/PhotoUpload";
 import { ReviewModal } from "@/components/ui-portal/ReviewModal";
@@ -670,6 +671,7 @@ export default function CustomerBookingDetail() {
             <AcceptanceInfo job={job} testIdPrefix="customer-booking-accept" title="Vehicle" />
 
             <JobExtras job={job} />
+            <JobFacts job={job} />
 
             {Array.isArray(job.photos) && job.photos.length > 0 && (
               <div className="rounded-[12px] border border-[#E5E7EB] bg-white p-4" data-testid="customer-booking-photos-block">

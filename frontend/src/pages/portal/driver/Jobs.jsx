@@ -13,6 +13,7 @@ import {
   RefreshCcw,
 } from "lucide-react";
 import { api } from "@/lib/api";
+import { jobDates, jobLoad, jobPrice } from "@/lib/jobDisplay";
 import { useCapabilities, useCategories } from "@/hooks/useCatalog";
 import { AcceptanceInfo } from "@/components/ui-portal/AcceptanceInfo";
 import { DriverLiveMap } from "@/components/ui-portal/DriverLiveMap";
@@ -503,10 +504,10 @@ export default function DriverJobs() {
                   </div>
                   <div className="text-right">
                     <p className="text-[22px] font-bold tracking-tight text-[#111111]">
-                      £{j.pricing_type === "fixed" ? j.fixed_price : j.max_budget || j.suggested_price}
+                      {jobPrice(j).text}
                     </p>
                     <p className="text-[10px] font-bold uppercase tracking-[0.8px] text-[#6B7280]">
-                      {j.pricing_type === "fixed" ? "FIXED" : "MAX"}
+                      {jobPrice(j).label}
                     </p>
                   </div>
                 </div>
@@ -516,6 +517,7 @@ export default function DriverJobs() {
                   <span className="text-[#9CA3AF]">→</span>
                   <span className="truncate text-[#111111]">{j.dropoff_town}</span>
                 </div>
+                <JobCardFacts job={j} />
                 {/* Round 3 — surface customer photos on the offer card so
                     drivers can gauge load size before opening the detail. */}
                 {Array.isArray(j.photos) && j.photos.length > 0 && (
@@ -612,8 +614,8 @@ export default function DriverJobs() {
 /** Bottom-sheet preview of a job marker. Shows enough to decide but
     respects existing privacy — pickup town only, not full address. */
 function MapJobBottomSheet({ job, onClose }) {
-  const price = job.pricing_type === "fixed" ? job.fixed_price : (job.suggested_price || job.max_budget);
-  const priceLabel = job.pricing_type === "fixed" ? "Earn" : "Max bid";
+  const price = jobPrice(job);
+  const priceLabel = price.label === "Fixed" ? "Earn" : price.label === "Max" ? "Max bid" : price.label;
   return (
     <div
       className="fixed inset-0 z-40 flex items-end justify-center bg-black/40"
@@ -658,7 +660,7 @@ function MapJobBottomSheet({ job, onClose }) {
           <span>·</span>
           <span>{job.distance_from_driver} mi away</span>
           <span className="ml-auto rounded-full bg-[#F4F4F4] px-2 py-0.5 text-[11px] font-bold text-[#111111]">
-            {priceLabel} £{Number(price || 0).toFixed(2)}
+            {priceLabel} {price.amount == null ? "" : price.text}
           </span>
         </div>
         <div className="mt-3">
@@ -672,6 +674,21 @@ function MapJobBottomSheet({ job, onClose }) {
           View Job
         </Link>
       </div>
+    </div>
+  );
+}
+
+/** Dates, weight, items and size on a job card, before the driver opens it. */
+function JobCardFacts({ job }) {
+  const d = jobDates(job);
+  const l = jobLoad(job);
+  const dates = [d.collection && `Collect ${d.collection}`, d.delivery && `Deliver ${d.delivery}`].filter(Boolean).join(" · ");
+  const load = [l.weight, l.items, l.size].filter(Boolean).join(" · ");
+  if (!dates && !load) return null;
+  return (
+    <div className="mt-2 space-y-0.5 text-[13px] text-[#6B7280]" data-testid={`driver-job-facts-${job.id}`}>
+      {dates ? <p>{dates}</p> : null}
+      {load ? <p>{load}</p> : null}
     </div>
   );
 }

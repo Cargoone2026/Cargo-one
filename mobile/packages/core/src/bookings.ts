@@ -74,8 +74,8 @@ export function mergeActive<
 
 /** Format currency (£) for display. */
 export function money(n: number | undefined | null): string {
-  if (n == null || !Number.isFinite(n)) return "£0";
-  return `£${Number(n).toFixed(0)}`;
+  if (n == null || !Number.isFinite(n)) return "£0.00";
+  return `£${Number(n).toFixed(2)}`;
 }
 
 /** Format a distance (miles). */

@@ -13,6 +13,8 @@ import { PhotoGallery } from "@/components/ui-portal/PhotoUpload";
 import { ConfirmModal } from "@/components/ui-portal/ConfirmModal";
 import { JobPhotoGallery } from "@/components/ui-portal/JobPhotos";
 import { JobInfoChips } from "@/components/ui-portal/EditJobModal";
+import { JobFacts } from "@/components/ui-portal/JobFacts";
+import { jobPrice } from "@/lib/jobDisplay";
 import { BidChat, BidChatButton } from "@/components/ui-portal/BidChat";
 
 export default function DriverJobDetail() {
@@ -156,6 +158,7 @@ export default function DriverJobDetail() {
 
   const pendingApproval = user?.status === "pending";
   const bidding = job.pricing_type === "bidding";
+  const price = jobPrice(job);
 
   return (
     <div className="min-h-screen bg-white pb-6" data-testid="driver-job-detail">
@@ -206,6 +209,8 @@ export default function DriverJobDetail() {
           </div>
         </div>
 
+        <JobFacts job={job} access />
+
         <div className="rounded-[12px] border border-[#E5E7EB] p-4">
           <p className="text-[11px] font-bold uppercase tracking-[1px] text-[#6B7280]">
             Description
@@ -233,10 +238,10 @@ export default function DriverJobDetail() {
         <div className="flex items-center justify-between rounded-[12px] bg-[#111111] p-4 text-white">
           <div>
             <p className="text-[13px] text-white/70">
-              {job.pricing_type === "fixed" ? "Fixed price" : "Max budget"}
+              {price.label === "Fixed" ? "Fixed price" : price.label === "Max" ? "Max budget" : price.label}
             </p>
             <p className="mt-0.5 text-[28px] font-bold tracking-tight">
-              £{Number(job.fixed_price || job.max_budget || job.suggested_price).toFixed(0)}
+              {price.text}
             </p>
           </div>
         </div>
@@ -436,7 +441,7 @@ export default function DriverJobDetail() {
               </p>
             ) : null}
             <Button
-              title={`Accept — Earn £${Number(job.fixed_price).toFixed(0)}`}
+              title={`Accept — Earn £${Number(job.fixed_price).toFixed(2)}`}
               loading={submitting}
               onClick={accept}
               testID="driver-accept-fixed"

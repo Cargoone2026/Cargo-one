@@ -12,7 +12,7 @@
 import React, { useMemo, useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Mapbox from "@rnmapbox/maps";
-import type { Job } from "@cargoone/core";
+import { jobPrice, type Job } from "@cargoone/core";
 import { colors, radius, typography } from "../theme";
 import { Icon, PrimaryButton } from "../ui";
 
@@ -129,7 +129,7 @@ export function JobsMap({
                 testID={`jobs-map-pin-${j.id}`}
               >
                 <Text style={styles.pinText}>
-                  £{Math.round(Number(j.fixed_price ?? (j as any).suggested_price ?? (j as any).max_budget ?? 0))}
+                  {jobPrice(j).amount == null ? "Bid" : jobPrice(j).text}
                 </Text>
               </View>
             </Mapbox.PointAnnotation>
@@ -189,10 +189,8 @@ function BottomSheet({
   onClose: () => void;
   onOpenJob: () => void;
 }) {
-  const price = job.pricing_type === "fixed"
-    ? job.fixed_price
-    : ((job as any).suggested_price || (job as any).max_budget);
-  const priceLabel = job.pricing_type === "fixed" ? "Earn" : "Max bid";
+  const price = jobPrice(job);
+  const priceLabel = price.label === "Fixed" ? "Earn" : price.label === "Max" ? "Max bid" : price.label;
   return (
     <View style={styles.sheet} testID="jobs-map-sheet">
       <View style={styles.sheetHandle} />
@@ -236,7 +234,7 @@ function BottomSheet({
         <View style={{ flex: 1 }} />
         <View style={styles.pricePill}>
           <Text style={styles.pricePillLabel}>{priceLabel}</Text>
-          <Text style={styles.pricePillValue}>£{Number(price || 0).toFixed(0)}</Text>
+          <Text style={styles.pricePillValue}>{price.text}</Text>
         </View>
       </View>
 

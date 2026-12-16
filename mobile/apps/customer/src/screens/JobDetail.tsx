@@ -9,7 +9,7 @@ import { Alert, Image, RefreshControl, ScrollView, Text, View } from "react-nati
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { CheckCircle2, RotateCcw, Trash2 } from "lucide-react-native";
 import type { RootStackParamList } from "../App";
-import { CustomerAPI, Job, Bid, SharedAPI } from "@cargoone/core";
+import { CustomerAPI, Job, Bid, SharedAPI, jobDates, jobLoad, jobVehicleName } from "@cargoone/core";
 import { colors, radius, typography } from "../theme";
 import { Page, PageHeader, PrimaryButton, SecondaryButton, StatusPill, SummaryRow } from "../ui";
 import { RouteMap } from "../components/RouteMap";
@@ -25,9 +25,15 @@ export function JobDetailScreen({ route, navigation }: P) {
   const [bids, setBids] = useState<Bid[]>([]);
   const [refreshing, setRefreshing] = useState(false);
   const [categories, setCategories] = useState<any[]>([]);
+  const [vehicleNames, setVehicleNames] = useState<Record<string, string>>({});
 
   useEffect(() => {
     SharedAPI.categories().then((c) => setCategories(Array.isArray(c) ? c : []));
+    SharedAPI.vehicles().then((rows) => {
+      const m: Record<string, string> = {};
+      (Array.isArray(rows) ? rows : []).forEach((v: any) => { if (v?.key) m[v.key] = v.name || v.key; });
+      setVehicleNames(m);
+    });
   }, []);
 
   const load = useCallback(async () => {
@@ -60,6 +66,9 @@ export function JobDetailScreen({ route, navigation }: P) {
   const categoryName =
     categories.find((c) => c.key === categoryKey)?.name ||
     categoryKey.replace(/_/g, " ").replace(/\b\w/g, (ch) => ch.toUpperCase());
+  const dates = jobDates(j);
+  const cargo = jobLoad(j);
+  const vehicleName = jobVehicleName(j, vehicleNames);
   const awaitingDeposit =
     !!j && j.service_timing !== "asap" && j.status === "accepted" && !!j.assigned_driver_id && !j.cancelled_at;
   const showBidsButton = !!j && j.pricing_type !== "fixed" && !awaitingDeposit;
@@ -126,6 +135,12 @@ export function JobDetailScreen({ route, navigation }: P) {
               <SummaryRow label="From" value={(job as any)?.pickup?.address || (job as any)?.pickup_address || "—"} />
               <SummaryRow label="To" value={(job as any)?.dropoff?.address || (job as any)?.dropoff_address || "—"} />
               <SummaryRow label="Category" value={categoryName || "—"} />
+              {dates.collection ? <SummaryRow label="Collection date" value={dates.collection} testID="job-collection-date" /> : null}
+              {dates.delivery ? <SummaryRow label="Delivery date" value={dates.delivery} testID="job-delivery-date" /> : null}
+              {cargo.weight ? <SummaryRow label="Weight" value={cargo.weight} /> : null}
+              {cargo.items ? <SummaryRow label="Items" value={cargo.items} /> : null}
+              {cargo.size ? <SummaryRow label="Size (L × W × H)" value={cargo.size} /> : null}
+              {vehicleName ? <SummaryRow label="Vehicle" value={vehicleName} /> : null}
               <SummaryRow label="Bids received" value={String(bids.length)} emphasise />
             </View>
           </View>
