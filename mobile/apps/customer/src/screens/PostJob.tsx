@@ -171,7 +171,7 @@ export function PostJobScreen() {
     if (rebook.needs_forklift) setNeedsForklift(true);
     if (rebook.needs_loading_help) setNeedsLoadingHelp(true);
     if (rebook.vehicle_required || rebook.recommended_vehicle) {
-      setVehicleKey(String(rebook.vehicle_required || rebook.recommended_vehicle));
+      setVehicleKey(String(rebook.vehicle_required || NOT_SURE_KEY));
     }
     if (rebook.pricing_type === "fixed" && rebook.fixed_price != null) {
       setPricingType("fixed");
@@ -318,7 +318,12 @@ export function PostJobScreen() {
     setLoading(true);
     try {
       const effectiveVehicleKey =
-        vehicleKey === NOT_SURE_KEY ? selectedCategory?.default_vehicles?.[0] || "" : vehicleKey;
+        vehicleKey !== NOT_SURE_KEY
+          ? vehicleKey
+          : // Not sure: leave it empty so the server uses the vehicle its price is based on. Specialist and vehicle loads keep the category's default.
+            isSpecialist || HEAVY_SPECIALIST_CATEGORIES.includes(categoryKey)
+            ? selectedCategory?.default_vehicles?.[0] || ""
+            : "";
       const body: any = {
         title: title.trim(),
         category: selectedCategory.key,
