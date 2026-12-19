@@ -720,10 +720,11 @@ export const DRIVER_TYPES = [
     heroImage: "/images/driver-haulage-hero.webp",
     seoTitle: "Haulage and HGV owner-operator jobs | Drive with CargoOne",
     seoDescription: "Fill empty miles and find loads for your artic, rigid, flatbed or tipper. Sign up to drive with CargoOne.",
-    intro: "Fill empty miles and find loads for your artic, rigid, flatbed or tipper. Bid on scheduled Bid Jobs or accept Fixed Price Jobs that suit your route.",
+    intro: "Hauliers, HGV owner drivers and subcontractors: fill empty miles and find loads for your artic, rigid, flatbed or tipper. Bid on scheduled Bid Jobs or accept Fixed Price Jobs that suit your route.",
     vehicles: ["Articulated HGV", "Curtain Side Vehicle", "Flatbed", "18 Tonne Rigid", "26 Tonne Rigid", "Tipper"],
     suits: ["HGV owner-operators", "Small hauliers filling return loads", "O-licence holders", "Drivers who want to choose their own loads"],
     faqs: [
+      { q: "Do you take on owner drivers and subcontractors?", a: "Yes. CargoOne is for self-employed owner drivers and small hauliers, from light haulage in vans to HGVs. You choose the jobs you want, set your own price on Bid Jobs and work as your own business." },
       { q: "Can I find return loads and backloads?", a: "Yes. Scheduled jobs show the route before you bid or accept, so you can pick work that fits your journey home." },
       { q: "Are there pallet and bulk loads?", a: "Customers post pallets, bulk loads and part loads. They add weights and sizes where they can, so check the details before you bid." },
       { q: "Who handles the operator licence and insurance?", a: "You do. Drivers are responsible for their own operator licence, goods in transit and other insurance, as set out in our Terms." },
@@ -1600,9 +1601,10 @@ export const EXTRA_SERVICE_PAGES = [
   },
   {
     slug: "large-item-courier", name: "Large Item Courier", image: "single_items", recentJobs: true,
-    title: "Large Item Courier UK – Big & Bulky Item Delivery Quotes | CargoOne",
+    h1: "Large item courier – courier services for large and bulky items",
+    title: "Large Item Courier UK – Bulky & Large Item Delivery | CargoOne",
     description: "A large item courier for big, bulky and heavy items across the UK. Post your job with size, weight and access details and get quotes from local drivers.",
-    intro: "Need a courier for big items that won't fit in a car or a standard parcel service? Post your large item delivery with the size, weight and access, and local drivers with suitable vans can quote. Book 24/7.",
+    intro: "Need a courier for large items that won't fit in a car or a standard parcel service? CargoOne is a UK courier service for large and bulky items. Post your large item delivery free with the size, weight and access, and local document-checked drivers with suitable vans can quote, or set your own price with a Fixed Price Job. Book 24/7.",
     moves: ["Large parcels and big boxes", "Bulky items such as rugs, mirrors and artwork", "Large goods bought online or in store", "Garden and DIY items", "Heavy items that need two people", "Odd-shaped items that need a bigger van"],
     vehicles: ["Short Wheelbase Van", "Long Wheelbase Van", "Luton Van", "Luton Van with Tail Lift"],
     related: ["furniture-delivery", "sofa-delivery", "appliance-delivery", "single-item-delivery", "parcel-delivery"],
@@ -1616,6 +1618,9 @@ export const EXTRA_SERVICE_PAGES = [
       { q: "How do I measure a large item?", a: "Measure the length, width and height at the widest points, including any handles or legs, and add them to your job." },
       { q: "Will the driver carry it inside?", a: "Say where the item needs to go, how many stairs there are and whether you need help carrying. Drivers see this before they quote." },
       { q: "Can you collect from a shop or seller?", a: "Yes. Add the address, any order or collection reference and when it's ready." },
+      { q: "How much does a large item courier cost?", a: "It depends on the item's size and weight, the distance, access at both ends, whether you need two people and how soon you need it. Enter your pickup, drop-off and item to see a price, or post a Bid Job and compare quotes from drivers." },
+      { q: "Do you deliver large items anywhere in the UK?", a: "Yes. Large item delivery can be booked across England, Scotland, Wales and Northern Ireland, for local runs or long distance. Add both addresses and drivers who cover the route can respond." },
+      { q: "What's the difference between a large item courier and a parcel courier?", a: "Parcel services have strict size and weight limits. A large item courier uses a van suited to your item, so bulky, heavy or odd-shaped items can go in one piece, with a second person if you need help carrying." },
     ],
   },
   {
@@ -3467,6 +3472,9 @@ const GUIDES_BASE = [
       COST_FACTORS_FAQ,
       { q: "Is it cheaper to collect from a shop than a private seller?", a: "Not necessarily. The price depends on distance, size, access and timing rather than who is selling. Shops may have loading bays, which can make collection quicker." },
       { q: "Can I compare quotes from different drivers?", a: "Yes. Post your job as a Bid Job and approved drivers with suitable vehicles can send quotes, so you can choose the one that suits you." },
+      { q: "How much does corner sofa delivery usually cost?", a: "A corner sofa is one of the bigger furniture jobs. The price depends on the sofa's size and how many sections it comes apart into, the distance, stairs and access, and whether you need two people. Enter your pickup, drop-off and the sofa's measurements to see a price for your exact job." },
+      { q: "Is installation included in sofa delivery?", a: "Assembly and installation aren't included as standard. If the sofa needs its feet or sections fitting, or an old sofa taking away, say so in your job so drivers can include it in their price." },
+      { q: "I need a sofa delivered by a certain date. How can I compare delivery costs?", a: "Post your job as a Bid Job with the date you need it by. Drivers send their own quotes, so you can compare prices and choose one. Posting a few days ahead gives more drivers time to respond." },
     ],
     links: [SV("furniture-delivery"), SV("single-item-delivery"), SV("man-and-van"), BT.bid, BT.fixed, BT.asap],
   },
@@ -5133,6 +5141,30 @@ MARKETING_ROUTES.push({
 
 // Service-in-town local notes and FAQs (key = "<service slug>/<town slug>").
 export const SERVICE_CITY_LOCAL = {
+  "man-and-van/stirling": {
+    heading: "Man and van in Stirling: what to know",
+    points: [
+      "Drivers cover the city and nearby places including Bridge of Allan, Causewayhead, St Ninians, Bannockburn and Dunblane.",
+      "Streets in the Old Town near the castle are steep and narrow, so add parking and access notes to your job.",
+      "Student moves around the University of Stirling campus are common at the start and end of term, so book ahead at those times.",
+    ],
+    faqs: [
+      { q: "Can I book a man with a van in Stirling?", a: "Yes. Post your job free with your pickup, drop-off and items, and local document-checked drivers can respond. Book 24/7." },
+      { q: "Do you cover moves from Stirling to Glasgow or Edinburgh?", a: "Yes. Jobs to Glasgow usually use the M80, and jobs to Edinburgh the M9. Book ASAP or schedule it as a Bid Job or Fixed Price Job." },
+    ],
+  },
+  "vehicle-recovery/york": {
+    heading: "Vehicle recovery in York and North Yorkshire: what to know",
+    points: [
+      "Breakdowns are common on the A64, the A1237 outer ring road, the A19 and the A59 around York.",
+      "Drivers also cover the wider Yorkshire area, including runs to Leeds on the A64 and the A1(M).",
+      "Choose ASAP Recovery for a breakdown now, or post a Bid Job to move a non-runner on a date that suits you.",
+    ],
+    faqs: [
+      { q: "Do you cover vehicle recovery across Yorkshire?", a: "Yes. Post your recovery job from York or anywhere in Yorkshire with the vehicle's location, and recovery drivers who cover the area can respond. Book 24/7." },
+      { q: "What should I do if I break down on the A64?", a: "Get yourself and passengers to a safe place away from traffic first. Then post an ASAP Recovery job with your exact location, the vehicle and what's wrong." },
+    ],
+  },
   "same-day-courier/telford": {
     heading: "Same-day courier in Telford: what to know",
     points: [
