@@ -16,7 +16,7 @@ import time
 import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any, Literal, Optional
 
 import jwt
 from dotenv import load_dotenv
@@ -85,6 +85,7 @@ CSRF_EXEMPT_PATHS = {
     "/api/contact",
     "/api/newsletter/subscribe",
     "/api/newsletter/unsubscribe",
+    "/api/announcements/unsubscribe",
     # Stripe → us (server-to-server). Cryptographic Stripe-Signature (or
     # per-session token in query string) is the authoritative check for
     # this endpoint; browser CSRF is not applicable.
@@ -690,7 +691,7 @@ async def _deliver_expo_push(user_id: str, title: str, body: str, data: dict):
     tokens = [t.get("token") for t in (u or {}).get("push_tokens", []) if t.get("token")]
     tokens = [t for t in tokens if isinstance(t, str) and t.startswith("ExponentPushToken[")]
     if not tokens:
-        return
+        return {"sent": 0, "failed": 0}
     payloads = [
         {
             "to": t,
@@ -714,14 +715,15 @@ async def _deliver_expo_push(user_id: str, title: str, body: str, data: dict):
             resp = r.json() if r.content else {}
     except Exception:
         logger.exception("expo push HTTP call failed")
-        return
+        return {"sent": 0, "failed": len(tokens)}
     if r.status_code >= 400:
         logger.warning("expo push HTTP %s user=%s body=%s", r.status_code, user_id, str(resp)[:500])
     # Expo returns {"data": [{"status": "ok"|"error", "message": "...",
     #   "details": {"error": "DeviceNotRegistered"|"MessageTooBig"|...}}]}
     results = resp.get("data") if isinstance(resp, dict) else None
     if not isinstance(results, list):
-        return
+        return {"sent": 0, "failed": len(tokens)}
+    ok = sum(1 for res in results if (res or {}).get("status") == "ok")
     for token, res in zip(tokens, results):
         details = (res or {}).get("details") or {}
         if (res or {}).get("status") != "ok":
@@ -734,6 +736,20 @@ async def _deliver_expo_push(user_id: str, title: str, body: str, data: dict):
                 {"id": user_id},
                 {"$pull": {"push_tokens": {"token": token}}},
             )
+    return {"sent": ok, "failed": len(tokens) - ok}
+
+
+async def _announcement_push(user_id: str, title: str, body: str, data: Optional[dict] = None) -> dict:
+    """Like push_notification, but waits for Expo so the announcement log can count delivered and failed pushes."""
+    await db.notifications.insert_one({
+        "id": new_id(), "user_id": user_id, "title": title, "body": body, "data": data or {},
+        "read": False, "created_at": now_iso(),
+    })
+    try:
+        return await _deliver_expo_push(user_id, title, body, data or {})
+    except Exception:
+        logger.exception("announcement push failed")
+        return {"sent": 0, "failed": 1}
 
 
 # ---------------------------------------------------------------------------
@@ -6463,6 +6479,8 @@ from pydantic import field_validator  # noqa: E402
 class DriverAnnouncementIn(BaseModel):
     title: str
     body: str
+    email_body: Optional[str] = None
+    audience: Literal["approved_drivers", "drivers_in_review", "drivers_no_documents", "customers"] = "approved_drivers"
     send_push: bool = True
     send_email: bool = False
 
@@ -6478,11 +6496,26 @@ class DriverAnnouncementIn(BaseModel):
             raise ValueError(f"{info.field_name} must be {limit} characters or fewer")
         return v
 
+    @field_validator("email_body")
+    @classmethod
+    def _trim_email_body(cls, v: Optional[str]):
+        from services.driver_announcements import EMAIL_BODY_MAX
+        v = (v or "").strip()
+        if len(v) > EMAIL_BODY_MAX:
+            raise ValueError(f"email_body must be {EMAIL_BODY_MAX} characters or fewer")
+        return v or None
+
 
 @api.post("/admin/driver-announcements/preview")
-async def admin_driver_announcement_preview(_payload: DriverAnnouncementIn, _: dict = Depends(require_role("admin"))):
+async def admin_driver_announcement_preview(payload: DriverAnnouncementIn, _: dict = Depends(require_role("admin"))):
     from services import driver_announcements as _ann
-    return await _ann.preview(db)
+    return await _ann.preview(db, payload.audience)
+
+
+@api.get("/admin/driver-announcements/audiences")
+async def admin_driver_announcement_audiences(_: dict = Depends(require_role("admin"))):
+    from services import driver_announcements as _ann
+    return await _ann.all_counts(db)
 
 
 @api.post("/admin/driver-announcements/send")
@@ -6492,7 +6525,21 @@ async def admin_driver_announcement_send(payload: DriverAnnouncementIn, admin: d
     try:
         return await _ann.start_send(db, title=payload.title, body=payload.body, send_push=payload.send_push,
                                      send_email=payload.send_email, admin_id=admin["id"],
-                                     push_fn=push_notification, email_fn=send_driver_announcement, spawn=_spawn)
+                                     push_fn=_announcement_push, email_fn=send_driver_announcement, spawn=_spawn,
+                                     audience_key=payload.audience, email_body=payload.email_body)
+    except _ann.AnnouncementBlocked as e:
+        raise HTTPException(status_code=e.status, detail=e.message) from None
+
+
+@api.post("/admin/driver-announcements/test")
+async def admin_driver_announcement_test(payload: DriverAnnouncementIn, admin: dict = Depends(require_role("admin"))):
+    from services import driver_announcements as _ann
+    from services.email import send_driver_announcement
+    try:
+        return await _ann.send_test(db, admin=admin, title=payload.title, body=payload.body, send_push=payload.send_push,
+                                    send_email=payload.send_email, push_fn=_announcement_push,
+                                    email_fn=send_driver_announcement, audience_key=payload.audience,
+                                    email_body=payload.email_body)
     except _ann.AnnouncementBlocked as e:
         raise HTTPException(status_code=e.status, detail=e.message) from None
 
@@ -6501,6 +6548,23 @@ async def admin_driver_announcement_send(payload: DriverAnnouncementIn, admin: d
 async def admin_driver_announcements_list(_: dict = Depends(require_role("admin"))):
     from services import driver_announcements as _ann
     return await _ann.recent(db)
+
+
+async def _announcement_unsubscribe(token: Optional[str]):
+    from services import driver_announcements as _ann
+    if not await _ann.unsubscribe(db, token):
+        raise HTTPException(status_code=404, detail="This unsubscribe link isn't valid.")
+    return {"ok": True, "message": "You've been unsubscribed from CargoOne updates. You'll still get emails about your own jobs and account."}
+
+
+@api.get("/announcements/unsubscribe")
+async def announcements_unsubscribe_get(token: Optional[str] = None):
+    return await _announcement_unsubscribe(token)
+
+
+@api.post("/announcements/unsubscribe")
+async def announcements_unsubscribe_post(token: Optional[str] = None):
+    return await _announcement_unsubscribe(token)
 
 
 class AdminVehicleTags(BaseModel):

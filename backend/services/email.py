@@ -60,6 +60,7 @@ async def _send_and_log(
     user_id: str | None = None,
     from_addr: str | None = None,
     reply_to: str | None = None,
+    headers: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """Fire a Resend email in a background thread and audit-log the outcome.
 
@@ -111,6 +112,8 @@ async def _send_and_log(
             params["text"] = text
         if reply_to:
             params["reply_to"] = reply_to
+        if headers:
+            params["headers"] = headers
         resp = await asyncio.to_thread(resend.Emails.send, params)
         entry["status"] = "sent"
         entry["provider_id"] = resp.get("id") if isinstance(resp, dict) else None
@@ -123,7 +126,7 @@ async def _send_and_log(
         await db.email_log.insert_one(entry)
     except Exception:
         pass
-    return {"status": entry["status"], "id": entry.get("provider_id")}
+    return {"status": entry["status"], "id": entry.get("provider_id"), "error": entry.get("error")}
 
 
 # --------------------------------------------------------------------------
@@ -1988,24 +1991,51 @@ async def send_newsletter_issue_email(db, *, to: str, token: str, subject: str,
 # --------------------------------------------------------------------------
 # Admin announcement to approved drivers — one email per driver.
 # --------------------------------------------------------------------------
-def render_driver_announcement(*, name: str, title: str, body: str) -> tuple[str, str, str]:
+def announcement_unsubscribe_urls(token: str) -> tuple[str, str]:
+    """(page URL for the footer link, one-click API URL for List-Unsubscribe)."""
+    base = _nl_base()
+    return (f"{base}/announcements/unsubscribe?token={token}",
+            f"{base}/api/announcements/unsubscribe?token={token}")
+
+
+def render_driver_announcement(*, name: str, title: str, body: str,
+                               unsubscribe_url: str | None = None) -> tuple[str, str, str]:
     import html as _html
-    sign = "" if body.rstrip().endswith("CargoOne Team") else "CargoOne Team"
+    first = (name or "").strip().split(" ")[0] if (name or "").strip() else "there"
+    signed = body.rstrip().endswith("CargoOne Team")
+    sign_html = "" if signed else '<p style="margin:0;font-size:14px;line-height:1.6;color:#374151;">Kind regards,<br>CargoOne Team</p>'
     body_html = f"""
       <p style="margin:0 0 12px;font-size:20px;font-weight:700;letter-spacing:-0.3px;color:{_BRAND_PRIMARY};">{_html.escape(title)}</p>
-      <p style="margin:0 0 12px;font-size:14px;line-height:1.6;color:#374151;">Hi {_html.escape(name or 'there')},</p>
+      <p style="margin:0 0 12px;font-size:14px;line-height:1.6;color:#374151;">Hello {_html.escape(first)},</p>
       <p style="margin:0 0 16px;font-size:14px;line-height:1.6;color:#374151;white-space:pre-line;">{_html.escape(body)}</p>
-      {f'<p style="margin:0;font-size:14px;line-height:1.6;color:#374151;">{sign}</p>' if sign else ''}
+      {sign_html}
     """
-    text = f"Hi {name or 'there'},\n\n{body}\n\n{sign}".rstrip()
-    return title, _shell(title=_html.escape(title), preview=_html.escape(body[:90]), body_html=body_html), text
+    text = f"Hello {first},\n\n{body}" + ("" if signed else "\n\nKind regards,\nCargoOne Team")
+    html = _shell(title=_html.escape(title), preview=_html.escape(body[:90]), body_html=body_html)
+    if unsubscribe_url:
+        u = _html.escape(unsubscribe_url, quote=True)
+        html = html.replace(
+            "Need help? Reply to this email and we'll get right back to you.",
+            "Need help? Reply to this email and we'll get right back to you.<br>"
+            f'<a href="{u}" style="color:{_BRAND_MUTED};text-decoration:underline;">Unsubscribe from updates</a>', 1)
+        text += f"\n\nUnsubscribe from updates: {unsubscribe_url}"
+    return title, html, text
 
 
-async def send_driver_announcement(db, *, user: dict, title: str, body: str) -> dict:
+async def send_driver_announcement(db, *, user: dict, title: str, body: str,
+                                   unsubscribe_token: str | None = None) -> dict:
     to = user.get("email")
     if not to:
         return {"status": "skipped", "reason": "no_email"}
-    subject, html, text = render_driver_announcement(name=user.get("name") or "", title=title, body=body)
+    page = headers = None
+    if unsubscribe_token:
+        page, one_click = announcement_unsubscribe_urls(unsubscribe_token)
+        headers = {
+            "List-Unsubscribe": f"<mailto:admin@cargoone.co.uk?subject=unsubscribe>, <{one_click}>",
+            "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+        }
+    subject, html, text = render_driver_announcement(name=user.get("name") or "", title=title, body=body,
+                                                     unsubscribe_url=page)
     return await _send_and_log(db, to=to, subject=subject, html=html, text=text,
                                template="driver_announcement", user_id=user.get("id"),
-                               reply_to="admin@cargoone.co.uk")
+                               reply_to="admin@cargoone.co.uk", headers=headers)

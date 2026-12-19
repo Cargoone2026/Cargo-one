@@ -56,6 +56,7 @@ import WhatIsCargoOne from "@/pages/marketing/WhatIsCargoOne";
 import CompareMarketplaces from "@/pages/marketing/CompareMarketplaces";
 import VerifyEmail from "@/pages/VerifyEmail";
 import NewsletterUnsubscribe from "@/pages/marketing/NewsletterUnsubscribe";
+import AnnouncementUnsubscribe from "@/pages/marketing/AnnouncementUnsubscribe";
 const CustomerDispatch = lazy(() => import("@/pages/portal/customer/Dispatch"));
 const CustomerJobDetail = lazy(() => import("@/pages/portal/customer/JobDetail"));
 const CustomerBookingDetail = lazy(() => import("@/pages/portal/customer/BookingDetail"));
@@ -182,6 +183,7 @@ export default function App() {
             {/* Auth */}
             <Route path="/verify-email" element={<VerifyEmail />} />
             <Route path="/newsletter/unsubscribe" element={<Marketing Page={NewsletterUnsubscribe} />} />
+            <Route path="/announcements/unsubscribe" element={<Marketing Page={AnnouncementUnsubscribe} />} />
             <Route path="/get-quote" element={<GetQuote />} />
             <Route path="/get-quote/asap" element={<GetQuote />} />
             <Route path="/auth/welcome" element={<Welcome />} />
