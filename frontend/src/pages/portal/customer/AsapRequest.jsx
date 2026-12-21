@@ -866,8 +866,8 @@ export default function CustomerAsapRequest({ guest = false, initialMode } = {})
       <section className="mb-6" data-testid="asap-photos-section">
         <label className="text-sm font-medium mb-1 block">
           {mode === "breakdown_recovery"
-            ? "Photos of the vehicle (optional)"
-            : "Photos of the item (optional)"}
+            ? "Photos of the vehicle (recommended)"
+            : "Photos of the item (recommended)"}
         </label>
         <p className="text-xs text-neutral-500 mb-2">
           {mode === "breakdown_recovery"

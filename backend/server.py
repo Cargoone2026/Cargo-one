@@ -363,6 +363,7 @@ class BidCreate(BaseModel):
     amount: float
     message: Optional[str] = None
     eta_hours: Optional[float] = None
+    vehicle_warning_confirmed: Optional[bool] = None
 
 
 class MessageCreate(BaseModel):
@@ -3698,6 +3699,12 @@ async def submit_bid(job_id: str, payload: BidCreate, user: dict = Depends(requi
         "status": "pending",
         "created_at": now_iso(),
     }
+    if not job.get("specialist"):
+        from services.job_rules import vehicle_match as _vm
+        _warn = _vm(job, user.get("admin_vehicle_tags") or []).get("warning")
+        if _warn:
+            bid["vehicle_warning"] = _warn
+            bid["vehicle_warning_confirmed"] = bool(payload.vehicle_warning_confirmed)
     await db.bids.insert_one(bid)
     # One live bid per driver per job: older live bids become "replaced".
     from services.bid_lifecycle import LIVE_QUERY as _LIVE

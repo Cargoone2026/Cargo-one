@@ -19,7 +19,7 @@ import {
   Text, TextInput, View,
 } from "react-native";
 import { useNavigation, useRoute, type RouteProp } from "@react-navigation/native";
-import { BidChatAPI, DriverAPI, JobExtrasAPI, jobPrice, type BidChatThread, type Job, type VehicleMatch } from "@cargoone/core";
+import { api, BidChatAPI, DriverAPI, JobExtrasAPI, jobPrice, type BidChatThread, type Job, type VehicleMatch } from "@cargoone/core";
 import {
   Page, PageHeader, Section, Card, Icon, IconButton, PrimaryButton,
   SecondaryButton, Caption, colors, radius, space, typography,
@@ -46,6 +46,8 @@ export default function JobDetailScreen() {
   const [submitting, setSubmitting] = useState(false);
   const [myBid, setMyBid] = useState<any>(null);
   const [match, setMatch] = useState<VehicleMatch | null>(null);
+  const [vehicleOk, setVehicleOk] = useState(false);
+  const needsVehicleTick = Boolean(match?.allowed && match?.warning);
   const [chatThread, setChatThread] = useState<BidChatThread | null>(null);
   const { user } = useAuth();
 
@@ -147,7 +149,14 @@ export default function JobDetailScreen() {
     }
     setSubmitting(true);
     try {
-      await DriverAPI.submitBid(job.id!, amount, bidMessage.trim() || undefined);
+      if (needsVehicleTick) {
+        await api(`/jobs/${job.id}/bids`, {
+          method: "POST",
+          body: { amount, message: bidMessage.trim() || undefined, vehicle_warning_confirmed: vehicleOk },
+        });
+      } else {
+        await DriverAPI.submitBid(job.id!, amount, bidMessage.trim() || undefined);
+      }
       Alert.alert(
         "Bid placed",
         "The customer will review bids and respond shortly.",
@@ -429,6 +438,23 @@ export default function JobDetailScreen() {
               {job.status === "posted" && match?.warning && match.allowed ? (
                 <Card testID="driver-vehicle-warning" style={{ backgroundColor: "#FEF3C7", borderColor: "#FDE68A" }}>
                   <Text style={{ fontSize: 13, fontWeight: "600", color: "#92400E" }}>{match.warning}</Text>
+                  <Pressable
+                    onPress={() => setVehicleOk((v) => !v)}
+                    accessibilityRole="checkbox"
+                    accessibilityState={{ checked: vehicleOk }}
+                    testID="driver-vehicle-confirm-tick"
+                    style={{ flexDirection: "row", alignItems: "center", gap: 10, marginTop: space[3] }}
+                  >
+                    <View style={{
+                      width: 22, height: 22, borderRadius: 6, borderWidth: 2, borderColor: colors.ink,
+                      backgroundColor: vehicleOk ? colors.ink : "#FFFFFF", alignItems: "center", justifyContent: "center",
+                    }}>
+                      {vehicleOk ? <Icon name="check" size={14} color="#FFFFFF" /> : null}
+                    </View>
+                    <Text style={{ flex: 1, fontSize: 14, fontWeight: "600", color: colors.ink }}>
+                      My vehicle can safely and legally carry this job
+                    </Text>
+                  </Pressable>
                 </Card>
               ) : null}
               {job.status === "posted" && match && !match.allowed ? (
@@ -445,9 +471,13 @@ export default function JobDetailScreen() {
                   setBidAmount(starter);
                   setBidOpen(true);
                 }}
+                disabled={needsVehicleTick && !vehicleOk}
                 testID="driver-job-detail-bid"
               />
               )}
+              {needsVehicleTick && !vehicleOk ? (
+                <Text style={{ fontSize: 12, color: colors.inkMuted }} testID="driver-vehicle-confirm-note">Tick the box above to place your bid.</Text>
+              ) : null}
               </>
             )}
             <SecondaryButton
@@ -498,6 +528,7 @@ export default function JobDetailScreen() {
                 title="Submit bid"
                 onPress={() => onSubmitBid()}
                 loading={submitting}
+                disabled={needsVehicleTick && !vehicleOk}
                 testID="driver-bid-submit"
                 style={{ flex: 1 }}
               />

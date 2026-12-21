@@ -71,7 +71,7 @@ export function PhotoUpload({
 
   return (
     <View testID={testID} style={{ gap: 8 }}>
-      <Text style={typography.micro}>Pickup photos (optional, up to {max})</Text>
+      <Text style={typography.micro}>Pickup photos (recommended, up to {max})</Text>
       <View style={styles.grid}>
         {photos.map((p, i) => (
           <View key={i} style={styles.tile}>

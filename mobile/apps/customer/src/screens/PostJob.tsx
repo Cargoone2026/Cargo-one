@@ -451,7 +451,8 @@ export function PostJobScreen() {
                 style={styles.textarea}
               />
               <View style={{ marginTop: 12 }}>
-                <Text style={[typography.micro, { marginBottom: 6 }]}>Photos (optional)</Text>
+                <Text style={[typography.micro, { marginBottom: 6 }]}>Photos (recommended)</Text>
+                <Text style={[typography.small, { marginBottom: 6 }]} testID="postjob-photos-helper">Photos help drivers check the job and give you accurate offers.</Text>
                 <JobPhotoUploader ids={photoIds} onIds={setPhotoIds} testID="postjob-photos" />
               </View>
               <Label>{`Notes for drivers (optional, ${driverNotes.length}/1000)`}</Label>

@@ -498,8 +498,9 @@ export default function CustomerPostJob({ guest = false }) {
               </label>
               <label className="block">
                 <span className="mb-1 block text-[13px] font-semibold text-[#111111]">
-                  Photos <span className="font-normal text-[#6B7280]">(optional)</span>
+                  Photos <span className="font-normal text-[#6B7280]">(recommended)</span>
                 </span>
+                <span className="mb-2 block text-[12px] text-[#6B7280]" data-testid="postjob-photos-helper">Photos help drivers check the job and give you accurate offers.</span>
                 <JobPhotoUploader ids={photoIds} onIds={setPhotoIds} testId="postjob-photos" />
               </label>
               <label className="block">

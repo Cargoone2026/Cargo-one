@@ -32,6 +32,7 @@ export default function DriverJobDetail() {
   const [myBid, setMyBid] = useState(null);
   const [confirm, setConfirm] = useState(null);
   const [match, setMatch] = useState(null);
+  const [vehicleOk, setVehicleOk] = useState(false);
   const [chatThread, setChatThread] = useState(null);
   const [chatOpen, setChatOpen] = useState(false);
 
@@ -115,6 +116,7 @@ export default function DriverJobDetail() {
     }
   };
 
+  const needsVehicleTick = Boolean(match?.allowed && match?.warning);
   const submitBid = async () => {
     setErr(null);
     if (!bidAmount) return;
@@ -127,6 +129,7 @@ export default function DriverJobDetail() {
           amount: Number(bidAmount),
           message: bidMsg || undefined,
           eta_hours: eta ? Number(eta) : undefined,
+          vehicle_warning_confirmed: needsVehicleTick ? vehicleOk : undefined,
         },
       });
       navigate("/driver/my-jobs", { replace: true });
@@ -272,7 +275,16 @@ export default function DriverJobDetail() {
           <p className="rounded-[12px] bg-[#FEF2F2] p-4 text-[14px] font-semibold text-[#991B1B]" data-testid="driver-vehicle-mismatch">{match.message}</p>
         ) : null}
         {!pendingApproval && job.status === "posted" && bidding && match?.warning ? (
-          <p className="rounded-[12px] bg-[#FEF3C7] p-3 text-[13px] font-semibold text-[#92400E]" data-testid="driver-vehicle-warning">{match.warning}</p>
+          <div className="space-y-2">
+            <p className="rounded-[12px] bg-[#FEF3C7] p-3 text-[13px] font-semibold text-[#92400E]" data-testid="driver-vehicle-warning">{match.warning}</p>
+            {match.allowed ? (
+              <label className="flex cursor-pointer items-center gap-2 text-[14px] font-semibold text-[#111111]">
+                <input type="checkbox" checked={vehicleOk} onChange={(e) => setVehicleOk(e.target.checked)}
+                  className="h-4 w-4 accent-[#111111]" data-testid="driver-vehicle-confirm-checkbox" />
+                My vehicle can safely and legally carry this job
+              </label>
+            ) : null}
+          </div>
         ) : null}
         {!pendingApproval && job.status === "posted" && bidding && (!match || match.allowed) && (
           <div
@@ -348,8 +360,12 @@ export default function DriverJobDetail() {
               title={myBid ? "Update your bid" : "Place Bid"}
               loading={submitting}
               onClick={myBid ? () => bidAmount && setConfirm("replace") : submitBid}
+              disabled={needsVehicleTick && !vehicleOk}
               testID="driver-bid-submit"
             />
+            {needsVehicleTick && !vehicleOk ? (
+              <p className="text-[12px] text-[#6B7280]" data-testid="driver-vehicle-confirm-note">Tick the box above to place your bid.</p>
+            ) : null}
           </div>
         )}
         {confirm === "replace" && myBid ? (
