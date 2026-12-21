@@ -1721,6 +1721,7 @@ export const EXTRA_SERVICE_PAGES = [
       { q: "Can the driver hand the car over to my customer?", a: "Yes. Add your customer's name, contact number and any handover notes, so the driver knows what to do on arrival." },
       { q: "Can I book same-day stock moves?", a: "Yes. Use ASAP Transport for cars that drive, or ASAP Recovery for non-runners, and the job goes to drivers near the pickup." },
       { q: "Do you offer business accounts?", a: "Business accounts are coming soon. You can post and manage jobs in the app today." },
+      { q: "What's the cheapest way to move used cars between dealer sites?", a: "Plan transfers ahead and group cars going the same way into one job, so a multi-car transporter can carry several at once. Post them as Bid Jobs and compare offers, or use Fixed Price Jobs for routes you run regularly. Keep ASAP Transport for moves that really are urgent." },
       VEHICLE_FAQ_TRACK,
     ],
   },
@@ -3475,6 +3476,8 @@ const GUIDES_BASE = [
       { q: "How much does corner sofa delivery usually cost?", a: "A corner sofa is one of the bigger furniture jobs. The price depends on the sofa's size and how many sections it comes apart into, the distance, stairs and access, and whether you need two people. Enter your pickup, drop-off and the sofa's measurements to see a price for your exact job." },
       { q: "Is installation included in sofa delivery?", a: "Assembly and installation aren't included as standard. If the sofa needs its feet or sections fitting, or an old sofa taking away, say so in your job so drivers can include it in their price." },
       { q: "I need a sofa delivered by a certain date. How can I compare delivery costs?", a: "Post your job as a Bid Job with the date you need it by. Drivers send their own quotes, so you can compare prices and choose one. Posting a few days ahead gives more drivers time to respond." },
+      { q: "What's the cheapest way to send a mattress?", a: "Wrap it in a mattress bag, measure it and post it as a Bid Job with a flexible date, so local drivers can compare it with their other jobs and send offers. If it's going with other furniture, add everything to one job instead of booking separately." },
+      { q: "How can I find cheap furniture delivery near me?", a: "Post your job free with your pickup, drop-off and items. Local drivers send offers on Bid Jobs, so you can compare prices, or you can set your own price with a Fixed Price Job. Accurate sizes, stairs and parking details help drivers price it properly." },
     ],
     links: [SV("furniture-delivery"), SV("single-item-delivery"), SV("man-and-van"), BT.bid, BT.fixed, BT.asap],
   },
@@ -3498,6 +3501,7 @@ const GUIDES_BASE = [
       COST_FACTORS_FAQ,
       { q: "Does a non-runner cost more to move?", a: "It can. Non-runners usually need a winch or a recovery vehicle and more time to load. Describe exactly what works so drivers can price accurately." },
       { q: "Can I book car transport for a specific date?", a: "Yes. Pick a date when you post the job. For urgent breakdowns, book ASAP Recovery instead." },
+      { q: "How can I find cheap car transport in the UK?", a: "Post your job free as a Bid Job and compare offers from car transporters, or set your own price with a Fixed Price Job. Flexible dates help, because drivers can fit your car around routes they're already running. A car that drives is usually quicker to load than a non-runner, so describe its condition accurately." },
     ],
     links: [SV("car-transport"), SV("non-runner-car-transport"), SV("classic-car-transport"), SV("vehicle-recovery"), BT.bid, BT.fixed, BT.recovery],
   },
@@ -3972,6 +3976,7 @@ const GUIDES_BASE = [
       { q: "What if there's no forklift at the delivery address?", a: "Say so in the job. The driver will need a van with a tail lift and a pallet truck." },
       { q: "Can I book pallet deliveries regularly?", a: "Yes. Post a job each time, or use a Fixed Price Job with the same details for repeat routes." },
       { q: "Can a pallet go to a residential address?", a: "Yes, as long as there's safe access. Mention steps, narrow drives or parking limits." },
+      { q: "How can I ship a pallet cheaply?", a: "Give the pallet's exact size and weight, say whether there's a forklift at each end, and choose a flexible date. Then post a Bid Job and compare offers, or use a Fixed Price Job for regular routes. Accurate details mean the right vehicle is sent and there are no surprises on the day." },
     ],
     links: [SV("pallet-delivery"), SV("business-and-retail-deliveries"), SV("same-day-courier"), BT.fixed, BT.bid, BT.asap],
   },
@@ -4014,6 +4019,7 @@ const GUIDES_BASE = [
       { q: "How much does it cost to tow a car to a garage?", a: "It depends on the distance to the garage, where the car is now, the vehicle and whether it rolls and steers. Enter your job details to see a price for your exact job." },
       { q: "Is a recovery truck more expensive at night?", a: "It can be. Nights, weekends and bank holidays can be busier, and that can affect the price. Enter your job details to see a price for your exact job." },
       { q: "Can I get a price before I book?", a: "Yes. Enter your job details, including where the car is, where it's going and what's wrong, and you'll see a price before you book." },
+      { q: "How can I find cheap car recovery near me?", a: "If you've broken down and need help now, choose ASAP Recovery. If the car is somewhere safe and can wait, post a Bid Job instead and compare offers from recovery drivers, or set your own price with a Fixed Price Job." },
     ],
     links: [SV("vehicle-recovery"), SV("non-runner-car-transport"), BT.recovery, BT.bid, BT.fixed],
   },
@@ -4057,6 +4063,8 @@ const GUIDES_BASE = [
       { q: "Can a non-running car be taken to Northern Ireland?", a: "Yes. Say exactly what works and what doesn't, so drivers with a winch or a suitable transporter can quote." },
       { q: "Can you collect from Northern Ireland and deliver to England?", a: "Yes. Jobs can go either way between Great Britain and Northern Ireland. Add both addresses when you post your job." },
       { q: "Do you deliver to the Republic of Ireland?", a: "No. CargoOne covers Northern Ireland only." },
+      { q: "What's the cheapest way to transport a car to Northern Ireland?", a: "It depends on your time and the car. If it drives and you can travel, driving it to Cairnryan or Liverpool and taking the ferry yourself can work. If you'd rather book a driver, post a Bid Job with flexible dates and compare offers: drivers who already have a crossing planned can sometimes offer a better price. You can also set your own price with a Fixed Price Job." },
+      { q: "How much does car transport from England to Northern Ireland cost?", a: "It depends on the distance to the ferry port, the crossing, the car's size and whether it runs, and your dates. Enter both addresses and the car's details to see a price for your exact job." },
     ],
     links: [SV("car-transport"), ["Car transport in Belfast", "/services/car-transport/belfast"], SV("non-runner-car-transport"), BT.bid, BT.fixed],
   },
@@ -4099,6 +4107,7 @@ const GUIDES_BASE = [
       { q: "How much does it cost to courier a bike?", a: "It depends on the distance, the bike's size and weight, whether it's boxed and access at each end. Enter your job details to see a price for your exact job." },
       { q: "Can you collect a bike I bought online?", a: "Yes. Add the seller's address, a contact name and any collection reference, and let the seller know a driver is coming." },
       { q: "Can you send an e-bike?", a: "Yes. Give the weight, remove the battery if possible and say in the job whether it's travelling with the bike." },
+      { q: "What's the cheapest way to send a bike in the UK?", a: "Post it as a Bid Job with a flexible date and compare offers from drivers, or set your own price with a Fixed Price Job. A boxed bike with the pedals off and the handlebars turned takes up less space, and accurate size and weight help drivers price it properly." },
     ],
     links: [SV("bike-and-bicycle-delivery"), SV("marketplace-collection"), SV("motorbike-transport"), BT.bid, BT.fixed],
   },
@@ -4120,6 +4129,7 @@ const GUIDES_BASE = [
       { q: "How do I send a TV without the box?", a: "Book a driver with a van, keep the TV upright, wrap the screen in a blanket and protect the corners. Say in the job that it isn't boxed." },
       { q: "How do I send a mattress?", a: "Wrap it in a mattress bag or plastic sheeting to keep it clean and dry, measure it and book a driver with a van that fits it flat or on its side." },
       { q: "Can one driver lift it, or do I need two people?", a: "It depends on the size and weight. Give accurate details and say whether you can help carry. If it needs two people, ask for that in the job." },
+      { q: "What's the cheapest way to send a large parcel?", a: "For items too big for a standard parcel service, post a Bid Job with the exact size and weight and a flexible date, then compare offers from drivers with vans. Or set your own price with a Fixed Price Job. If you can help carry, say so in the job." },
     ],
     links: [SV("large-item-courier"), SV("single-item-delivery"), SV("sofa-delivery"), SV("bed-and-mattress-delivery"), SV("appliance-delivery"), SV("gym-equipment-delivery")],
   },
@@ -5141,6 +5151,30 @@ MARKETING_ROUTES.push({
 
 // Service-in-town local notes and FAQs (key = "<service slug>/<town slug>").
 export const SERVICE_CITY_LOCAL = {
+  "man-and-van/bournemouth": {
+    heading: "Man and van in Bournemouth: what to know",
+    points: [
+      "Drivers cover Bournemouth and nearby areas including Boscombe, Southbourne, Winton, Westbourne, Poole and Christchurch.",
+      "Seafront and town-centre roads get very busy in summer, and many cliff-top flats have limited parking, so add access notes to your job.",
+      "Good for flat and student moves, single items and collections from shops such as Castlepoint, with longer runs using the A338 Wessex Way and the A31.",
+    ],
+    faqs: [
+      { q: "Can I book a man with a van in Bournemouth?", a: "Yes. Post your job free with your pickup, drop-off and items, then get offers from document-checked drivers or set your own price. Book 24/7." },
+      { q: "How can I find a cheap man with a van in Bournemouth?", a: "Post your job as a Bid Job and compare offers from local drivers, or set your own budget with a Fixed Price Job. Avoiding peak summer weekends, giving clear parking details and choosing a flexible date can all help." },
+    ],
+  },
+  "house-removals/wakefield": {
+    heading: "House removals in Wakefield: what to know",
+    points: [
+      "Wakefield is where the M1 and M62 meet, so moves to Leeds, Sheffield, Huddersfield and Doncaster are common.",
+      "Suburbs like Sandal, Outwood and Horbury usually have driveways, while the city centre has a busy ring road and one-way streets.",
+      "Moves also cover nearby towns such as Ossett, Pontefract, Castleford and Normanton.",
+    ],
+    faqs: [
+      { q: "How can I find cheap removals in Wakefield?", a: "Post your move free as a Bid Job and compare offers from removal drivers, or set your own price with a Fixed Price Job. An accurate list of what's going, clear access notes and a flexible moving date help drivers give you a good price." },
+      { q: "Do you cover moves from Wakefield to Leeds or Sheffield?", a: "Yes. Moves to Leeds and Sheffield usually use the M1. Enter both addresses and drivers who cover the route can send offers." },
+    ],
+  },
   "man-and-van/stirling": {
     heading: "Man and van in Stirling: what to know",
     points: [
@@ -5223,6 +5257,7 @@ export const SERVICE_CITY_LOCAL = {
     faqs: [
       { q: "Can I book a man with a van in Cambridge?", a: "Yes. Post your job free, then get offers with Bid Jobs or set your own price with Fixed Price Jobs. Book 24/7." },
       { q: "Can a van get into central Cambridge?", a: "Often, but access is limited around the colleges and bus gates. Add the exact address and any access rules to your job so drivers can plan." },
+      { q: "How can I find a cheap man with a van in Cambridge?", a: "Post your job free as a Bid Job and compare offers from local drivers, or set your own price with a Fixed Price Job. Clear access notes for central streets, an accurate list of items and a flexible date all help drivers give you a good price." },
     ],
   },
   "man-and-van/wakefield": {
@@ -5283,6 +5318,7 @@ export const SERVICE_CITY_LOCAL = {
     faqs: [
       { q: "Can I book a man with a van in Cardiff?", a: "Yes. Post your job free and get offers from document-checked drivers, or set your own price. Book 24/7." },
       { q: "Do you cover Penarth, Barry and the Valleys?", a: "Yes. Drivers cover Cardiff and nearby places like Penarth, Barry, Caerphilly and Pontypridd." },
+      { q: "How can I find a cheap man with a van in Cardiff?", a: "Post your job free as a Bid Job and local drivers send offers, so you can compare prices and choose the one that suits you. Or set your own budget with a Fixed Price Job. Listing your exact items, stairs and parking helps drivers price it properly, and a flexible date gives more drivers the chance to respond." },
     ],
   },
   "vehicle-recovery/manchester": {
