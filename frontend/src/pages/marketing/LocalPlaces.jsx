@@ -7,7 +7,7 @@ import { CATEGORY_IMAGES, IMG } from "@/components/marketing/images";
 import { Section, SectionHeading } from "@/components/marketing/Section";
 import { SEO } from "@/components/marketing/SEO";
 import { RecentJobs } from "@/components/marketing/RecentJobs";
-import { SERVICE_CITY_LOCAL, SERVICE_JOB_CATEGORY } from "@/data/seo";
+import { PLACE_HUB_LOCAL, SERVICE_CITY_LOCAL, SERVICE_JOB_CATEGORY } from "@/data/seo";
 import {
   ALL_SERVICE_BY_SLUG, DRIVER_CITY_BY_SLUG, LOCAL_CITY_BY_SLUG, placeNearbyTowns, LOCAL_PLACE_BY_SLUG, PLACE_DRIVER_CITY_BY_SLUG, cityHubJsonLd, placeHubSeo,
   placeHubFaqs, placeNearby, placeService, placeServiceSeo, placeServices, serviceCityJsonLd,
@@ -161,7 +161,7 @@ export function PlaceHub() {
   const c = LOCAL_PLACE_BY_SLUG[slug];
   if (!c) return <Navigate to="/couriers" replace />;
   const seo = placeHubSeo(c);
-  const faqs = placeHubFaqs(c);
+  const faqs = [...placeHubFaqs(c), ...(PLACE_HUB_LOCAL[c.slug]?.faqs || [])];
   return (
     <div data-testid={`city-hub-${c.slug}-page`}>
       <SEO title={seo.title} description={seo.description} path={seo.path} image={IMG.heroSeoBoxes} jsonLd={cityHubJsonLd(c, faqs)} />
@@ -179,6 +179,7 @@ export function PlaceHub() {
         </div>
       </Section>
       {c.nearbyTowns ? <NearbyTowns c={c} /> : null}
+      <LocalNotes notes={PLACE_HUB_LOCAL[c.slug]} />
       <RecentJobs town={c.name} />
       <Faqs faqs={faqs} />
       <Section bg="#F4F4F4">

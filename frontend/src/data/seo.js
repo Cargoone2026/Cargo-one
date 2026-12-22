@@ -1621,6 +1621,10 @@ export const EXTRA_SERVICE_PAGES = [
       { q: "How much does a large item courier cost?", a: "It depends on the item's size and weight, the distance, access at both ends, whether you need two people and how soon you need it. Enter your pickup, drop-off and item to see a price, or post a Bid Job and compare quotes from drivers." },
       { q: "Do you deliver large items anywhere in the UK?", a: "Yes. Large item delivery can be booked across England, Scotland, Wales and Northern Ireland, for local runs or long distance. Add both addresses and drivers who cover the route can respond." },
       { q: "What's the difference between a large item courier and a parcel courier?", a: "Parcel services have strict size and weight limits. A large item courier uses a van suited to your item, so bulky, heavy or odd-shaped items can go in one piece, with a second person if you need help carrying." },
+      { q: "Can I book a courier for heavy items?", a: "Yes. Add the item's weight and say if it needs two people to lift. Drivers with suitable vans, including vans with a tail lift, can then send offers or accept your fixed price." },
+      { q: "Can a courier pick up a large item I bought online or on a marketplace?", a: "Yes. Add the seller's address, when the item is ready and any order or collection reference. A driver collects it and delivers it to your door." },
+      { q: "Can you deliver parcels over 25kg or 50kg?", a: "Yes. Standard parcel services often have weight limits. On CargoOne, drivers with vans move heavier and bulkier items. Add the weight and size to your job so the right vehicle is sent." },
+      { q: "Is there a bulky item delivery service near me?", a: "CargoOne covers England, Scotland, Wales and Northern Ireland. Post your job free with both addresses and document-checked drivers near the pickup can respond. Book 24/7." },
     ],
   },
   {
@@ -5204,10 +5208,13 @@ export const SERVICE_CITY_LOCAL = {
       "Urgent runs often start at Telford's business parks, including Stafford Park, Hortonwood and Halesfield.",
       "The M54 links Telford to Wolverhampton and the M6, so same-day jobs to Birmingham and the wider Midlands are common.",
       "Choose ASAP Transport when it has to go now, or post a Bid Job and get offers for a same-day collection later today.",
+      "Same-day deliveries also cover Wellington, Shifnal, Madeley and Oakengates.",
     ],
     faqs: [
       { q: "Can I book a same-day courier in Telford?", a: "Yes. Post your job with the pickup and drop-off, choose ASAP Transport for an urgent run, and nearby document-checked drivers can respond. Book 24/7." },
       { q: "Do you collect from Stafford Park and Hortonwood?", a: "Yes. Add the unit name, gate or loading bay details in your job so the driver knows where to go." },
+      { q: "Can I book a time-critical delivery in Telford?", a: "Yes. Choose ASAP Transport, and the job goes to available drivers near the pickup. You can follow the driver live once one accepts." },
+      { q: "Can Telford businesses book same-day logistics?", a: "Yes. Post each job with the pickup, drop-off and deadline, or use a Fixed Price Job for routes you run often. Add unit names and loading bay details so the driver knows where to go." },
     ],
   },
   "furniture-delivery/liverpool": {
@@ -5216,10 +5223,14 @@ export const SERVICE_CITY_LOCAL = {
       "Collections from shops and retail parks such as Liverpool ONE and the Edge Lane retail parks can be delivered across the city and Merseyside.",
       "Loading is limited on streets around Liverpool ONE, so add parking and access notes to your job.",
       "Deliveries to the Wirral use the Mersey tunnels, which are tolled.",
+      "Furniture haulage covers all of Merseyside and the wider North West, including Knowsley, Huyton, Kirkby and St Helens.",
     ],
     faqs: [
       { q: "Can you deliver furniture across Merseyside?", a: "Yes. Post your job with both addresses, from Crosby and Bootle to Allerton and Woolton, and drivers nearby can send offers or accept your fixed price." },
       { q: "Can I book same-day furniture delivery in Liverpool?", a: "Yes. Choose ASAP Transport for urgent jobs, or post a Bid Job with today's date and get offers." },
+      { q: "Do you offer furniture haulage across Merseyside?", a: "Yes. Post your job with what's going and both addresses. Drivers with vans and lorries can carry anything from one sofa to a full load of furniture across Merseyside." },
+      { q: "Do you deliver furniture to Knowsley and the North West?", a: "Yes. Enter a Knowsley, Huyton or Kirkby address, or anywhere in the North West, and drivers who cover the route can send offers." },
+      { q: "Can one driver collect and deliver furniture in the same job?", a: "Yes. Add the collection address, such as a shop or seller, and the delivery address in one job, and the driver does both." },
     ],
   },
   "same-day-courier/birmingham": {
@@ -5277,10 +5288,13 @@ export const SERVICE_CITY_LOCAL = {
       "Plymouth is hilly and the Barbican has narrow cobbled streets, so add access notes about steep driveways, parking and stairs.",
       "Moves often run along the A38 Devon Expressway, and into Cornwall over the Tamar Bridge.",
       "Areas covered include Plympton, Plymstock, Mutley, Peverell and Mannamead.",
+      "Flat moves are covered as well as house moves, and nearby areas include Ivybridge, Lee Mill and Saltash.",
     ],
     faqs: [
       { q: "Can I book house removals in Plymouth?", a: "Yes. Post your move free with what's going and both addresses, then compare offers or set a fixed price." },
       { q: "Do you cover moves from Plymouth into Cornwall?", a: "Yes. Enter a Cornwall address and you'll see your price. Moves into Cornwall usually cross the Tamar Bridge on the A38." },
+      { q: "Do you do flat removals in Plymouth?", a: "Yes. Add the floor, whether there's a lift and the parking at each end, so drivers can send accurate offers for your flat move." },
+      { q: "Do you cover removals around Plymouth, such as Ivybridge and Lee Mill?", a: "Yes. Moves along the A38, including Ivybridge and Lee Mill, can be booked. Enter both addresses and drivers who cover the route can respond." },
     ],
   },
   "same-day-courier/reading": {
@@ -5354,6 +5368,54 @@ export const SERVICE_CITY_LOCAL = {
     faqs: [
       { q: "Can I book same-day furniture delivery in Maidstone?", a: "Yes. Choose ASAP Transport for urgent jobs, or post a Bid Job with today's date and get offers." },
       { q: "Can you deliver a single sofa?", a: "Yes. Post the sofa as its own job with its size and the access at both ends, and get offers or set a fixed price." },
+    ],
+  },
+};
+
+export const PLACE_HUB_LOCAL = {
+  "wakefield": {
+    heading: "Couriers and transport in Wakefield: what to know",
+    points: [
+      "Wakefield is where the M1 and M62 meet, so freight and commercial runs to Leeds, Sheffield and Manchester are common.",
+      "Book a courier, a man with a van or lorry transport for full and part loads.",
+    ],
+    faqs: [
+      { q: "Can I book freight and commercial courier services in Wakefield?", a: "Yes. Post your load with the weight, size and loading at both ends. Drivers with vans and lorries can send offers, or accept your fixed price." },
+      { q: "Can I book a man with a van in Wakefield?", a: "Yes. Post your job free with your pickup, drop-off and items, then compare offers from document-checked drivers. Book 24/7." },
+    ],
+  },
+  "stoke-on-trent": {
+    heading: "Couriers and vehicle delivery in Stoke-on-Trent: what to know",
+    points: [
+      "Stoke-on-Trent sits on the A500 next to the M6, so runs to Manchester, Birmingham and the wider Midlands are common.",
+      "Book a courier, a parcel delivery or vehicle delivery with a car transporter.",
+    ],
+    faqs: [
+      { q: "Do you offer a vehicle delivery service in Stoke-on-Trent?", a: "Yes. Post your car or van with the pickup and drop-off, and say whether it drives. Car transporter drivers can send offers, or you can set your own price." },
+      { q: "Can I book a same-day courier in Stoke-on-Trent?", a: "Yes. Choose ASAP Transport for urgent jobs, and the job goes to available drivers near the pickup." },
+    ],
+  },
+  "brighton": {
+    heading: "Couriers and vehicle transport in Brighton: what to know",
+    points: [
+      "Drivers cover Brighton, Hove and Shoreham-by-Sea, with longer runs using the A23, the M23 and the A27.",
+      "Book a same-day courier, send a parcel to or from Brighton, or move a car with a transporter.",
+    ],
+    faqs: [
+      { q: "Can I book vehicle transport in Brighton?", a: "Yes. Post your car with both addresses and say whether it drives. Car transporter drivers can send offers, or you can set your own price." },
+      { q: "Can I book a same-day courier in Brighton and Hove?", a: "Yes. Choose ASAP Transport for urgent jobs, or post a Bid Job for later today and compare offers." },
+      { q: "How do I send a parcel to Brighton?", a: "Enter the pickup and the Brighton address, add the parcel's size and weight, and book ASAP or post a Bid Job." },
+    ],
+  },
+  "reading": {
+    heading: "Couriers and haulage in Reading: what to know",
+    points: [
+      "Reading sits on the M4, so same-day runs across Berkshire and to London are common.",
+      "Book a same-day courier, a man with a van or haulage and lorry transport.",
+    ],
+    faqs: [
+      { q: "Can I book a same-day courier in Reading and Berkshire?", a: "Yes. Choose ASAP Transport for urgent runs, and the job goes to available drivers near the pickup. Book 24/7." },
+      { q: "Can I book haulage or lorry transport in Reading?", a: "Yes. Post your load with the weight, size and loading at both ends, and drivers with lorries can send offers or accept your fixed price." },
     ],
   },
 };
