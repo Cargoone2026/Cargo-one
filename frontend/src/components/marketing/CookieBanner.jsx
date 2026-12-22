@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ShieldCheck } from "lucide-react";
-import { OPEN_SETTINGS_EVENT, getConsent, setConsent } from "@/lib/analytics";
+import { OPEN_SETTINGS_EVENT, getConsent, setAdConsent, setConsent } from "@/lib/analytics";
 
 // Consent banner: analytics cookies only load after "Accept analytics". Reopened via the footer "Cookie settings" link.
 export function CookieBanner() {
@@ -18,6 +18,7 @@ export function CookieBanner() {
 
   const choose = (value) => {
     setConsent(value);
+    if (value === "analytics") setAdConsent(true);
     setVisible(false);
   };
 
@@ -30,7 +31,8 @@ export function CookieBanner() {
         <ShieldCheck className="h-5 w-5 shrink-0 text-[#D62828]" />
         <p className="flex-1 text-[12px] leading-snug text-white/70" data-testid="cookie-banner-text">
           We use essential cookies to keep the site working. With your permission we'd also like to use Google
-          Analytics cookies to understand how the site is used.{" "}
+          Analytics and Google Ads cookies to understand how the site is used and whether our ads lead to sign-ups
+          and job posts. We don't use cookies to show you personalised ads.{" "}
           <Link to="/cookies" className="font-semibold text-white underline" data-testid="cookie-policy-link">
             Cookie Policy
           </Link>
@@ -50,7 +52,7 @@ export function CookieBanner() {
             data-testid="cookie-accept-analytics"
             className="rounded-full bg-[#D62828] px-4 py-2 text-[12px] font-bold text-white transition-colors hover:bg-[#B01F1F]"
           >
-            Accept analytics
+            Accept all
           </button>
         </div>
       </div>

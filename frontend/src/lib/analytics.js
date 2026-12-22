@@ -3,6 +3,7 @@ const GA_ID = "G-G5NKZYESDR";
 export const CONSENT_KEY = "cargoone.cookie_consent.v3";
 export const CONSENT_EVENT = "cargoone:consent-changed";
 export const OPEN_SETTINGS_EVENT = "cargoone:open-cookie-settings";
+export const AD_CONSENT_KEY = "cargoone.ad_measurement.v1";
 
 const BLOCKED_SEGMENTS = new Set(["admin", "customer", "driver", "driver-profile", "auth", "settings"]);
 
@@ -25,7 +26,30 @@ export function setConsent(value) {
     /* storage disabled — choice applies to this page view only */
   }
   if (value !== "analytics") revokeAnalytics();
+  if (value !== "analytics") setAdConsent(false);
   window.dispatchEvent(new Event(CONSENT_EVENT));
+}
+
+// Optional ad measurement (Google Ads conversions). Never on without analytics; ad_personalization always denied.
+export function getAdConsent() {
+  try {
+    return localStorage.getItem(AD_CONSENT_KEY) === "granted";
+  } catch {
+    return false;
+  }
+}
+
+export function setAdConsent(granted) {
+  try {
+    if (granted) localStorage.setItem(AD_CONSENT_KEY, "granted");
+    else localStorage.removeItem(AD_CONSENT_KEY);
+  } catch {
+    /* storage disabled — choice applies to this page view only */
+  }
+  if (loaded) {
+    gtag("consent", "update", { ad_storage: granted ? "granted" : "denied", ad_user_data: granted ? "granted" : "denied", ad_personalization: "denied" });
+  }
+  if (!granted) clearAdCookies();
 }
 
 function gtag() {
@@ -45,6 +69,7 @@ function loadAnalytics() {
   window.gtag = gtag;
   gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
   gtag("consent", "update", { analytics_storage: "granted" });
+  if (getAdConsent()) gtag("consent", "update", { ad_storage: "granted", ad_user_data: "granted", ad_personalization: "denied" });
   gtag("js", new Date());
   gtag("config", GA_ID, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false });
   const s = document.createElement("script");
@@ -58,6 +83,16 @@ function clearGaCookies() {
   const host = window.location.hostname.split(".");
   const domains = host.map((_, i) => host.slice(i).join(".")).filter((d) => d.includes("."));
   document.cookie.split(";").map((c) => c.split("=")[0].trim()).filter((n) => n === "_ga" || n.startsWith("_ga_")).forEach((name) => {
+    const expire = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+    document.cookie = expire;
+    domains.forEach((d) => { document.cookie = `${expire}; domain=.${d}`; });
+  });
+}
+
+function clearAdCookies() {
+  const host = window.location.hostname.split(".");
+  const domains = host.map((_, i) => host.slice(i).join(".")).filter((d) => d.includes("."));
+  document.cookie.split(";").map((c) => c.split("=")[0].trim()).filter((n) => n.startsWith("_gcl_")).forEach((name) => {
     const expire = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
     document.cookie = expire;
     domains.forEach((d) => { document.cookie = `${expire}; domain=.${d}`; });
