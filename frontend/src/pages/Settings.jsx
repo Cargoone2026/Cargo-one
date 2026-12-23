@@ -129,7 +129,7 @@ Automatic and AI checks on bid chat: before a booking is confirmed, customers an
 - If a message is blocked, it is not delivered and we tell you. We keep a copy of it with the reason it was blocked.
 - After 3 blocked messages, your bid chat is paused. This pauses bid chat only, not your account.
 - If the AI check is not available, the message may be delivered without it and listed for our team to review.
-- Our team can read bid chat messages to review these checks, deal with problems and lift a pause. If you think a message was blocked or your chat was paused by mistake, email support@cargoone.co.uk and a person will review it.
+- Our team can read bid chat and booking messages between customers and drivers, including blocked messages, for safety, customer support, fraud prevention, resolving problems and lifting a pause. Each time our team opens a chat it is recorded. If you think a message was blocked or your chat was paused by mistake, email support@cargoone.co.uk and a person will review it.
 - Messages in the chat for a confirmed booking are not sent to the AI service.
 
 Lawful basis: our legitimate interests in running a safe marketplace and preventing fraud and misuse. You have the right to object (see section 8).

@@ -447,6 +447,7 @@ function JobDetailModal({ jobId, onClose, onDeleted }) {
               <EditJobButton job={data.job} admin onSaved={(j) => j && setData((d) => ({ ...d, job: { ...d.job, ...j } }))} />
               <JobPhotoGallery jobId={data.job.id} canDelete reloadKey={data.job.edited_at} testId="admin-job-stored-photos" />
               <AdminBidsList bids={data.bids} jobOpen={data.job?.status === "posted" && !data.job?.assigned_driver_id} />
+              <AdminJobChats jobId={data.job.id} />
 
               {data.booking ? (
                 <div className="rounded-[10px] border border-[#E5E7EB] p-3">
@@ -479,6 +480,81 @@ function JobDetailModal({ jobId, onClose, onDeleted }) {
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+function AdminJobChats({ jobId }) {
+  const [chats, setChats] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null);
+  const load = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      setChats(await api(`/admin/jobs/${jobId}/chats`));
+    } catch (e) {
+      setError(e?.message || "Could not load chats");
+    } finally {
+      setBusy(false);
+    }
+  };
+  const empty = chats && !chats.bid_chats.some((t) => t.messages.length) && !chats.booking_messages.length;
+  return (
+    <div className="rounded-[10px] border border-[#E5E7EB] p-3" data-testid="admin-job-chats">
+      <div className="flex items-center justify-between">
+        <p className="text-[11px] font-bold uppercase tracking-[0.5px] text-[#6B7280]">Chats</p>
+        <button type="button" onClick={load} disabled={busy} data-testid="admin-job-view-chats"
+          className="rounded-full border border-[#E5E7EB] px-3 py-1 text-[12px] font-semibold text-[#111111] hover:bg-[#F4F4F4] disabled:opacity-60">
+          {busy ? "Loading…" : chats ? "Refresh chats" : "View chats"}
+        </button>
+      </div>
+      {error ? <p className="mt-2 text-[13px] text-[#DC2626]" data-testid="admin-job-chats-error">{error}</p> : null}
+      {chats ? (
+        <div className="mt-2 space-y-3" data-testid="admin-job-chats-panel">
+          <p className="text-[12px] text-[#6B7280]" data-testid="admin-job-chats-note">Read-only. Every view is logged.</p>
+          {empty ? (
+            <p className="rounded-[10px] bg-[#F9FAFB] px-3 py-2 text-[13px] text-[#6B7280]" data-testid="admin-job-chats-empty">No messages on this job yet.</p>
+          ) : (
+            <>
+              {chats.bid_chats.some((t) => t.messages.length) ? (
+                <div className="space-y-2">
+                  <p className="text-[13px] font-semibold text-[#111111]">Bid chats</p>
+                  {chats.bid_chats.filter((t) => t.messages.length).map((t) => (
+                    <div key={t.thread_id} className="rounded-[10px] bg-[#F9FAFB] p-2" data-testid={`admin-bid-chat-${t.thread_id}`}>
+                      <p className="mb-1 text-[12px] font-bold text-[#111111]">{t.driver_name}</p>
+                      {t.messages.map((m, i) => <AdminChatLine key={i} m={m} />)}
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+              {chats.booking_messages.length ? (
+                <div className="space-y-2">
+                  <p className="text-[13px] font-semibold text-[#111111]">Booking messages</p>
+                  <div className="rounded-[10px] bg-[#F9FAFB] p-2" data-testid="admin-booking-messages">
+                    {chats.booking_messages.map((m, i) => <AdminChatLine key={i} m={m} />)}
+                  </div>
+                </div>
+              ) : null}
+            </>
+          )}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function AdminChatLine({ m }) {
+  return (
+    <div className="border-b border-[#F3F4F6] py-1.5 last:border-0" data-testid="admin-chat-line">
+      <p className="flex flex-wrap items-center gap-2 text-[11px] text-[#6B7280]">
+        <span className="rounded-full bg-[#F4F4F4] px-2 py-0.5 font-bold uppercase text-[#111111]">{m.sender_role === "driver" ? "Driver" : "Customer"}</span>
+        <span className="font-semibold text-[#111111]">{m.sender_name}</span>
+        <span>{m.created_at ? new Date(m.created_at).toLocaleString() : ""}</span>
+        {m.blocked ? <span className="rounded-full bg-[#FEF2F2] px-2 py-0.5 font-bold text-[#DC2626]" data-testid="admin-chat-blocked-tag">Blocked – not delivered</span> : null}
+      </p>
+      <p className="mt-0.5 whitespace-pre-wrap text-[13px] text-[#111111]">{m.text}</p>
+      {m.blocked && m.block_reason ? <p className="text-[12px] text-[#DC2626]">Reason: {m.block_reason}</p> : null}
     </div>
   );
 }

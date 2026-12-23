@@ -4314,6 +4314,40 @@ async def admin_bid_chat_flags(user: dict = Depends(require_role("admin"))):
              "paused": strikes.get(r["sender_id"], 0) >= STRIKE_LIMIT} for r in rows]
 
 
+@api.get("/admin/jobs/{job_id}/chats")
+async def admin_job_chats(job_id: str, user: dict = Depends(require_role("admin"))):
+    """Read-only admin view of a job's bid chats and booking messages. Every view is logged first."""
+    job = await db.jobs.find_one({"id": job_id}, {"_id": 0, "id": 1, "customer_id": 1})
+    if not job:
+        raise HTTPException(status_code=404, detail="Job not found")
+    await db.admin_chat_views.insert_one({"id": new_id(), "admin_id": user["id"], "admin_email": user.get("email"),
+                                          "job_id": job_id, "viewed_at": now_iso()})
+    threads = await db.bid_chat_threads.find({"job_id": job_id}, {"_id": 0}).sort("created_at", 1).to_list(200)
+    bookings = await db.bookings.find({"job_id": job_id}, {"_id": 0, "id": 1, "customer_id": 1, "driver_id": 1}).to_list(50)
+    tmsgs = await db.bid_chat_messages.find({"job_id": job_id}, {"_id": 0}).sort("created_at", 1).to_list(2000)
+    bmsgs = await db.messages.find({"booking_id": {"$in": [b["id"] for b in bookings]}}, {"_id": 0}) \
+        .sort("created_at", 1).to_list(2000) if bookings else []
+    ids = {t["driver_id"] for t in threads} | {m.get("sender_id") for m in tmsgs + bmsgs} | {job.get("customer_id")}
+    names = {u["id"]: _first_name(u.get("name")) for u in await db.users.find(
+        {"id": {"$in": [i for i in ids if i]}}, {"_id": 0, "id": 1, "name": 1}).to_list(500)}
+    driver_ids = {b.get("driver_id") for b in bookings} | {t["driver_id"] for t in threads}
+
+    def row(m, role):
+        return {"sender_role": role, "sender_name": names.get(m.get("sender_id")), "text": m.get("text"),
+                "created_at": m.get("created_at"), "blocked": bool(m.get("blocked")), "block_reason": m.get("block_reason")}
+
+    bid_chats = [{"thread_id": t["id"], "driver_name": names.get(t["driver_id"]),
+                  "messages": [row(m, m.get("sender_role") or ("driver" if m.get("sender_id") == t["driver_id"] else "customer"))
+                               for m in tmsgs if m.get("thread_id") == t["id"]]} for t in threads]
+    booking_messages = [row(m, "driver" if m.get("sender_id") in driver_ids else "customer") for m in bmsgs]
+    return {"bid_chats": bid_chats, "booking_messages": booking_messages}
+
+
+@api.get("/admin/chat-views")
+async def admin_chat_views(job_id: str, user: dict = Depends(require_role("admin"))):
+    return await db.admin_chat_views.find({"job_id": job_id}, {"_id": 0}).sort("viewed_at", -1).to_list(500)
+
+
 @api.post("/admin/bid-chats/unpause/{user_id}")
 async def admin_bid_chat_unpause(user_id: str, user: dict = Depends(require_role("admin"))):
     await db.chat_strikes.update_one({"user_id": user_id},
