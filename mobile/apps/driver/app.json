@@ -3,7 +3,15 @@
     "name": "CargoOne Driver",
     "slug": "cargoone-driver",
     "owner": "cargo-one-uk",
-    "version": "1.1.0",
+    "version": "1.2.0",
+    "runtimeVersion": { "policy": "appVersion" },
+    "updates": {
+      "url": "https://u.expo.dev/79d831f0-8213-4844-95f5-7ac3fadb4866",
+      "enabled": true,
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0,
+      "requestHeaders": { "expo-channel-name": "production" }
+    },
     "orientation": "portrait",
     "scheme": "cargoonedriver",
     "userInterfaceStyle": "light",
@@ -16,7 +24,7 @@
     },
     "ios": {
       "bundleIdentifier": "co.uk.cargoone.driver",
-      "buildNumber": "114",
+      "buildNumber": "115",
       "config": { "usesNonExemptEncryption": false },
       "supportsTablet": true,
       "associatedDomains": ["webcredentials:cargoone.co.uk", "applinks:cargoone.co.uk"],
@@ -30,7 +38,7 @@
     },
     "android": {
       "package": "co.uk.cargoone.driver",
-      "versionCode": 110,
+      "versionCode": 111,
       "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
