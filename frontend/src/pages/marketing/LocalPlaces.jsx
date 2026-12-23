@@ -7,7 +7,7 @@ import { CATEGORY_IMAGES, IMG } from "@/components/marketing/images";
 import { Section, SectionHeading } from "@/components/marketing/Section";
 import { SEO } from "@/components/marketing/SEO";
 import { RecentJobs } from "@/components/marketing/RecentJobs";
-import { PLACE_HUB_LOCAL, SERVICE_CITY_LOCAL, SERVICE_JOB_CATEGORY } from "@/data/seo";
+import { PLACE_HUB_LOCAL, SERVICE_CITY_LOCAL, SERVICE_JOB_CATEGORY, asapTownLink } from "@/data/seo";
 import {
   ALL_SERVICE_BY_SLUG, DRIVER_CITY_BY_SLUG, LOCAL_CITY_BY_SLUG, placeNearbyTowns, LOCAL_PLACE_BY_SLUG, PLACE_DRIVER_CITY_BY_SLUG, cityHubJsonLd, placeHubSeo,
   placeHubFaqs, placeNearby, placeService, placeServiceSeo, placeServices, serviceCityJsonLd,
@@ -129,6 +129,18 @@ export function Access({ city, notes }) {
   );
 }
 
+export function AsapTownBox({ service, c }) {
+  const link = asapTownLink(service.slug, c.slug);
+  if (!link) return null;
+  return (
+    <section className="mx-auto max-w-[1200px] px-4 md:px-10">
+      <Link to={link[1]} data-testid="asap-town-box" className="flex items-center justify-between gap-3 rounded-[20px] border border-[#E5E7EB] bg-white p-6 text-[18px] font-bold text-[#111111] transition-colors hover:border-[#D62828]">
+        {link[0]} <ArrowRight className="h-5 w-5 shrink-0 text-[#D62828]" />
+      </Link>
+    </section>
+  );
+}
+
 export function Asap247({ city }) {
   return (
     <div className="rounded-[20px] bg-[#111111] p-6 text-white md:p-8" data-testid="local-asap-247">
@@ -233,6 +245,7 @@ export function PlaceService() {
       <PlaceServiceLocal service={service} c={c} local={local} />
       {service.slug === "vehicle-recovery" ? <section className="mx-auto max-w-[1200px] px-4 md:px-10"><Asap247 city={c} /></section> : null}
       <RecentJobs town={c.name} category={SERVICE_JOB_CATEGORY[service.slug]} />
+      <AsapTownBox service={service} c={c} />
       <Faqs faqs={faqs} />
       <Section bg="#F4F4F4">
         <div className="grid gap-8 md:grid-cols-3">

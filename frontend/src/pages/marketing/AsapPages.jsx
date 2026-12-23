@@ -6,7 +6,7 @@ import { Hero } from "@/components/marketing/Hero";
 import { Section } from "@/components/marketing/Section";
 import { SEO } from "@/components/marketing/SEO";
 import { RecoveryWhatsApp, RecoveryWhatsAppBar } from "@/components/marketing/RecoveryWhatsApp";
-import { ASAP_PAGE_BY_PATH, asapJsonLd, asapOtherCities } from "@/data/seo";
+import { ASAP_PAGE_BY_PATH, asapCityList, asapJsonLd } from "@/data/seo";
 import { Crumbs, Faqs, LinkList, QuoteButton } from "@/pages/marketing/LocalPlaces";
 
 // ASAP live dispatch hub pages (/asap, /asap/live-tracking, /asap/recovery, /asap/recovery/{city}).
@@ -19,7 +19,7 @@ export default function AsapPage() {
       <SEO title={p.title} description={p.description} path={p.path} image={p.image} jsonLd={asapJsonLd(p)} />
       <Hero bgImage={p.image} eyebrow={p.eyebrow} title={p.h1} subtitle={p.intro} compact primaryCta={{ label: "Get your ASAP price now", href: p.path.startsWith("/asap/recovery") ? "/get-quote/asap?mode=recovery" : "/get-quote/asap" }} />
       <Crumbs items={p.crumbs} />
-      {p.city ? <RecoveryWhatsApp /> : null}
+      {p.city && p.path.startsWith("/asap/recovery") ? <RecoveryWhatsApp /> : null}
       <article className="mx-auto max-w-[860px] px-4 py-12 md:px-0" data-testid="asap-article">
         <Badge247 />
         {p.sections.map((s) => <AsapSection key={s.h} s={s} />)}
@@ -27,8 +27,8 @@ export default function AsapPage() {
       </article>
       <Faqs faqs={p.faqs} />
       <AsapLinks p={p} />
-      {p.city ? <RecoveryWhatsApp position="bottom" /> : null}
-      {p.city ? <RecoveryWhatsAppBar /> : null}
+      {p.city && p.path.startsWith("/asap/recovery") ? <RecoveryWhatsApp position="bottom" /> : null}
+      {p.city && p.path.startsWith("/asap/recovery") ? <RecoveryWhatsAppBar /> : null}
     </div>
   );
 }
@@ -79,12 +79,12 @@ function CompareTable({ t }) {
 }
 
 function AsapLinks({ p }) {
-  const extra = p.otherCities ? asapOtherCities(p) : p.path === "/asap/recovery" ? asapOtherCities({ path: "" }) : null;
+  const extra = asapCityList(p);
   return (
     <Section bg="#F4F4F4">
       <div className={`grid gap-8 ${extra ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
         <LinkList title="Related pages" testId="asap-related" items={p.links} />
-        {extra ? <LinkList title={p.otherCities ? "ASAP Recovery in other cities" : "ASAP Recovery by city"} testId="asap-cities" items={extra} /> : null}
+        {extra ? <LinkList title={extra[0]} testId="asap-cities" items={extra[1]} /> : null}
         <div className="rounded-[20px] bg-[#111111] p-6 text-white" data-testid="asap-cta">
           <h2 className="text-[20px] font-bold">Need it now?</h2>
           <p className="mt-1 text-[14px] text-white/70">Book 24/7, see your price straight away and track your driver live.</p>
