@@ -1121,13 +1121,58 @@ export function localService(service, c) {
   return { areas, routes, lead, access, faqs };
 }
 
+// Town page title/description style for selected services (23 Dec 2026). Services not listed keep the default.
+const LOCAL_DESC_TAIL = "Post your job free, compare quotes from document-checked drivers and track it live.";
+const localDescDefault = (lead) => (n, a) => [
+  `${lead} in ${n}, covering ${list(a.slice(0, 2))}. ${LOCAL_DESC_TAIL}`,
+  `${lead} in ${n}, covering ${a[0]}. ${LOCAL_DESC_TAIL}`,
+  `${lead} in ${n}. ${LOCAL_DESC_TAIL}`,
+];
+const compareTitle = (label) => (n) => [`${label} ${n} – Compare Quotes | CargoOne`, `${label} ${n} | CargoOne`];
+const LOCAL_TITLE_STYLE = {
+  "man-and-van": { title: compareTitle("Man with a Van"), desc: localDescDefault("Man with a van") },
+  "house-removals": { title: compareTitle("House Removals"), desc: localDescDefault("House removals") },
+  "furniture-delivery": { title: compareTitle("Furniture Delivery"), desc: localDescDefault("Furniture and large item delivery") },
+  "parcel-delivery": { title: compareTitle("Parcel Delivery"), desc: localDescDefault("Parcel and large parcel delivery") },
+  "pallet-delivery": { title: compareTitle("Pallet Delivery"), desc: localDescDefault("Pallet delivery") },
+  "van-transport": { title: compareTitle("Van Transport"), desc: localDescDefault("Van transport") },
+  "non-runner-car-transport": {
+    title: (n) => [`Non-Runner Car Transport ${n} – Compare Quotes | CargoOne`, `Non-Runner Car Transport ${n} | CargoOne`, `Non-Runner Transport ${n} | CargoOne`],
+    desc: localDescDefault("Non-runner car transport"),
+  },
+  "same-day-courier": {
+    title: (n) => [`Same Day Courier ${n} – Urgent or Book 24/7 | CargoOne`, `Same Day Courier ${n} – Book 24/7 | CargoOne`, `Same Day Courier ${n} | CargoOne`],
+    desc: (n, a) => [
+      `Urgent same day courier in ${n}, covering ${list(a.slice(0, 2))}. Book ASAP Transport or post your job free and compare quotes. Track it live.`,
+      `Urgent same day courier in ${n}, covering ${a[0]}. Book ASAP Transport or post your job free and compare quotes. Track it live.`,
+      `Urgent same day courier in ${n}. Book ASAP Transport or post your job free and compare quotes. Track it live.`,
+    ],
+  },
+  "vehicle-recovery": {
+    title: (n) => [`Vehicle Recovery ${n} – Car & Van, Book 24/7 | CargoOne`, `Vehicle Recovery ${n} – Book 24/7 | CargoOne`, `Vehicle Recovery ${n} | CargoOne`],
+    desc: (n, a) => [
+      `Broken down in ${n}? Book ASAP Recovery for cars and vans, or post a Bid Job for a non-runner. Covering ${list(a.slice(0, 2))}. Track it live.`,
+      `Broken down in ${n}? Book ASAP Recovery for cars and vans, or post a Bid Job for a non-runner. Covering ${a[0]}. Track it live.`,
+      `Broken down in ${n}? Book ASAP Recovery for cars and vans, or post a Bid Job for a non-runner. Track your driver live.`,
+    ],
+  },
+};
+const localTitleFor = (service, c, fallbackTitle) => {
+  const s = LOCAL_TITLE_STYLE[service.slug];
+  return s ? fit(60, ...s.title(c.name)) : fallbackTitle;
+};
+const localDescFor = (service, c, areas, fallbackDesc) => {
+  const s = LOCAL_TITLE_STYLE[service.slug];
+  return s ? fit(155, ...s.desc(c.name, areas)) : fallbackDesc;
+};
+
 export function serviceCitySeo(service, c) {
   const { areas } = localService(service, c);
   return {
     path: `/services/${service.slug}/${c.slug}`,
-    title: `${service.name} in ${c.name} – Book 24/7 | CargoOne`,
+    title: localTitleFor(service, c, `${service.name} in ${c.name} – Book 24/7 | CargoOne`),
     h1: `${service.name} in ${c.name} – book 24/7`,
-    description: `${service.name} in ${c.name}, including ${list(areas.slice(0, 2))}. Get a quote, book a document-checked driver and track it live.`,
+    description: localDescFor(service, c, areas, `${service.name} in ${c.name}, including ${list(areas.slice(0, 2))}. Get a quote, book a document-checked driver and track it live.`),
   };
 }
 
@@ -3228,9 +3273,9 @@ export function placeServiceSeo(service, c) {
   const { areas } = placeService(service, c);
   return {
     path: `/services/${service.slug}/${c.slug}`,
-    title: fit(60, `${service.name} in ${c.name} – Book 24/7 | CargoOne`, `${service.name} in ${c.name} | CargoOne`, `${service.name} in ${c.name}`),
+    title: localTitleFor(service, c, fit(60, `${service.name} in ${c.name} – Book 24/7 | CargoOne`, `${service.name} in ${c.name} | CargoOne`, `${service.name} in ${c.name}`)),
     h1: `${service.name} in ${c.name} – book 24/7`,
-    description: fit(155, `${service.name} in ${c.name}, including ${list(areas.slice(0, 2))}. Get a quote, book a document-checked driver and track it live.`, `${service.name} in ${c.name}, including ${areas[0]}. Get a quote, book a document-checked driver and track it live.`, `${service.name} in ${c.name}. Get a quote, book a document-checked driver and track it live.`),
+    description: localDescFor(service, c, areas, fit(155, `${service.name} in ${c.name}, including ${list(areas.slice(0, 2))}. Get a quote, book a document-checked driver and track it live.`, `${service.name} in ${c.name}, including ${areas[0]}. Get a quote, book a document-checked driver and track it live.`, `${service.name} in ${c.name}. Get a quote, book a document-checked driver and track it live.`)),
   };
 }
 
