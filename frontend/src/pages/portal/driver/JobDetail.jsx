@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { ChevronLeft, Lock, AlertTriangle } from "lucide-react";
+import { ChevronLeft, Lock, AlertTriangle, Star } from "lucide-react";
 import { api } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui-portal/Button";
@@ -35,12 +35,15 @@ export default function DriverJobDetail() {
   const [vehicleOk, setVehicleOk] = useState(false);
   const [chatThread, setChatThread] = useState(null);
   const [chatOpen, setChatOpen] = useState(false);
+  const [jobBids, setJobBids] = useState(null);
 
   const load = useCallback(async () => {
     if (!id) return;
     setLoading(true);
     try {
-      setJob(await api(`/jobs/${id}`));
+      const j = await api(`/jobs/${id}`);
+      setJob(j);
+      if (user?.role === "driver" && j?.pricing_type === "bidding" && j?.status === "posted") setJobBids(await api(`/jobs/${id}/bids`).catch(() => null));
       if (user?.role === "driver") setMyBid((await api(`/jobs/${id}/my-bid`).catch(() => null))?.bid || null);
       if (user?.role === "driver") setMatch(await api(`/jobs/${id}/vehicle-match`).catch(() => null));
       if (user?.role === "driver") setChatThread(((await api(`/jobs/${id}/bid-chats`).catch(() => [])) || [])[0] || null);
@@ -286,6 +289,7 @@ export default function DriverJobDetail() {
             ) : null}
           </div>
         ) : null}
+        {!pendingApproval && job.status === "posted" && bidding && jobBids ? <JobBidsList bids={jobBids} /> : null}
         {!pendingApproval && job.status === "posted" && bidding && (!match || match.allowed) && (
           <div
             className="space-y-3 rounded-[12px] border border-[#E5E7EB] p-4"
@@ -499,6 +503,36 @@ function BreakRow({ label, value, strong, big, accent }) {
       >
         {value}
       </span>
+    </div>
+  );
+}
+
+function JobBidsList({ bids }) {
+  return (
+    <div className="space-y-2 rounded-[12px] border border-[#E5E7EB] p-4" data-testid="driver-job-bids">
+      <p className="text-[15px] font-bold text-[#111111]">Bids on this job ({bids.length})</p>
+      {bids.length === 0 ? (
+        <p className="text-[13px] text-[#6B7280]" data-testid="driver-job-bids-empty">No bids yet – be the first.</p>
+      ) : bids.map((b, i) => (
+        <div key={`${b.first_name}-${b.created_at}-${i}`} className="flex items-center gap-3 rounded-[10px] bg-[#F9FAFB] p-3" data-testid={`driver-job-bid-row-${i}`}>
+          {b.driver_photo ? (
+            <img src={b.driver_photo} alt="" className="h-10 w-10 rounded-full object-cover" />
+          ) : (
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E5E7EB] text-[14px] font-bold text-[#111111]">{(b.first_name || "D")[0].toUpperCase()}</div>
+          )}
+          <div className="min-w-0 flex-1">
+            <p className="text-[14px] font-semibold text-[#111111]">
+              {b.first_name}
+              {b.is_mine ? <span className="ml-2 rounded-full bg-[#111111] px-2 py-0.5 text-[11px] font-bold text-white" data-testid="driver-job-bid-mine">Your bid</span> : null}
+            </p>
+            <p className="flex items-center gap-1 text-[12px] text-[#6B7280]">
+              <Star className="h-3.5 w-3.5 fill-[#F59E0B] text-[#F59E0B]" />
+              {Number(b.driver_rating || 0).toFixed(1)} ({b.driver_review_count || 0}) · {b.total_jobs || 0} jobs completed
+            </p>
+          </div>
+          <p className="text-[15px] font-bold text-[#111111]">£{Number(b.amount).toFixed(2)}</p>
+        </div>
+      ))}
     </div>
   );
 }

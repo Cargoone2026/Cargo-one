@@ -42,6 +42,7 @@ CargoOne is an online marketplace. We connect customers who need items moved ("c
 
 3. HOW BOOKINGS WORK
 - Customers post a job with a fixed price, invite bids, or request an ASAP driver. Drivers can accept a fixed price, place a bid, or accept an ASAP request.
+- When a driver bids, their first name, profile photo (if added), rating, number of completed jobs and bid price are shown to the customer and to other drivers on that job.
 - The price for a job is made up of the driver's charge (paid to the driver) and CargoOne's booking fee.
 - A booking is confirmed when the customer pays the booking fee (deposit) through Stripe. Contact details and the full addresses are shared with the driver after the booking is confirmed.
 

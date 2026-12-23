@@ -3686,6 +3686,10 @@ async def submit_bid(job_id: str, payload: BidCreate, user: dict = Depends(requi
         _m = _vm(job, user.get("admin_vehicle_tags") or [])
         if not _m["allowed"]:
             raise HTTPException(status_code=403, detail=_m["message"])
+    from services.bid_lifecycle import is_live as _is_live
+    async for _old in db.bids.find({"job_id": job_id, "driver_id": user["id"]}, {"_id": 0}):
+        if _is_live(_old) and round(float(_old.get("amount") or 0), 2) == round(float(payload.amount), 2):
+            raise HTTPException(status_code=400, detail="Your new bid must be a different amount from your current bid.")
     bid = {
         "id": new_id(),
         "job_id": job_id,
@@ -3736,6 +3740,38 @@ async def submit_bid(job_id: str, payload: BidCreate, user: dict = Depends(requi
     return {k: v for k, v in bid.items() if k != "_id"}
 
 
+async def _driver_bid_view(job: dict, user: dict) -> list:
+    """Open-marketplace view for approved drivers: first names, ratings and amounts only."""
+    if user.get("status") != "active":
+        raise HTTPException(status_code=403, detail="Driver not approved yet")
+    if job.get("pricing_type") != "bidding":
+        raise HTTPException(status_code=403, detail="Bids are only shown on bidding jobs")
+    from services.bid_lifecycle import customer_visible
+    bids = customer_visible(await db.bids.find({"job_id": job["id"]}, {"_id": 0}).to_list(200))
+    driver_ids = list({b["driver_id"] for b in bids})
+    drivers = await db.users.find(
+        {"id": {"$in": driver_ids}}, {"_id": 0, "password_hash": 0},
+    ).to_list(len(driver_ids) or 1) if driver_ids else []
+    counts = await _finished_job_counts(driver_ids)
+    dmap = {d["id"]: _apply_finished_count(user_to_public(d), counts) for d in drivers}
+    out = []
+    for b in bids:
+        d = dmap.get(b["driver_id"]) or {}
+        out.append({
+            "first_name": ((b.get("driver_name") or "").split() or ["Driver"])[0],
+            "driver_photo": d.get("profile_photo") or None,
+            "driver_rating": b.get("driver_rating"),
+            "driver_review_count": int(d.get("review_count", 0)),
+            "total_jobs": d.get("total_jobs", 0),
+            "verified_driver": bool(d.get("verified_driver")),
+            "amount": b.get("amount"),
+            "created_at": b.get("created_at"),
+            "is_mine": b["driver_id"] == user["id"],
+        })
+    out.sort(key=lambda x: float(x["amount"] or 0))
+    return out
+
+
 @api.get("/jobs/{job_id}/bids")
 async def list_bids(job_id: str, user: dict = Depends(get_current_user)):
     job = await db.jobs.find_one({"id": job_id})
@@ -3743,6 +3779,8 @@ async def list_bids(job_id: str, user: dict = Depends(get_current_user)):
         raise HTTPException(status_code=404, detail="Job not found")
     if user["role"] == "customer" and job["customer_id"] != user["id"]:
         raise HTTPException(status_code=403, detail="Not your job")
+    if user["role"] == "driver":
+        return await _driver_bid_view(job, user)
     bids = await db.bids.find({"job_id": job_id}, {"_id": 0}).sort("amount", 1).to_list(200)
     if user["role"] != "admin":
         from services.bid_lifecycle import customer_visible

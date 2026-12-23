@@ -49,6 +49,7 @@ export default function JobDetailScreen() {
   const [vehicleOk, setVehicleOk] = useState(false);
   const needsVehicleTick = Boolean(match?.allowed && match?.warning);
   const [chatThread, setChatThread] = useState<BidChatThread | null>(null);
+  const [jobBids, setJobBids] = useState<any[] | null>(null);
   const { user } = useAuth();
 
   const load = useCallback(async () => {
@@ -59,6 +60,7 @@ export default function JobDetailScreen() {
       setMyBid(await DriverAPI.myLiveBid(jobId));
       setMatch(await JobExtrasAPI.vehicleMatch(jobId).catch(() => null));
       setChatThread(((await BidChatAPI.list(jobId).catch(() => [])) || [])[0] || null);
+      setJobBids(j?.pricing_type === "bidding" && j?.status === "posted" ? await api<any[]>(`/jobs/${jobId}/bids`).catch(() => null) : null);
     } catch (e: any) {
       setError(e?.message || "Couldn't load this job.");
     }
@@ -162,12 +164,13 @@ export default function JobDetailScreen() {
         "The customer will review bids and respond shortly.",
         [{ text: "OK", onPress: () => { setBidOpen(false); nav.goBack(); } }],
       );
+      load();
     } catch (e: any) {
       Alert.alert("Couldn't place bid", e?.message || "Please try again shortly.");
     } finally {
       setSubmitting(false);
     }
-  }, [job, bidAmount, bidMessage, nav, myBid]);
+  }, [job, bidAmount, bidMessage, nav, myBid, load]);
 
   // Phase 9: scroll bid section into view when the amount input focuses
   // so the iOS numeric keyboard never covers it. These hooks must run on
@@ -422,6 +425,7 @@ export default function JobDetailScreen() {
               />
             ) : (
               <>
+              {job.status === "posted" && jobBids ? <JobBidsList bids={jobBids} /> : null}
               {myBid ? (
                 <Card testID="driver-current-bid">
                   <Text style={typography.strong}>Your bid: £{Number(myBid.amount).toFixed(2)}</Text>
@@ -465,10 +469,7 @@ export default function JobDetailScreen() {
               <PrimaryButton
                 title={myBid ? "Update your bid" : "Place a bid"}
                 onPress={() => {
-                  const starter =
-                    (job as any).suggested_price != null ? String((job as any).suggested_price) :
-                    (job as any).max_budget      != null ? String((job as any).max_budget)      : "";
-                  setBidAmount(starter);
+                  setBidAmount(myBid ? String(myBid.amount) : "");
                   setBidOpen(true);
                 }}
                 disabled={needsVehicleTick && !vehicleOk}
@@ -570,6 +571,34 @@ function MetaChip({ children }: { children: React.ReactNode }) {
     <View style={styles.metaChip}>
       <Text style={styles.metaChipText}>{children}</Text>
     </View>
+  );
+}
+
+function JobBidsList({ bids }: { bids: any[] }) {
+  return (
+    <Card testID="driver-job-bids">
+      <Text style={typography.cardTitle}>Bids on this job ({bids.length})</Text>
+      {bids.length === 0 ? (
+        <View testID="driver-job-bids-empty"><Caption style={{ marginTop: 4 }}>No bids yet – be the first.</Caption></View>
+      ) : bids.map((b, i) => (
+        <View key={`${b.first_name}-${b.created_at}-${i}`} style={{ flexDirection: "row", alignItems: "center", gap: 10, marginTop: space[3] }} testID={`driver-job-bid-row-${i}`}>
+          {b.driver_photo ? (
+            <Image source={{ uri: b.driver_photo }} style={{ width: 36, height: 36, borderRadius: 18 }} />
+          ) : (
+            <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: colors.bgTertiary, alignItems: "center", justifyContent: "center" }}>
+              <Text style={typography.strong}>{(b.first_name || "D")[0].toUpperCase()}</Text>
+            </View>
+          )}
+          <View style={{ flex: 1 }}>
+            <Text style={typography.strong}>
+              {b.first_name}{b.is_mine ? "  · Your bid" : ""}
+            </Text>
+            <Caption>★ {Number(b.driver_rating || 0).toFixed(1)} ({b.driver_review_count || 0}) · {b.total_jobs || 0} jobs completed</Caption>
+          </View>
+          <Text style={typography.strong}>£{Number(b.amount).toFixed(2)}</Text>
+        </View>
+      ))}
+    </Card>
   );
 }
 
