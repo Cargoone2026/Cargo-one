@@ -1719,6 +1719,24 @@ async def unregister_push_token(token: str, user: dict = Depends(get_current_use
 
 
 
+def short_name(name: Optional[str]) -> str:
+    """First word + first letter of the last word, e.g. "Mohamed Dridi Houri" -> "Mohamed H."."""
+    parts = (name or "").split()
+    if not parts:
+        return "Driver"
+    return parts[0] if len(parts) == 1 else f"{parts[0]} {parts[-1][0].upper()}."
+
+
+async def _customer_sees_full_driver_name(customer_id: str, driver_id: str) -> bool:
+    """Same rule that unlocks contact details: a paid booking between this customer and driver."""
+    return bool(await db.bookings.find_one(
+        {"customer_id": customer_id, "driver_id": driver_id, "payment_status": "paid"}, {"_id": 0, "id": 1}))
+
+
+async def _driver_name_for_customer(customer_id: str, driver_id: str, name: Optional[str]) -> str:
+    return name if await _customer_sees_full_driver_name(customer_id, driver_id) else short_name(name)
+
+
 @api.get("/users/{user_id}/profile")
 async def public_profile(user_id: str, requester: dict = Depends(get_current_user)):
     u = await db.users.find_one({"id": user_id}, {"_id": 0, "password_hash": 0})
@@ -1756,6 +1774,8 @@ async def public_profile(user_id: str, requester: dict = Depends(get_current_use
     )
     pub["reviews"] = reviews
     pub["completed_bookings"] = completed
+    if requester.get("role") == "customer" and u.get("role") == "driver":
+        pub["name"] = await _driver_name_for_customer(requester["id"], user_id, u.get("name"))
     return pub
 
 
@@ -3716,10 +3736,11 @@ async def submit_bid(job_id: str, payload: BidCreate, user: dict = Depends(requi
         {"job_id": job_id, "driver_id": user["id"], "id": {"$ne": bid["id"]}, **_LIVE},
         {"$set": {"status": "replaced", "replaced_at": now_iso(), "replaced_by_bid_id": bid["id"]}},
     )
+    _shown_name = await _driver_name_for_customer(job["customer_id"], user["id"], user.get("name"))
     await push_notification(
         job["customer_id"],
         "New bid received",
-        f"{user['name']} bid £{payload.amount:.2f} on your {job['title']} job.",
+        f"{_shown_name} bid £{payload.amount:.2f} on your {job['title']} job.",
         {"job_id": job_id, "bid_id": bid["id"]},
     )
     # Round 3 — also email the customer the branded "New bid" notification.
@@ -3731,7 +3752,7 @@ async def submit_bid(job_id: str, payload: BidCreate, user: dict = Depends(requi
         if customer:
             _fee = await calculate_booking_fee_detail(float(payload.amount))
             await send_new_bid_email(
-                db, customer=customer, driver=user, job=job, bid=bid,
+                db, customer=customer, driver={**user, "name": _shown_name}, job=job, bid=bid,
                 verified_driver=bool(user.get("verified_driver")),
                 booking_fee=_fee["amount"],
             )
@@ -3806,6 +3827,8 @@ async def list_bids(job_id: str, user: dict = Depends(get_current_user)):
             fee = await calculate_booking_fee_detail(float(b.get("amount") or 0))
             b["booking_fee"] = fee["amount"]
             b["customer_total"] = round(float(b.get("amount") or 0) + fee["amount"], 2)
+        if user["role"] == "customer":
+            b["driver_name"] = await _driver_name_for_customer(user["id"], b["driver_id"], b.get("driver_name"))
     return bids
 
 
@@ -4179,8 +4202,11 @@ async def _bid_chat_unread(thread_id: str, viewer_id: str) -> int:
 
 async def _bid_chat_summary(t: dict, job: dict, viewer: dict) -> dict:
     drv = await db.users.find_one({"id": t["driver_id"]}, {"_id": 0, "name": 1})
+    _dname = (drv or {}).get("name") or "Driver"
+    if viewer["role"] == "customer":
+        _dname = await _driver_name_for_customer(viewer["id"], t["driver_id"], _dname)
     return {"id": t["id"], "job_id": t["job_id"], "driver_id": t["driver_id"],
-            "driver_name": (drv or {}).get("name") or "Driver", "state": await _bid_chat_state(job, t["driver_id"]),
+            "driver_name": _dname, "state": await _bid_chat_state(job, t["driver_id"]),
             "unread": 0 if viewer["role"] == "admin" else await _bid_chat_unread(t["id"], viewer["id"]),
             "last_message_at": t.get("last_message_at"), "created_at": t.get("created_at")}
 

@@ -113,7 +113,8 @@ def test_customer_and_admin_view_unchanged():
             assert [b["amount"] for b in out] == [140, 150]
             for b in out:
                 assert set(b) == CUSTOMER_KEYS, set(b) ^ CUSTOMER_KEYS
-            assert out[1]["driver_name"] == "Alice Smith" and out[1]["message"] == "Happy to help"
+            expected = "Alice S." if u["role"] == "customer" else "Alice Smith"
+            assert out[1]["driver_name"] == expected and out[1]["message"] == "Happy to help"
     run(t)
 
 
