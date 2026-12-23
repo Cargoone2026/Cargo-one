@@ -4551,6 +4551,130 @@ Object.assign(GUIDE_FINAL, {
   "classic-car-transport-guide": [{ h: "On the day of collection", p: ["Be there when the driver arrives, walk round the car together and agree its condition before loading. At delivery, check the car again before signing. Keep your photos until you are happy with the job."] }, { q: "How do I find classic car transport near me?", a: "Post your job on CargoOne with the collection and delivery postcodes, and local car transporter drivers can bid." }],
 });
 
+// Guides batch 23 Dec 2026: five new guides from search data (28 days to 22 Dec).
+GUIDES_BASE.push(
+  {
+    slug: "parcel-delivery-to-any-uk-town", image: "parcels",
+    title: "Parcel Delivery to Any UK Town: How to Send a Parcel",
+    h1: "Parcel delivery to any UK town: how to send a parcel",
+    description: "Sending a parcel to Stirling, Nottingham, Preston, Lisburn or any UK town? How to book parcel delivery to a town, pack it and get driver offers.",
+    intro: "People search for parcel delivery to towns all over the UK, from Stirling and Dundee to Gloucester, Nottingham, Preston, Lisburn and Newry. The steps are the same wherever the parcel is going. This guide explains how to send a parcel to another town with CargoOne, how to pack it and what affects the price.",
+    sections: [
+      { h: "How to send a parcel to another UK town", p: ["Post a job on CargoOne with the collection address, the delivery address in the town it's going to, and the size and weight of the parcel. A driver collects it from your door and takes it straight to the address you give.", "Because the same driver carries the parcel from start to finish, there are no depot stops along the way. You can follow the driver on the map and get photo proof at delivery."], list: ["Enter the collection and delivery postcodes", "Add the size and weight of each parcel", "Choose a date, or book ASAP Transport if it needs to go today", "Compare driver offers or set your own price"] },
+      { h: "Which towns can you send a parcel to?", p: ["CargoOne drivers work across England, Scotland, Wales and Northern Ireland. That covers searches like parcel delivery to Stirling, Inverness, Aberdeen, Lancaster, Lichfield, Norwich, Bradford, Durham and Stoke-on-Trent.", "Parcels to and from Northern Ireland towns such as Lisburn, Newry and Derry are possible using the ferry routes from Belfast. Mention it in the job so drivers can plan the crossing. CargoOne does not deliver to the Republic of Ireland."] },
+      { h: "How to wrap a parcel for delivery", p: ["Good packing protects the item and helps the driver load it safely."], list: ["Use a strong box that is a little larger than the item", "Fill gaps with paper or bubble wrap so nothing moves when you shake it", "Tape every seam, top and bottom", "Write the delivery address and a phone number on the box", "Mark fragile parcels clearly and say so in the job"] },
+      { h: "What affects the price of parcel delivery to another town", p: ["The price depends on the distance between the two towns, the size and weight of the parcel, how many parcels there are, access at each end and how soon it needs to arrive. A parcel that can wait for a flexible date is easier for a driver to fit around other jobs.", "There's no fixed price list. Post a Bid Job and drivers send their own offers, or set your own price with a Fixed Price Job and let a driver accept it."] },
+      { h: "Same day or scheduled parcel delivery", p: ["If the parcel must arrive today, book ASAP Transport and the job goes to nearby drivers who are online. If it can wait, pick a date and drivers heading that way can offer to take it. Either way, you can Book 24/7."] },
+    ],
+    faqs: [
+      { q: "How do I send a parcel to another town in the UK?", a: "Post a job on CargoOne with both addresses and the parcel's size and weight. A driver collects it and takes it direct to the town it's going to." },
+      { q: "Can I send a parcel to Northern Ireland?", a: "Yes. Jobs to towns such as Lisburn, Newry and Derry are possible using the ferry routes from Belfast. Say so in the job so drivers can plan the crossing." },
+      { q: "Can a parcel be delivered the same day?", a: "Often, yes. Book ASAP Transport and your job goes to nearby drivers who are online now." },
+      { q: "How much does parcel delivery to another town cost?", a: "It depends on distance, size, weight, access and timing. Post your job free to get offers from drivers, or set your own price with a Fixed Price Job." },
+    ],
+    links: [SV("parcel-delivery"), SV("same-day-courier"), SV("large-item-courier"), SV("document-courier"), L("Couriers by town", "/couriers"), L("Post a job", "/get-quote"), BT.bid, BT.fixed, BT.asap],
+  },
+  {
+    slug: "covered-and-enclosed-car-transport", image: "/images/car-transporter-hero.webp",
+    title: "Covered Car Transport: Enclosed Car Transport UK",
+    h1: "Covered car transport: how enclosed car transport works",
+    description: "Covered car transport explained: when to choose an enclosed car transporter, single vehicle transport, how to prepare and what affects the cost.",
+    intro: "Covered car transport, also called enclosed car transport, moves your car inside a closed trailer or box body instead of on an open deck. It keeps the car out of the rain, road dirt and stone chips. This guide explains when it's worth choosing, how single car transporters work and how to get driver offers on CargoOne.",
+    sections: [
+      { h: "What is covered car transport?", p: ["With covered car transport, the car is loaded into an enclosed trailer or a box-bodied truck and strapped down inside. Nothing touches the paintwork during the journey, and the car is out of sight.", "Open transport is still the most common way to move a car. Enclosed transport is a choice for when protection matters more than anything else."] },
+      { h: "When to choose an enclosed car transporter", p: ["Owners usually choose enclosed transport for:"], list: ["Prestige, sports and performance cars", "Classic and newly restored cars", "Cars going to a show, sale or photo shoot", "New cars that must arrive spotless", "Low cars that need a gentle loading angle"]
+      },
+      { h: "Single vehicle transport and single car transporters", p: ["A single car transporter carries one car only, so it goes straight from collection to delivery with no other drops. Many enclosed transporters are single-car trailers.", "If you want single vehicle transport, say so in the job. Drivers with suitable trailers can then offer to take it."] },
+      { h: "What affects enclosed car transport cost", p: ["The price depends on the distance, the size and value of the car, whether it runs, its ground clearance, access at both ends and how flexible your dates are. Enclosed and single-car transport usually cost more than open, shared transport because it needs a specialist vehicle.", "On CargoOne you can post a Bid Job and compare offers from car transporter drivers, or set your own price with a Fixed Price Job."] },
+      { h: "How to prepare your car for covered transport", p: [], list: ["Wash the car and take dated photos of every side", "Note the mileage and any existing marks", "Remove loose items and personal belongings", "Tell the driver the ground clearance and any low spoilers or splitters", "Make sure the battery is charged, or say it's a non-runner"], after: ["Ask each driver about their trailer and the cover they have, and check your own policy covers the car while it's being moved."] },
+      { h: "Enclosed vehicle transportation in London and the South East", p: ["Searches for enclosed vehicle transportation come from London, Surrey and Sussex as well as across the UK. CargoOne drivers cover England, Scotland, Wales and Northern Ireland, so you can post a job from a home, garage, dealer or show."] },
+    ],
+    faqs: [
+      { q: "Is covered car transport the same as enclosed car transport?", a: "Yes. Both mean the car travels inside a closed trailer or box body rather than on an open deck." },
+      { q: "How much does enclosed car transport cost?", a: "It depends on distance, the car, access and timing. Post your job on CargoOne to get offers from drivers with enclosed transporters." },
+      { q: "Can I book a single car transporter?", a: "Yes. Ask for single vehicle transport in your job and drivers with single-car trailers can offer to take it."
+      },
+      { q: "Can an enclosed transporter move a non-runner?", a: "Often, yes. Say it doesn't run so drivers bring a winch." },
+    ],
+    links: [SV("enclosed-car-transport"), SV("classic-car-transport"), SV("car-transport"), SV("dealer-and-trade-car-delivery"), SV("non-runner-car-transport"), L("Post a job", "/get-quote"), BT.bid, BT.fixed],
+  },
+  {
+    slug: "motorcycle-transport-guide", image: "/images/van-road-hero.webp",
+    title: "Motorcycle Transport UK: How to Move a Motorbike",
+    h1: "Motorcycle transport: how to move a motorbike in the UK",
+    description: "Motorcycle transport and motorbike collection and delivery explained: vehicle options, how to prepare your bike and what affects the price.",
+    intro: "Motorcycle transport moves your bike in a van, on a trailer or on a recovery truck instead of riding it. People book it for bikes bought far from home, non-runners, garage visits, track days and moves. This guide explains how motorcycle collection and delivery works on CargoOne.",
+    sections: [
+      { h: "How motorcycle collection and delivery works", p: ["Post a job with the collection and delivery addresses and the make, model and condition of the bike. A driver with a suitable vehicle collects it, straps it down and takes it straight to the drop-off.", "You can follow the driver on the map and get photo proof at delivery."] },
+      { h: "Van, trailer or recovery truck?", p: [], list: ["Van: a van with a ramp and tie-down points suits most road bikes and scooters", "Motorcycle trailer: good for one or more bikes, often with wheel chocks", "Recovery truck: suits non-runners, accident damage and heavier bikes"], after: ["Say how heavy the bike is and whether it rolls, so drivers can bring the right vehicle."] },
+      { h: "How to prepare a motorbike for transport", p: [], list: ["Take dated photos of every side", "Remove loose luggage, sat navs and anything that could fall off", "Leave the steering lock off and hand over the keys", "Tell the driver if the bike doesn't run, has flat tyres or no brakes", "Leave a little fuel in the tank, not a full tank"] },
+      { h: "What affects motorcycle transport prices", p: ["The price depends on the distance, the size and weight of the bike, whether it runs, the vehicle needed, access at each end and how flexible your date is. Collecting from a dealer or auction can take longer if paperwork is needed at the gate.", "Post a Bid Job and compare offers from drivers, or set your own price with a Fixed Price Job."]
+      },
+      { h: "Motorcycle transport near me", p: ["Searches for motorcycle transport come from all over the UK, including Bristol and Telford. CargoOne drivers cover England, Scotland, Wales and Northern Ireland, so you can post a job from your home, a seller, a dealer or a garage. If your bike has broken down, book ASAP Recovery."] },
+    ],
+    faqs: [
+      { q: "How much does it cost to get a motorcycle delivered?", a: "It depends on distance, the bike, whether it runs and access at both ends. Post your job free and drivers send offers." },
+      { q: "Can you transport a motorbike that doesn't run?", a: "Yes. Say it's a non-runner so drivers bring a ramp, winch or recovery truck." },
+      { q: "Can I send a scooter or moped?", a: "Yes. Add the make, model and condition, and drivers with a van or trailer can offer to take it." },
+    ],
+    links: [SV("motorbike-transport"), SV("vehicle-recovery"), SV("quad-bike-and-jet-ski-transport"), SV("auction-car-transport"), L("Post a job", "/get-quote"), BT.bid, BT.fixed, BT.recovery],
+  },
+  {
+    slug: "next-day-courier-and-delivery-cut-off-times", image: "parcels",
+    title: "Cut Off Time for Next Day Delivery: Next Day Courier",
+    h1: "Cut off time for next day delivery: how a next day courier works",
+    description: "What the cut off time for next day delivery means, and how to book a next day courier for parcels, sofas, beds and appliances on CargoOne.",
+    intro: "The cut off time for next day delivery is the latest time you can order or book for it to arrive the next day. Big parcel networks set one cut off for everyone. With CargoOne, you book a driver for a date, so the timing depends on your job and the drivers near you.",
+    sections: [
+      { h: "What is the cut off time for next day delivery?", p: ["With shops and parcel networks, the cut off is the time by which an order must be placed or a parcel dropped off. After that, it misses the evening trunking run and goes a day later.", "Every shop and network sets its own cut off, so check it on the order page."] },
+      { h: "How a next day courier works on CargoOne", p: ["On CargoOne there's no depot or trunking run. You post a job with tomorrow's date, and drivers in the area offer to take it. The sooner you post, the more time drivers have to plan the job around their day.", "If it can't wait until tomorrow, book ASAP Transport and the job goes to nearby drivers who are online now."], list: ["Post the job with the collection date you need", "Add sizes, weight and access at both ends", "Compare driver offers or set a fixed price", "Follow the driver live and get photo proof at delivery"] },
+      { h: "Next day delivery for sofas, beds and appliances", p: ["People often look for next day delivery on large items like sofas, beds, wardrobes and washing machines. If a shop can't deliver soon enough, you can collect from the shop with a CargoOne driver instead.", "Add the shop's address, opening hours and order reference, and say whether you need help carrying the item into your home."] },
+      { h: "Next day courier in Birmingham and other cities", p: ["Searches for a next day courier come from Birmingham, Coventry and Peterborough as well as across the UK. CargoOne drivers cover England, Scotland, Wales and Northern Ireland, so you can post a job wherever the collection is."] },
+    ],
+    faqs: [
+      { q: "What is the cut off time for next day delivery?", a: "For shops and parcel networks, it's the latest time to order or drop off for delivery the next day. Each one sets its own. On CargoOne, you book a driver for the date you need."
+      },
+      { q: "Can I book a courier for tomorrow?", a: "Yes. Post a job with tomorrow's date and drivers in the area can offer to take it. Book 24/7." },
+      { q: "Can I get a washing machine or sofa delivered next day?", a: "Often, yes. Post the job with the shop or seller's address and tomorrow's date, and add sizes and access details." },
+    ],
+    links: [SV("same-day-courier"), SV("parcel-delivery"), SV("sofa-delivery"), SV("appliance-delivery"), SV("business-and-retail-deliveries"), L("Post a job", "/get-quote"), BT.bid, BT.fixed, BT.asap],
+  },
+  {
+    slug: "bed-and-mattress-transport", image: "furniture",
+    title: "Bed Transport: How to Move a Bed or Mattress",
+    h1: "Bed transport: how to move or send a bed or mattress",
+    description: "Bed transport and mattress delivery made simple: how to prepare a bed frame and mattress, which van you need and what affects the price.",
+    intro: "Bed transport covers everything from a single mattress to a king-size bed frame with a headboard. Whether you've bought a bed second hand, are moving home or are sending one to family, this guide explains how to prepare it and book a bed courier on CargoOne.",
+    sections: [
+      { h: "How to move a bed with a courier", p: ["Post a job with the collection and delivery addresses, the bed size and what's included, such as the frame, headboard, base and mattress. A driver with a suitable van collects it and takes it straight to the drop-off.", "Say whether the frame is already taken apart and whether you need help carrying it up or down stairs."] },
+      { h: "How do I ship a mattress?", p: ["Mattresses bend and mark easily, so protect them before they travel."], list: ["Put the mattress in a sealed mattress bag", "Keep it flat or on its side, never folded", "Measure the length, width and depth", "Say if it's a memory foam or pocket sprung mattress, as these are heavier"] },
+      { h: "Preparing a bed frame for transport", p: ["Most bed frames need taking apart to fit through doors and into a van. Do this before the driver arrives, or say in the job that you need help.", "Put screws and bolts in a bag and tape it to the headboard. Wrap slats together and protect corners with blankets or cardboard."] },
+      { h: "Which van do you need?", p: ["A single mattress fits in a small van. A double or king-size frame with a mattress usually needs a medium or large van. Divan bases and ottoman beds are heavy, so two people may be needed. Accurate sizes help match the right vehicle first time."] },
+      { h: "What affects the price of bed transport", p: ["The price depends on the size and weight of the bed, the distance, stairs and parking at each end, whether two people are needed and how soon it must arrive. Flexible dates give drivers more chance to fit your job in.", "Post a Bid Job and compare offers from drivers, or set your own price with a Fixed Price Job."] },
+    ],
+    faqs: [
+      { q: "What is the easiest way to send a mattress?", a: "Bag it, measure it and post it as a Bid Job. Drivers can fit it around other jobs and send offers. If other furniture is going too, add everything to one job." },
+      { q: "Can a driver collect a bed from a shop or seller?", a: "Yes. Add the address, a contact name and any order or collection reference." },
+      { q: "Will the driver take my bed apart?", a: "Dismantling isn't included as standard. Take it apart before the driver arrives, or say in the job that you need help." },
+    ],
+    links: [SV("bed-and-mattress-delivery"), SV("furniture-delivery"), SV("wardrobe-and-flat-pack-delivery"), SV("marketplace-collection"), SV("man-and-van"), L("Post a job", "/get-quote"), BT.bid, BT.fixed],
+  },
+);
+Object.assign(GUIDE_MORE, {
+    "parcel-delivery-to-any-uk-town": { sections: [], faqs: [] },
+    "covered-and-enclosed-car-transport": { sections: [], faqs: [] },
+    "motorcycle-transport-guide": { sections: [], faqs: [] },
+    "next-day-courier-and-delivery-cut-off-times": { sections: [], faqs: [] },
+    "bed-and-mattress-transport": { sections: [], faqs: [] },
+});
+Object.assign(GUIDE_FINAL, {
+    "parcel-delivery-to-any-uk-town": [{ h: "Sending a large or awkward parcel", p: ["If the parcel is too big or heavy for a standard box, describe it fully and add photos. Drivers with larger vans can then offer to take it, and you can see our large item courier page for bulky items."] }, { q: "Can I send more than one parcel in the same job?", a: "Yes. List every parcel with its size and weight in one job." }],
+    "covered-and-enclosed-car-transport": [{ h: "On the day of collection", p: ["Be there when the driver arrives, walk round the car together and agree its condition before loading. At delivery, check the car again before you sign. Keep your photos until you're happy with the job."] }, { q: "Do I need to be there when the car is collected?", a: "It's best if you or someone you trust is there to hand over the keys and check the car with the driver." }],
+    "motorcycle-transport-guide": [{ h: "On the day of collection", p: ["Check the bike with the driver before it's loaded, and make sure it's strapped down at both ends. At delivery, look it over before you sign."] }, { q: "Can more than one motorbike go in the same job?", a: "Yes. List each bike in the job so drivers can bring a vehicle with enough space." }],
+    "next-day-courier-and-delivery-cut-off-times": [{ h: "Tips for a smooth next day delivery", p: ["Post the job as early as you can, give exact sizes and weights, and make sure someone is at each address. Add contact numbers and any gate codes or loading bay details."] }, { q: "What if my item needs to go today?", a: "Book ASAP Transport and the job goes to nearby drivers who are online now." }],
+    "bed-and-mattress-transport": [{ h: "Moving a bed as part of a bigger move", p: ["If the bed is going with other furniture or boxes, add everything to one job. See our house removals and man and van pages for larger moves."] }, { q: "Can I send a bed frame and mattress together?", a: "Yes. List both in the job with their sizes, and drivers can offer to take them in one trip." }],
+});
+
 export const GUIDES = GUIDES_BASE.map((g) => {
   const [extraSection, ...extraFaqs] = GUIDE_FINAL[g.slug];
   return { ...g, sections: [...g.sections, ...GUIDE_MORE[g.slug].sections, extraSection, ...(GUIDE_SUMMARY[g.slug] || [])], faqs: [...g.faqs, ...GUIDE_MORE[g.slug].faqs, ...extraFaqs, ...(GUIDE_LAST_FAQS[g.slug] || [])] };
@@ -4601,6 +4725,10 @@ Object.entries(SERVICE_SEARCH).forEach(([slug, add]) => {
 
 // Related guides shown on /services/:slug pages.
 export const SERVICE_GUIDES = {
+  "parcel-delivery": ["parcel-delivery-to-any-uk-town"],
+  "enclosed-car-transport": ["covered-and-enclosed-car-transport"],
+  "motorbike-transport": ["motorcycle-transport-guide"],
+  "bed-and-mattress-delivery": ["bed-and-mattress-transport"],
   "vehicle-recovery": ["what-to-do-if-your-car-breaks-down", "breaking-down-on-a-motorway", "how-much-does-car-recovery-cost"],
   "car-transport": ["how-much-does-car-transport-cost", "car-transporter-hire-or-book-a-driver", "car-transport-england-to-northern-ireland", "classic-car-transport-guide"],
   "non-runner-car-transport": ["how-to-transport-a-non-running-car", "how-much-does-car-recovery-cost"],
