@@ -11,7 +11,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import type { RootStackParamList } from "../App";
 import { DriverAvatar } from "../components/DriverCard";
 import { colors, radius, typography } from "../theme";
-import { EmptyState, Page, PageHeader, PrimaryButton, SecondaryButton } from "../ui";
+import { Caption, EmptyState, Page, PageHeader, PrimaryButton, SecondaryButton } from "../ui";
 
 type P = NativeStackScreenProps<RootStackParamList, "Bids">;
 
@@ -90,6 +90,9 @@ export function BidsScreen({ route, navigation }: P) {
           subtitle="Tap “See reviews” to inspect a driver's rating and comments before accepting."
         />
         <View style={{ paddingHorizontal: 16, paddingBottom: 32, gap: 12 }}>
+          {bids.some((b) => b.status === "pending") ? (
+            <Caption>Prices are set by each driver, so they can differ. Not sure? Message a driver to ask about their price before you accept.</Caption>
+          ) : null}
           {bids.length === 0 ? (
             <EmptyState Icon={Star} title="No bids yet" body="Check back in a few minutes." />
           ) : (

@@ -249,6 +249,11 @@ export default function CustomerJobDetail() {
             <h3 className="mb-3 text-[18px] font-bold text-[#111111]">
               Bids ({bids.length})
             </h3>
+            {bids.length > 0 ? (
+              <p className="-mt-2 mb-3 text-[13px] text-[#6B7280]" data-testid="bids-price-note">
+                Prices are set by each driver, so they can differ. Not sure? Message a driver to ask about their price before you accept.
+              </p>
+            ) : null}
             {bids.length === 0 ? (
               <div
                 className="flex flex-col items-center gap-2 py-10 text-center"
