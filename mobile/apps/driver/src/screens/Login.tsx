@@ -8,7 +8,7 @@ import React, { useState } from "react";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import type { RootStackParamList } from "../App";
 import {
-  KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, View,
+  Image, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, View,
 } from "react-native";
 import {
   Page, PageHeader, Section, Input, Label, PrimaryButton,
@@ -43,6 +43,16 @@ export default function LoginScreen({ navigation }: P) {
 
   return (
     <Page testID="login-screen">
+      <View style={styles.brand} testID="driver-login-brand">
+        <Image
+          source={require("../../assets/loading-mark.png")}
+          style={styles.mark}
+          resizeMode="cover"
+          accessibilityLabel="CargoOne"
+        />
+        <Text style={styles.brandTitle}>CARGO ONE</Text>
+        <Text style={styles.brandRole}>Driver</Text>
+      </View>
       <PageHeader title="Welcome back" subtitle="Log in to keep earning." large />
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <Section gap={0} style={{ marginTop: space[2] }}>
@@ -114,6 +124,10 @@ export default function LoginScreen({ navigation }: P) {
 }
 
 const styles = StyleSheet.create({
+  brand: { alignItems: "center", gap: 8, marginTop: 24 },
+  mark: { width: 56, height: 56, borderRadius: 14, overflow: "hidden" },
+  brandTitle: { color: colors.ink, fontSize: 16, fontWeight: "700", letterSpacing: 1.6 },
+  brandRole: { color: colors.inkMuted, fontSize: 12, letterSpacing: 0.4 },
   error: {
     marginTop: space[2],
     marginHorizontal: 0,
