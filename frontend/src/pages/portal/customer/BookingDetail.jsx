@@ -773,7 +773,7 @@ export default function CustomerBookingDetail() {
               <SumRow label="Pay Now (Booking Fee)" value={`£${bookingFee.toFixed(2)}`} testID="booking-summary-pay-now" />
             </div>
 
-            {!paid && (
+            {!paid && !(b.cancelled_at || String(b.status || "").startsWith("cancelled")) && (
               <div
                 className="flex items-start gap-3 rounded-[12px] border border-[#FFEDD5] bg-[#FFF7ED] p-4"
                 data-testid="deposit-locked-notice"
@@ -1066,7 +1066,7 @@ export default function CustomerBookingDetail() {
         )}
       </div>
 
-      {!paid && (
+      {!paid && !(b.cancelled_at || String(b.status || "").startsWith("cancelled")) && (
         <div className="fixed inset-x-0 bottom-16 border-t border-[#E5E7EB] bg-white/95 p-3 backdrop-blur lg:bottom-0 lg:left-64">
           <div className="mx-auto max-w-[720px] px-1 md:px-8">
             <Button

@@ -157,7 +157,7 @@ export function BookingDetailScreen({ route, navigation }: P) {
   const bookingFee = Number(b.booking_fee ?? b.deposit_amount ?? 0);
   const feePct = b.booking_fee_percent ?? null;
   const total = Number(b.total_price ?? b.customer_total ?? driverCharge + bookingFee);
-  const showPayNow = b.payment_status === "pending";
+  const showPayNow = b.payment_status === "pending" && !(b.cancelled_at || String(b.status || "").startsWith("cancelled"));
 
   const requirements: { Icon: any; label: string }[] = [];
   if (job?.needs_forklift) requirements.push({ Icon: Wrench, label: "Forklift / loading equipment required" });

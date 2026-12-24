@@ -4463,6 +4463,13 @@ def _stripe_webhook_url(request: Request) -> str:
     return f"{base}/api/webhook/stripe"
 
 
+async def _booking_is_cancelled(booking: dict) -> bool:
+    if booking.get("cancelled_at") or str(booking.get("status") or "").startswith("cancelled"):
+        return True
+    job = await db.jobs.find_one({"id": booking.get("job_id")}, {"_id": 0, "status": 1, "cancelled_at": 1, "deleted_at": 1}) or {}
+    return bool(str(job.get("status") or "").startswith("cancelled") or job.get("cancelled_at") or job.get("deleted_at"))
+
+
 @api.post("/bookings/{booking_id}/deposit")
 async def create_deposit_session(booking_id: str, body: dict, request: Request,
                                    user: dict = Depends(require_role("customer"))):
@@ -4471,6 +4478,8 @@ async def create_deposit_session(booking_id: str, body: dict, request: Request,
         raise HTTPException(status_code=404, detail="Booking not found")
     if booking["payment_status"] == "paid":
         raise HTTPException(status_code=400, detail="Already paid")
+    if await _booking_is_cancelled(booking):
+        raise HTTPException(status_code=400, detail="This booking was cancelled, so there is nothing to pay. You can rebook the job from your booking.")
 
     origin_url = body.get("origin_url")
     if not origin_url:
@@ -4608,6 +4617,8 @@ async def _do_create_deposit_intent(booking_id: str, user: dict):
         raise HTTPException(status_code=404, detail="Booking not found")
     if booking.get("payment_status") == "paid":
         raise HTTPException(status_code=400, detail="Already paid")
+    if await _booking_is_cancelled(booking):
+        raise HTTPException(status_code=400, detail="This booking was cancelled, so there is nothing to pay. You can rebook the job from your booking.")
 
     amount_pence = int(round(float(booking.get("deposit_amount") or 0) * 100))
     if amount_pence <= 0:
