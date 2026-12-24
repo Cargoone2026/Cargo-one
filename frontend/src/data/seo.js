@@ -5325,6 +5325,7 @@ function asapCityPage(d) {
       ["24/7 ASAP vehicle recovery", "/asap/recovery"], ["How ASAP Recovery works", "/how-it-works/asap-recovery"], ["How live tracking works", "/asap/live-tracking"],
     ],
     otherCities: true,
+    appLinks: true,
   };
 }
 
@@ -5362,6 +5363,7 @@ function asapTransportPage(slug) {
       ["ASAP live dispatch explained", "/asap"], ["How ASAP Transport works", "/how-it-works/asap-transport"], ["How live tracking works", "/asap/live-tracking"],
     ],
     otherTransport: true,
+    appLinks: true,
   };
 }
 
