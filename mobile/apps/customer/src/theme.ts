@@ -94,8 +94,8 @@ export const shadow = {
 
 export const STATUS_LABELS: Record<string, string> = {
   posted: "Posted",
-  accepted: "Awaiting Deposit",
-  deposit_paid: "Deposit Paid",
+  accepted: "Awaiting Booking Fee",
+  deposit_paid: "Booking Fee Paid",
   confirmed: "Confirmed",
   travelling: "Driver Travelling",
   arrived: "Arrived at Pickup",

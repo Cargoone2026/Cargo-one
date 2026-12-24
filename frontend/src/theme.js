@@ -15,7 +15,7 @@ export const colors = {
 export const CONTENT_MAX_WIDTH = 1200;
 
 export const STATUS_LABELS = {
-  posted: "Posted", accepted: "Awaiting Deposit", deposit_paid: "Deposit Paid",
+  posted: "Posted", accepted: "Awaiting Booking Fee", deposit_paid: "Booking Fee Paid",
   confirmed: "Confirmed", travelling: "Driver Travelling", arrived: "Arrived at Pickup",
   collected: "Collected", on_route: "On Route", delivered: "Delivered",
   pod_uploaded: "POD Uploaded", completed: "Completed", cancelled: "Cancelled",

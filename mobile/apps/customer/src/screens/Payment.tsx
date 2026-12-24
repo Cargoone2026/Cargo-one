@@ -190,7 +190,7 @@ export function PaymentScreen({ route, navigation }: P) {
             {depositAmount != null ? `£${Number(depositAmount).toFixed(2)}` : "…"}
           </Text>
           <Text style={[typography.body, { color: colors.inkMuted, textAlign: "center" }]}>
-            Refundable booking fee to secure your booking.
+            Secures your booking with this driver. Cancellation terms are shown on your booking.
           </Text>
         </View>
 
