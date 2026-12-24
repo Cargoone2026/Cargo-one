@@ -3,7 +3,15 @@
     "name": "CargoOne Customer",
     "owner": "cargo-one-uk",
     "slug": "cargo-one-customer",
-    "version": "1.1.0",
+    "version": "1.2.0",
+    "runtimeVersion": { "policy": "appVersion" },
+    "updates": {
+      "url": "https://u.expo.dev/ad75bd3e-e249-4feb-a90e-2f60884f4de9",
+      "enabled": true,
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0,
+      "requestHeaders": { "expo-channel-name": "production" }
+    },
     "orientation": "portrait",
     "scheme": "cargoonecustomer",
     "userInterfaceStyle": "light",
@@ -16,7 +24,7 @@
     },
     "ios": {
       "bundleIdentifier": "co.uk.cargoone.customer",
-      "buildNumber": "114",
+      "buildNumber": "115",
       "config": { "usesNonExemptEncryption": false },
       "supportsTablet": true,
       "associatedDomains": ["webcredentials:cargoone.co.uk", "applinks:cargoone.co.uk"],
@@ -30,7 +38,7 @@
     },
     "android": {
       "package": "co.uk.cargoone.customer",
-      "versionCode": 110,
+      "versionCode": 111,
       "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
