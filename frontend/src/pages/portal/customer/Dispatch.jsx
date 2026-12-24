@@ -191,7 +191,7 @@ function SearchingBody({ dispatch, booking, onOpenCancel }) {
       </div>
       {booking?.customer_total != null ? (
         <div className="rounded-xl border border-neutral-200 bg-neutral-50/60 p-3">
-          <DispatchBadgeRow label="Deposit paid" value={money(booking.deposit_amount)} testId="dispatch-deposit" />
+          <DispatchBadgeRow label="Booking fee paid" value={money(booking.deposit_amount)} testId="dispatch-deposit" />
           <DispatchBadgeRow label="Booking total" value={money(booking.customer_total)} testId="dispatch-total" />
         </div>
       ) : null}
@@ -322,7 +322,7 @@ function TrackingBody({ booking, tracking, dispatch, phase, onOpenCancel }) {
       ) : null}
       {booking?.customer_total != null ? (
         <div className="rounded-xl border border-neutral-200 bg-neutral-50/60 p-3">
-          <DispatchBadgeRow label="Deposit paid" value={money(booking.deposit_amount)} testId="dispatch-deposit-track" />
+          <DispatchBadgeRow label="Booking fee paid" value={money(booking.deposit_amount)} testId="dispatch-deposit-track" />
           <DispatchBadgeRow label="Booking total" value={money(booking.customer_total)} testId="dispatch-total-track" />
           {booking?.driver_charge != null ? (
             <DispatchBadgeRow label="Balance to driver (cash)" value={money(booking.driver_charge)} testId="dispatch-driver-charge" />
@@ -478,8 +478,8 @@ function CancelPreviewModal({ open, onClose, bookingId, onCancelled }) {
             <h3 className="text-[17px] font-bold text-neutral-900">Cancel this booking?</h3>
             <p className="mt-1 text-[13px] leading-relaxed text-neutral-700">
               {preview?.requires_fee
-                ? "A driver has accepted your booking, so a cancellation fee applies. Your fee is calculated from the deposit you've already paid — you will NOT be charged the remaining booking balance."
-                : "You'll receive a full refund of the deposit you paid. Refund timing depends on your payment provider."}
+                ? "A driver has accepted your booking, so a cancellation fee applies. Your fee is calculated from the booking fee you've already paid — you will NOT be charged the remaining booking balance."
+                : "You'll receive a full refund of the booking fee you paid. Refund timing depends on your payment provider."}
             </p>
           </div>
           <button
@@ -498,7 +498,7 @@ function CancelPreviewModal({ open, onClose, bookingId, onCancelled }) {
         )}
         {preview && (
           <div className="mt-4 rounded-xl border border-neutral-200 bg-neutral-50 p-3" data-testid="dispatch-cancel-preview">
-            <DispatchBadgeRow label="Deposit paid" value={money(preview.deposit_paid)} testId="dispatch-cancel-preview-deposit" />
+            <DispatchBadgeRow label="Booking fee paid" value={money(preview.deposit_paid)} testId="dispatch-cancel-preview-deposit" />
             {preview.requires_fee ? (
               <div className="flex justify-between py-1 text-[13px]">
                 <span className="text-neutral-500">Cancellation fee ({Number(preview.cancellation_pct).toFixed(0)}%)</span>

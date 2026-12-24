@@ -46,10 +46,10 @@ export function CancelBookingDialog({ open, booking, onClose, onCancelled }) {
         </div>
         <div className="space-y-3 px-4 py-4 text-[13px] text-[#374151]">
           {!paid ? (
-            <p data-testid="cancel-booking-unpaid-note">No deposit has been taken, so nothing will be charged or refunded.</p>
+            <p data-testid="cancel-booking-unpaid-note">No booking fee has been taken, so nothing will be charged or refunded.</p>
           ) : preview ? (
             <div className="space-y-1.5 rounded-[12px] bg-[#F9FAFB] p-3" data-testid="cancel-booking-preview">
-              <Row label="Deposit paid" value={money(preview.deposit_paid)} />
+              <Row label="Booking fee paid" value={money(preview.deposit_paid)} />
               <Row label="Cancellation fee" value={money(preview.cancellation_fee)} testId="cancel-booking-fee" />
               <div className="border-t border-[#E5E7EB]" />
               <Row label="Refund to your card" value={money(preview.refund_amount)} strong testId="cancel-booking-refund" />

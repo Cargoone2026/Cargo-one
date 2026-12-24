@@ -198,7 +198,7 @@ export function BookingDetailScreen({ route, navigation }: P) {
               <Text style={{ fontSize: 14 }}>
                 <Text style={{ fontWeight: "700", color: "#78350F" }}>Driver accepted — cancellation fee now applies. </Text>
                 <Text style={{ color: "#78350F" }}>
-                  If you cancel, the fee will be deducted from your deposit only. The remaining booking balance will NOT be
+                  If you cancel, the fee will be deducted from your booking fee only. The remaining booking balance will NOT be
                   charged.
                 </Text>
               </Text>
@@ -241,7 +241,7 @@ export function BookingDetailScreen({ route, navigation }: P) {
                   <ActivityRow Icon={Sparkles} label="Booking created" ts={b.created_at} />
                   {b.accepted_at ? <ActivityRow Icon={UserCheck} label="Driver accepted your booking" ts={b.accepted_at} /> : null}
                   {b.paid_at ? (
-                    <ActivityRow Icon={Receipt} label="Deposit received" ts={b.paid_at} />
+                    <ActivityRow Icon={Receipt} label="Booking fee received" ts={b.paid_at} />
                   ) : null}
                 </View>
               </View>
@@ -356,7 +356,7 @@ export function BookingDetailScreen({ route, navigation }: P) {
                 <View style={{ marginTop: 8 }}>
                   <PriceRow label="Driver Charge" value={money(driverCharge)} />
                   <PriceRow
-                    label={`Cargo One Booking Fee${feePct != null ? ` (${Number(feePct).toFixed(0)}%)` : ""}`}
+                    label={`CargoOne Booking Fee${feePct != null ? ` (${Number(feePct).toFixed(0)}%)` : ""}`}
                     value={money(bookingFee)}
                   />
                   <View style={styles.divider} />
@@ -416,8 +416,8 @@ export function BookingDetailScreen({ route, navigation }: P) {
                           Alert.alert(
                             "Delete booking?",
                             b.payment_status === "paid"
-                              ? "This will cancel the booking and fully refund your deposit — no cancellation fee applies because no driver has accepted."
-                              : "This will remove the booking from your active list. No refund is required (no deposit was taken).",
+                              ? "This will cancel the booking and fully refund your booking fee — no cancellation fee applies because no driver has accepted."
+                              : "This will remove the booking from your active list. No refund is required (no booking fee was taken).",
                             [
                               { text: "Keep", style: "cancel" },
                               {

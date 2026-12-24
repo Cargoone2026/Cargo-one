@@ -90,7 +90,7 @@ export default function CustomerBookingConfirmed() {
           ? isRecovery
             ? "Your recovery driver is being dispatched. Sit tight — we'll be with you soon."
             : "Your driver is being dispatched. Sit tight — we'll be with you soon."
-          : "We've received your deposit. Your driver will be in touch shortly."}
+          : "We've received your booking fee. Your driver will be in touch shortly."}
       </p>
       <div className="rounded-2xl bg-white border border-neutral-200 p-4 mb-4 text-left">
         <div className="flex items-center gap-2 text-sm text-neutral-500 mb-2">
@@ -121,7 +121,7 @@ export default function CustomerBookingConfirmed() {
           </div>
         )}
         <div className="mt-3 text-sm text-neutral-600">
-          <span className="font-medium">£{Number(b.deposit_amount || 0).toFixed(2)}</span> deposit paid
+          <span className="font-medium">£{Number(b.deposit_amount || 0).toFixed(2)}</span> booking fee paid
           <span className="text-neutral-400 mx-2">·</span>
           <span>£{Number(b.balance_due || 0).toFixed(2)} due on delivery</span>
         </div>

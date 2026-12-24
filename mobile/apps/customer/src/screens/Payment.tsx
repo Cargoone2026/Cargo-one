@@ -182,7 +182,7 @@ export function PaymentScreen({ route, navigation }: P) {
 
   return (
     <Page testID="payment-screen" scroll={false}>
-      <PageHeader title="Complete deposit" onBack={goBack} />
+      <PageHeader title="Pay booking fee" onBack={goBack} />
       <ScrollView contentContainerStyle={{ padding: 16, gap: 16 }}>
         <View style={styles.hero}>
           <CreditCard size={28} color={colors.brand} strokeWidth={2} />
@@ -190,7 +190,7 @@ export function PaymentScreen({ route, navigation }: P) {
             {depositAmount != null ? `£${Number(depositAmount).toFixed(2)}` : "…"}
           </Text>
           <Text style={[typography.body, { color: colors.inkMuted, textAlign: "center" }]}>
-            Refundable deposit to secure your booking.
+            Refundable booking fee to secure your booking.
           </Text>
         </View>
 
@@ -234,7 +234,7 @@ export function PaymentScreen({ route, navigation }: P) {
                   ? "Confirming payment…"
                   : paymentError
                     ? `Retry payment${depositAmount ? ` · £${depositAmount.toFixed(2)}` : ""}`
-                    : `Pay deposit${depositAmount ? ` · £${depositAmount.toFixed(2)}` : ""}`
+                    : `Pay booking fee${depositAmount ? ` · £${depositAmount.toFixed(2)}` : ""}`
             }
             onPress={onPay}
             disabled={initialising || presenting || polling}

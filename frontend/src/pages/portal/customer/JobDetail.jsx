@@ -79,7 +79,7 @@ export default function CustomerJobDetail() {
 
   async function cancelJob() {
     // eslint-disable-next-line no-alert
-    if (!window.confirm("Cancel this job? It will be removed from the marketplace. No deposit has been taken.")) return;
+    if (!window.confirm("Cancel this job? It will be removed from the marketplace. No booking fee has been taken.")) return;
     try {
       await api(`/customer/jobs/${id}/cancel`, { method: "POST", body: {} });
       navigate("/customer/bookings", { replace: true });
@@ -138,6 +138,9 @@ export default function CustomerJobDetail() {
       </div>
     );
   }
+
+  const priceNum = Number(job.fixed_price || job.suggested_price);
+  const hasPrice = Number.isFinite(priceNum) && priceNum > 0;
 
   return (
     <div className="min-h-screen bg-white pb-6" data-testid="customer-job-detail">
@@ -222,11 +225,18 @@ export default function CustomerJobDetail() {
         <div className="flex items-center justify-between rounded-[12px] bg-[#111111] p-4 text-white">
           <div>
             <p className="text-[13px] text-white/70">
-              {job.pricing_type === "fixed" ? "Fixed price" : "Suggested price"}
+              {job.pricing_type === "fixed" ? "Fixed price" : "Guide price"}
             </p>
-            <p className="mt-0.5 text-[28px] font-bold tracking-tight">
-              £{Number(job.fixed_price || job.suggested_price).toFixed(2)}
-            </p>
+            {hasPrice ? (
+              <p className="mt-0.5 text-[28px] font-bold tracking-tight">
+                £{Number(job.fixed_price || job.suggested_price).toFixed(2)}
+              </p>
+            ) : job.pricing_type === "bidding" ? (
+              <p className="mt-0.5 text-[16px] font-semibold" data-testid="job-price-no-estimate">Drivers will send their prices</p>
+            ) : null}
+            {hasPrice && job.pricing_type === "bidding" ? (
+              <p className="mt-0.5 text-[13px] text-white/70" data-testid="job-price-guide-note">Drivers set their own prices.</p>
+            ) : null}
           </div>
           <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-[12px] font-semibold text-[#111111]">
             {job.pricing_type === "bidding" ? (
@@ -392,7 +402,7 @@ export default function CustomerJobDetail() {
                     ? `${job.assigned_driver_name} accepted your job!`
                     : "Driver accepted your job!"}
                   {" "}
-                  Pay deposit to unlock contact details and chat.
+                  Pay the booking fee to unlock contact details and chat.
                 </p>
                 {job.assigned_driver_id && (
                   <div className="mt-2 flex flex-wrap items-center gap-3 text-[12px] text-[#6B7280]">

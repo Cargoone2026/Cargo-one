@@ -233,7 +233,7 @@ export function AsapScreen() {
               <Zap size={20} color={colors.accent} />
               <Text style={typography.h1}>Request now — ASAP</Text>
             </View>
-            <Text style={[typography.bodyMuted, { marginTop: 2 }]}>Find a nearby Cargo One driver in real time.</Text>
+            <Text style={[typography.bodyMuted, { marginTop: 2 }]}>Find a nearby CargoOne driver in real time.</Text>
           </View>
           {showMenu ? (
             <Pressable onPress={openDrawer}>
@@ -435,7 +435,7 @@ export function AsapScreen() {
           <PrimaryButton
             title={
               estFee
-                ? `Confirm & pay £${estFee.toFixed(2)} deposit`
+                ? `Confirm & pay £${estFee.toFixed(2)} booking fee`
                 : "Confirm & find driver"
             }
             onPress={onSubmit}
@@ -445,7 +445,7 @@ export function AsapScreen() {
           />
           <View style={{ flexDirection: "row", alignItems: "center", gap: 4, justifyContent: "center", marginTop: 8 }}>
             <ShieldCheck size={12} color={colors.inkMuted} />
-            <Text style={typography.small}>You pay the deposit now. We only start looking for a driver after payment.</Text>
+            <Text style={typography.small}>You pay the booking fee now. We only start looking for a driver after payment.</Text>
           </View>
         </View>
       </Page>

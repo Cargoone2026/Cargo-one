@@ -45,6 +45,7 @@ import type { RootStackParamList } from "../App";
 import { DatePickerField } from "../components/DatePickerField";
 import { colors, radius, typography } from "../theme";
 import {
+  Caption,
   IconButton,
   Input,
   Label,
@@ -515,9 +516,12 @@ export function PostJobScreen() {
                         </>
                       ) : null}
                       {quote ? (
-                        <QuoteStat Icon={PoundSterling} label="Suggested" value={`£${quote.suggested_price}`} />
+                        <QuoteStat Icon={PoundSterling} label="Guide price" value={`£${quote.suggested_price}`} />
                       ) : null}
                     </View>
+                  ) : null}
+                  {quote && !quote.requires_manual_review ? (
+                    <Caption>A rough guide from distance and vehicle size. Drivers set their own prices, which can be higher or lower.</Caption>
                   ) : null}
                   {routeFailed && !routeInfo ? <RouteRetry onPress={retryRoute} /> : null}
                   {quoteError ? <Text style={styles.quoteError} testID="postjob-quote-error">{quoteError}</Text> : null}
@@ -680,7 +684,7 @@ export function PostJobScreen() {
                   <View style={styles.divider} />
                   <SummaryRow label="Driver charge" value={previewCharge ? `£${previewCharge.toFixed(2)}` : "—"} emphasise />
                   <SummaryRow
-                    label="Cargo One booking fee"
+                    label="CargoOne booking fee"
                     value={feePreview ? `£${feePreview.booking_fee.toFixed(2)}` : "£—"}
                     testID="postjob-summary-booking-fee"
                   />

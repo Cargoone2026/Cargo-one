@@ -88,7 +88,7 @@ export function BookingsScreen() {
         isJob ? "Delete this job?" : "Delete booking?",
         isJob
           ? "This will remove the job from your active list. No cancellation fee applies because no driver has accepted."
-          : "This will remove it from your active list. If you paid a deposit, it will be fully refunded (no driver has accepted yet).",
+          : "This will remove it from your active list. If you paid a booking fee, it will be fully refunded (no driver has accepted yet).",
         [
           { text: "Keep", style: "cancel" },
           {

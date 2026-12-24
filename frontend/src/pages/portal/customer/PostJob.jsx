@@ -590,10 +590,15 @@ export default function CustomerPostJob({ guest = false }) {
                     />
                     <QuoteStat
                       Icon={PoundSterling}
-                      label="Suggested"
+                      label="Guide price"
                       value={`£${quote.suggested_price}`}
                     />
                   </div>
+                ) : null}
+                {quote && !quote.requires_manual_review ? (
+                  <p className="text-[13px] text-[#6B7280]" data-testid="postjob-guide-price-note">
+                    A rough guide from distance and vehicle size. Drivers set their own prices, which can be higher or lower.
+                  </p>
                 ) : null}
                 {quoteError ? (
                   <p className="text-[13px] text-[#DC2626]" data-testid="postjob-quote-error">{quoteError}</p>
@@ -854,7 +859,7 @@ export default function CustomerPostJob({ guest = false }) {
                 emphasise
               />
               <SummaryRow
-                label="Cargo One booking fee"
+                label="CargoOne booking fee"
                 value={feePreview ? `£${feePreview.booking_fee.toFixed(2)}` : "£—"}
                 testID="postjob-summary-booking-fee"
               />

@@ -967,7 +967,7 @@ export default function CustomerAsapRequest({ guest = false, initialMode } = {})
             <SummaryRow
               label={feePercent != null
                 ? `Booking fee (${Number(feePercent).toFixed(0)}%, paid now)`
-                : "Booking fee (deposit, paid now)"}
+                : "Booking fee (paid now)"}
               value={estimatedDeposit ? `£${estimatedDeposit.toFixed(2)}` : "—"}
             />
             </>)}
@@ -1005,12 +1005,12 @@ export default function CustomerAsapRequest({ guest = false, initialMode } = {})
       >
         {submitting ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
         {estimatedDeposit
-          ? `Confirm & pay £${estimatedDeposit.toFixed(2)} deposit`
+          ? `Confirm & pay £${estimatedDeposit.toFixed(2)} booking fee`
           : "Confirm & find driver"}
       </Button>
       )}
       <p className="text-xs text-neutral-500 mt-3 flex items-center gap-1">
-        <ShieldCheck className="h-3 w-3" /> You pay the deposit now. We only start looking for a driver after payment.
+        <ShieldCheck className="h-3 w-3" /> You pay the booking fee now. We only start looking for a driver after payment.
       </p>
     </div>
   );

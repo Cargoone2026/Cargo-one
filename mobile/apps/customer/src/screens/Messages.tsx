@@ -79,7 +79,7 @@ export function MessagesScreen({ route }: any) {
               <EmptyState
                 Icon={MessagesSquare}
                 title="No active conversations yet"
-                body="When a driver accepts your booking and you pay the deposit, you can chat with them here."
+                body="When a driver accepts your booking and you pay the booking fee, you can chat with them here."
                 testID="conversations-empty"
               />
             ) : (
@@ -143,7 +143,7 @@ function ConversationRow({ t, onPress }: { t: any; onPress: () => void }) {
   const last = t.last_message;
   const preview = last
     ? last.moderated
-      ? "Contact details were hidden by Cargo One."
+      ? "Contact details were hidden by CargoOne."
       : last.has_photo && !last.text
       ? "📷 Photo"
       : last.text || ""

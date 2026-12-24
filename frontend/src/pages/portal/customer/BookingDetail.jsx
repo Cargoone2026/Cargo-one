@@ -434,12 +434,12 @@ export default function CustomerBookingDetail() {
         >
           <p className="text-[13px] font-semibold text-[#991B1B]">
             {b.payment_status === "paid"
-              ? "This booking was cancelled and your deposit was refunded."
+              ? "This booking was cancelled and your booking fee was refunded."
               : "This booking was cancelled."}
           </p>
           <p className="mt-1 text-[12px] leading-snug text-[#7F1D1D]">
             Need this job done? Re-post it as a fresh booking and pay a new
-            deposit — we'll pre-fill everything from this booking so it takes
+            booking fee — we'll pre-fill everything from this booking so it takes
             a few taps.
           </p>
           <button
@@ -477,14 +477,14 @@ export default function CustomerBookingDetail() {
             {b.assigned_driver_id ? (
               <>
                 <strong>Driver accepted — cancellation fee now applies.</strong>{" "}
-                If you cancel, the fee will be deducted from your deposit only.
+                If you cancel, the fee will be deducted from your booking fee only.
                 The remaining booking balance will NOT be charged.
               </>
             ) : (
               <>
                 <strong>Cancellation policy:</strong> If a driver accepts your booking,
                 cancellation charges may apply. Any fee will be deducted from the
-                deposit you've already paid — never from the full booking price.
+                booking fee you've already paid — never from the full booking price.
               </>
             )}
           </p>
@@ -544,7 +544,7 @@ export default function CustomerBookingDetail() {
         >
           <p className="text-[13px] text-[#7F1D1D]">
             <span className="font-semibold">Refunded.</span>{" "}
-            Your deposit of £{Number(b.deposit_amount || 0).toFixed(2)} has been
+            Your booking fee of £{Number(b.deposit_amount || 0).toFixed(2)} has been
             returned to your original card. It may take 5–10 business days to
             appear on your statement.
           </p>
@@ -751,8 +751,8 @@ export default function CustomerBookingDetail() {
               <SumRow
                 label={
                   b.booking_fee_percent
-                    ? `Cargo One Booking Fee (${Number(b.booking_fee_percent).toFixed(0)}%)`
-                    : "Cargo One Booking Fee"
+                    ? `CargoOne Booking Fee (${Number(b.booking_fee_percent).toFixed(0)}%)`
+                    : "CargoOne Booking Fee"
                 }
                 value={`£${bookingFee.toFixed(2)}`}
               />
@@ -943,8 +943,8 @@ export default function CustomerBookingDetail() {
                           <ShieldCheck className="h-3 w-3 text-[#D62828]" />
                           <span>
                             {mine
-                              ? "Contact details hidden by Cargo One — please share them in person on collection."
-                              : "Contact details hidden by Cargo One."}
+                              ? "Contact details hidden by CargoOne — please share them in person on collection."
+                              : "Contact details hidden by CargoOne."}
                           </span>
                         </div>
                       ) : null}

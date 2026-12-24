@@ -150,7 +150,7 @@ export function JobDetailScreen({ route, navigation }: P) {
               <View style={{ flex: 1 }}>
                 <Text style={[typography.body, { color: colors.ink }]}>
                   {j.assigned_driver_name ? `${j.assigned_driver_name} accepted your job!` : "Driver accepted your job!"}
-                  {" "}Pay deposit to unlock contact details and chat.
+                  {" "}Pay the booking fee to unlock contact details and chat.
                 </Text>
                 {Number(bids.find((x) => x.driver_id === j.assigned_driver_id)?.driver_review_count) > 0 ? (
                   <Text style={[typography.small, { marginTop: 4 }]} testID="job-detail-accepted-rating">
