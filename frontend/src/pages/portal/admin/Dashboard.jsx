@@ -98,6 +98,7 @@ export default function AdminDashboard() {
             value={`£${Number(stats.revenue_gbp ?? 0).toFixed(2)}`}
             Icon={PoundSterling}
             color="#16A34A"
+            note={Number(stats.refunded_gbp ?? 0) > 0 ? `After refunds · £${Number(stats.refunded_gbp).toFixed(2)} refunded` : null}
           />
           <Metric
             label="Paid Bookings"
@@ -211,7 +212,7 @@ export default function AdminDashboard() {
   );
 }
 
-function Metric({ label, value, Icon, color }) {
+function Metric({ label, value, Icon, color, note }) {
   return (
     <div
       className="rounded-[12px] border border-[#E5E7EB] bg-white p-4"
@@ -222,6 +223,7 @@ function Metric({ label, value, Icon, color }) {
         <span>{label}</span>
       </div>
       <p className="mt-1 text-[22px] font-bold tracking-tight text-[#111111]">{value}</p>
+      {note ? <p className="mt-0.5 text-[12px] text-[#6B7280]" data-testid="admin-revenue-refunds-note">{note}</p> : null}
     </div>
   );
 }

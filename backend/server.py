@@ -5933,12 +5933,19 @@ async def admin_stats(include_test: bool = False, user: dict = Depends(require_r
                                                                       "travelling", "collected", "on_route"]},
                                                  "deleted_at": None, **ex_j})
     total_bookings = await db.bookings.count_documents({"deleted_at": None, **ex_b})
-    paid_bookings = await db.bookings.count_documents({"payment_status": "paid", **ex_b})
-    revenue_agg = await db.bookings.aggregate([
-        {"$match": {"payment_status": "paid", **ex_b}},
-        {"$group": {"_id": None, "total": {"$sum": "$deposit_amount"}}},
-    ]).to_list(1)
-    revenue = revenue_agg[0]["total"] if revenue_agg else 0
+    paid_bookings, deposits, refunded, refunded_bookings = 0, 0.0, 0.0, 0
+    async for b in db.bookings.find({"payment_status": "paid", "deleted_at": None, **ex_b},
+                                    {"_id": 0, "deposit_amount": 1, "refund_status": 1, "refund_amount": 1}):
+        dep = float(b.get("deposit_amount") or 0)
+        deposits += dep
+        if b.get("refund_status") in ("refunded", "succeeded"):
+            ra = b.get("refund_amount")
+            refunded += dep if ra is None else float(ra)
+            if ra is None or float(ra) >= dep:
+                refunded_bookings += 1
+                continue
+        paid_bookings += 1
+    revenue = max(deposits - refunded, 0)
     return {
         "customers": total_users,
         "drivers": total_drivers,
@@ -5948,6 +5955,8 @@ async def admin_stats(include_test: bool = False, user: dict = Depends(require_r
         "total_bookings": total_bookings,
         "paid_bookings": paid_bookings,
         "revenue_gbp": round(revenue, 2),
+        "refunded_gbp": round(refunded, 2),
+        "refunded_bookings": refunded_bookings,
         "test_accounts": len(test_ids),
         "include_test": include_test,
     }
