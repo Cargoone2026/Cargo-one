@@ -78,7 +78,7 @@ export default function HomePage() {
         eyebrow="CARGO ONE — UK LOGISTICS MARKETPLACE"
         title={"Ship Anything.\nAnywhere.\nInstant Quotes."}
         subtitle="Post a job in 60 seconds. Compare bids from verified UK drivers, pay a small booking fee, and track your delivery live from pickup to doorstep."
-        primaryCta={{ label: "Get an Instant Quote", href: "/get-quote" }}
+        primaryCta={{ label: "Post your job free", href: "/get-quote" }}
         secondaryCta={{ label: "How It Works", href: "/how-it-works" }}
       />
 
@@ -263,7 +263,7 @@ export default function HomePage() {
               to="/get-quote"
               className="rounded-full bg-white px-6 py-3 text-[16px] font-bold text-[#D62828]"
             >
-              Get a Quote
+              Post your job free
             </Link>
             <Link
               to="/drivers"
