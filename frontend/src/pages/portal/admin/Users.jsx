@@ -13,6 +13,9 @@ const ROLE_TABS = [
   { key: "admin", label: "Admins", role: "admin" },
 ];
 
+const phoneKey = (s) => String(s || "").replace(/\D/g, "").replace(/^44/, "").replace(/^0/, "");
+const phoneMatch = (phone, term) => (term.match(/\d/g) || []).length >= 4 && !!phone && phoneKey(phone).includes(phoneKey(term));
+
 export default function AdminUsers() {
   const [tab, setTab] = useState("all");
   const [users, setUsers] = useState([]);
@@ -100,7 +103,7 @@ export default function AdminUsers() {
     return list.filter((u) =>
       `${u.name || ""} ${u.email || ""} ${u.id || ""} ${u.role || ""}`
         .toLowerCase()
-        .includes(term),
+        .includes(term) || phoneMatch(u.phone, term),
     );
   }, [users, q, hideTest]);
 
@@ -225,7 +228,7 @@ export default function AdminUsers() {
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Search by name, email, role or ID…"
+          placeholder="Search by name, email, phone, role or ID…"
           data-testid="admin-users-search"
           className="flex-1 bg-transparent text-[14px] outline-none placeholder:text-[#9CA3AF]"
         />

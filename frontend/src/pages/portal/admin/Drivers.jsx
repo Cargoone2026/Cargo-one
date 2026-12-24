@@ -25,7 +25,9 @@ const STATUS_PILL = {
 };
 
 const matchesVehicles = (d, sel) => sel.length === 0 || sel.some((k) => (k === "not_set" ? d.vehicles.length === 0 : d.vehicles.includes(k)));
-const matchesSearch = (d, term) => !term || `${d.name || ""} ${d.email || ""} ${d.id || ""} ${d.town || ""} ${d.postcode_area || ""}`.toLowerCase().includes(term);
+const phoneKey = (s) => String(s || "").replace(/\D/g, "").replace(/^44/, "").replace(/^0/, "");
+const phoneMatch = (phone, term) => (term.match(/\d/g) || []).length >= 4 && !!phone && phoneKey(phone).includes(phoneKey(term));
+const matchesSearch = (d, term) => !term || `${d.name || ""} ${d.email || ""} ${d.id || ""} ${d.town || ""} ${d.postcode_area || ""}`.toLowerCase().includes(term) || phoneMatch(d.phone, term);
 const joined = (iso) => {
   const dt = new Date(iso);
   return Number.isNaN(dt.getTime()) ? "" : dt.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: dt.getFullYear() === new Date().getFullYear() ? undefined : "numeric" });
@@ -81,7 +83,7 @@ export default function AdminDrivers() {
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Search by name, email, ID, town or postcode area…"
+          placeholder="Search by name, email, phone, ID, town or postcode area…"
           data-testid="admin-drivers-search"
           className="flex-1 bg-transparent text-[14px] outline-none placeholder:text-[#9CA3AF]"
         />
