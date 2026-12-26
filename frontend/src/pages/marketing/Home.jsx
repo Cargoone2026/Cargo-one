@@ -35,6 +35,7 @@ import { Hero } from "@/components/marketing/Hero";
 import { CATEGORY_IMAGES, IMG } from "@/components/marketing/images";
 import { Section, SectionHeading } from "@/components/marketing/Section";
 import { SEO } from "@/components/marketing/SEO";
+import { QuickStartBox } from "@/components/marketing/QuickStartBox";
 import { useResponsive } from "@/hooks/useResponsive";
 
 const STATS = [
@@ -80,7 +81,9 @@ export default function HomePage() {
         subtitle="Post a job in 60 seconds. Compare bids from verified UK drivers, pay a small booking fee, and track your delivery live from pickup to doorstep."
         primaryCta={{ label: "Post your job free", href: "/get-quote" }}
         secondaryCta={{ label: "How It Works", href: "/how-it-works" }}
-      />
+      >
+        <QuickStartBox />
+      </Hero>
 
       {/* Trust strip */}
       <div className="border-b border-[#E5E7EB] bg-[#F9FAFB] py-3" data-testid="trust-strip">

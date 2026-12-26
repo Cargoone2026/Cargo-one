@@ -10,6 +10,7 @@ export function Hero({
   secondaryCta,
   compact = false,
   align = "left",
+  children,
 }) {
   const overlay = compact
     ? "linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.65), rgba(0,0,0,0.75))"
@@ -64,6 +65,7 @@ export function Hero({
             {subtitle}
           </p>
         ) : null}
+        {children ? <div className="mt-6 w-full max-w-[860px]">{children}</div> : null}
         {(primaryCta || secondaryCta) && (
           <div className={`mt-7 flex flex-wrap gap-3 ${align === "center" ? "justify-center" : ""}`}>
             {primaryCta && (

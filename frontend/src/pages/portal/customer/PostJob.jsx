@@ -171,6 +171,23 @@ export default function CustomerPostJob({ guest = false }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Homepage quick-start prefill: addresses come from sessionStorage, never the URL.
+  useEffect(() => {
+    if (params.get("quickstart") !== "1") return;
+    try {
+      const qs = JSON.parse(sessionStorage.getItem("cargoone_quickstart") || "null") || {};
+      const ok = (o) => o && typeof o.lat === "number" && typeof o.lng === "number";
+      if (ok(qs.pickup)) setPickup(qs.pickup);
+      if (ok(qs.dropoff)) setDropoff(qs.dropoff);
+    } catch (_e) {
+      // ignore
+    }
+    try {
+      sessionStorage.removeItem("cargoone_quickstart");
+    } catch {}
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Live quote — matches the Expo dependency shape exactly.
   // R47 — Guard against unresolved addresses. If the user has typed an
   // address string but the geocoder hasn't returned a lat/lng yet, DO NOT

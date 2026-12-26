@@ -58,7 +58,13 @@ export default function GetQuote() {
     if (user && user.role !== "customer") setBlockedUser(user);
     if (user?.role !== "customer") return;
     if (asap) navigate(`/customer/asap${recovery ? "?mode=recovery" : ""}`, { replace: true });
-    else navigate(`/customer/post-job${params.get("category") ? `?category=${encodeURIComponent(params.get("category"))}` : ""}`, { replace: true });
+    else {
+      const q = new URLSearchParams();
+      if (params.get("category")) q.set("category", params.get("category"));
+      if (params.get("quickstart") === "1") q.set("quickstart", "1");
+      const qs = q.toString();
+      navigate(`/customer/post-job${qs ? `?${qs}` : ""}`, { replace: true });
+    }
   }, [loading, user, asap, recovery, params, navigate]);
 
   if (loading || (!checked.current && user?.role === "customer")) return null;
