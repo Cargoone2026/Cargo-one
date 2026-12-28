@@ -86,6 +86,7 @@ CSRF_EXEMPT_PATHS = {
     "/api/newsletter/subscribe",
     "/api/newsletter/unsubscribe",
     "/api/announcements/unsubscribe",
+    "/api/job-alerts/unsubscribe",
     # Stripe → us (server-to-server). Cryptographic Stripe-Signature (or
     # per-session token in query string) is the authoritative check for
     # this endpoint; browser CSRF is not applicable.
@@ -2129,6 +2130,7 @@ async def create_job(payload: JobCreate, user: dict = Depends(require_role("cust
     await db.jobs.insert_one(job)
     if photo_ids:
         await _attach_job_photos(job["id"], user["id"], photo_ids)
+    _spawn(_send_job_alerts(job["id"]))
     return public_job(job, include_private=True)
 
 
@@ -6680,6 +6682,50 @@ async def _announcement_unsubscribe(token: Optional[str]):
     if not await _ann.unsubscribe(db, token):
         raise HTTPException(status_code=404, detail="This unsubscribe link isn't valid.")
     return {"ok": True, "message": "You've been unsubscribed from CargoOne updates. You'll still get emails about your own jobs and account."}
+
+
+async def _send_job_alerts(job_id: str) -> None:
+    try:
+        from services import job_alerts as _ja
+        await _ja.send_for_job(db, job_id, push=push_notification, haversine=haversine_miles, test_query=_TEST_USER_QUERY)
+    except Exception:  # noqa: BLE001
+        logger.exception("job alerts failed for job %s", job_id)
+
+
+def _job_alert_page(message: str, form: str = ""):
+    from fastapi.responses import HTMLResponse
+    return HTMLResponse(
+        '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+        '<meta name="robots" content="noindex"><title>CargoOne job alert emails</title></head>'
+        '<body style="margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f4f5;color:#111111;">'
+        '<div style="max-width:480px;margin:48px auto;background:#ffffff;border-radius:12px;padding:28px;">'
+        '<p style="margin:0 0 16px;font-size:22px;font-weight:700;">CargoOne</p>'
+        f'<p style="margin:0 0 20px;font-size:15px;line-height:1.6;">{message}</p>{form}</div></body></html>')
+
+
+@api.get("/job-alerts/unsubscribe")
+async def job_alerts_unsubscribe_page(token: Optional[str] = None):
+    import html as _h
+    if not token or not await db.users.find_one({"job_alert_unsub_token": token}, {"_id": 0, "id": 1}):
+        return _job_alert_page("This link isn't valid or has expired. You can contact drivers@cargoone.co.uk for help.")
+    form = (f'<form method="post" action="/api/job-alerts/unsubscribe?token={_h.escape(token, quote=True)}">'
+            '<button type="submit" style="padding:14px 28px;background:#D62828;color:#ffffff;border:0;border-radius:8px;'
+            'font-size:15px;font-weight:600;cursor:pointer;">Turn off job alert emails</button></form>')
+    return _job_alert_page("Turn off emails about new jobs that suit your vehicle?", form)
+
+
+@api.post("/job-alerts/unsubscribe")
+async def job_alerts_unsubscribe(token: Optional[str] = None):
+    from services import job_alerts as _ja
+    if not await _ja.unsubscribe(db, token):
+        return _job_alert_page("This link isn't valid or has expired. You can contact drivers@cargoone.co.uk for help.")
+    return _job_alert_page("Done. You won't get job alert emails any more. You'll still get app notifications and emails about your own jobs.")
+
+
+@api.get("/admin/job-alerts")
+async def admin_job_alerts(job_id: str, _: dict = Depends(require_role("admin"))):
+    from services import job_alerts as _ja
+    return await _ja.admin_summary(db, job_id)
 
 
 @api.get("/announcements/unsubscribe")

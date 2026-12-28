@@ -2039,3 +2039,59 @@ async def send_driver_announcement(db, *, user: dict, title: str, body: str,
     return await _send_and_log(db, to=to, subject=subject, html=html, text=text,
                                template="driver_announcement", user_id=user.get("id"),
                                reply_to="admin@cargoone.co.uk", headers=headers)
+
+
+# --------------------------------------------------------------------------
+# Job alerts: a new Bid Job / Fixed Price Job that suits the driver's vehicle.
+# --------------------------------------------------------------------------
+def job_alert_unsubscribe_url(token: str) -> str:
+    return f"{_nl_base()}/api/job-alerts/unsubscribe?token={token}"
+
+
+def render_job_alert(*, name: str, job_type: str, job_id: str, title: str, pickup_town: str, dropoff_town: str,
+                     collection_date: str, distance_miles: int | None, vehicle: str,
+                     unsubscribe_url: str) -> tuple[str, str, str]:
+    esc = _html_mod.escape
+    first = (name or "").split()[0] if (name or "").split() else "there"
+    subject = f"New {job_type}: {pickup_town} → {dropoff_town}"
+    job_url = f"https://cargoone.co.uk/driver/job/{job_id}"
+    rows = [("Job type", job_type), ("What", title), ("From", pickup_town), ("To", dropoff_town),
+            ("Collection date", collection_date)]
+    if distance_miles is not None:
+        rows.append(("Distance from you", f"{distance_miles} mi"))
+    if vehicle:
+        rows.append(("Suggested vehicle", vehicle))
+    table = "".join(
+        f'<tr><td style="padding:6px 12px 6px 0;font-size:13px;color:{_BRAND_MUTED};white-space:nowrap;">{esc(k)}</td>'
+        f'<td style="padding:6px 0;font-size:14px;color:{_BRAND_PRIMARY};font-weight:600;">{esc(str(v or "—"))}</td></tr>'
+        for k, v in rows)
+    body = f"""
+      <p style="margin:0 0 12px;font-size:14px;line-height:1.6;color:#374151;">Hello {esc(first)},</p>
+      <p style="margin:0 0 16px;font-size:14px;line-height:1.6;color:#374151;">A new job has been posted on CargoOne that suits your vehicle.</p>
+      <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 20px;">{table}</table>
+      <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 16px;"><tr><td>
+        <a href="{esc(job_url, quote=True)}" style="display:inline-block;padding:14px 28px;background:{_BRAND_ACCENT};color:#ffffff;text-decoration:none;font-weight:600;border-radius:8px;font-size:14px;">View job</a>
+      </td></tr></table>
+      <p style="margin:0 0 16px;font-size:14px;line-height:1.6;color:#374151;">Open the CargoOne Driver app to send an offer or accept the job.</p>
+      <p style="margin:0 0 16px;font-size:14px;line-height:1.6;color:#374151;">CargoOne Team</p>
+      <p style="margin:0;font-size:12px;line-height:1.6;color:{_BRAND_MUTED};">You're getting this because you're an approved CargoOne driver.
+        <a href="{esc(unsubscribe_url, quote=True)}" style="color:{_BRAND_MUTED};text-decoration:underline;">Turn off job alert emails</a></p>
+    """
+    lines = [f"Hello {first},", "", "A new job has been posted on CargoOne that suits your vehicle.", ""]
+    lines += [f"{k}: {v or '—'}" for k, v in rows]
+    lines += ["", f"View job: {job_url}", "", "Open the CargoOne Driver app to send an offer or accept the job.", "",
+              "CargoOne Team", "",
+              "You're getting this because you're an approved CargoOne driver.",
+              f"Turn off job alert emails: {unsubscribe_url}"]
+    return subject, _shell(title=subject, preview=subject, body_html=body), "\n".join(lines)
+
+
+async def send_job_alert_email(db, *, driver: dict, unsubscribe_token: str, **fields) -> dict:
+    to = driver.get("email")
+    if not to:
+        return {"status": "skipped", "reason": "no_email"}
+    url = job_alert_unsubscribe_url(unsubscribe_token)
+    subject, html, text = render_job_alert(name=driver.get("name") or "", unsubscribe_url=url, **fields)
+    return await _send_and_log(db, to=to, subject=subject, html=html, text=text, template="job_alert",
+                               user_id=driver.get("id"),
+                               headers={"List-Unsubscribe": f"<{url}>", "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"})
