@@ -7,6 +7,7 @@ import { JobExtras } from "@/components/ui-portal/JobExtras";
 import { AdminBidsList } from "@/components/ui-portal/AdminBidsList";
 import { JobPhotoGallery } from "@/components/ui-portal/JobPhotos";
 import { EditJobButton, JobInfoChips } from "@/components/ui-portal/EditJobModal";
+import { ukDate } from "@/lib/jobDisplay";
 import {
   STAGE_TABS, BOOKING_TYPES, ChipRow, JobMetaLine, SummaryLine, countBy, exportJobsCsv,
 } from "@/components/ui-portal/AdminJobsOrganiser";
@@ -402,6 +403,12 @@ function JobDetailModal({ jobId, onClose, onDeleted }) {
                   </span>{" "}
                   · <span className="text-[#6B7280]">{data.job.distance_miles} mi</span>
                 </p>
+                {data.job.collection_date || data.job.delivery_date ? (
+                  <p data-testid="admin-job-modal-dates" className="mt-1 text-[13px] text-[#6B7280]">
+                    Collect {data.job.collection_date ? ukDate(data.job.collection_date) || String(data.job.collection_date) : "—"}
+                    {" · "}Deliver {data.job.delivery_date ? ukDate(data.job.delivery_date) || String(data.job.delivery_date) : "—"}
+                  </p>
+                ) : null}
               </div>
 
               <JobExtras job={data.job} />
