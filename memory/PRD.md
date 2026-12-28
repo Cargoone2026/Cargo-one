@@ -891,3 +891,7 @@ Each future phase must start from the locked baseline.
 - Core: authHeaders, apiUpload, JobExtrasAPI.
 - Backend fixes: job photos only for drivers with status "active"; "Facebook Marketplace"/"Marketplace" allowed in contact guard; edit job wrong field types → clear 422.
 - Backlog: admin edit-history view on mobile; device test of photo upload on iOS/Android builds.
+
+## 2026-12-28 Customer follow-ups (commit 4cbf27f, not deployed)
+- services/customer_followups.py: hourly loop, 09:00-20:00 UK, lock; A offers waiting (24h after first live offer), B collection close (day before, A >=12h earlier), C no offers (48h); max 2 per job; only jobs from CUSTOMER_FOLLOWUPS_START_DATE (or first-run date saved in app_settings); switch CUSTOMER_FOLLOWUPS_ENABLED.
+- Routes: GET/POST /api/followups/unsubscribe, GET /api/admin/customer-followups/summary. Log: customer_followup_log.
