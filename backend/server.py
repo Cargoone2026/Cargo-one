@@ -87,6 +87,7 @@ CSRF_EXEMPT_PATHS = {
     "/api/newsletter/unsubscribe",
     "/api/announcements/unsubscribe",
     "/api/job-alerts/unsubscribe",
+    "/api/followups/unsubscribe",
     # Stripe → us (server-to-server). Cryptographic Stripe-Signature (or
     # per-session token in query string) is the authoritative check for
     # this endpoint; browser CSRF is not applicable.
@@ -6757,6 +6758,30 @@ async def admin_docs_reminders_summary(_: dict = Depends(require_role("admin")))
     return await _dr.summary(db, test_query=_TEST_USER_QUERY, required=REQUIRED_DOC_TYPES)
 
 
+@api.get("/followups/unsubscribe")
+async def customer_followups_unsubscribe_page(token: Optional[str] = None):
+    from fastapi.responses import HTMLResponse
+    from services import customer_followups as _cf
+    if not await _cf.token_valid(db, token):
+        return HTMLResponse(_cf.page(_cf.BAD_TOKEN_MSG))
+    return HTMLResponse(_cf.page("Turn off reminder emails about your jobs?", _cf.unsubscribe_form(token)))
+
+
+@api.post("/followups/unsubscribe")
+async def customer_followups_unsubscribe(token: Optional[str] = None):
+    from fastapi.responses import HTMLResponse
+    from services import customer_followups as _cf
+    if not await _cf.unsubscribe(db, token):
+        return HTMLResponse(_cf.page(_cf.BAD_TOKEN_MSG))
+    return HTMLResponse(_cf.page(_cf.DONE_MSG))
+
+
+@api.get("/admin/customer-followups/summary")
+async def admin_customer_followups_summary(_: dict = Depends(require_role("admin"))):
+    from services import customer_followups as _cf
+    return await _cf.summary(db, test_query=_TEST_USER_QUERY)
+
+
 @api.get("/admin/job-alerts")
 async def admin_job_alerts(job_id: str, _: dict = Depends(require_role("admin"))):
     from services import job_alerts as _ja
@@ -10635,6 +10660,15 @@ async def seed_startup():
             logger.exception("docs reminder loop stopped")
 
     asyncio.create_task(_docs_reminder_loop())
+
+    async def _customer_followup_loop():
+        try:
+            from services import customer_followups as _cf
+            await _cf.loop(db, push=push_notification, test_query=_TEST_USER_QUERY, fee_detail=calculate_booking_fee_detail)
+        except Exception:  # noqa: BLE001
+            logger.exception("customer follow-up loop stopped")
+
+    asyncio.create_task(_customer_followup_loop())
 
     # Session F — seed booking-fee bands the first time. Idempotent — once
     # any row exists, admins own the collection and edits stick.

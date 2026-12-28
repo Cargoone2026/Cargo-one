@@ -2156,3 +2156,79 @@ async def send_docs_reminder_email(db, *, driver: dict, unsubscribe_token: str, 
     return await _send_and_log(db, to=to, subject=subj, html=html, text=text, template="docs_reminder",
                                user_id=driver.get("id"),
                                headers={"List-Unsubscribe": f"<{one_click}>", "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"})
+
+
+# --------------------------------------------------------------------------
+# Customer follow-ups for open Bid Jobs: offers waiting, collection close, no offers yet.
+# --------------------------------------------------------------------------
+def customer_followup_unsubscribe_url(token: str) -> str:
+    return f"{_nl_base()}/api/followups/unsubscribe?token={token}"
+
+
+FOLLOWUP_TEMPLATES = {"offers": "followup_offers", "close": "followup_close", "nooffers": "followup_nooffers"}
+
+
+def render_customer_followup(*, kind: str, name: str, job_id: str, title: str, pickup_town: str, dropoff_town: str,
+                             offers: list, unsubscribe_url: str) -> tuple[str, str, str]:
+    esc = _html_mod.escape
+    first = (name or "").split()[0] if (name or "").split() else "there"
+    job_url = f"https://cargoone.co.uk/customer/job/{job_id}"
+    route = f"{pickup_town} → {dropoff_town}"
+    p = 'style="margin:0 0 16px;font-size:14px;line-height:1.6;color:#374151;"'
+
+    def button(label: str) -> str:
+        return (f'<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 16px;"><tr><td>'
+                f'<a href="{esc(job_url, quote=True)}" style="display:inline-block;padding:14px 28px;background:{_BRAND_ACCENT};'
+                f'color:#ffffff;text-decoration:none;font-weight:600;border-radius:8px;font-size:14px;">{label}</a></td></tr></table>')
+
+    if kind == "nooffers":
+        subject = f"No offers yet? A few tips: {route}"
+        tips = ["Choose a later collection date, so more drivers can plan the route.",
+                "Add photos and sizes, so drivers know exactly what to carry.",
+                "Post it as a Fixed Price Job: you set your own price and drivers can accept it."]
+        intro = [f"Your job {title} hasn't had an offer yet. These often help:"]
+        items = "".join(f'<li style="margin:0 0 4px;">{esc(t)}</li>' for t in tips)
+        middle = (f'<ul style="margin:0 0 16px;padding-left:20px;font-size:14px;line-height:1.6;color:#111111;">{items}</ul>'
+                  + button("Edit your job")
+                  + f'<p {p}><a href="https://cargoone.co.uk/get-quote" style="color:{_BRAND_ACCENT};">Post a Fixed Price Job</a></p>')
+        text_mid = [f"- {t}" for t in tips] + ["", f"Edit your job: {job_url}", "",
+                                               "Post a Fixed Price Job: https://cargoone.co.uk/get-quote"]
+    else:
+        close = kind == "close"
+        subject = "Your collection is tomorrow: book your driver" if close else f"Your offers are waiting: {route}"
+        intro = (["Your collection date is tomorrow and your job isn't booked yet."] if close
+                 else [f"Drivers have sent offers for your job {title}."])
+        offer_lines = [f"{o['driver']} · £{o['total']:.2f} total" for o in offers]
+        items = "".join(f'<li style="margin:0 0 4px;">{esc(x)}</li>' for x in offer_lines)
+        reply = "You can reply to a driver to ask a question before you accept: open your job and tap Reply on their offer."
+        confirm = "Your booking is confirmed when you pay the booking fee."
+        plans = "If your plans have changed, you can change the date with Edit job, or cancel the job."
+        middle = (f'<ul style="margin:0 0 16px;padding-left:20px;font-size:14px;line-height:1.6;color:#111111;">{items}</ul>'
+                  f'<p {p}>{esc(reply)}</p>' + button("View your offers") + f'<p {p}>{esc(confirm)}</p>'
+                  + (f'<p {p}>{esc(plans)}</p>' if close else ""))
+        text_mid = [f"- {x}" for x in offer_lines] + ["", reply, "", f"View your offers: {job_url}", "", confirm]
+        if close:
+            text_mid += ["", plans]
+    intro_html = "".join(f"<p {p}>{esc(x)}</p>" for x in intro)
+    body = f"""
+      <p {p}>Hello {esc(first)},</p>
+      {intro_html}
+      {middle}
+      <p {p}>CargoOne Team</p>
+      <p style="margin:0;font-size:12px;line-height:1.6;color:{_BRAND_MUTED};">Don't want reminders about your jobs?
+        <a href="{esc(unsubscribe_url, quote=True)}" style="color:{_BRAND_MUTED};text-decoration:underline;">Turn them off</a></p>
+    """
+    lines = [f"Hello {first},", ""] + intro + [""] + text_mid + ["", "CargoOne Team", "",
+                                                                f"Don't want reminders about your jobs? Turn them off: {unsubscribe_url}"]
+    return subject, _shell(title=subject, preview=subject, body_html=body), "\n".join(lines)
+
+
+async def send_customer_followup_email(db, *, customer: dict, kind: str, unsubscribe_token: str, **fields) -> dict:
+    to = customer.get("email")
+    if not to:
+        return {"status": "skipped", "reason": "no_email"}
+    url = customer_followup_unsubscribe_url(unsubscribe_token)
+    subject, html, text = render_customer_followup(kind=kind, name=customer.get("name") or "", unsubscribe_url=url, **fields)
+    return await _send_and_log(db, to=to, subject=subject, html=html, text=text, template=FOLLOWUP_TEMPLATES[kind],
+                               user_id=customer.get("id"),
+                               headers={"List-Unsubscribe": f"<{url}>", "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"})
