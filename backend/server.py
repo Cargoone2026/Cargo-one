@@ -2804,12 +2804,12 @@ async def accept_fixed_job(job_id: str, user: dict = Depends(require_role("drive
             await push_notification(
                 job["customer_id"],
                 f"New driver assigned: {user['name']}",
-                f"{user['name']} has taken over your {job['title']} job. Your deposit is already paid.",
+                f"{user['name']} has taken over your {job['title']} job. Your booking fee is already paid.",
                 {"booking_id": reassigned["id"], "job_id": job_id, "kind": "driver_reassigned"},
             )
             await push_notification(
                 user["id"],
-                "New job assigned — deposit already paid",
+                "New job assigned — booking fee already paid",
                 "Contact details unlocked. Proceed to pickup.",
                 {"booking_id": reassigned["id"]},
             )
@@ -2830,7 +2830,7 @@ async def accept_fixed_job(job_id: str, user: dict = Depends(require_role("drive
     await push_notification(
         job["customer_id"],
         "Driver accepted your job",
-        f"{user['name']} accepted your {job['title']} job. Pay deposit to confirm.",
+        f"{user['name']} accepted your {job['title']} job. Pay the booking fee to confirm.",
         {"job_id": job_id, "kind": "job_accepted"},
     )
     # Round 10 — email the customer so they can pay the deposit even if they
@@ -3870,7 +3870,7 @@ async def accept_bid(bid_id: str, user: dict = Depends(require_role("customer"))
     await push_notification(
         bid["driver_id"],
         "Bid accepted!",
-        f"Your bid for '{job['title']}' was accepted. Waiting for customer deposit.",
+        f"Your bid for '{job['title']}' was accepted. Waiting for the customer to pay the booking fee.",
         {"job_id": job["id"]},
     )
     return {"ok": True}
@@ -4805,13 +4805,13 @@ async def _finalise_paid_deposit(session_id: str) -> Optional[dict]:
             )
         else:
             await push_notification(
-                booking["driver_id"], "Deposit received!",
-                "Customer paid the deposit. Contact details unlocked. Proceed to pickup.",
+                booking["driver_id"], "Booking confirmed!",
+                "The customer paid the booking fee. Contact details are unlocked. Proceed to pickup.",
                 {"booking_id": booking["id"]},
             )
             await push_notification(
                 booking["customer_id"], "Booking confirmed",
-                "Deposit paid. Driver contact details are now unlocked.",
+                "Booking fee paid. Driver contact details are now unlocked.",
                 {"booking_id": booking["id"]},
             )
     except Exception:
@@ -5350,7 +5350,7 @@ async def send_message(booking_id: str, payload: MessageCreate,
     if user["id"] not in (b.get("customer_id"), b.get("driver_id")):
         raise HTTPException(status_code=403, detail="Forbidden")
     if b.get("payment_status") != "paid":
-        raise HTTPException(status_code=403, detail="Chat unlocks after deposit payment")
+        raise HTTPException(status_code=403, detail="Chat unlocks once the booking fee is paid")
 
     # SEC1 — soft-redact off-platform contact patterns even AFTER deposit
     # payment: any leak is still a policy violation the platform must not
@@ -5657,7 +5657,7 @@ async def booking_activity(booking_id: str, user: dict = Depends(get_current_use
              b.get("created_at"), "user_check")
     # Deposit received.
     if b.get("payment_status") == "paid":
-        push("deposit_paid", "Deposit received",
+        push("deposit_paid", "Booking fee paid",
              b.get("paid_at") or b.get("updated_at"), "receipt")
 
     # Driver sent a message — earliest driver message on this booking, only
@@ -7261,9 +7261,34 @@ async def customer_cancel_booking(
         raise HTTPException(status_code=400, detail=f"Cancel failed: {e}")
 
 
+CUSTOMER_CANCEL_REASONS = {
+    "no_offers": "No offers yet",
+    "price_too_high": "Offers were too high",
+    "found_elsewhere": "Found another way to move it",
+    "plans_changed": "My plans changed",
+    "wrong_details": "I posted the wrong details",
+    "other": "Other",
+}
+
+
+def _customer_cancel_reason_fields(body: Optional[dict]) -> dict:
+    from services.job_rules import contains_contact_details
+    body = body if isinstance(body, dict) else {}
+    raw = body.get("reason")
+    if not raw or not isinstance(raw, str):
+        return {}
+    key = raw if raw in CUSTOMER_CANCEL_REASONS else "other"
+    note = body.get("note") if isinstance(body.get("note"), str) else ""
+    note = note.strip()[:300]
+    if note and contains_contact_details(note):
+        note = ""
+    return {"cancel_reason": key, "cancel_reason_label": CUSTOMER_CANCEL_REASONS[key], "cancel_note": note or None}
+
+
 @api.post("/customer/jobs/{job_id}/cancel")
 async def customer_cancel_job(
     job_id: str,
+    body: Optional[dict] = Body(None),
     user: dict = Depends(require_role("customer")),
 ):
     """Customer cancel a POSTED / ACCEPTED normal Job that has NOT progressed
@@ -7312,7 +7337,8 @@ async def customer_cancel_job(
         now = now_iso()
         await db.jobs.update_one(
             {"id": job_id, "status": {"$nin": ["cancelled", "completed"]}, "assigned_driver_id": None},
-            {"$set": {"status": "cancelled", "cancelled_at": now, "cancelled_by": "customer"}},
+            {"$set": {"status": "cancelled", "cancelled_at": now, "cancelled_by": "customer",
+                      **_customer_cancel_reason_fields(body)}},
         )
         # Also cancel any pending / unpaid booking sitting on the same job so
         # it moves to Past alongside the job. Does not touch paid bookings —

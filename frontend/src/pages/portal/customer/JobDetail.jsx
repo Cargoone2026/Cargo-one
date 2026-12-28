@@ -40,6 +40,10 @@ export default function CustomerJobDetail() {
   const [loading, setLoading] = useState(false);
   const [accepting, setAccepting] = useState(null);
   const [confirmBid, setConfirmBid] = useState(null);
+  const [cancelOpen, setCancelOpen] = useState(false);
+  const [cancelBusy, setCancelBusy] = useState(false);
+  const [cancelReason, setCancelReason] = useState("");
+  const [cancelNote, setCancelNote] = useState("");
   // R69 — Reviews inspector state. `reviewsFor` holds the driver we are
   // currently inspecting; the sheet renders when it is non-null. The
   // customer can preview any bidder's OR the currently accepted driver's
@@ -78,15 +82,23 @@ export default function CustomerJobDetail() {
   }, [load]);
 
   async function cancelJob() {
-    // eslint-disable-next-line no-alert
-    if (!window.confirm("Cancel this job? It will be removed from the marketplace. No booking fee has been taken.")) return;
+    setCancelBusy(true);
     try {
-      await api(`/customer/jobs/${id}/cancel`, { method: "POST", body: {} });
+      const body = cancelReason ? { reason: cancelReason, note: cancelNote.trim().slice(0, 300) } : {};
+      await api(`/customer/jobs/${id}/cancel`, { method: "POST", body });
+      setCancelOpen(false);
       navigate("/customer/bookings", { replace: true });
     } catch (e) {
       // eslint-disable-next-line no-alert
       alert(e?.message || "Could not cancel this job");
+    } finally {
+      setCancelBusy(false);
     }
+  }
+
+  function editInstead() {
+    setCancelOpen(false);
+    setTimeout(() => document.querySelector('[data-testid="edit-job-button"]')?.click(), 0);
   }
 
   async function acceptBid(bidId) {
@@ -442,7 +454,7 @@ export default function CustomerJobDetail() {
         <div className="mx-4 md:mx-8">
           <button
             type="button"
-            onClick={cancelJob}
+            onClick={() => setCancelOpen(true)}
             data-testid="customer-cancel-job-btn"
             className="w-full rounded-[12px] border border-[#E5E7EB] py-3 text-[13px] font-semibold text-[#DC2626] hover:bg-[#FEF2F2]"
           >
@@ -450,6 +462,27 @@ export default function CustomerJobDetail() {
           </button>
         </div>
       )}
+
+      {cancelOpen ? (
+        <ConfirmModal
+          title="Cancel this job?"
+          body={
+            <CancelReasonFields
+              reason={cancelReason}
+              note={cancelNote}
+              onReason={setCancelReason}
+              onNote={setCancelNote}
+              onEdit={editInstead}
+            />
+          }
+          confirmLabel="Cancel job"
+          cancelLabel="Keep job"
+          busy={cancelBusy}
+          onConfirm={cancelJob}
+          onCancel={() => setCancelOpen(false)}
+          testId="customer-cancel-job-modal"
+        />
+      ) : null}
 
       {confirmBid ? (
         <ConfirmModal
@@ -498,5 +531,49 @@ function RouteRow({ color, label, value }) {
         <p className="text-[15px] font-semibold text-[#111111]">{value}</p>
       </div>
     </div>
+  );
+}
+
+const CANCEL_REASONS = [
+  ["no_offers", "No offers yet"],
+  ["price_too_high", "Offers were too high"],
+  ["found_elsewhere", "Found another way to move it"],
+  ["plans_changed", "My plans changed"],
+  ["wrong_details", "I posted the wrong details"],
+  ["other", "Other"],
+];
+
+// Rendered inside ConfirmModal's <p>, so phrasing elements only (span/label/select/textarea/button).
+function CancelReasonFields({ reason, note, onReason, onNote, onEdit }) {
+  const nudge = reason === "no_offers" || reason === "price_too_high";
+  return (
+    <>
+      <span className="block">It will be removed from the marketplace. No booking fee has been taken.</span>
+      <label className="mt-4 block">
+        <span className="mb-1 block text-[13px] font-semibold text-[#111111]">Why are you cancelling? (optional)</span>
+        <select value={reason} onChange={(e) => onReason(e.target.value)} data-testid="cancel-reason-select"
+          className="w-full rounded-[12px] border border-[#E5E7EB] bg-white px-3 py-2.5 text-[14px] text-[#111111]">
+          <option value="">Choose a reason</option>
+          {CANCEL_REASONS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+        </select>
+      </label>
+      {reason ? (
+        <label className="mt-3 block">
+          <span className="mb-1 block text-[13px] font-semibold text-[#111111]">Anything else? (optional)</span>
+          <textarea value={note} maxLength={300} rows={3} onChange={(e) => onNote(e.target.value.slice(0, 300))} data-testid="cancel-note-input"
+            className="w-full rounded-[12px] border border-[#E5E7EB] px-3 py-2 text-[14px] text-[#111111]" />
+          <span className="block text-right text-[12px] text-[#6B7280]">{note.length}/300</span>
+        </label>
+      ) : null}
+      {nudge ? (
+        <span className="mt-3 block rounded-[12px] bg-[#FFF7ED] p-3 text-[13px] text-[#9A3412]" data-testid="cancel-nudge">
+          Before you cancel: a later collection date or a Fixed Price Job (you set your own price) often gets more offers. You can change the date with Edit job.
+          <button type="button" onClick={onEdit} data-testid="cancel-edit-instead"
+            className="mt-2 block rounded-full border border-[#E5E7EB] bg-white px-4 py-2 text-[13px] font-semibold text-[#111111] hover:bg-[#F4F4F4]">
+            Edit job instead
+          </button>
+        </span>
+      ) : null}
+    </>
   );
 }

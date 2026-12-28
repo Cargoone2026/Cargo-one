@@ -469,6 +469,13 @@ function JobDetailModal({ jobId, onClose, onDeleted }) {
                 </p>
               )}
 
+              {data.job.cancel_reason ? (
+                <div className="rounded-[10px] bg-[#F9FAFB] px-3 py-2 text-[13px] text-[#374151]" data-testid="admin-job-modal-cancel-reason">
+                  <p><span className="font-semibold text-[#111111]">Cancel reason:</span> {data.job.cancel_reason_label || data.job.cancel_reason}</p>
+                  {data.job.cancel_note ? <p className="mt-1 whitespace-pre-wrap text-[#6B7280]" data-testid="admin-job-modal-cancel-note">{data.job.cancel_note}</p> : null}
+                </div>
+              ) : null}
+
               {data.job.deleted_at ? (
                 <p className="rounded-[10px] bg-[#FEF2F2] px-3 py-2 text-[13px] text-[#7F1D1D]" data-testid="admin-job-modal-deleted-note">
                   Deleted {new Date(data.job.deleted_at).toLocaleString()} — read-only record.

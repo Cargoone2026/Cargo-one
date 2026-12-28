@@ -166,7 +166,7 @@ def render_deposit_receipt(*, name: str, booking_ref: str, amount: float,
                            driver_charge: float | None = None) -> tuple[str, str, str]:
     is_recovery = (service_type == "breakdown_recovery")
     label = "Vehicle Recovery" if is_recovery else "Delivery"
-    subject = f"Deposit received — Cargo One booking {booking_ref[:8]}"
+    subject = f"Booking fee received — Cargo One booking {booking_ref[:8]}"
 
     # Session F — full price breakdown with the tier % that was applied.
     breakdown_html = ""
@@ -198,7 +198,7 @@ def render_deposit_receipt(*, name: str, booking_ref: str, amount: float,
     body = f"""
       <p style="margin:0 0 12px;font-size:15px;">Hi {name or 'there'},</p>
       <p style="margin:0 0 20px;font-size:14px;line-height:1.6;color:#374151;">
-        Thanks — we've received your deposit and your {label.lower()} is being dispatched.
+        Thanks — we've received your booking fee and your {label.lower()} is being dispatched.
       </p>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fafafa;border:1px solid #eeeeee;border-radius:10px;">
         <tr><td style="padding:16px 18px;">
@@ -216,7 +216,7 @@ def render_deposit_receipt(*, name: str, booking_ref: str, amount: float,
       {breakdown_html}
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:16px;">
         <tr>
-          <td style="font-size:14px;color:{_BRAND_MUTED};">Deposit paid now</td>
+          <td style="font-size:14px;color:{_BRAND_MUTED};">Booking fee paid now</td>
           <td align="right" style="font-size:20px;font-weight:700;color:{_BRAND_PRIMARY};">£{amount:.2f}</td>
         </tr>
         {f'<tr><td style="font-size:13px;color:{_BRAND_MUTED};padding-top:4px;">Pay driver on delivery</td><td align="right" style="font-size:14px;color:#374151;padding-top:4px;">£{balance_due:.2f}</td></tr>' if balance_due else ''}
@@ -226,7 +226,7 @@ def render_deposit_receipt(*, name: str, booking_ref: str, amount: float,
       </p>
     """
     text_lines = [
-        f"Deposit received — booking {booking_ref[:8]}",
+        f"Booking fee received — booking {booking_ref[:8]}",
         "",
         f"Hi {name or 'there'},",
     ]
@@ -239,7 +239,7 @@ def render_deposit_receipt(*, name: str, booking_ref: str, amount: float,
             "",
         ]
     text_lines += [
-        f"Deposit paid now: £{amount:.2f}",
+        f"Booking fee paid now: £{amount:.2f}",
     ]
     if balance_due:
         text_lines.append(f"Pay driver on delivery: £{balance_due:.2f}")
@@ -253,7 +253,7 @@ def render_deposit_receipt(*, name: str, booking_ref: str, amount: float,
         "Cargo One",
     ]
     text = "\n".join(text_lines)
-    html = _shell(title=subject, preview=f"Deposit of £{amount:.2f} received", body_html=body)
+    html = _shell(title=subject, preview=f"Booking fee of £{amount:.2f} received", body_html=body)
     return subject, html, text
 
 
@@ -505,7 +505,7 @@ def render_booking_confirmation(*, name: str, booking_ref: str,
           <td align="right" style="font-family:monospace;font-size:12px;color:#374151;">{booking_ref}</td>
         </tr>
         <tr>
-          <td style="font-size:14px;color:{_BRAND_MUTED};padding-top:10px;">Deposit paid</td>
+          <td style="font-size:14px;color:{_BRAND_MUTED};padding-top:10px;">Booking fee paid</td>
           <td align="right" style="font-size:18px;font-weight:700;color:{_BRAND_PRIMARY};padding-top:10px;">£{deposit_paid:.2f}</td>
         </tr>
         {balance_row}
@@ -519,7 +519,7 @@ def render_booking_confirmation(*, name: str, booking_ref: str,
     text = (f"{headline}\n\nHi {name or 'there'},\n{blurb}\n\n"
             f"From: {pickup}\nTo: {dropoff}\n"
             f"Booking ref: {booking_ref}\n"
-            f"Deposit paid: £{deposit_paid:.2f}\n"
+            f"Booking fee paid: £{deposit_paid:.2f}\n"
             + (f"Balance on completion: £{balance_due:.2f}\n" if balance_due else "")
             + f"Total: £{total:.2f}\n\nCargo One")
     return subject, _shell(title=subject, preview=f"{headline} — ref {booking_ref[:8]}", body_html=body), text
@@ -865,7 +865,7 @@ def render_driver_cancellation_notice(*, name: str, booking_ref: str,
     fee_note = (
         f"<p style='margin:12px 0 0;font-size:13px;color:#374151;line-height:1.6;'>"
         f"A cancellation fee of <strong>£{cancellation_fee:.2f}</strong> was retained "
-        f"from the customer's deposit under Cargo One's cancellation policy "
+        f"from the customer's booking fee under Cargo One's cancellation policy "
         f"(refund issued: £{refund_amount:.2f}). Your driver payout for post-acceptance "
         f"cancellations follows the same policy — check your Driver Portal for details.</p>"
     ) if cancellation_fee > 0 else ""
@@ -887,7 +887,7 @@ def render_driver_cancellation_notice(*, name: str, booking_ref: str,
     text = (f"Hi {name or 'there'},\n\n"
             f"The customer has cancelled the job you accepted (booking {booking_ref}).\n"
             f"You do not need to travel to the pickup any more.\n"
-            + (f"Cancellation fee retained from customer's deposit: £{cancellation_fee:.2f}\n"
+            + (f"Cancellation fee retained from customer's booking fee: £{cancellation_fee:.2f}\n"
                f"Refund issued to customer: £{refund_amount:.2f}\n"
                if cancellation_fee > 0 else "")
             + "\nDriver support: drivers@cargoone.co.uk\n\nCargo One")
@@ -1004,7 +1004,8 @@ def render_new_bid(
     booking_fee: float | None = None,
 ) -> tuple[str, str, str]:
     """Emailed to the customer whenever a driver bids on their job."""
-    subject = f"New offer: £{amount:.2f} from {driver_name} — Cargo One"
+    subject = (f"New offer: £{amount + booking_fee:.2f} total from {driver_name} — Cargo One"
+               if booking_fee is not None else f"New offer: £{amount:.2f} from {driver_name} — Cargo One")
     rating_line = (
         f"★ {float(driver_rating):.1f} ({review_count} review{'' if review_count == 1 else 's'})"
         if review_count > 0 else "New driver"
@@ -1022,7 +1023,7 @@ def render_new_bid(
         badge = (
             f"<span style=\"display:inline-block;background:#DCFCE7;color:#166534;"
             f"font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;"
-            f"letter-spacing:0.4px;text-transform:uppercase;\">Verified</span>"
+            f"letter-spacing:0.4px;text-transform:uppercase;\">Document-checked</span>"
         )
     eta_line = ""
     if eta_hours is not None:
@@ -1062,13 +1063,14 @@ def render_new_bid(
       </p>
     """
     text = "\n".join([
-        f"New offer: £{amount:.2f} from {driver_name}",
+        (f"New offer: £{amount + booking_fee:.2f} total from {driver_name}" if booking_fee is not None
+         else f"New offer: £{amount:.2f} from {driver_name}"),
         "",
         f"Hi {customer_name or 'there'},",
         "",
         f"Job: {job_title}",
         f"Driver: {driver_name}  {rating_line}"
-        + ("  [Verified]" if verified_driver else ""),
+        + ("  [Document-checked]" if verified_driver else ""),
         f"Driver's price (paid to the driver on delivery): £{amount:.2f}",
         (f"Booking fee (paid by card when you accept): £{booking_fee:.2f}" if booking_fee is not None else ""),
         (f"Total: £{amount + booking_fee:.2f}" if booking_fee is not None else ""),
@@ -1079,7 +1081,8 @@ def render_new_bid(
         "",
         "— Cargo One",
     ])
-    html = _shell(title=subject, preview=f"£{amount:.2f} from {driver_name}", body_html=body)
+    html = _shell(title=subject, preview=(f"£{amount + booking_fee:.2f} total from {driver_name}" if booking_fee is not None
+                                          else f"£{amount:.2f} from {driver_name}"), body_html=body)
     # Offer email only: fit phone screens so the prices on the right are not cut off.
     html = html.replace('width="600" style="max-width:600px;', 'width="600" style="width:100%;max-width:600px;', 1)
     return subject, html, text
@@ -1335,14 +1338,14 @@ def render_customer_driver_accepted(
     pay_deposit_url: str,
 ) -> tuple[str, str, str]:
     """Customer email: a driver accepted a fixed-price job — pay to confirm."""
-    subject = f"Driver accepted your job — pay deposit to confirm"
+    subject = f"Driver accepted your job — pay the booking fee to confirm"
     amount_line = f"£{float(accepted_price):.2f}" if accepted_price else "—"
     body = f"""
       <p style="margin:0 0 12px;font-size:15px;">Hi {customer_name or 'there'},</p>
       <p style="margin:0 0 20px;font-size:14px;line-height:1.6;color:#374151;">
         Great news — <strong>{driver_name or 'a Cargo One driver'}</strong> has
         accepted your job <strong>{job_title or ''}</strong>. To lock the
-        booking in and share collection details, please pay the deposit now.
+        booking in and share collection details, please pay the booking fee now.
       </p>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fafafa;border:1px solid #eeeeee;border-radius:10px;">
         <tr><td style="padding:14px 16px;">
@@ -1359,7 +1362,7 @@ def render_customer_driver_accepted(
         </td></tr>
       </table>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:22px;"><tr><td align="center">
-        <a href="{pay_deposit_url}" style="display:inline-block;background:{_BRAND_ACCENT};color:#ffffff;font-weight:700;font-size:14px;padding:12px 24px;border-radius:999px;text-decoration:none;">Pay deposit & confirm</a>
+        <a href="{pay_deposit_url}" style="display:inline-block;background:{_BRAND_ACCENT};color:#ffffff;font-weight:700;font-size:14px;padding:12px 24px;border-radius:999px;text-decoration:none;">Pay booking fee & confirm</a>
       </td></tr></table>
       <p style="margin:22px 0 0;font-size:12px;color:{_BRAND_MUTED};line-height:1.6;">
         Your driver is on standby. The booking is held for you — pay the
@@ -1538,7 +1541,7 @@ def render_driver_cancelled_booking(*, name: str, booking_ref: str,
         "drivers can now accept it."
         if reassigning else
         "No further action is needed from you right now. If you'd like a full "
-        "refund of your deposit, you can cancel the booking from your dashboard."
+        "refund of your booking fee, you can cancel the booking from your dashboard."
     )
     body = f"""
       <p style="margin:0 0 12px;font-size:15px;">Hi {name or 'there'},</p>
