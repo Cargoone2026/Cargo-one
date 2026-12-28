@@ -2098,3 +2098,61 @@ async def send_job_alert_email(db, *, driver: dict, unsubscribe_token: str, **fi
     return await _send_and_log(db, to=to, subject=subject, html=html, text=text, template="job_alert",
                                user_id=driver.get("id"),
                                headers={"List-Unsubscribe": f"<{url}>", "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"})
+
+
+# --------------------------------------------------------------------------
+# Missing-documents reminder for drivers who haven't finished signing up.
+# --------------------------------------------------------------------------
+DOC_PLAIN_NAMES = {
+    "driving_licence": "Driving licence",
+    "insurance": "Insurance certificate",
+    "vehicle_registration": "V5C vehicle registration",
+    "vehicle_photos": "Vehicle photos",
+    "profile_photo": "Profile photo (clear face, no logos)",
+    "proof_of_address": "Proof of address",
+}
+
+
+def render_docs_reminder(*, name: str, subject: str, doc_types: list, changes_requested: bool,
+                         reason: str | None, unsubscribe_url: str) -> tuple[str, str, str]:
+    esc = _html_mod.escape
+    first = (name or "").split()[0] if (name or "").split() else "there"
+    names = [DOC_PLAIN_NAMES.get(t, t.replace("_", " ").capitalize()) for t in doc_types]
+    intro = ("We've asked you to update some documents:" if changes_requested
+             else "You've started your CargoOne driver sign-up. These documents are still missing:")
+    p = 'style="margin:0 0 16px;font-size:14px;line-height:1.6;color:#374151;"'
+    items = "".join(f'<li style="margin:0 0 4px;">{esc(n)}</li>' for n in names)
+    reason_html = f"<p {p}>{esc(reason)}</p>" if changes_requested and reason else ""
+    body = f"""
+      <p {p}>Hello {esc(first)},</p>
+      <p {p}>{intro}</p>
+      <ul style="margin:0 0 16px;padding-left:20px;font-size:14px;line-height:1.6;color:#111111;">{items}</ul>
+      {reason_html}
+      <p {p}>Upload them in the CargoOne Driver app (Profile → Documents) or at
+        <a href="https://cargoone.co.uk/driver/documents" style="color:{_BRAND_ACCENT};">https://cargoone.co.uk/driver/documents</a>.
+        We check documents as soon as they're in.</p>
+      <p {p}>It's free to join for drivers.</p>
+      <p {p}>CargoOne Team</p>
+      <p style="margin:0;font-size:12px;line-height:1.6;color:{_BRAND_MUTED};">Don't want these reminders?
+        <a href="{esc(unsubscribe_url, quote=True)}" style="color:{_BRAND_MUTED};text-decoration:underline;">Unsubscribe</a></p>
+    """
+    lines = [f"Hello {first},", "", intro] + [f"- {n}" for n in names]
+    if changes_requested and reason:
+        lines += ["", reason]
+    lines += ["", "Upload them in the CargoOne Driver app (Profile → Documents) or at https://cargoone.co.uk/driver/documents. "
+              "We check documents as soon as they're in.", "", "It's free to join for drivers.", "", "CargoOne Team", "",
+              f"Don't want these reminders? Unsubscribe: {unsubscribe_url}"]
+    return subject, _shell(title=subject, preview=subject, body_html=body), "\n".join(lines)
+
+
+async def send_docs_reminder_email(db, *, driver: dict, unsubscribe_token: str, subject: str, doc_types: list,
+                                   changes_requested: bool, reason: str | None = None) -> dict:
+    to = driver.get("email")
+    if not to:
+        return {"status": "skipped", "reason": "no_email"}
+    page, one_click = announcement_unsubscribe_urls(unsubscribe_token)
+    subj, html, text = render_docs_reminder(name=driver.get("name") or "", subject=subject, doc_types=doc_types,
+                                            changes_requested=changes_requested, reason=reason, unsubscribe_url=page)
+    return await _send_and_log(db, to=to, subject=subj, html=html, text=text, template="docs_reminder",
+                               user_id=driver.get("id"),
+                               headers={"List-Unsubscribe": f"<{one_click}>", "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"})

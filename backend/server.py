@@ -3835,6 +3835,31 @@ async def list_bids(job_id: str, user: dict = Depends(get_current_user)):
 
 
 @api.post("/bids/{bid_id}/accept")
+async def _live_bid_driver_ids(job_id: str) -> list:
+    try:
+        from services.driver_notices import live_bid_driver_ids
+        return await live_bid_driver_ids(db, job_id)
+    except Exception:  # noqa: BLE001
+        logger.exception("driver notices: could not read live bids for job %s", job_id)
+        return []
+
+
+def _start_driver_notices(job_id: str, kind: str, driver_ids: list, exclude: Optional[str] = None,
+                          reason: Optional[str] = None) -> None:
+    async def _run():
+        try:
+            from services import driver_notices as _dn
+            await _dn.send(db, job_id=job_id, kind=kind, driver_ids=driver_ids, push=push_notification,
+                           test_query=_TEST_USER_QUERY, exclude=exclude, reason=reason)
+        except Exception:  # noqa: BLE001
+            logger.exception("driver notices %s failed for job %s", kind, job_id)
+    try:
+        if driver_ids:
+            _spawn(_run())
+    except Exception:  # noqa: BLE001
+        logger.exception("driver notices %s could not start for job %s", kind, job_id)
+
+
 async def accept_bid(bid_id: str, user: dict = Depends(require_role("customer"))):
     bid = await db.bids.find_one({"id": bid_id})
     if not bid:
@@ -3852,6 +3877,7 @@ async def accept_bid(bid_id: str, user: dict = Depends(require_role("customer"))
     ):
         raise HTTPException(status_code=409, detail="This bid is no longer available. Please choose another bid.")
 
+    live_ids = await _live_bid_driver_ids(bid["job_id"])
     await db.jobs.update_one(
         {"id": bid["job_id"]},
         {"$set": {
@@ -3873,6 +3899,7 @@ async def accept_bid(bid_id: str, user: dict = Depends(require_role("customer"))
         f"Your bid for '{job['title']}' was accepted. Waiting for the customer to pay the booking fee.",
         {"job_id": job["id"]},
     )
+    _start_driver_notices(job["id"], "booked_other", live_ids, exclude=bid["driver_id"])
     return {"ok": True}
 
 
@@ -3925,7 +3952,9 @@ async def admin_remove_bid(bid_id: str, payload: AdminBidRemoveIn, admin: dict =
         raise HTTPException(status_code=409, detail="This bid is no longer active.")
     fields = {"status": "removed_by_admin", "removed_at": now_iso(), "removed_by": admin["id"],
               "remove_reason": payload.reason, "remove_note": note or None}
+    live_ids = [bid["driver_id"]]
     await db.bids.update_one({"id": bid_id}, {"$set": fields})
+    _start_driver_notices(bid["job_id"], "bid_removed", live_ids, reason=payload.reason)
     return {**bid, **fields, "display_status": "removed_by_admin"}
 
 
@@ -6722,6 +6751,12 @@ async def job_alerts_unsubscribe(token: Optional[str] = None):
     return _job_alert_page("Done. You won't get job alert emails any more. You'll still get app notifications and emails about your own jobs.")
 
 
+@api.get("/admin/docs-reminders/summary")
+async def admin_docs_reminders_summary(_: dict = Depends(require_role("admin"))):
+    from services import docs_reminders as _dr
+    return await _dr.summary(db, test_query=_TEST_USER_QUERY, required=REQUIRED_DOC_TYPES)
+
+
 @api.get("/admin/job-alerts")
 async def admin_job_alerts(job_id: str, _: dict = Depends(require_role("admin"))):
     from services import job_alerts as _ja
@@ -6962,8 +6997,10 @@ async def admin_soft_delete_job(job_id: str, user: dict = Depends(require_role("
             detail="This job has an active paid booking. Cancel it through the normal cancel/refund flow first.",
         )
     stamp = {"deleted_at": now_iso(), "deleted_by": user["id"], "hidden": True}
+    live_ids = await _live_bid_driver_ids(job_id)
     await db.jobs.update_one({"id": job_id}, {"$set": stamp})
     await db.bookings.update_many({"job_id": job_id}, {"$set": stamp})
+    _start_driver_notices(job_id, "job_removed", live_ids)
     return {"ok": True, "job_id": job_id, "deleted_at": stamp["deleted_at"]}
 
 
@@ -7335,6 +7372,7 @@ async def customer_cancel_job(
                 detail="This job has a paid booking. Cancel via the booking so refund rules apply.",
             )
         now = now_iso()
+        live_ids = await _live_bid_driver_ids(job_id)
         await db.jobs.update_one(
             {"id": job_id, "status": {"$nin": ["cancelled", "completed"]}, "assigned_driver_id": None},
             {"$set": {"status": "cancelled", "cancelled_at": now, "cancelled_by": "customer",
@@ -7358,6 +7396,7 @@ async def customer_cancel_job(
             )
         except Exception:
             logger.exception("customer_cancel_job push failed; continuing")
+        _start_driver_notices(job_id, "job_cancelled", live_ids)
         return {"ok": True, "job_id": job_id, "refund": None}
     except HTTPException:
         raise
@@ -10587,6 +10626,15 @@ async def seed_startup():
             logger.warning("newsletter test cleanup skipped: %s", e)
 
     asyncio.create_task(_newsletter_test_cleanup_once())
+
+    async def _docs_reminder_loop():
+        try:
+            from services import docs_reminders as _dr
+            await _dr.loop(db, push=push_notification, test_query=_TEST_USER_QUERY, required=REQUIRED_DOC_TYPES)
+        except Exception:  # noqa: BLE001
+            logger.exception("docs reminder loop stopped")
+
+    asyncio.create_task(_docs_reminder_loop())
 
     # Session F — seed booking-fee bands the first time. Idempotent — once
     # any row exists, admins own the collection and edits stick.
