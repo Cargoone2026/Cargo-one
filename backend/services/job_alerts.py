@@ -1,6 +1,7 @@
 """New job alerts for approved drivers (scheduled Bid Jobs and Fixed Price Jobs only)."""
 from __future__ import annotations
 
+import asyncio
 import logging
 import os
 import secrets
@@ -12,11 +13,14 @@ from zoneinfo import ZoneInfo
 from pymongo.errors import DuplicateKeyError
 
 from services import email as _email
+from services.driver_announcements import _rate_limited
 from services.job_rules import vehicle_match
 
 logger = logging.getLogger(__name__)
 
 EMAIL_DAILY_CAP = 3
+EMAIL_DELAY_S = 0.6
+RATE_LIMIT_WAIT_S = 2.0
 _UK = ZoneInfo("Europe/London")
 _indexed = False
 
@@ -131,13 +135,18 @@ async def _alert_driver(db, job: dict, d: dict, push: Callable[..., Awaitable], 
         {"driver_id": d["id"], "channels": "email", "created_at": {"$gte": _uk_day_start_iso()}})
     if sent_today >= EMAIL_DAILY_CAP:
         return True
-    await db.job_alert_log.update_one({"id": row["id"]}, {"$set": {"channels": ["push", "email"]}})
     p, dt = _towns(job)
-    await _email.send_job_alert_email(
-        db, driver=d, unsubscribe_token=await _unsub_token(db, d), job_type=job_type_label(job), job_id=job["id"],
-        title=job.get("title") or "", pickup_town=p, dropoff_town=dt,
-        collection_date=_short_date(job.get("collection_date")), distance_miles=distance,
-        vehicle=job.get("recommended_vehicle") or "")
+    kw = dict(driver=d, unsubscribe_token=await _unsub_token(db, d), job_type=job_type_label(job), job_id=job["id"],
+              title=job.get("title") or "", pickup_town=p, dropoff_town=dt,
+              collection_date=_short_date(job.get("collection_date")), distance_miles=distance,
+              vehicle=job.get("recommended_vehicle") or "")
+    res = await _email.send_job_alert_email(db, **kw)
+    if _rate_limited(res):
+        await asyncio.sleep(RATE_LIMIT_WAIT_S)
+        res = await _email.send_job_alert_email(db, **kw)
+    if (res or {}).get("status") == "sent":
+        await db.job_alert_log.update_one({"id": row["id"]}, {"$set": {"channels": ["push", "email"]}})
+    await asyncio.sleep(EMAIL_DELAY_S)
     return True
 
 

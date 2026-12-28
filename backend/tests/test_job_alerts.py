@@ -52,6 +52,12 @@ def env(monkeypatch):
     monkeypatch.setattr(email_mod, "_send_and_log", fake_send)
     monkeypatch.delenv("JOB_ALERTS_ENABLED", raising=False)
     monkeypatch.setattr(ja, "_indexed", False)
+    sleeps = []
+
+    async def fake_sleep(sec):
+        sleeps.append(sec)
+
+    monkeypatch.setattr(ja.asyncio, "sleep", fake_sleep)
     loop = asyncio.new_event_loop()
     client = AsyncIOMotorClient(os.environ["MONGO_URL"], io_loop=loop)
     assert TEST_DB.endswith("_job_alerts_test")
@@ -71,7 +77,7 @@ def env(monkeypatch):
             await asyncio.gather(*tasks, return_exceptions=True)
 
     run(client.drop_database(TEST_DB))
-    yield SimpleNamespace(db=db, run=run, drain=drain, pushes=pushes, emails=emails)
+    yield SimpleNamespace(db=db, run=run, drain=drain, pushes=pushes, emails=emails, sleeps=sleeps)
     run(drain())
     server.db = old
     run(client.drop_database(TEST_DB))
@@ -287,3 +293,75 @@ def test_admin_summary(env):
     assert by["d1"]["town"] == "Croydon" and by["d1"]["distance_miles"] == 0 and by["d2"]["distance_miles"] is None
     no_dist = [x for x in env.pushes if x["user_id"] == "d2"][0]
     assert "mi from you" not in no_dist["body"]
+
+
+def test_email_paced_after_each_send(env):
+    seed(env, [job()], [driver(1), driver(2)])
+    alert(env)
+    assert len(env.emails) == 2 and env.sleeps == [0.6, 0.6]
+
+
+def test_rate_limited_email_retried_once(env, monkeypatch):
+    calls = []
+
+    async def limited_then_ok(db, **kw):
+        calls.append(kw)
+        return {"status": "failed", "error": "429 Too Many Requests"} if len(calls) == 1 else {"status": "sent"}
+
+    monkeypatch.setattr(email_mod, "_send_and_log", limited_then_ok)
+    seed(env, [job()], [driver(1)])
+    alert(env)
+    assert len(calls) == 2 and env.sleeps == [2.0, 0.6] and len(env.pushes) == 1
+    assert env.run(env.db.job_alert_log.find_one({"job_id": "j1"}))["channels"] == ["push", "email"]
+
+
+def test_rate_limited_twice_not_retried_again_and_not_marked(env, monkeypatch):
+    calls = []
+
+    async def always_limited(db, **kw):
+        calls.append(kw)
+        return {"status": "failed", "error": "rate limit"}
+
+    monkeypatch.setattr(email_mod, "_send_and_log", always_limited)
+    seed(env, [job()], [driver(1)])
+    alert(env)
+    assert len(calls) == 2
+    assert env.run(env.db.job_alert_log.find_one({"job_id": "j1"}))["channels"] == ["push"]
+
+
+def test_failed_email_not_marked_and_not_counted_towards_cap(env, monkeypatch):
+    calls = []
+
+    async def fail(db, **kw):
+        calls.append(kw)
+        return {"status": "failed", "error": "provider down"}
+
+    monkeypatch.setattr(email_mod, "_send_and_log", fail)
+    seed(env, [job(id=f"j{i}") for i in range(1, 6)], [driver(1)])
+    for i in range(1, 5):
+        alert(env, f"j{i}")
+    assert len(calls) == 4 and len(env.pushes) == 4
+    rows = env.run(env.db.job_alert_log.find({}, {"_id": 0}).to_list(10))
+    assert all(r["channels"] == ["push"] for r in rows)
+    s = env.run(server.admin_job_alerts(job_id="j1", _={"role": "admin"}))
+    assert s["drivers_alerted"] == 1 and s["emails_sent"] == 0
+
+    async def ok(db, **kw):
+        calls.append(kw)
+        return {"status": "sent"}
+
+    monkeypatch.setattr(email_mod, "_send_and_log", ok)
+    alert(env, "j5")
+    assert len(calls) == 5
+    assert env.run(env.db.job_alert_log.find_one({"job_id": "j5"}))["channels"] == ["push", "email"]
+
+
+def test_skipped_email_not_marked(env, monkeypatch):
+    async def skipped(db, **kw):
+        return {"status": "skipped", "reason": "test_address"}
+
+    monkeypatch.setattr(email_mod, "_send_and_log", skipped)
+    seed(env, [job()], [driver(1)])
+    alert(env)
+    assert len(env.pushes) == 1
+    assert env.run(env.db.job_alert_log.find_one({"job_id": "j1"}))["channels"] == ["push"]
