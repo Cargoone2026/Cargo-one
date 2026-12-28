@@ -3834,7 +3834,6 @@ async def list_bids(job_id: str, user: dict = Depends(get_current_user)):
     return bids
 
 
-@api.post("/bids/{bid_id}/accept")
 async def _live_bid_driver_ids(job_id: str) -> list:
     try:
         from services.driver_notices import live_bid_driver_ids
@@ -3860,6 +3859,7 @@ def _start_driver_notices(job_id: str, kind: str, driver_ids: list, exclude: Opt
         logger.exception("driver notices %s could not start for job %s", kind, job_id)
 
 
+@api.post("/bids/{bid_id}/accept")
 async def accept_bid(bid_id: str, user: dict = Depends(require_role("customer"))):
     bid = await db.bids.find_one({"id": bid_id})
     if not bid:
