@@ -4627,7 +4627,7 @@ async def _do_create_deposit_intent(booking_id: str, user: dict):
         # Defensive — payment_intents rejects amount=0 with a cryptic
         # error that surfaces as a Cloudflare 502 to the client.
         logging.error("deposit-intent: booking %s has no deposit_amount", booking_id)
-        raise HTTPException(status_code=400, detail="Booking has no deposit amount")
+        raise HTTPException(status_code=400, detail="This booking has no booking fee amount")
 
     # ── Reuse existing customer + open PaymentIntent if present ────────
     existing_txn = await db.payment_transactions.find_one(

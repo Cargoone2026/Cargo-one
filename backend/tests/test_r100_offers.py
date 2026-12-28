@@ -118,7 +118,7 @@ def _render(**kw):
 
 def test_render_new_bid_price_fee_total_and_rating():
     subject, html, text = _render(booking_fee=12.5, review_count=0)
-    assert subject.startswith("New offer: £100.00")
+    assert subject == "New offer: £112.50 total from Dan — Cargo One"
     for s in ("£100.00", "£12.50", "£112.50", "New driver", "View this offer"):
         assert s in html and s in text
     assert "★" not in html and "★" not in text
