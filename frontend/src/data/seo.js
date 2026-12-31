@@ -4832,6 +4832,131 @@ Object.assign(GUIDE_FINAL, {
   "self-employed-courier-driver-2027-insurance-licence-vehicle": [{ h: "Keeping your documents up to date", p: ["Insurance policies and MOTs run out. Keep your documents in date and upload the new ones in the Driver app as soon as you renew, so your account stays active and customers can see you're ready to work."] }, { q: "What documents do I need to join CargoOne as a driver?", a: "Your driving licence, hire and reward insurance certificate, V5C, vehicle photos, a profile photo and proof of address. We check them before approving your account." }],
   "same-day-courier-2027-how-to-send-something-today": [{ h: "Same-day delivery for businesses", p: ["Businesses use same-day couriers for urgent parts, documents, samples and stock. Posting each job with clear deadlines and contacts helps drivers plan and deliver on time."] }, { q: "Is same-day delivery more expensive than next day?", a: "It can be, because a driver goes straight to your drop-off. Enter your job details to see a price, or post a Bid Job to compare offers from drivers." }],
 });
+// Guides batch 2 (31 Dec 2026): five more 2027 guides (additive only). Every section has a p array.
+GUIDES_BASE.push(
+  {
+    slug: "boat-transport-by-road-uk-2027-guide", image: "boats",
+    title: "How to Transport a Boat by Road in the UK: 2027 Guide | CargoOne",
+    h1: "How to transport a boat by road in the UK: 2027 guide",
+    description: "Moving a dinghy, RIB, jet ski or boat on a trailer in 2027? How boat transport by road works, what to measure, how to prepare the boat and how to book.",
+    intro: "Whether you're taking a boat to a marina for the season, moving it to a boatyard for repairs or collecting one you've just bought, boat transport by road takes some planning. This 2027 guide explains how it works, what drivers need to know and how to get your boat ready.",
+    sections: [
+      { h: "How boats are moved by road", p: ["Most small and medium boats in the UK travel on a road trailer, towed by a suitable vehicle. These are the common setups:"], list: ["A boat already on its own road-legal trailer, towed by a driver with the right tow vehicle", "A boat without a trailer, carried on a flatbed, transporter or low loader", "Jet skis, kayaks and canoes, often on a smaller trailer or in a van", "Larger boats and narrowboats, which usually need a specialist vehicle and a crane at each end"] },
+      { h: "What to measure before you book", p: ["The right driver and vehicle depend on the size and weight of the boat. Add these to your job:"], list: ["Overall length, including the outboard engine or any bowsprit", "Beam (the widest point of the boat)", "Height on the trailer, including any fixed fittings", "Approximate weight of the boat and trailer together", "Whether the trailer is road legal, with working lights, tyres and brakes"] },
+      { h: "Wide and heavy boats", p: ["Some boats are wider or heavier than standard road limits allow, and are then classed as wide or abnormal loads. These moves can need extra route planning, police notification and sometimes an escort vehicle. If your boat is large, say so clearly in your job, and check the abnormal loads guidance on GOV.UK. Drivers with experience of large loads can tell you what your move needs."] },
+      { h: "Preparing the boat", p: ["Good preparation protects the boat on the road and makes loading quicker:"], list: ["Remove or tie down loose gear, cushions and equipment", "Lower or remove masts, aerials and anything that adds height", "Fit and secure the cover so it can't flap at speed", "Drain water and fuel where you can, and turn off the batteries", "Check the trailer's wheel bearings, tyres, lights and coupling"] },
+      { h: "Marinas, boatyards and slipways", p: ["Many moves start or end at a marina or boatyard. Check their opening times, whether you need to book a crane or slipway slot, and any gate codes or release paperwork the driver will need. Add these details to your job so the driver arrives at the right time with the right information."] },
+      { h: "How to book boat transport on CargoOne", p: ["Post your job free with the pickup and drop-off locations, the boat's measurements and weight, whether it's on a trailer and any marina or crane details. With a Bid Job, document-checked drivers send you their prices so you can compare. With a Fixed Price Job, you set the price and a suitable driver accepts it. You can book 24/7."] },
+    ],
+    faqs: [
+      { q: "Does my boat need its own trailer to be moved?", a: "Not always. If it's on a road-legal trailer, a driver with a suitable tow vehicle can move it. If not, say so and describe the boat, so a driver with a flatbed or transporter can quote." },
+      { q: "Can you move a narrowboat by road?", a: "Narrowboats can be moved by road, but they usually need a specialist vehicle and a crane at each end. Add the length, weight and both crane locations to your job." },
+      { q: "Can a boat be collected from a marina?", a: "Yes. Add the marina's name and address, its opening times and any booking or gate information the driver needs." },
+      { q: "Can I track my boat while it's being moved?", a: "Yes. You can follow your driver live on the map, and you get photo proof when the boat is delivered." },
+    ],
+    links: [SV("boat-transport"), SV("quad-bike-and-jet-ski-transport"), SV("horsebox-and-trailer-transport"), L("Shipping container transport guide", "/guides/shipping-container-transport-guide"), BT.bid, BT.fixed],
+  },
+  {
+    slug: "horsebox-and-trailer-transport-2027-guide", image: "/images/horsebox-hero-v2.webp",
+    title: "Horsebox and Trailer Transport: 2027 Guide | CargoOne",
+    h1: "Horsebox and trailer transport: a 2027 guide",
+    description: "Need a horsebox, horse trailer or general trailer moved in 2027? How towing and carrying a trailer works, what to check and how to book a driver.",
+    intro: "If you've bought a horse trailer, need a horsebox taken to a workshop or want a general trailer moved between home and a yard, you don't have to tow it yourself. This 2027 guide explains how horsebox and trailer transport works, what to check before the move and how to book. It covers moving the horsebox or trailer itself, not animals.",
+    sections: [
+      { h: "What can be moved", p: ["Drivers can move most horseboxes and trailers, either by towing them or carrying them on another vehicle:"], list: ["Horse trailers and floats", "Small horseboxes, running or non-running", "Car, plant and box trailers", "Livestock trailers, empty", "Trailers bought privately or from a dealer"] },
+      { h: "Towing or carrying?", p: ["A trailer with a sound coupling, working lights, good tyres and brakes can usually be towed. A trailer that isn't roadworthy, or a horsebox that won't start or drive, is normally carried on a flatbed or recovery truck. Say which applies in your job, and add photos if you can, so drivers with the right vehicle can quote."] },
+      { h: "Checks before the move", p: ["A few quick checks help the move go smoothly:"], list: ["The hitch type and that the coupling and breakaway cable work", "Tyre condition and pressures, including the spare", "Lights and the electrical connection", "That the brakes aren't seized if the trailer has been standing", "That the ramp and doors close and lock securely"] },
+      { h: "Yards, fields and farms", p: ["Many horseboxes and trailers are kept at yards or in fields. Tell the driver about the ground conditions, gate widths, tight turns and where they can park and hitch up. In wet weather, a vehicle that can manage soft ground may be needed, so the more detail you give, the better."] },
+      { h: "What about animals?", p: ["This service is for moving the horsebox or trailer itself. Transporting horses and other animals has its own welfare rules and authorisation requirements. If you need animals moved, contact us first rather than posting it as a trailer job."] },
+      { h: "How to book on CargoOne", p: ["Post your job free with the pickup and drop-off, the type of horsebox or trailer, its size and weight, the hitch type and whether it runs or rolls. With a Bid Job, document-checked drivers send you offers. With a Fixed Price Job, you set the price and a suitable driver accepts it."] },
+    ],
+    faqs: [
+      { q: "Can you move a horsebox that won't start?", a: "Yes. Say it's a non-runner and add its size and weight, so a recovery driver with a suitable vehicle can quote." },
+      { q: "Do you move horses?", a: "This service is for the horsebox or trailer only. If you need animals moved, contact us first." },
+      { q: "What details do drivers need?", a: "The type of trailer or horsebox, its size and weight, the hitch type, whether it runs or rolls and any access notes for the yard or field." },
+      { q: "Can I track the move?", a: "Yes. Once the driver sets off you can follow them on the map, and you get photo proof at delivery." },
+    ],
+    links: [SV("horsebox-and-trailer-transport"), SV("caravan-transport"), SV("vehicle-recovery"), L("Recovery truck or car transporter?", "/guides/recovery-truck-vs-car-transporter"), BT.bid, BT.fixed, BT.recovery],
+  },
+  {
+    slug: "refrigerated-transport-uk-2027-guide", image: "/images/driver-refrigerated-hero.webp",
+    title: "Refrigerated Transport in the UK: 2027 Guide to Chilled & Frozen Delivery | CargoOne",
+    h1: "Refrigerated transport in the UK: a 2027 guide to chilled and frozen delivery",
+    description: "Need goods kept chilled or frozen on the way in 2027? How refrigerated transport works, what drivers need to know and how to book a refrigerated van.",
+    intro: "Food, drink, flowers and other temperature-sensitive goods need to stay at the right temperature from pickup to delivery. This 2027 guide explains how refrigerated transport works in the UK, how to describe your goods so the right driver accepts, and how to book a refrigerated van.",
+    sections: [
+      { h: "Chilled or frozen?", p: ["The first thing a driver needs to know is the temperature your goods must stay at. Chilled goods, such as fresh food, dairy and some flowers, are usually kept just above freezing. Frozen goods need to stay frozen solid for the whole journey. Give the exact range you need, as some goods have tighter limits than others."] },
+      { h: "What drivers need to know", p: ["A clear job helps a driver with the right refrigerated vehicle accept quickly:"], list: ["What the goods are and how they're packed", "The temperature range they must stay within", "How many boxes, crates or pallets there are", "How long the goods can safely be out of the cold during loading", "Collection and delivery times, including any delivery window"] },
+      { h: "Getting the goods ready", p: ["Have the goods packed, labelled and ready at the right temperature before the driver arrives, so loading is quick and the doors are open for as short a time as possible. Many senders ask the driver to pre-cool the van before collection, so say so in your job if you need it."] },
+      { h: "Food businesses and regulated goods", p: ["If you run a food business, you're responsible for keeping food safe, including while it's being transported. Check the Food Standards Agency guidance for your goods, and confirm with the driver how the temperature is kept and recorded. We don't handle hazardous goods. For medicines or anything else that's regulated, check the driver can meet the requirements before you book."] },
+      { h: "Same-day and regular deliveries", p: ["For urgent chilled or frozen deliveries, ASAP Transport sends your job to nearby drivers who are online, and the first suitable driver to accept is assigned. For planned deliveries, a Bid Job lets document-checked drivers send you their prices, and a Fixed Price Job lets you set the price."] },
+    ],
+    faqs: [
+      { q: "How do I make sure the van keeps the right temperature?", a: "State the temperature range in your job and confirm it with the driver before you book, including how the temperature is monitored." },
+      { q: "Can I book refrigerated transport today?", a: "Yes. Use ASAP Transport and your job goes to drivers available near the pickup." },
+      { q: "Can you move medicines or hazardous goods?", a: "We don't handle hazardous goods. For medicines or other regulated goods, check the driver can meet the requirements before you book." },
+      { q: "Can I book regular chilled deliveries for my business?", a: "Yes. Post each delivery as a job with its own times and details. A business account can help you manage regular bookings." },
+    ],
+    links: [SV("refrigerated-transport"), SV("business-and-retail-deliveries"), SV("pallet-delivery"), L("Time-critical and urgent courier delivery", "/guides/time-critical-and-urgent-courier-delivery"), BT.asap, BT.bid, BT.fixed],
+  },
+  {
+    slug: "motorhome-and-campervan-transport-2027-guide", image: "/images/driver-caravan-towing-hero.webp",
+    title: "Motorhome and Campervan Transport: 2027 Guide | CargoOne",
+    h1: "Motorhome and campervan transport: a 2027 guide",
+    description: "Bought a motorhome far away, or need a campervan moved for repairs or storage in 2027? How motorhome transport works, what to prepare and how to book.",
+    intro: "Motorhomes and campervans are bigger and heavier than cars, so moving one takes the right vehicle. Whether you've bought one from a dealer at the other end of the country, need one taken to a workshop, or have one that won't start, this 2027 guide explains your options and how to book.",
+    sections: [
+      { h: "Your options", p: ["How a motorhome or campervan is moved depends on its size, weight and condition:"], list: ["Smaller campervans and van conversions can often go on a standard car transporter", "Larger coachbuilt and A-class motorhomes usually need a heavier transporter, low loader or heavy recovery vehicle", "Non-runners need a recovery vehicle with a winch suited to the weight"] },
+      { h: "Size and weight matter", p: ["Many motorhomes weigh more than 3,500 kg, and some are taller than standard transporters allow. Check the length, height and weight on the vehicle's plate or V5C and add them to your job, along with whether it runs, steers and brakes. This helps drivers with a suitable vehicle quote."] },
+      { h: "Preparing a motorhome for transport", p: ["Before collection, get the inside and outside ready for the road:"], list: ["Turn off the gas and secure the bottles", "Drain fresh and waste water tanks", "Close and latch all cupboards, drawers, windows and roof lights", "Secure or remove loose items, including bikes and roof boxes", "Retract steps and make sure the awning is fully wound in and locked", "Take dated photos of the outside and any existing damage"] },
+      { h: "Collecting from a dealer or storage site", p: ["Add the site address, its opening times and any release or booking reference the driver will need. Some storage sites only allow collection at set times, so check before you book and include it in your job."] },
+      { h: "How to book on CargoOne", p: ["Post your job free with the make and model, its length, height and weight, its condition and both addresses. With a Bid Job, document-checked car transporter and heavy recovery drivers send you their prices. With a Fixed Price Job, you set the price and a suitable driver accepts it. If it has broken down and needs moving now, ASAP Recovery alerts recovery drivers nearby."] },
+    ],
+    faqs: [
+      { q: "What details should I give for a motorhome move?", a: "The make and model, its length, height and weight, and whether it runs, steers and brakes. Photos help too." },
+      { q: "Can you move a motorhome that doesn't run?", a: "Yes. Say so in the job, or book ASAP Recovery, and drivers can bring a winch or recovery truck suited to its weight." },
+      { q: "Can a motorhome be collected from a dealer?", a: "Yes. Add the dealer's address, opening times and any release reference they need." },
+      { q: "Can I track my motorhome while it's moved?", a: "Yes. You can follow the driver live on the map and get photo proof at delivery." },
+    ],
+    links: [SV("motorhome-and-campervan-transport"), SV("caravan-transport"), SV("car-transport"), L("How to transport a car in the UK: 2027 guide", "/guides/how-to-transport-a-car-uk-2027-guide"), BT.bid, BT.fixed, BT.recovery],
+  },
+  {
+    slug: "long-distance-delivery-uk-2027-guide", image: "long_distance_uk",
+    title: "Long-Distance Delivery in the UK: 2027 Guide | CargoOne",
+    h1: "Long-distance delivery in the UK: a 2027 guide",
+    description: "Sending furniture, a large item, pallets or a car the length of the UK in 2027? How long-distance delivery works, how to plan it and how to book.",
+    intro: "Moving something from one end of the UK to the other, from Cornwall to Scotland or London to Northern Ireland, is a bigger job than a local run. This 2027 guide explains how long-distance delivery works, how to plan it and how to get the best fit for your item and your timing.",
+    sections: [
+      { h: "What can be sent long distance", p: ["Almost anything that can be moved locally can be moved across the country:"], list: ["Furniture and single large items", "Parcels and boxes too big for standard services", "Pallets and business goods", "Cars, vans and motorbikes", "Full or part house moves"] },
+      { h: "Dedicated van or flexible dates?", p: ["A dedicated driver collects your item and drives it straight to the drop-off, which suits urgent or valuable items. If your dates are flexible, drivers can fit your item around other jobs on the same route, including return journeys that would otherwise be empty. On CargoOne, say how flexible you are in your job, as it can bring more offers."] },
+      { h: "Planning the timing", p: ["Long journeys take time, and drivers need breaks. Give a realistic window for collection and delivery, and avoid tight deadlines unless you really need them. Bank holiday weekends and the end of the month can be busier, so book early for those dates."] },
+      { h: "Scotland, Northern Ireland and the islands", p: ["Deliveries to Northern Ireland, the Scottish islands and other islands usually involve a ferry crossing, which affects timing and planning. Add the full addresses and any ferry preferences to your job, and allow extra time for the crossing."] },
+      { h: "Packing for a long journey", p: ["Items travel further and for longer, so pack them well:"], list: ["Wrap furniture and protect corners and legs", "Box loose items and label each box", "Take dated photos of valuable items before collection", "Make sure someone is at the delivery address to receive it"] },
+      { h: "How to book on CargoOne", p: ["Post your job free with both addresses, what's going, the size and weight, and your dates. With a Bid Job, document-checked drivers send you their prices, so you can compare. With a Fixed Price Job, you set the price and a suitable driver accepts it. You can book 24/7."] },
+    ],
+    faqs: [
+      { q: "How long does a long-distance delivery take?", a: "It depends on the distance, the route and your dates. A dedicated driver goes straight there, while flexible dates may mean a longer window but more offers." },
+      { q: "Can I send something to Northern Ireland?", a: "Yes. Add both full addresses to your job. The route includes a ferry crossing, so allow extra time." },
+      { q: "Is it cheaper to have flexible dates?", a: "Often, yes. Flexible dates let drivers fit your item around other jobs on the same route, which can bring more offers to compare." },
+      { q: "Can I track a long-distance delivery?", a: "Yes. You can follow your driver live on the map and get photo proof at delivery." },
+    ],
+    links: [SV("long-distance-removals"), SV("large-item-courier"), SV("pallet-delivery"), SV("car-transport"), L("Car transport from England to Northern Ireland", "/guides/car-transport-england-to-northern-ireland"), BT.bid, BT.fixed],
+  },
+);
+Object.assign(GUIDE_MORE, {
+  "boat-transport-by-road-uk-2027-guide": { sections: [], faqs: [] },
+  "horsebox-and-trailer-transport-2027-guide": { sections: [], faqs: [] },
+  "refrigerated-transport-uk-2027-guide": { sections: [], faqs: [] },
+  "motorhome-and-campervan-transport-2027-guide": { sections: [], faqs: [] },
+  "long-distance-delivery-uk-2027-guide": { sections: [], faqs: [] },
+});
+Object.assign(GUIDE_FINAL, {
+  "boat-transport-by-road-uk-2027-guide": [{ h: "Buying a boat privately", p: ["If you've bought a boat from a private seller, agree a collection time with them, check the trailer is included and road legal, and keep proof of purchase with you. Add the seller's contact details to your job so the driver can arrange access."] }, { q: "Can you move a jet ski or kayaks?", a: "Yes. Jet skis on a trailer and kayaks or canoes can be moved. Add how many there are and whether they're on a trailer." }],
+  "horsebox-and-trailer-transport-2027-guide": [{ h: "Trailers that haven't moved for a while", p: ["Trailers left standing for months can have seized brakes, flat or perished tyres and corroded electrics. If yours hasn't moved for a while, say so in your job, so drivers can bring the right vehicle or suggest carrying it instead of towing."] }, { q: "Can you collect a trailer from a field?", a: "Yes. Add the ground conditions, gate width and where the driver can park, so they can bring a suitable vehicle." }],
+  "refrigerated-transport-uk-2027-guide": [{ h: "Flowers and plants", p: ["Cut flowers and plants often need cool, steady temperatures and careful handling. Say how they're packed, whether they need to stay upright and any delivery window, especially for events and weddings."] }, { q: "Can a refrigerated van carry pallets?", a: "Many can. Add the number and size of pallets, and whether the drop-off has a loading bay or needs a tail lift." }],
+  "motorhome-and-campervan-transport-2027-guide": [{ h: "After delivery", p: ["When the motorhome arrives, walk round it with the driver and compare it with your photos before you sign. Check the inside too, then turn the gas back on and refill the water once it's parked up."] }, { q: "Can you move a campervan conversion?", a: "Yes. Campervans and van conversions are moved regularly. Add the make, model and weight to your job." }],
+  "long-distance-delivery-uk-2027-guide": [{ h: "Sending items for someone else", p: ["If the item is going to a friend, relative or customer, add their name and phone number to the job, and let them know when to expect the driver. Photo proof of delivery is uploaded when the item is dropped off."] }, { q: "Can I send a single item across the country?", a: "Yes. A single item can go long distance. Add its size and weight, and flexible dates can help drivers fit it around other jobs." }],
+});
 export const GUIDES = GUIDES_BASE.map((g) => {
   const [extraSection, ...extraFaqs] = GUIDE_FINAL[g.slug];
   return { ...g, sections: [...g.sections, ...GUIDE_MORE[g.slug].sections, extraSection, ...(GUIDE_SUMMARY[g.slug] || [])], faqs: [...g.faqs, ...GUIDE_MORE[g.slug].faqs, ...extraFaqs, ...(GUIDE_LAST_FAQS[g.slug] || [])] };
@@ -4960,6 +5085,20 @@ export const SERVICE_GUIDES = {
   ["vehicle-recovery", "recovery-truck-vs-car-transporter"],
   ["non-runner-car-transport", "recovery-truck-vs-car-transporter"],
   ["car-transport", "recovery-truck-vs-car-transporter"],
+].forEach(([service, guide]) => {
+  const list = SERVICE_GUIDES[service] || [];
+  if (!list.includes(guide)) SERVICE_GUIDES[service] = [...list, guide];
+});
+// Link the 2027 guides batch 2 from their service pages (additive, 31 Dec 2026).
+[
+  ["boat-transport", "boat-transport-by-road-uk-2027-guide"],
+  ["quad-bike-and-jet-ski-transport", "boat-transport-by-road-uk-2027-guide"],
+  ["horsebox-and-trailer-transport", "horsebox-and-trailer-transport-2027-guide"],
+  ["refrigerated-transport", "refrigerated-transport-uk-2027-guide"],
+  ["motorhome-and-campervan-transport", "motorhome-and-campervan-transport-2027-guide"],
+  ["long-distance-removals", "long-distance-delivery-uk-2027-guide"],
+  ["large-item-courier", "long-distance-delivery-uk-2027-guide"],
+  ["pallet-delivery", "long-distance-delivery-uk-2027-guide"],
 ].forEach(([service, guide]) => {
   const list = SERVICE_GUIDES[service] || [];
   if (!list.includes(guide)) SERVICE_GUIDES[service] = [...list, guide];
