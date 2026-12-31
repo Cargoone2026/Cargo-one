@@ -211,15 +211,18 @@ function DriverCard({ d }) {
 }
 
 function exportCsv(list) {
-  const cols = ["name", "email", "phone", "town", "postcode_area", "stage", "docs_approved", "docs_uploaded", "docs_required", "vehicles", "joined"];
+  const cols = ["name", "email", "phone", "town", "postcode_area", "stage", "docs_approved", "docs_uploaded", "docs_required", "vehicles", "joined", "vehicle_set_by", "admin_vehicle_tags", "app_vehicles"];
   const esc = (v) => {
     const s = String(v ?? "");
     const safe = /^[=+\-@\t\r]/.test(s) && !/^\+?[\d ()-]+$/.test(s) ? `'${s}` : s; // stop spreadsheet formula injection (phone numbers left as-is)
     return /[",\n\r]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
   };
+  const label = (arr) => (arr || []).map((v) => VEHICLE_LABEL[v] || v).join("; ");
   const rows = list.map((d) => [
     d.name, d.email, d.phone, d.town, d.postcode_area, STAGE_LABEL[d.stage] || d.stage, d.docs?.approved, d.docs?.uploaded, d.docs?.required,
     d.vehicles.map((v) => VEHICLE_LABEL[v] || v).join("; "), (d.created_at || "").slice(0, 10),
+    d.admin_vehicle_tags?.length ? "Admin" : (d.app_vehicles?.length ? "Driver app" : "Not set"),
+    label(d.admin_vehicle_tags), label(d.app_vehicles),
   ]);
   const csv = "\uFEFF" + [cols, ...rows].map((r) => r.map(esc).join(",")).join("\r\n");
   const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
