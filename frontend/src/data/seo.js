@@ -4720,6 +4720,110 @@ Object.assign(GUIDE_FINAL, {
     "bed-and-mattress-transport": [{ h: "Moving a bed as part of a bigger move", p: ["If the bed is going with other furniture or boxes, add everything to one job. See our house removals and man and van pages for larger moves."] }, { q: "Can I send a bed frame and mattress together?", a: "Yes. List both in the job with their sizes, and drivers can offer to take them in one trip." }],
 });
 
+// Guides batch 30 Dec 2026: four 2027 guides (additive only).
+GUIDES_BASE.push(
+  {
+    slug: "moving-house-in-2027", image: "house_moves",
+    title: "Moving House in 2027: A Month-by-Month Planning Guide | CargoOne",
+    h1: "Moving house in 2027: a month-by-month planning guide",
+    description: "Planning a house move in 2027? When to book, the busiest and quietest times to move, and what to do 8 weeks, 4 weeks and 1 week before moving day.",
+    intro: "If you're moving house in 2027, the date you pick affects how easy the move is to book. Some weeks are much busier than others, and a little planning means more drivers have room for your job. This guide covers the best and busiest times to move in 2027 and what to do in the weeks before. For a full list of jobs on the day itself, see our house move checklist.",
+    sections: [
+      { h: "The busiest times to move in 2027", p: ["Demand for removals isn't the same all year. These times are usually the busiest, so book as early as you can if your move falls in one of them:"], list: ["Fridays, because many house sales and tenancies complete on a Friday", "The last few days of each month, when many tenancies start and end", "Summer, especially the school holidays", "Bank holiday weekends", "September, when students move into and out of shared homes"] },
+      { h: "The quietest times to move", p: ["If your dates are flexible, a quieter day gives you more choice of drivers and times. Midweek moves, from Monday to Thursday, are usually easier to book. The middle of the month is often quieter than the end. Outside the school holidays, January to March and October to November are generally calmer, although the first weeks of January can be busy as people move after the holidays.", "Check the GOV.UK bank holidays page for the 2027 dates in England and Wales, Scotland and Northern Ireland before you choose your day."] },
+      { h: "8 weeks before you move", p: ["Start early, especially if you're moving at a busy time:"], list: ["Pick your moving date, or a range of dates if you're waiting for completion", "Sort through each room and decide what to sell, give away or take to the tip", "Measure large furniture and check it will fit through doors at the new home", "Gather boxes, tape and packing materials", "Start a list of everyone who needs your new address"] },
+      { h: "4 weeks before you move", p: ["Now is a good time to book your move. Post your job free on CargoOne with both addresses, your date and a list of what's going. With a Bid Job, document-checked drivers send you their prices and you choose. With a Fixed Price Job, you set the price and a suitable driver accepts it. If your completion date might change, say so in the job."], list: ["Book time off work for moving day", "Arrange parking at both addresses, including a permit if your council needs one", "Start packing rooms and items you don't use every day", "Tell your energy, water, broadband and council tax providers your moving date"] },
+      { h: "1 week before you move", p: ["In the final week, focus on confirming the details and finishing the packing:"], list: ["Confirm the details of your job and update anything that's changed", "Finish packing, and label every box with its room", "Take beds and large furniture apart, or say in your job if you need help", "Defrost the freezer and drain the washing machine", "Pack a bag with essentials for the first night: chargers, toiletries, medicines, documents and a change of clothes"] },
+      { h: "On moving day", p: ["Be ready when the driver arrives, show them anything fragile or heavy, and check each room is empty before you leave. Take meter readings at both homes. If something comes up on the day, message your driver in the app."] },
+      { h: "Moving at short notice", p: ["Sometimes a move happens fast, such as a quick completion or a tenancy that ends early. For a small move that needs to happen today, ASAP Transport sends your job to nearby drivers who are online, and the first suitable driver to accept is assigned. For bigger moves, post a Bid Job as soon as you know your date so drivers can quote."] },
+    ],
+    faqs: [
+      { q: "What is the best day of the week to move house in 2027?", a: "Midweek, from Monday to Thursday, is usually easier to book than a Friday or a weekend. Fridays are busy because many sales and tenancies complete then." },
+      { q: "How far ahead should I book my removal?", a: "Around four weeks ahead suits most moves. Book earlier for summer, the end of the month or bank holiday weekends. If your completion date isn't fixed yet, post your job and say the date may change." },
+      { q: "Is January a good time to move house?", a: "January to March is often calmer than summer, which can make it easier to book. The first weeks of January can still be busy as people move after the holidays." },
+      { q: "Can I book a removal if my completion date isn't confirmed?", a: "Yes. Post your job with your expected date and say it may change. Update the job, or message your driver, as soon as the date is confirmed." },
+    ],
+    links: [SV("house-removals"), SV("man-and-van"), L("House move checklist", "/guides/house-move-checklist"), L("Student and small flat moves", "/guides/student-and-small-flat-moves-guide"), L("Post a job", "/get-quote"), BT.bid, BT.fixed, BT.asap],
+  },
+  {
+    slug: "how-to-transport-a-car-uk-2027-guide", image: "/images/car-transporter-hero.webp",
+    title: "How to Transport a Car in the UK: 2027 Guide | CargoOne",
+    h1: "How to transport a car in the UK: 2027 guide",
+    description: "Your options for moving a car in the UK in 2027: open or enclosed transport, recovery trucks for non-runners, auction collections and how to prepare the car.",
+    intro: "Whether you've bought a car from the other end of the country, won one at auction, or need a non-runner moved to a garage, there's more than one way to get it there. This 2027 guide explains the main options for transporting a car in the UK, how to choose between them and how to get the car ready.",
+    sections: [
+      { h: "Your main options", p: ["Most car moves in the UK use one of these:"], list: ["An open car transporter: the most common choice for everyday cars, carrying one or more cars on an open trailer or truck", "Enclosed transport: the car travels inside a covered trailer, which many owners choose for classic, prestige or freshly restored cars", "A recovery truck: a flatbed or tilt-bed truck with a winch, used for non-runners and cars that can't be driven", "Driving it yourself: possible if the car is road legal, taxed, insured and has a valid MOT"] },
+      { h: "Which option suits your car?", p: ["Think about the car's condition and value, and the distance. A road-legal everyday car going a long way usually suits an open transporter. A valuable or classic car may be worth moving enclosed. A car that doesn't start, has no keys or has wheels that won't turn needs a recovery truck with a winch. Say all of this in your job so drivers with the right vehicle can quote."] },
+      { h: "Collecting a car from an auction", p: ["Cars bought at online auctions, including salvage auctions, often need collecting within a few days before storage charges start. Add the auction site address, the lot or stock number, the collection deadline and whether the car runs. Our guide to collecting a car from Copart or a car auction explains each step."] },
+      { h: "How to prepare the car", p: ["A few minutes of preparation makes collection quicker and protects you if there's a problem:"], list: ["Remove personal belongings and loose items", "Take dated photos of all sides, including any existing damage", "Leave some fuel or charge if the car runs", "Make sure the driver will have the keys, any locking wheel nut key and alarm fobs", "Check the tyres are inflated so the car can be loaded"] },
+      { h: "Paperwork and cover", p: ["Keep the V5C logbook yourself; you don't need to hand it to the driver. Ask the driver what cover they have for your car while it's on their vehicle, and check your own car insurance too. At delivery, walk round the car with the driver before you sign anything."] },
+      { h: "How to book car transport on CargoOne", p: ["Post your job free with the collection and delivery addresses, the make and model, whether it runs and any deadlines. With a Bid Job, document-checked drivers send you their prices, so you can compare. With a Fixed Price Job, you set the price and a suitable driver accepts it. If the car has broken down and needs moving today, ASAP Recovery alerts recovery drivers nearby."] },
+    ],
+    faqs: [
+      { q: "How can I keep the cost of car transport down?", a: "It depends on the distance, the car's condition and how flexible your dates are. Flexible dates on a Bid Job let drivers fit your car around other jobs and send offers, so you can compare prices." },
+      { q: "Do I need to be there when my car is collected?", a: "Someone should be there to hand over the keys and walk round the car with the driver. If that can't be you, add the contact's name and phone number to your job." },
+      { q: "Can you transport a car that doesn't run?", a: "Yes. Say it's a non-runner when you post the job, and whether it has keys and the wheels turn, so a driver with a winch or recovery truck can quote." },
+      { q: "Can I track my car while it's being moved?", a: "Yes. On CargoOne you can follow your driver live on the map and get photo proof when the car is delivered." },
+    ],
+    links: [SV("car-transport"), SV("non-runner-car-transport"), SV("auction-car-transport"), L("Collecting a car from Copart or an auction", "/guides/how-to-collect-a-car-from-copart-or-a-car-auction"), L("Recovery truck or car transporter?", "/guides/recovery-truck-vs-car-transporter"), BT.bid, BT.fixed, BT.recovery],
+  },
+  {
+    slug: "self-employed-courier-driver-2027-insurance-licence-vehicle", image: "parcels",
+    title: "Becoming a Self-Employed Courier Driver in 2027: Insurance, Licence & Vehicle | CargoOne",
+    h1: "Becoming a self-employed courier driver in 2027: insurance, licence and vehicle",
+    description: "Thinking of becoming a self-employed courier driver in 2027? The insurance, licence, vehicle and tax basics to sort out before you take your first paid job.",
+    intro: "Working as a self-employed courier driver lets you choose your jobs and your hours. Before you take your first paid job, there are a few things to get right: the right insurance, the right licence for your vehicle, and registering as self-employed. This 2027 guide covers the basics. It's general information, so always check the details with your insurer and on GOV.UK.",
+    sections: [
+      { h: "Insurance: hire and reward cover", p: ["If you carry goods for other people and get paid for it, you need insurance that covers hire and reward, often sold as courier insurance. Standard policies for social, domestic and pleasure use, commuting or general business use don't cover it, and motor trade policies usually exclude it too. Without the right cover, your insurer may refuse a claim, and driving without valid insurance can lead to penalty points, a fine and a driving ban."], list: ["Courier (hire and reward) insurance for the vehicle you'll use", "Goods in transit insurance, which protects the items you carry", "Public liability insurance, which helps if you damage property or someone is hurt while you're working"] },
+      { h: "Your driving licence", p: ["A full UK car licence (category B) lets you drive vehicles up to 3,500 kg maximum authorised mass, which covers most cars and vans. If you passed your car test before 1 January 1997, you may also be able to drive vehicles up to 7,500 kg (category C1). Car licence holders can also tow a trailer up to 3,500 kg maximum authorised mass. Check the categories on your licence and the GOV.UK rules for your vehicle before you start."] },
+      { h: "Choosing a vehicle", p: ["The vehicle you use decides which jobs you can do. A car suits documents and small parcels. A small van covers parcels, single items and smaller moves. A large van or Luton van opens up furniture, man and van and removals work. Car transporters and recovery trucks are used for moving vehicles. Many drivers start with the vehicle they have and upgrade later."] },
+      { h: "Operator licences and heavier vehicles", p: ["You don't need an operator's licence to use a van up to 3,500 kg for UK work. Goods vehicles over 3,500 kg, and some vehicle and trailer combinations, usually do need one when they're used for hire and reward. If you're planning to use a heavier vehicle or tow for paid work, check the operator licensing rules on GOV.UK first."] },
+      { h: "Registering as self-employed", p: ["When you start working for yourself, you need to register with HMRC for Self Assessment, keep records of what you earn and spend, and file a tax return each year. Making Tax Digital for Income Tax is being phased in from April 2026, starting with people who earn more, and it widens to more self-employed people from April 2027. Check GOV.UK to see if and when it applies to you."] },
+      { h: "Starting out with CargoOne", p: ["CargoOne is a UK marketplace where customers post courier, man and van, removals, vehicle transport and recovery jobs. It's free to join for drivers. You upload your documents, including your licence, hire and reward insurance and V5C, and we check them before approving your account. Once approved, you choose the jobs that suit you and set your own price on Bid Jobs. You can also accept Fixed Price Jobs, and go online for ASAP Transport and ASAP Recovery."] },
+    ],
+    faqs: [
+      { q: "Do I need special insurance to be a courier driver?", a: "Yes. You need insurance that covers hire and reward, also called courier insurance, for the vehicle you use. Goods in transit and public liability cover are also recommended." },
+      { q: "Can I be a courier driver with a car?", a: "Yes. A car is fine for documents and small parcels, as long as it's insured for hire and reward. A van lets you take on larger jobs." },
+      { q: "Do I need an operator's licence for a van?", a: "Not for a van up to 3,500 kg used for UK work. Heavier goods vehicles, and some vehicle and trailer combinations, usually need one for paid work. Check GOV.UK for your setup." },
+      { q: "Is it free to join CargoOne as a driver?", a: "Yes. It's free to join for drivers. You upload your documents and we check them before approving your account." },
+    ],
+    links: [L("Become a driver", "/drivers"), L("Courier and delivery jobs for self-employed drivers", "/guides/courier-and-delivery-jobs-for-self-employed-drivers"), SV("same-day-courier"), SV("man-and-van"), BT.bid, BT.fixed, BT.asap, BT.recovery],
+  },
+  {
+    slug: "same-day-courier-2027-how-to-send-something-today", image: "parcels",
+    title: "Same-Day Courier in 2027: How to Send Something Today | CargoOne",
+    h1: "Same-day courier in 2027: how to send something today",
+    description: "Need something delivered today? How to book a same-day courier in the UK in 2027, what drivers need to know and how to get your item moving fast.",
+    intro: "When something has to arrive today, a direct same-day courier collects it and takes it straight to the drop-off, with no depot in between. This 2027 guide explains how to book a same-day delivery in the UK, what information gets your job moving fastest and how to choose the right way to book.",
+    sections: [
+      { h: "How same-day delivery works", p: ["A same-day courier collects your item and drives it directly to the destination. Because there's no sorting centre, it's usually the quickest option for urgent documents, parts, parcels and single items. You can book same-day delivery for almost anything that fits in a car or van, and for larger loads too."] },
+      { h: "The fastest way to book: ASAP Transport", p: ["If it needs to go now, ASAP Transport sends your job to nearby drivers who are online. Enter the pickup, drop-off and what you're moving, choose a vehicle and see the price straight away. The first suitable driver to accept is assigned, and you can follow them live on the map. You can book 24/7."] },
+      { h: "When a Bid Job works better", p: ["If the delivery needs to happen later today rather than right now, a Bid Job lets document-checked drivers send you their prices so you can compare. Post it as early as you can and include your deadline, so drivers know exactly when it needs to arrive."] },
+      { h: "What drivers need to know", p: ["A clear job helps the right driver accept quickly:"], list: ["Exact pickup and drop-off addresses, with postcodes", "What the item is, with its size and weight", "The latest time it needs to arrive", "A contact name and phone number at each end", "Access details, such as parking, stairs or a loading bay"] },
+      { h: "Getting the item ready", p: ["Have the item packed, labelled and waiting by the door before the driver arrives, so collection takes minutes rather than an hour. Fragile items should be well protected. If the item is valuable, add photos to the job and keep your own record."] },
+      { h: "After delivery", p: ["When the driver drops off the item, they upload photo proof and you get a notification. If the item is going to someone else, let them know it's coming and when."] },
+    ],
+    faqs: [
+      { q: "How quickly can a same-day courier collect?", a: "With ASAP Transport, your job goes to nearby drivers who are online, and you'll see when one accepts. How soon they arrive depends on where they are and the time of day." },
+      { q: "Can I book a same-day courier at night or at the weekend?", a: "Yes. You can book 24/7 on CargoOne, including evenings, weekends and bank holidays." },
+      { q: "What can I send with a same-day courier?", a: "Documents, parcels, parts, single items and larger loads, as long as you describe them accurately so a driver with a suitable vehicle accepts. Dangerous or illegal goods can't be sent." },
+      { q: "Can I track a same-day delivery?", a: "Yes. You can follow your driver live on the map from the moment they accept, and you get photo proof when it's delivered." },
+    ],
+    links: [SV("same-day-courier"), SV("parcel-delivery"), L("Time-critical and urgent courier delivery", "/guides/time-critical-and-urgent-courier-delivery"), L("Preparing items for a courier", "/guides/preparing-items-for-a-courier"), BT.asap, BT.bid, BT.fixed],
+  },
+);
+Object.assign(GUIDE_MORE, {
+  "moving-house-in-2027": { sections: [], faqs: [] },
+  "how-to-transport-a-car-uk-2027-guide": { sections: [], faqs: [] },
+  "self-employed-courier-driver-2027-insurance-licence-vehicle": { sections: [], faqs: [] },
+  "same-day-courier-2027-how-to-send-something-today": { sections: [], faqs: [] },
+});
+Object.assign(GUIDE_FINAL, {
+  "moving-house-in-2027": [{ h: "Moving with pets and children", p: ["Moving day is busy, so plan who will look after children and pets. Keep pets in one quiet, closed room or with a friend while furniture is carried out, and pack a bag with their food, bowls and bedding for the first night."] }, { q: "Can I move just a few items instead of a whole house?", a: "Yes. Add only what's going to your job. Small moves often suit a man and van, and you can book a Bid Job, a Fixed Price Job or ASAP Transport." }],
+  "how-to-transport-a-car-uk-2027-guide": [{ h: "Moving more than one car", p: ["If you need two or more cars moved, say so in your job. Some transporters can carry more than one car, which can suit dealers or families moving home with two vehicles. Give the details of each car."] }, { q: "How far ahead should I book car transport?", a: "Booking a few days ahead gives drivers time to plan the route and quote. If your dates are flexible, say so, as it can give you more offers." }],
+  "self-employed-courier-driver-2027-insurance-licence-vehicle": [{ h: "Keeping your documents up to date", p: ["Insurance policies and MOTs run out. Keep your documents in date and upload the new ones in the Driver app as soon as you renew, so your account stays active and customers can see you're ready to work."] }, { q: "What documents do I need to join CargoOne as a driver?", a: "Your driving licence, hire and reward insurance certificate, V5C, vehicle photos, a profile photo and proof of address. We check them before approving your account." }],
+  "same-day-courier-2027-how-to-send-something-today": [{ h: "Same-day delivery for businesses", p: ["Businesses use same-day couriers for urgent parts, documents, samples and stock. Posting each job with clear deadlines and contacts helps drivers plan and deliver on time."] }, { q: "Is same-day delivery more expensive than next day?", a: "It can be, because a driver goes straight to your drop-off. Enter your job details to see a price, or post a Bid Job to compare offers from drivers." }],
+});
 export const GUIDES = GUIDES_BASE.map((g) => {
   const [extraSection, ...extraFaqs] = GUIDE_FINAL[g.slug];
   return { ...g, sections: [...g.sections, ...GUIDE_MORE[g.slug].sections, extraSection, ...(GUIDE_SUMMARY[g.slug] || [])], faqs: [...g.faqs, ...GUIDE_MORE[g.slug].faqs, ...extraFaqs, ...(GUIDE_LAST_FAQS[g.slug] || [])] };
@@ -4801,6 +4905,18 @@ export const SERVICE_GUIDES = {
   "building-materials-delivery": ["commercial-delivery-and-commercial-courier-services"],
   "classic-car-transport": ["classic-car-transport-guide"],
 };
+// Link the 2027 guides from their service pages (additive).
+[
+  ["house-removals", "moving-house-in-2027"],
+  ["man-and-van", "moving-house-in-2027"],
+  ["car-transport", "how-to-transport-a-car-uk-2027-guide"],
+  ["auction-car-transport", "how-to-transport-a-car-uk-2027-guide"],
+  ["same-day-courier", "self-employed-courier-driver-2027-insurance-licence-vehicle"],
+  ["same-day-courier", "same-day-courier-2027-how-to-send-something-today"],
+  ["parcel-delivery", "same-day-courier-2027-how-to-send-something-today"],
+].forEach(([service, guide]) => {
+  SERVICE_GUIDES[service] = [...(SERVICE_GUIDES[service] || []), guide];
+});
 
 export const serviceGuideLinks = (slug) => (SERVICE_GUIDES[slug] || []).map((g) => GUIDE_BY_SLUG[g]).filter(Boolean).map((g) => [g.h1, `/guides/${g.slug}`]);
 
