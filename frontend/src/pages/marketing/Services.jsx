@@ -60,7 +60,7 @@ export default function Services() {
         title="One platform. Every load size."
         subtitle="From urgent same-day parcels to full house removals and heavy freight — all with document-checked UK drivers, live tracking and photo proof of delivery."
         compact
-        primaryCta={{ label: "Get a quote", href: "/get-quote" }}
+        primaryCta={{ label: "Post your job free", href: "/get-quote" }}
       />
 
       <Section bg="#fff">
@@ -85,7 +85,7 @@ export default function Services() {
                   to="/get-quote"
                   className="mt-1 inline-flex items-center gap-1 text-[14px] font-bold text-[#D62828]"
                 >
-                  Get a quote
+                  Post your job free
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>

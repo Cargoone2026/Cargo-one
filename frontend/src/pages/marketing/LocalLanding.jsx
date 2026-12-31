@@ -24,7 +24,7 @@ const STEPS = [
 function QuoteButton({ testId }) {
   return (
     <Link to={QUOTE_HREF} data-testid={testId} className="inline-flex items-center gap-2 rounded-full bg-[#D62828] px-6 py-3 text-[15px] font-bold text-white transition-colors hover:bg-[#B01F1F]">
-      Get a quote <ArrowRight className="h-4 w-4" />
+      Post your job free <ArrowRight className="h-4 w-4" />
     </Link>
   );
 }
@@ -129,7 +129,7 @@ export function CouriersIndex() {
   return (
     <div data-testid="couriers-index-page">
       <SEO title={seo.title} description={seo.description} path={seo.path} image={IMG.heroSeoBoxes} />
-      <Hero bgImage={IMG.heroSeoBoxes} eyebrow="CITIES" title={seo.h1} subtitle={seo.description} compact primaryCta={{ label: "Get a quote", href: QUOTE_HREF }} />
+      <Hero bgImage={IMG.heroSeoBoxes} eyebrow="CITIES" title={seo.h1} subtitle={seo.description} compact primaryCta={{ label: "Post your job free", href: QUOTE_HREF }} />
       <Crumbs items={[["Home", "/"], ["Couriers"]]} />
       <Section>
         <LinkList title="Choose your city" testId="couriers-index-cities" cols items={LOCAL_CITIES.map((c) => [`Couriers in ${c.name}`, `/couriers/${c.slug}`])} />
@@ -152,7 +152,7 @@ export function CityHub() {
   return (
     <div data-testid={`city-hub-${c.slug}-page`}>
       <SEO title={seo.title} description={seo.description} path={seo.path} image={IMG.heroSeoBoxes} jsonLd={cityHubJsonLd(c, faqs)} />
-      <Hero bgImage={IMG.heroSeoBoxes} eyebrow={c.region.replace(/^the /, "").toUpperCase()} title={seo.h1} subtitle={seo.intro} compact primaryCta={{ label: "Get a quote", href: QUOTE_HREF }} />
+      <Hero bgImage={IMG.heroSeoBoxes} eyebrow={c.region.replace(/^the /, "").toUpperCase()} title={seo.h1} subtitle={seo.intro} compact primaryCta={{ label: "Post your job free", href: QUOTE_HREF }} />
       <Crumbs items={[["Home", "/"], ["Couriers", "/couriers"], [c.name]]} />
       <Section>
         <SectionHeading eyebrow="SERVICES" title={`Services in ${c.name}`} />
@@ -211,7 +211,7 @@ function ServiceCityBody({ service, c }) {
   return (
     <div data-testid={`service-city-${service.slug}-${c.slug}-page`}>
       <SEO title={seo.title} description={seo.description} path={seo.path} image={image} jsonLd={serviceCityJsonLd(service, c, faqs)} />
-      <Hero bgImage={image} eyebrow={`${c.name.toUpperCase()} · ${service.name.toUpperCase()}`} title={seo.h1} subtitle={local.lead} compact primaryCta={{ label: "Get a quote", href: QUOTE_HREF }} />
+      <Hero bgImage={image} eyebrow={`${c.name.toUpperCase()} · ${service.name.toUpperCase()}`} title={seo.h1} subtitle={local.lead} compact primaryCta={{ label: "Post your job free", href: QUOTE_HREF }} />
       <Crumbs items={[["Home", "/"], ["Services", "/services"], [service.name, `/services/${service.slug}`], [c.name]]} />
       <LocalNotes notes={SERVICE_CITY_LOCAL[`${service.slug}/${c.slug}`]} />
       <Section>

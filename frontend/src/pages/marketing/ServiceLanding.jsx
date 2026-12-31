@@ -27,7 +27,7 @@ function QuoteButton({ testId }) {
       data-testid={testId}
       className="inline-flex items-center gap-2 rounded-full bg-[#D62828] px-6 py-3 text-[15px] font-bold text-white transition-colors hover:bg-[#B01F1F]"
     >
-      Get a quote <ArrowRight className="h-4 w-4" />
+      Post your job free <ArrowRight className="h-4 w-4" />
     </Link>
   );
 }
@@ -98,7 +98,7 @@ function ServiceLandingBody({ service }) {
         title={seo.h1}
         subtitle={service.intro}
         compact
-        primaryCta={{ label: "Get a quote", href: QUOTE_HREF }}
+        primaryCta={{ label: "Post your job free", href: QUOTE_HREF }}
       />
       <Breadcrumb name={service.name} />
       {RECOVERY_SERVICES.includes(service.slug) ? <RecoveryWhatsApp /> : null}

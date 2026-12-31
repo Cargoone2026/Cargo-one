@@ -11,9 +11,9 @@ import { BOOKING_TYPES, BOOKING_TYPE_BY_SLUG, SERVICE_BY_SLUG, bookingTypeJsonLd
 const QUOTE_HREF = "/get-quote";
 const quoteHref = (slug) => (slug === "asap-transport" ? "/get-quote/asap" : slug === "asap-recovery" ? "/get-quote/asap?mode=recovery" : QUOTE_HREF);
 
-const quoteLabel = (slug) => (slug === "asap-transport" || slug === "asap-recovery" ? "Get your ASAP price now" : "Get a quote");
+const quoteLabel = (slug) => (slug === "asap-transport" || slug === "asap-recovery" ? "Get your ASAP price now" : "Post your job free");
 
-function QuoteButton({ testId, href = QUOTE_HREF, label = "Get a quote" }) {
+function QuoteButton({ testId, href = QUOTE_HREF, label = "Post your job free" }) {
   return (
     <Link
       to={href}
