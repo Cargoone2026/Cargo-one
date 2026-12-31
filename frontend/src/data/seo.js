@@ -4917,6 +4917,45 @@ export const SERVICE_GUIDES = {
 ].forEach(([service, guide]) => {
   SERVICE_GUIDES[service] = [...(SERVICE_GUIDES[service] || []), guide];
 });
+// Related guides for service pages that had none, and for guides not yet linked from any service page (additive, 30 Dec 2026).
+[
+  ["student-moves", "student-and-small-flat-moves-guide"],
+  ["student-moves", "house-move-checklist"],
+  ["wardrobe-and-flat-pack-delivery", "furniture-store-and-flat-pack-delivery"],
+  ["wardrobe-and-flat-pack-delivery", "how-much-does-furniture-delivery-cost"],
+  ["single-item-delivery", "how-to-move-a-sofa-or-one-large-item"],
+  ["single-item-delivery", "how-to-send-a-large-or-heavy-item"],
+  ["single-item-delivery", "how-to-post-a-job-on-cargoone"],
+  ["gym-equipment-delivery", "how-to-send-a-large-or-heavy-item"],
+  ["hot-tub-delivery", "how-to-send-a-large-or-heavy-item"],
+  ["garden-and-outdoor-items", "how-to-send-a-large-or-heavy-item"],
+  ["long-distance-removals", "house-move-checklist"],
+  ["long-distance-removals", "how-much-do-house-removals-cost"],
+  ["office-removals", "commercial-delivery-and-commercial-courier-services"],
+  ["dealer-and-trade-car-delivery", "how-much-does-car-transport-cost"],
+  ["dealer-and-trade-car-delivery", "how-to-collect-a-car-from-copart-or-a-car-auction"],
+  ["fragile-and-high-value-delivery", "preparing-items-for-a-courier"],
+  ["antique-and-artwork-delivery", "preparing-items-for-a-courier"],
+  ["quad-bike-and-jet-ski-transport", "motorcycle-transport-guide"],
+  ["hiab-and-crane-delivery", "shipping-container-transport-guide"],
+  ["hiab-and-crane-delivery", "machinery-and-agricultural-machinery-transport"],
+  ["event-equipment-transport", "commercial-delivery-and-commercial-courier-services"],
+  ["event-equipment-transport", "time-critical-and-urgent-courier-delivery"],
+  ["man-and-van", "bid-jobs-vs-fixed-price-jobs"],
+  ["furniture-delivery", "bid-jobs-vs-fixed-price-jobs"],
+  ["house-removals", "bid-jobs-vs-fixed-price-jobs"],
+  ["parcel-delivery", "preparing-items-for-a-courier"],
+  ["parcel-delivery", "how-to-post-a-job-on-cargoone"],
+  ["parcel-delivery", "next-day-courier-and-delivery-cut-off-times"],
+  ["document-courier", "next-day-courier-and-delivery-cut-off-times"],
+  ["business-and-retail-deliveries", "next-day-courier-and-delivery-cut-off-times"],
+  ["vehicle-recovery", "recovery-truck-vs-car-transporter"],
+  ["non-runner-car-transport", "recovery-truck-vs-car-transporter"],
+  ["car-transport", "recovery-truck-vs-car-transporter"],
+].forEach(([service, guide]) => {
+  const list = SERVICE_GUIDES[service] || [];
+  if (!list.includes(guide)) SERVICE_GUIDES[service] = [...list, guide];
+});
 
 export const serviceGuideLinks = (slug) => (SERVICE_GUIDES[slug] || []).map((g) => GUIDE_BY_SLUG[g]).filter(Boolean).map((g) => [g.h1, `/guides/${g.slug}`]);
 
