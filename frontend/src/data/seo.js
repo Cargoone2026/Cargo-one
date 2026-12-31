@@ -3250,6 +3250,14 @@ export const PLACE_SERVICE_PAIRS = [
   ...LOCAL_EXTRA_SERVICES.flatMap((slug) => LOCAL_CITIES.map((c) => [ALL_SERVICE_BY_SLUG[slug], c])),
 ];
 
+// Large item courier and single item delivery pages for the 10 main cities (additive, 31 Dec 2026).
+Object.assign(PLACE_LEADS, {
+  "large-item-courier": { facet: "retail", lead: (c, a) => `Need a large or bulky item moved in ${c.name}? Drivers with vans collect from shops and retail parks around ${list(a)}, from online and marketplace sellers and from homes, and deliver across ${c.name} and beyond.` },
+  "single-item-delivery": { facet: "residential", lead: (c, a) => `Moving just one item in ${c.name}? Drivers collect single items from homes in areas like ${list(a)}, as well as from shops and sellers, and deliver them across ${c.name} and the rest of the UK.` },
+});
+PLACE_SERVICE_PAIRS.push(
+  ...["large-item-courier", "single-item-delivery"].flatMap((slug) => LOCAL_CITIES.map((c) => [ALL_SERVICE_BY_SLUG[slug], c])),
+);
 export function placeService(service, c) {
   const svcIdx = ALL_SERVICE_PAGES.findIndex((s) => s.slug === service.slug);
   const cfg = PLACE_LEADS[service.slug];
