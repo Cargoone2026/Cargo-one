@@ -21,6 +21,8 @@ import { api } from "@/lib/api";
 import { isValidPhone, isValidUKPostcode } from "@/lib/validators";
 import { ChangePasswordModal } from "@/components/ui-portal/ChangePasswordModal";
 
+const PHOTO_REVIEW_MSG = "Thanks. Your new photo has been sent for review. Your current photo stays on your profile until it's approved.";
+
 const COUNTRIES = [
   "United Kingdom",
   "Ireland",
@@ -43,6 +45,7 @@ export default function DriverProfile() {
   const [showChangePwd, setShowChangePwd] = useState(false);
   const [photoBusy, setPhotoBusy] = useState(false);
   const [photoErr, setPhotoErr] = useState(null);
+  const [photoNote, setPhotoNote] = useState(null);
   const photoInputRef = useRef(null);
   const [form, setForm] = useState({
     name: user?.name || "",
@@ -85,10 +88,11 @@ export default function DriverProfile() {
       setPhotoBusy(true);
       try {
         const dataUrl = await readAndResize(file, 512, 0.85);
-        await api("/users/me/documents", {
+        const res = await api("/users/me/documents", {
           method: "POST",
           body: { doc_type: "profile_photo", base64: dataUrl },
         });
+        setPhotoNote(res?.photo_change === "pending" ? PHOTO_REVIEW_MSG : null);
         await refresh();
       } catch (ex) {
         setPhotoErr(ex?.message || "Could not upload photo. Please try a different image.");
@@ -98,19 +102,6 @@ export default function DriverProfile() {
     },
     [refresh],
   );
-
-  const removePhoto = useCallback(async () => {
-    setPhotoErr(null);
-    setPhotoBusy(true);
-    try {
-      await api("/auth/me", { method: "PUT", body: { profile_photo: null } });
-      await refresh();
-    } catch (ex) {
-      setPhotoErr(ex?.message || "Could not remove photo.");
-    } finally {
-      setPhotoBusy(false);
-    }
-  }, [refresh]);
 
   if (!user) return null;
 
@@ -227,16 +218,15 @@ export default function DriverProfile() {
               onChange={(e) => uploadPhoto(e.target.files?.[0])}
             />
           </div>
-          {user.profile_photo ? (
-            <button
-              type="button"
-              onClick={removePhoto}
-              disabled={photoBusy}
-              data-testid="driver-profile-photo-remove-btn"
-              className="mt-1 text-[12px] font-semibold text-[#6B7280] underline hover:text-[#D62828] disabled:opacity-60"
-            >
-              Remove photo
-            </button>
+          {user.profile_photo_pending ? (
+            <p className="mt-1 text-[12px] font-semibold text-[#92400E]" data-testid="driver-profile-photo-under-review">
+              New photo under review
+            </p>
+          ) : null}
+          {photoNote ? (
+            <p className="mt-1 max-w-[360px] text-[12px] text-[#374151]" data-testid="driver-profile-photo-review-msg">
+              {photoNote}
+            </p>
           ) : null}
           {photoErr ? (
             <p className="mt-2 text-[12px] text-[#DC2626]" data-testid="driver-profile-photo-error">

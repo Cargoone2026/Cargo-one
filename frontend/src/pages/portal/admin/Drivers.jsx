@@ -39,6 +39,7 @@ export default function AdminDrivers() {
   const [stage, setStage] = useState("ready_to_review");
   const [vehicles, setVehicles] = useState([]);
   const [q, setQ] = useState("");
+  const [photoOnly, setPhotoOnly] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -54,7 +55,9 @@ export default function AdminDrivers() {
   }, [load]);
 
   const term = q.trim().toLowerCase();
-  const base = useMemo(() => drivers.filter((d) => matchesSearch(d, term)), [drivers, term]);
+  const searched = useMemo(() => drivers.filter((d) => matchesSearch(d, term)), [drivers, term]);
+  const photoCount = useMemo(() => searched.filter((d) => d.photo_change_pending).length, [searched]);
+  const base = useMemo(() => (photoOnly ? searched.filter((d) => d.photo_change_pending) : searched), [searched, photoOnly]);
   const forStages = useMemo(() => base.filter((d) => matchesVehicles(d, vehicles)), [base, vehicles]);
   const forVehicles = useMemo(() => (stage === "all" ? base : base.filter((d) => d.stage === stage)), [base, stage]);
   const filtered = useMemo(() => forVehicles.filter((d) => matchesVehicles(d, vehicles)), [forVehicles, vehicles]);
@@ -110,6 +113,15 @@ export default function AdminDrivers() {
             <span className="ml-1.5" data-testid={`filter-drivers-${s.key}-count`}>{s.key === "all" ? forStages.length : stageCounts[s.key] || 0}</span>
           </button>
         ))}
+        <button
+          type="button"
+          onClick={() => setPhotoOnly((v) => !v)}
+          aria-pressed={photoOnly}
+          data-testid="filter-drivers-new-photo"
+          className={`rounded-full border px-3 py-1.5 text-[13px] font-semibold ${photoOnly ? "border-[#D97706] bg-[#D97706] text-white" : "border-[#FCD34D] bg-[#FFFBEB] text-[#92400E]"}`}
+        >
+          New photo to review <span className="ml-1" data-testid="filter-drivers-new-photo-count">{photoCount}</span>
+        </button>
       </div>
 
       <div className="mx-4 mt-2 flex flex-wrap gap-1.5 md:mx-8" data-testid="driver-vehicle-row">
@@ -179,6 +191,11 @@ function DriverCard({ d }) {
             <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.5px]" style={{ backgroundColor: meta.bg, color: meta.fg }}>
               {meta.label}
             </span>
+            {d.photo_change_pending ? (
+              <span className="inline-flex items-center rounded-full bg-[#FEF3C7] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.5px] text-[#92400E]" data-testid={`admin-driver-new-photo-${d.id}`}>
+                New photo to review
+              </span>
+            ) : null}
           </div>
           <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-[#6B7280]" data-testid={`admin-driver-info-${d.id}`}>
             <span className="font-semibold">Docs {docs.approved}/{docs.required}</span>

@@ -27,6 +27,7 @@ export interface User {
   review_count?: number;
   total_jobs?: number;
   profile_photo?: string | null;
+  profile_photo_pending?: boolean;
   vehicle?: { key?: string; make?: string; reg?: string } | null;
   // Address (customer settings; nullable across the payload).
   address_line1?: string | null;

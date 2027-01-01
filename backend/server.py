@@ -271,6 +271,7 @@ class UserPublic(BaseModel):
     country: Optional[str] = None
     email_verified: bool = True
     signup_source: Optional[str] = None
+    profile_photo_pending: bool = False
 
 
 class TokenResponse(BaseModel):
@@ -530,6 +531,7 @@ def user_to_public(user: dict) -> dict:
         "country": user.get("country"),
         "email_verified": user.get("email_verified", True) is not False,
         "signup_source": user.get("signup_source"),
+        "profile_photo_pending": bool(user.get("profile_photo_pending")) if user.get("role") == "driver" else False,
     }
 
 
@@ -1610,6 +1612,8 @@ async def update_me(update: dict, user: dict = Depends(get_current_user)):
         "address_line1", "address_line2", "town", "county", "postcode", "country",
     }
     patch = {k: v for k, v in update.items() if k in allowed}
+    if user.get("role") == "driver":
+        patch.pop("profile_photo", None)  # driver photos change only via admin-reviewed upload
     # Drivers must not be able to clear their phone — customers need it to
     # reach them post-booking. Also reject structurally invalid formats
     # (e.g. "1234567") using the shared UK/E.164 validator.
@@ -1766,6 +1770,7 @@ async def public_profile(user_id: str, requester: dict = Depends(get_current_use
             "changes_requested_reason",
             "changes_requested_doc_types",
             "suspension_reason",
+            "profile_photo_pending",
         ):
             pub.pop(k, None)
     reviews = await db.reviews.find({"target_id": user_id}, {"_id": 0}) \
@@ -1805,6 +1810,9 @@ async def upload_document(payload: DocumentUpload, user: dict = Depends(get_curr
         raise HTTPException(status_code=400, detail=f"Invalid doc_type: {payload.doc_type}")
     if not payload.base64:
         raise HTTPException(status_code=400, detail="base64 required")
+    if payload.doc_type == "profile_photo" and user.get("status") == "active" and await db.documents.find_one(
+            {"user_id": user["id"], "doc_type": "profile_photo", "active": True, "status": "approved"}, {"_id": 1}):
+        return await _queue_photo_change(user, payload)
     # Only one active doc per type per user — soft delete previous (keep audit trail)
     await db.documents.update_many(
         {"user_id": user["id"], "doc_type": payload.doc_type, "active": True},
@@ -1830,13 +1838,39 @@ async def upload_document(payload: DocumentUpload, user: dict = Depends(get_curr
     return {k: v for k, v in doc.items() if k not in ("_id", "base64")}
 
 
+async def _queue_photo_change(user: dict, payload: DocumentUpload) -> dict:
+    """Approved driver's new photo: held for admin review; live photo and documents_verified unchanged."""
+    await db.documents.update_many(
+        {"user_id": user["id"], "photo_change": "pending"},
+        {"$set": {"photo_change": "superseded", "replaced_at": now_iso()}},
+    )
+    doc = {
+        "id": new_id(), "user_id": user["id"], "doc_type": "profile_photo", "base64": payload.base64,
+        "filename": payload.filename, "expiry_date": None, "status": "pending", "rejection_reason": None,
+        "active": False, "photo_change": "pending", "uploaded_at": now_iso(),
+    }
+    await db.documents.insert_one(doc)
+    await db.users.update_one({"id": user["id"]}, {"$set": {"profile_photo_pending": True}})
+    return {k: v for k, v in doc.items() if k not in ("_id", "base64")}
+
+
+async def _pending_photo_change(user_id: str) -> Optional[dict]:
+    d = await db.documents.find_one({"user_id": user_id, "photo_change": "pending"}, {"_id": 0, "base64": 0},
+                                    sort=[("uploaded_at", -1)])
+    if d:
+        d["has_file"] = True
+        d["label"] = "New profile photo (waiting for review)"
+    return d
+
+
 @api.get("/users/me/documents")
 async def my_documents(user: dict = Depends(get_current_user)):
     docs = await db.documents.find(
         {"user_id": user["id"], "active": True}, {"_id": 0, "base64": 0},
     ).sort("uploaded_at", -1).to_list(50)
     # Include required list so client can render slots even if empty
-    return {"required": sorted(REQUIRED_DOC_TYPES), "documents": docs}
+    return {"required": sorted(REQUIRED_DOC_TYPES), "documents": docs,
+            "pending_profile_photo": await _pending_photo_change(user["id"])}
 
 
 @api.get("/users/me/documents/{doc_id}")
@@ -1879,7 +1913,9 @@ async def _admin_docs_without_file(user_id: str) -> list:
 
 @api.get("/admin/documents/{user_id}")
 async def admin_user_documents(user_id: str, _: dict = Depends(require_role("admin"))):
-    return await _admin_docs_without_file(user_id)
+    docs = await _admin_docs_without_file(user_id)
+    pending = await _pending_photo_change(user_id)
+    return docs + ([pending] if pending else [])
 
 
 @api.get("/admin/documents/{doc_id}/file")
@@ -1890,20 +1926,45 @@ async def admin_document_file(doc_id: str, _: dict = Depends(require_role("admin
     return {"id": doc["id"], "doc_type": doc.get("doc_type"), "base64": doc.get("base64")}
 
 
+async def _review_photo_change(doc: dict, new_status: str, reason: Optional[str]) -> None:
+    """Approve: new photo goes live, old one archived. Reject: old photo stays live."""
+    res = await db.documents.update_one(
+        {"id": doc["id"], "photo_change": "pending"},
+        {"$set": {"status": new_status, "rejection_reason": reason, "reviewed_at": now_iso(),
+                  "photo_change": new_status, "active": new_status == "approved"}},
+    )
+    if res.modified_count != 1:
+        raise HTTPException(status_code=409, detail="This photo change was already handled.")
+    if new_status == "approved":
+        await db.documents.update_many(
+            {"user_id": doc["user_id"], "doc_type": "profile_photo", "active": True, "id": {"$ne": doc["id"]}},
+            {"$set": {"active": False, "archived_at": now_iso(), "replaced_at": now_iso()}},
+        )
+        full = await db.documents.find_one({"id": doc["id"]}, {"_id": 0, "base64": 1})
+        await db.users.update_one({"id": doc["user_id"]}, {"$set": {"profile_photo": full["base64"]}})
+    still = await db.documents.find_one({"user_id": doc["user_id"], "photo_change": "pending"}, {"_id": 1})
+    await db.users.update_one({"id": doc["user_id"]}, {"$set": {"profile_photo_pending": bool(still)}})
+
+
 @api.post("/admin/documents/{doc_id}/review")
 async def admin_review_document(doc_id: str, payload: DocReview,
                                  _: dict = Depends(require_role("admin"))):
     if payload.action not in ("approve", "reject"):
         raise HTTPException(status_code=400, detail="action must be approve|reject")
-    doc = await db.documents.find_one({"id": doc_id}, {"_id": 0, "id": 1, "user_id": 1, "doc_type": 1})
+    doc = await db.documents.find_one({"id": doc_id}, {"_id": 0, "id": 1, "user_id": 1, "doc_type": 1, "photo_change": 1})
     if not doc:
         raise HTTPException(status_code=404, detail="Not found")
     new_status = "approved" if payload.action == "approve" else "rejected"
-    await db.documents.update_one(
-        {"id": doc_id},
-        {"$set": {"status": new_status, "rejection_reason": payload.reason,
-                   "reviewed_at": now_iso()}},
-    )
+    if doc.get("photo_change") == "pending":
+        await _review_photo_change(doc, new_status, payload.reason)
+    elif doc.get("photo_change"):
+        raise HTTPException(status_code=409, detail="This photo change was already handled.")
+    else:
+        await db.documents.update_one(
+            {"id": doc_id},
+            {"$set": {"status": new_status, "rejection_reason": payload.reason,
+                       "reviewed_at": now_iso()}},
+        )
     await _recompute_documents_verified(doc["user_id"])
     title = "Document approved" if new_status == "approved" else "Document rejected"
     body = (f"Your {doc['doc_type'].replace('_', ' ')} was {new_status}."
@@ -6584,7 +6645,8 @@ def _driver_stage(drv_status: Optional[str], docs: dict) -> str:
 @api.get("/admin/drivers/overview")
 async def admin_drivers_overview(_: dict = Depends(require_role("admin"))):
     projection = {"_id": 0, "id": 1, "name": 1, "email": 1, "phone": 1, "status": 1, "created_at": 1, "town": 1,
-                  "postcode": 1, "documents_verified": 1, "admin_vehicle_tags": 1, "total_jobs": 1, "rating": 1}
+                  "postcode": 1, "documents_verified": 1, "admin_vehicle_tags": 1, "total_jobs": 1, "rating": 1,
+                  "profile_photo_pending": 1}
     users = await db.users.find({"role": "driver", "deleted_at": None}, projection).sort("created_at", -1).to_list(20000)
     required = sorted(REQUIRED_DOC_TYPES)
 
@@ -6626,6 +6688,7 @@ async def admin_drivers_overview(_: dict = Depends(require_role("admin"))):
             "vehicles": list(dict.fromkeys(groups)), "vehicle_count": v["count"],
             "admin_vehicle_tags": admin_tags, "app_vehicles": app_groups,
             "total_jobs": u.get("total_jobs") or 0, "rating": u.get("rating"),
+            "photo_change_pending": bool(u.get("profile_photo_pending")),
         })
     return out
 
@@ -6831,6 +6894,7 @@ async def admin_driver_detail(driver_id: str, _: dict = Depends(require_role("ad
         raise HTTPException(status_code=400, detail="Not a driver")
 
     docs = await _admin_docs_without_file(driver_id)
+    pending_photo = await _pending_photo_change(driver_id)
     fleet = await db.driver_vehicles.find(
         {"driver_id": driver_id}, {"_id": 0},
     ).sort("created_at", 1).to_list(50)
@@ -6875,6 +6939,7 @@ async def admin_driver_detail(driver_id: str, _: dict = Depends(require_role("ad
             "created_at": d.get("created_at"),
         },
         "documents": docs,
+        "pending_photo": pending_photo,
         "fleet": fleet,
         "stats": {
             "completed_bookings": completed_bookings,

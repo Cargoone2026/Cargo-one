@@ -212,7 +212,7 @@ export default function AdminDriverDetail() {
     );
   }
 
-  const { user, documents = [], fleet = [], stats = {} } = data;
+  const { user, documents = [], fleet = [], stats = {}, pending_photo: pendingPhoto } = data;
   const uploadedTypes = new Set(documents.map((d) => d.doc_type));
   const missing = ALL_DOC_TYPES.filter((k) => !uploadedTypes.has(k));
   const statusMeta = STATUS_PILL[user.status] || { bg: "#F4F4F4", fg: "#111111", label: user.status };
@@ -394,6 +394,16 @@ export default function AdminDriverDetail() {
             )}
           </div>
         )}
+
+        {pendingPhoto ? (
+          <PhotoChangeReview
+            user={user}
+            doc={pendingPhoto}
+            busy={busy}
+            onApprove={() => approveDoc(pendingPhoto.id)}
+            onReject={() => setRejecting(pendingPhoto)}
+          />
+        ) : null}
 
         {/* Documents */}
         <h3 className="pt-2 text-[18px] font-bold text-[#111111]">Documents</h3>
@@ -698,4 +708,37 @@ function formatWhen(iso) {
   } catch (_e) {
     return iso;
   }
+}
+
+function PhotoChangeReview({ user, doc, busy, onApprove, onReject }) {
+  const [src, setSrc] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    api(`/admin/documents/${doc.id}/file`).then((r) => alive && setSrc(r?.base64 || null)).catch(() => {});
+    return () => { alive = false; };
+  }, [doc.id]);
+  const Photo = ({ url, label, testId }) => (
+    <figure className="flex flex-col items-center gap-2" data-testid={testId}>
+      {url ? <img src={url} alt={label} className="h-32 w-32 rounded-full object-cover" /> : <span className="flex h-32 w-32 items-center justify-center rounded-full bg-[#F4F4F4] text-[12px] text-[#6B7280]">{label === "Current photo" ? "No photo" : "Loading…"}</span>}
+      <figcaption className="text-[12px] font-semibold text-[#374151]">{label}</figcaption>
+    </figure>
+  );
+  return (
+    <section className="rounded-[14px] border border-[#FCD34D] bg-[#FFFBEB] p-4" data-testid="admin-photo-change-review">
+      <p className="text-[15px] font-bold text-[#111111]">New photo to review</p>
+      <p className="mt-0.5 text-[12px] text-[#6B7280]">Uploaded {new Date(doc.uploaded_at).toLocaleString()}. Customers keep seeing the current photo until you approve. It must be a clear selfie of the driver, not a logo.</p>
+      <div className="mt-4 flex flex-wrap items-start justify-center gap-10">
+        <Photo url={user.profile_photo} label="Current photo" testId="admin-photo-current" />
+        <Photo url={src} label="New photo" testId="admin-photo-new" />
+      </div>
+      <div className="mt-4 flex justify-center gap-2">
+        <button type="button" onClick={onApprove} disabled={busy} data-testid="approve-photo-change" className="inline-flex items-center gap-1 rounded-full bg-[#16A34A] px-4 py-2 text-[13px] font-bold text-white hover:bg-[#15803D] disabled:opacity-60">
+          <Check className="h-3.5 w-3.5" /> Approve new photo
+        </button>
+        <button type="button" onClick={onReject} disabled={busy} data-testid="reject-photo-change" className="inline-flex items-center gap-1 rounded-full bg-[#DC2626] px-4 py-2 text-[13px] font-bold text-white hover:bg-[#B91C1C] disabled:opacity-60">
+          <XIcon className="h-3.5 w-3.5" /> Reject
+        </button>
+      </div>
+    </section>
+  );
 }

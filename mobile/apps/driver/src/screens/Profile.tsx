@@ -23,6 +23,8 @@ import {
 
 type P = NativeStackScreenProps<RootStackParamList, "Profile">;
 
+const PHOTO_REVIEW_MSG = "Thanks. Your new photo has been sent for review. Your current photo stays on your profile until it's approved.";
+
 export default function ProfileScreen({ navigation }: P) {
   const { user, logout, refresh } = useAuth();
   const [reviews, setReviews] = useState<Review[]>([]);
@@ -47,12 +49,13 @@ export default function ProfileScreen({ navigation }: P) {
     uploadingRef.current = true;
     setUploading(true);
     try {
-      await DriverAPI.submitDoc({
+      const doc = await DriverAPI.submitDoc({
         doc_type: "profile_photo",
         base64: `data:image/jpeg;base64,${res.assets[0].base64}`,
         filename: `profile_photo_${Date.now()}.jpg`,
       });
       await refresh();
+      if ((doc as { photo_change?: string })?.photo_change === "pending") Alert.alert("Photo sent for review", PHOTO_REVIEW_MSG);
     } catch (e: any) {
       Alert.alert("Upload failed", e?.message || "Could not upload photo. Please try a different image.");
     } finally {
@@ -126,6 +129,11 @@ export default function ProfileScreen({ navigation }: P) {
               <Icon name="camera" size={16} color="#FFFFFF" />
             </Pressable>
           </View>
+          {user.profile_photo_pending ? (
+            <Text style={[typography.caption, { marginTop: space[2], textAlign: "center", color: colors.warning, fontWeight: "600" }]} testID="driver-profile-photo-under-review">
+              New photo under review
+            </Text>
+          ) : null}
           <Text style={[typography.h2, { marginTop: space[3], textAlign: "center" }]} testID="driver-profile-name">
             {user.name || "Cargo One driver"}
           </Text>
