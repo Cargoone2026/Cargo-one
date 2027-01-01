@@ -5,7 +5,8 @@ import { Hero } from "@/components/marketing/Hero";
 import { CATEGORY_IMAGES, IMG } from "@/components/marketing/images";
 import { Section, SectionHeading } from "@/components/marketing/Section";
 import { SEO } from "@/components/marketing/SEO";
-import { RecoveryWhatsApp, RecoveryWhatsAppBar } from "@/components/marketing/RecoveryWhatsApp";
+import { RecoveryWhatsApp } from "@/components/marketing/RecoveryWhatsApp";
+import { AppStoreButtons } from "@/components/marketing/AppStoreButtons";
 import { BOOKING_TYPES, BOOKING_TYPE_BY_SLUG, SERVICE_BY_SLUG, bookingTypeJsonLd, bookingTypeSeo } from "@/data/seo";
 
 const QUOTE_HREF = "/get-quote";
@@ -148,6 +149,7 @@ function BookingTypeBody({ type }) {
             <h2 className="text-[20px] font-bold">Ready to book?</h2>
             <p className="mt-1 text-[14px] text-white/70">See your price in a few seconds, then book a document-checked driver.</p>
             <div className="mt-4"><QuoteButton testId="booking-type-quote-btn-bottom" href={quoteHref(type.slug)} label={quoteLabel(type.slug)} /></div>
+            <div className="mt-4"><AppStoreButtons /></div>
             <Link to="/drivers" data-testid="booking-type-drive-link" className="mt-4 inline-flex items-center gap-1 text-[14px] font-semibold text-white underline">
               Drive with CargoOne <ArrowRight className="h-4 w-4" />
             </Link>
@@ -155,7 +157,6 @@ function BookingTypeBody({ type }) {
         </div>
       </Section>
       {type.slug === "asap-recovery" ? <RecoveryWhatsApp position="bottom" /> : null}
-      {type.slug === "asap-recovery" ? <RecoveryWhatsAppBar /> : null}
     </div>
   );
 }

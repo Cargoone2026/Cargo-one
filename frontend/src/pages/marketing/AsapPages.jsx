@@ -5,7 +5,7 @@ import { AppStoreButtons } from "@/components/marketing/AppStoreButtons";
 import { Hero } from "@/components/marketing/Hero";
 import { Section } from "@/components/marketing/Section";
 import { SEO } from "@/components/marketing/SEO";
-import { RecoveryWhatsApp, RecoveryWhatsAppBar } from "@/components/marketing/RecoveryWhatsApp";
+import { RecoveryWhatsApp } from "@/components/marketing/RecoveryWhatsApp";
 import { ASAP_PAGE_BY_PATH, asapCityList, asapJsonLd } from "@/data/seo";
 import { Crumbs, Faqs, LinkList, QuoteButton } from "@/pages/marketing/LocalPlaces";
 
@@ -28,7 +28,6 @@ export default function AsapPage() {
       <Faqs faqs={p.faqs} />
       <AsapLinks p={p} />
       {p.city && p.path.startsWith("/asap/recovery") ? <RecoveryWhatsApp position="bottom" /> : null}
-      {p.city && p.path.startsWith("/asap/recovery") ? <RecoveryWhatsAppBar /> : null}
     </div>
   );
 }

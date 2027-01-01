@@ -6,7 +6,7 @@ import { Hero } from "@/components/marketing/Hero";
 import { CATEGORY_IMAGES, IMG } from "@/components/marketing/images";
 import { Section, SectionHeading } from "@/components/marketing/Section";
 import { SEO } from "@/components/marketing/SEO";
-import { RecoveryWhatsApp, RecoveryWhatsAppBar } from "@/components/marketing/RecoveryWhatsApp";
+import { RecoveryWhatsApp } from "@/components/marketing/RecoveryWhatsApp";
 import { GUIDES, GUIDES_INDEX_FAQS, GUIDES_INDEX_SEO, GUIDE_BY_SLUG, guideJsonLd, guideSeo, guidesIndexJsonLd, relatedGuides } from "@/data/seo";
 import { Crumbs, Faqs, LinkList, QuoteButton, pathParts } from "@/pages/marketing/LocalPlaces";
 
@@ -64,7 +64,6 @@ export function GuideArticle() {
       <Faqs faqs={g.faqs} />
       <GuideLinks g={g} />
       {g.slug === RECOVERY_GUIDE ? <RecoveryWhatsApp position="bottom" /> : null}
-      {g.slug === RECOVERY_GUIDE ? <RecoveryWhatsAppBar /> : null}
     </div>
   );
 }

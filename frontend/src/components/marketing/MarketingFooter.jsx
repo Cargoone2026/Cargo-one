@@ -9,6 +9,7 @@ const TikTok = ({ className }) => (
   </svg>
 );
 import { api } from "@/lib/api";
+import { AppStoreButtons } from "@/components/marketing/AppStoreButtons";
 
 const COLUMNS = [
   {
@@ -124,6 +125,7 @@ export function MarketingFooter() {
                 WhatsApp
               </a>
             </div>
+            <div data-testid="footer-app-buttons"><AppStoreButtons /></div>
 
             <div className="space-y-2">
               <p className="text-[16px] font-semibold text-white">

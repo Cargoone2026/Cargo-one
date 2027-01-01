@@ -6,7 +6,7 @@ import { Hero } from "@/components/marketing/Hero";
 import { CATEGORY_IMAGES, IMG } from "@/components/marketing/images";
 import { Section, SectionHeading } from "@/components/marketing/Section";
 import { SEO } from "@/components/marketing/SEO";
-import { RecoveryWhatsApp, RecoveryWhatsAppBar } from "@/components/marketing/RecoveryWhatsApp";
+import { RecoveryWhatsApp } from "@/components/marketing/RecoveryWhatsApp";
 import { ALL_SERVICE_BY_SLUG, EXTRA_SERVICE_BY_SLUG, PLACE_SERVICE_PAIRS, extraServiceSeo, serviceGuideLinks, serviceJsonLd } from "@/data/seo";
 import { LinkList, QuoteButton, pathParts } from "@/pages/marketing/LocalPlaces";
 import { RecentJobs } from "@/components/marketing/RecentJobs";
@@ -44,7 +44,6 @@ export default function ExtraServiceLanding() {
       <RelatedGuides slug={service.slug} />
       <InYourCity service={service} />
       {service.slug === "non-runner-car-transport" ? <RecoveryWhatsApp position="bottom" /> : null}
-      {service.slug === "non-runner-car-transport" ? <RecoveryWhatsAppBar /> : null}
     </div>
   );
 }
