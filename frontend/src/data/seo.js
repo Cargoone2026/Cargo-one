@@ -2,7 +2,7 @@
 export const SERVICE_PAGES = [
   {
     slug: "man-and-van",
-    seoTitle: "Man and Van Prices UK | Free Quotes | CargoOne",
+    seoTitle: "Man and Van Prices UK 2027 | Free Quotes | CargoOne",
     seoDescription: "See what shapes your man and van price: van size, loading help, distance and access. Post your job free and compare driver prices.",
     name: "Man and Van",
     image: "single_items",
@@ -40,7 +40,7 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "same-day-courier",
-    seoTitle: "Same Day Courier Services UK | Book 24/7 | CargoOne",
+    seoTitle: "Same Day Courier & Delivery UK | Book 24/7 | CargoOne",
     seoDescription: "Book a same day courier online, 24/7, 365 days a year. Use ASAP Transport for urgent jobs, or post a Bid Job free and compare prices.",
     name: "Same Day Courier",
     image: "same_day",
@@ -214,8 +214,8 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "machinery-haulage",
-    seoTitle: "Heavy Plant & Machinery Haulage Services | CargoOne",
-    seoDescription: "Plant and machinery haulage for diggers, JCBs, dumpers and heavy equipment across the UK. Post your job free and compare low loader drivers' prices.",
+    seoTitle: "Machinery Transport UK | CargoOne Heavy Haulage",
+    seoDescription: "Machinery transport for diggers, JCBs, dumpers and plant across the UK. Post your job free and compare heavy haulage drivers' prices. Book 24/7.",
     name: "Machinery Haulage",
     image: "machinery",
     intro:
@@ -570,7 +570,7 @@ export const DRIVER_TYPES = [
     name: "Self-Employed Drivers",
     h1: "Self-employed courier work",
     image: "heroDrivers",
-    intro: "Work for yourself with CargoOne. Choose your hours, set your own prices on Bid Jobs, and go online for ASAP work when it suits you.",
+    intro: "CargoOne is a UK marketplace for courier, man and van, removals, vehicle transport and recovery jobs. Self-employed drivers choose their hours, set their own price on Bid Jobs, accept Fixed Price Jobs and go online for ASAP Transport when it suits them.",
     vehicles: ["Motorcycle Courier", "Small Van", "Long Wheelbase Van", "Luton Van", "Recovery Truck", "7.5 Tonne Lorry"],
     suits: ["Independent couriers", "Drivers building their own transport business", "Part-time drivers fitting work around other commitments", "Drivers who prefer to set their own prices"],
     faqs: [
@@ -587,7 +587,7 @@ export const DRIVER_TYPES = [
     h1: "Car transporter jobs",
     image: "vehicles",
     heroImage: "/images/car-transporter-hero.webp",
-    intro: "Move cars for private buyers, dealers and owners of non-runners. Take scheduled Bid Jobs and Fixed Price Jobs, or go online for ASAP vehicle work.",
+    intro: "CargoOne is a UK transport marketplace where customers post car transport jobs free. Car transporter drivers send their own price on Bid Jobs, accept Fixed Price Jobs, or go online for ASAP Transport and ASAP Recovery, 24/7.",
     vehicles: ["Car Transporter", "Enclosed Trailer Van", "Light Recovery Van", "Pickup Recovery", "Heavy Recovery / Lowloader"],
     suits: ["Single and multi-car transporter operators", "Enclosed trailer owners moving classic or prestige cars", "Recovery operators with transporter capacity", "Drivers doing trade plate and dealer work"],
     faqs: [
