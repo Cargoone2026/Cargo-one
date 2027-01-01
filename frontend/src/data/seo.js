@@ -7,7 +7,7 @@ export const SERVICE_PAGES = [
     name: "Man and Van",
     image: "single_items",
     intro:
-      "Book a local driver with a van for the jobs that are too big for a car but don't need a removal firm: a few boxes to a new flat, a sofa from a showroom, or a clear-out run to the tip.",
+      "CargoOne is a UK marketplace for man and van jobs: post your job free, compare prices from local drivers on Bid Jobs, or book a fixed price. Ideal for a few boxes to a new flat, a sofa from a showroom or a run to the tip.",
     moves: ["Small flat and student moves", "Single bulky items like sofas, beds and fridges", "Boxes, suitcases and storage unit runs", "Shop and showroom collections", "Office kit and IT equipment", "Clear-outs and recycling centre runs"],
     vehicles: ["Small Van", "Short Wheelbase Van", "Long Wheelbase Van", "Luton Van"],
     related: ["furniture-delivery", "house-removals", "marketplace-collection"],
@@ -26,7 +26,7 @@ export const SERVICE_PAGES = [
     name: "Furniture Delivery",
     image: "furniture",
     intro:
-      "Get a single wardrobe, a corner sofa or a full set of dining furniture moved by a driver who knows how to handle large, heavy pieces through doorways and up stairs.",
+      "CargoOne is a UK transport marketplace where you post your furniture delivery job free and drivers send their price, or you book a fixed price. From a single wardrobe to a corner sofa or full dining set, moved through doorways and up stairs.",
     moves: ["Sofas, corner sofas and armchairs", "Beds, mattresses and headboards", "Wardrobes, drawers and sideboards", "Dining tables and chairs", "Flat-pack furniture from retail stores", "Antique and vintage pieces"],
     vehicles: ["Long Wheelbase Van", "Luton Van", "Luton Van with Tail Lift"],
     related: ["man-and-van", "marketplace-collection", "house-removals"],
@@ -45,7 +45,7 @@ export const SERVICE_PAGES = [
     name: "Same Day Courier",
     image: "same_day",
     intro:
-      "When something has to arrive today, post an ASAP job and it's offered to available drivers near the pickup. One driver, one job, straight from A to B with no depot stops.",
+      "CargoOne is a UK transport marketplace for same day courier jobs: post an ASAP job and it's offered to available drivers near the pickup, 24/7. One driver, one job, straight from A to B with no depot stops.",
     moves: ["Urgent documents and contracts", "Spare parts for a breakdown or job site", "Samples and prototypes", "Forgotten items and personal belongings", "Medical and lab supplies (non-hazardous)", "Last-minute event and shop stock"],
     vehicles: ["Motorcycle Courier", "Small Van", "Short Wheelbase Van", "Long Wheelbase Van"],
     related: ["parcel-delivery", "pallet-delivery", "man-and-van"],
@@ -64,7 +64,7 @@ export const SERVICE_PAGES = [
     name: "House Removals",
     image: "house_moves",
     intro:
-      "Move home with a driver and vehicle sized to your property, from a studio flat to a family house. Plan it for your moving day or book at short notice.",
+      "CargoOne is a UK marketplace for house removals: post your move free and compare prices from removal drivers on Bid Jobs, or book a fixed price. From a studio flat to a family house, on your moving day or at short notice.",
     moves: ["Studio, flat and house moves", "Furniture, white goods and appliances", "Boxed belongings and wardrobes", "Garden furniture and equipment", "Moves into and out of storage", "Part-loads and partial moves"],
     vehicles: ["Long Wheelbase Van", "Luton Van", "Luton Van with Tail Lift", "7.5 Tonne Lorry"],
     related: ["furniture-delivery", "man-and-van", "car-transport"],
@@ -84,7 +84,7 @@ export const SERVICE_PAGES = [
     image: "vehicles",
     heroImage: "/images/car-transporter-hero.webp",
     intro:
-      "Move a car without driving it: after buying one online, for a dealer transfer, or to get a non-runner home. Book 24/7, 365 days a year, as an ASAP job, an open bid or a fixed-price booking.",
+      "CargoOne is a UK transport marketplace where you post your car transport job free and drivers send their price, or you book a fixed price or ASAP. Move a car after buying online, for a dealer transfer, or get a non-runner home, 24/7.",
     recovery247: true,
     moves: ["Cars bought online or at auction", "Dealer-to-dealer transfers", "Classic and project cars", "Non-runners and SORN vehicles", "Cars going to or from storage", "Small vans and 4x4s"],
     vehicles: ["Car Transporter", "Enclosed Trailer Van", "Light Recovery Van", "Pickup Recovery", "3.5T Recovery Truck", "7.5T Recovery Truck", "10–18T Recovery", "Heavy Recovery / Lowloader"],
@@ -105,7 +105,7 @@ export const SERVICE_PAGES = [
     name: "Vehicle Recovery",
     image: "vans",
     intro:
-      "Get a broken-down, damaged or non-running vehicle moved to a garage, your home or a scrapyard. Book 24/7, 365 days a year: post an ASAP job for an urgent recovery, or use a bid or fixed-price booking for a planned move.",
+      "CargoOne is a UK transport marketplace for vehicle recovery: post an ASAP Recovery job for urgent help, or a Bid Job or Fixed Price Job for a planned move, 24/7. Get a broken-down, damaged or non-running vehicle to a garage, home or scrapyard.",
     recovery247: true,
     moves: ["Breakdowns needing a tow to a garage", "Non-runners and project vehicles", "Accident-damaged cars", "Vans up to 3.5 tonnes", "Vehicles going for scrap or salvage", "Moves to and from MOT and repair shops"],
     vehicles: ["Light Recovery Van", "Pickup Recovery", "Motorcycle Recovery", "3.5T Recovery Truck", "7.5T Recovery Truck", "10–18T Recovery", "26T Recovery", "32T Recovery", "Heavy Recovery / Lowloader", "Heavy Articulated Recovery", "Heavy 6×4 / 8×4 Recovery", "Heavy Tractor Recovery", "Car Transporter"],
@@ -125,7 +125,7 @@ export const SERVICE_PAGES = [
     name: "Motorbike Transport",
     image: "motorcycles",
     intro:
-      "Move a motorbike, scooter or moped safely strapped down on a suitable trailer or van, whether you've bought it privately, broken down, need it at a workshop or are taking it to an event. Book 24/7, as ASAP, bid or fixed price.",
+      "CargoOne is a UK transport marketplace where you post your motorbike transport job free and drivers send their price, or you book a fixed price or ASAP. Bikes, scooters and mopeds are strapped down on a suitable trailer or van, 24/7.",
     recovery247: true,
     moves: ["Road bikes and sports bikes", "Scooters and mopeds", "Off-road, trail and motocross bikes", "Classic and vintage motorcycles", "Non-running bikes", "Quad bikes"],
     vehicles: ["Motorcycle Recovery", "Motorcycle Trailer", "Enclosed Trailer Van", "Light Recovery Van", "Pickup Recovery"],
@@ -145,7 +145,7 @@ export const SERVICE_PAGES = [
     name: "Pallet Delivery",
     image: "pallets",
     intro:
-      "Send one pallet or a full load directly from collection to delivery, with a vehicle chosen for the size, weight and loading facilities at each end.",
+      "CargoOne is a UK transport marketplace where businesses post pallet delivery jobs free and drivers send their price, or book a fixed price. Send one pallet or a full load direct from collection to delivery, in a vehicle chosen for the size and weight.",
     moves: ["Standard UK and Euro pallets", "Half and quarter pallets", "Stock for shops and warehouses", "Building and trade materials", "Event and exhibition kit on pallets", "Multi-pallet business deliveries"],
     vehicles: ["Luton Van with Tail Lift", "Curtain Side Vehicle", "7.5 Tonne Lorry", "18 Tonne Lorry"],
     related: ["parcel-delivery", "machinery-haulage", "same-day-courier"],
